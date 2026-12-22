@@ -1,0 +1,24 @@
+n=93 k=30 neighbour (2,2,2,n-6)          P/c=1.0345 N/c=1.0000 c/|A_k|=1.11e-02
+n=93 k=30 neighbour, equal sizes         P/c=1.1363 N/c=1.0000 c/|A_k|=2.33e-02
+n=93 k=30 5 blocks (n/2,2,1,2,n/2)       P/c=1.1030 N/c=1.0000 c/|A_k|=4.12e-02
+n=93 k=30 7 blocks, size 7 each + rest   P/c=1.1431 N/c=0.9905 c/|A_k|=1.06e-01
+n=98 k=30 neighbour (2,2,2,n-6)          P/c=1.3027 N/c=1.0000 c/|A_k|=1.13e-02
+n=98 k=30 neighbour, equal sizes         P/c=1.4035 N/c=1.0000 c/|A_k|=2.10e-02
+n=98 k=30 5 blocks (n/2,2,1,2,n/2)       P/c=1.3717 N/c=1.0000 c/|A_k|=3.85e-02
+n=98 k=30 7 blocks, size 7 each + rest   P/c=1.4299 N/c=0.9761 c/|A_k|=9.52e-02
+n=310 k=100 neighbour (2,2,2,n-6)          P/c=1.1177 N/c=1.0000 c/|A_k|=1.08e-02
+n=310 k=100 neighbour, equal sizes         P/c=1.1478 N/c=1.0000 c/|A_k|=2.32e-02
+n=310 k=100 5 blocks (n/2,2,1,2,n/2)       P/c=1.1380 N/c=1.0000 c/|A_k|=4.05e-02
+n=310 k=100 7 blocks, size 7 each + rest   P/c=1.1570 N/c=0.9911 c/|A_k|=1.06e-01
+n=325 k=100 neighbour (2,2,2,n-6)          P/c=1.3556 N/c=1.0000 c/|A_k|=1.10e-02
+n=325 k=100 neighbour, equal sizes         P/c=1.3854 N/c=1.0000 c/|A_k|=2.11e-02
+n=325 k=100 5 blocks (n/2,2,1,2,n/2)       P/c=1.3759 N/c=1.0000 c/|A_k|=3.82e-02
+n=325 k=100 7 blocks, size 7 each + rest   P/c=1.4135 N/c=0.9783 c/|A_k|=9.61e-02
+n=930 k=300 neighbour (2,2,2,n-6)          P/c=1.1409 N/c=1.0000 c/|A_k|=1.07e-02
+n=930 k=300 neighbour, equal sizes         P/c=1.1509 N/c=1.0000 c/|A_k|=2.31e-02
+n=930 k=300 5 blocks (n/2,2,1,2,n/2)       P/c=1.1476 N/c=1.0000 c/|A_k|=4.03e-02
+n=930 k=300 7 blocks, size 7 each + rest   P/c=1.1606 N/c=0.9913 c/|A_k|=1.06e-01
+n=975 k=300 neighbour (2,2,2,n-6)          P/c=1.3778 N/c=1.0000 c/|A_k|=1.09e-02
+n=975 k=300 neighbour, equal sizes         P/c=1.3877 N/c=1.0000 c/|A_k|=2.11e-02
+n=975 k=300 5 blocks (n/2,2,1,2,n/2)       P/c=1.3846 N/c=1.0000 c/|A_k|=3.81e-02
+n=975 k=300 7 blocks, size 7 each + rest   P/c=1.4168 N/c=0.9786 c/|A_k|=9.60e-02

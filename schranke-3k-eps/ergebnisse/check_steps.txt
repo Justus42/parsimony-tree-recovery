@@ -1,0 +1,5 @@
+counting, layer formula, log-concavity, single-leaf status: ok
+decoupling at the first equal pair, pair probability: ok
+cutting, additivity up to the number of cuts, screening: ok
+missing cherry forces s != t in every orbit: 4560 characters ok
+flow weights: ok
