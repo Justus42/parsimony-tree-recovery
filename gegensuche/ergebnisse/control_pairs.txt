@@ -1,0 +1,11 @@
+# next pair: T' is not adjacent to T; the best NNI neighbour of T has excess 8
+# next pair: T' is not adjacent to T; the best NNI neighbour of T has excess 32
+n=8 k=2 |A_k|=100 excess: Fitch -2, Menger -2 agree
+  T =((4, 7), ((5, 2), ((0, 1), (3, 6))))
+  T'=(0, (((2, 5), ((3, 6), (4, 7))), 1))
+n=14 k=4 |A_k|=5376 excess: Fitch -8, Menger -8 agree
+  T =((3, 13), ((0, 1), ((9, (8, (7, (6, (5, 4))))), ((11, 10), (12, 2)))))
+  T'=((3, 13), (((0, 1), (11, 10)), ((9, (8, (7, (6, (5, 4))))), (2, 12))))
+n=17 k=5 |A_k|=40128 excess: Fitch -48, Menger -48 agree
+  T =((3, 16), ((0, 1), ((12, (11, (10, (9, (8, (7, (6, (5, 4)))))))), ((14, 13), (15, 2)))))
+  T'=((3, 16), (((0, 1), (14, 13)), ((12, (11, (10, (9, (8, (7, (6, (5, 4)))))))), (2, 15))))
