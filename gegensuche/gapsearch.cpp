@@ -10,17 +10,21 @@
 // never increases a length, so   length(T') >= length(P) + | Const u c_x(e_x) u c_y(e_y) u ... |.
 // P with x on e is discarded only if no choice of edges for the other leaves keeps this bound
 // within the limit (searched exhaustively, or not discarded once the effort cap is reached).
-// Symmetry: the first D leaves are a fixed set S; among the partial trees on S only the
-// smallest one in each orbit of {g in Aut(T): g(S) = S} is continued. Hence every T' is found
-// up to automorphisms of T; the output counts are orbit-expanded.
+// Symmetry: the first D leaves are a fixed set S, and the first D+2 leaves a fixed set S2.
+// Let H2 = {g in Aut(T): g(S2) = S2} and H = {g in H2: g(S) = S}. Partial trees Q on S2 are ordered
+// by (Q restricted to S, Q). In each orbit of H2 only the smallest Q is continued, and already on S
+// a partial tree is dropped if some g in H makes it smaller, since then every extension to S2
+// becomes smaller too. Hence every T' is found up to automorphisms of T; the output counts are
+// orbit-expanded.
 //
 // Self-checks in every run: T is found exactly once with excess 0, and the best NNI neighbours,
 // computed separately, are all found.
 //
 // Characters are stored up to complement; printed excesses are full sums (twice the stored ones).
-// stdin: "<k> <nested tree>" per line.  usage: gapsearch [D] [extra]
+// stdin: "<k> <nested tree>" per line.  usage: gapsearch [D] [extra] [threads]
 //   extra: added to the limit (full-sum units), only for tests.
 #include <algorithm>
+#include <array>
 #include <chrono>
 #include <cstdint>
 #include <cstdio>
@@ -28,7 +32,9 @@
 #include <iostream>
 #include <map>
 #include <set>
+#include <atomic>
 #include <string>
+#include <thread>
 #include <vector>
 using namespace std;
 typedef uint64_t u64;
@@ -102,15 +108,17 @@ static unsigned nest_splits(int v, unsigned all, Splits& out) {
 }
 
 // ---------- globals of one run ----------
-static int n, W, D;
+static int n, W, D, D2;
 static unsigned ALL;
 static vector<u64> X[MAXN];
 static long long limit_;
-static vector<Perm> aut, stab;
+static vector<Perm> aut, stab, stab2;       // Aut(T), H, H2
+static unsigned setS, setS2;
 static Splits own;
 static vector<int> order_;
-static map<Splits, long long> found;
-static long long visited, tested, capped, levelD, levelDkept;
+static thread_local map<Splits, long long> found;
+static thread_local long long visited, tested, capped, reps2;
+static long long levelD, levelDkept;
 
 struct Level {
     vector<u64> da, db, ua, ub, ma, mb;     // down / up / middle sets per node
@@ -120,8 +128,10 @@ struct Level {
     int cnt[MAXN][MAXE];
     vector<vector<u64>> uni;                // unions in the bound search
 };
-static vector<Level> lev;
-static Tree P;
+static thread_local vector<Level> lev;
+static thread_local Tree P;
+struct Task { Tree P; int depth; unsigned rest; long long cur; vector<u64> cons; };
+static vector<Task> tasks;                  // partial trees on S that survive the symmetry test
 
 static inline int uncount(const u64* p, const u64* q) {
     long long c = 0; for (int w = 0; w < W; w++) c += __builtin_popcountll(p[w] | q[w]);
@@ -162,7 +172,7 @@ struct Doms { int m; int x[MAXN]; unsigned dom[MAXN]; unsigned ok[MAXN][MAXE][MA
 
 // Is there a choice of edges for the leaves not in `done` with |cur u ...| <= budget?
 // Returns true if the effort cap is hit.
-static int effort;
+static thread_local int effort;
 static bool completable(Level& L, const Doms& Q, unsigned done, const unsigned* dom, const u64* cur, int budget) {
     int i = -1, few = 99, open = 0;
     for (int j = 0; j < Q.m; j++) if (!(done >> j & 1)) { open++; int c = __builtin_popcount(dom[j]); if (c < few) { few = c; i = j; } }
@@ -183,7 +193,24 @@ static bool completable(Level& L, const Doms& Q, unsigned done, const unsigned* 
     return false;
 }
 
-static Doms pool[MAXN];
+static thread_local Doms pool[MAXN];
+static Splits restricted(const Splits& s, unsigned S) {
+    Splits r; unsigned low = S & -S;
+    for (unsigned m : s) {
+        unsigned c = m & S; if (c & low) c = S & ~c;
+        int z = __builtin_popcount(c); if (z > 1 && z < __builtin_popcount(S) - 1) r.push_back(c);
+    }
+    sort(r.begin(), r.end()); r.erase(unique(r.begin(), r.end()), r.end());
+    return r;
+}
+static bool smallest2(const Splits& me) {
+    Splits part = restricted(me, setS);
+    for (auto& g : stab2) {
+        Splits im = image(me, g, setS2), ip = restricted(im, setS);
+        if (ip < part || (ip == part && im < me)) return false;
+    }
+    return true;
+}
 static void search(int depth, unsigned rest, long long cur) {
     visited++;
     Level& L = lev[depth];
@@ -194,7 +221,7 @@ static void search(int depth, unsigned rest, long long cur) {
     for (int w = 0; w < W; w++) nc += __builtin_popcountll(L.cons[w]);
     int budget = (int)min(limit_ - cur - nc, (long long)1 << 30);
     if (budget < 0) return;
-    int fixedLeaf = depth + 3 < D ? order_[depth + 3] : -1;       // static order up to D leaves
+    int fixedLeaf = depth + 3 < max(D, D2) ? order_[depth + 3] : -1;       // static order up to D leaves
     Doms& Q = pool[depth]; Q.m = 0;
     for (unsigned q = rest; q; q &= q - 1) {
         int x = __builtin_ctz(q), i = Q.m++; const u64 *s = X[x].data(), *k = L.cons.data();
@@ -261,14 +288,15 @@ static void search(int depth, unsigned rest, long long cur) {
         // true increase: c_x(e) plus the characters of Const in which x differs
         long long inc = L.cnt[px][e] + nc - nc2;
         P.attach(e, px);
-        bool go = true;
         if (depth + 4 == D) {
-            unsigned S = ALL & ~rest2; levelD++;
+            unsigned S = ALL & ~rest2; levelD++; bool go = true;
             Splits me = P.splits(S);
             for (auto& g : stab) if (image(me, g, S) < me) { go = false; break; }
             levelDkept += go;
-        }
-        if (go) search(depth + 1, rest2, cur + inc);
+            if (go) tasks.push_back({P, depth + 1, rest2, cur + inc, M.cons});
+        } else if (depth + 4 == D2) {
+            if (smallest2(P.splits(setS2))) { reps2++; search(depth + 1, rest2, cur + inc); }
+        } else search(depth + 1, rest2, cur + inc);
         P.detach(e);
     }
 }
@@ -289,8 +317,16 @@ static void automorphisms(const Splits& s, vector<Perm>& out) {
     rec(rec);
 }
 
+static void allocate() {
+    lev.assign(n, {});
+    for (auto& L : lev) {
+        size_t z = (size_t)2 * n * W; for (auto* v : {&L.da, &L.db, &L.ua, &L.ub, &L.ma, &L.mb}) v->assign(z, 0);
+        L.cons.assign(W, 0); L.c.assign((size_t)n * MAXE * W, 0); L.uni.assign(n, vector<u64>(W));
+    }
+}
+
 int main(int argc, char** argv) {
-    int wantD = argc > 1 ? atoi(argv[1]) : 8; long long extra = argc > 2 ? atoll(argv[2]) : 0;
+    int wantD = argc > 1 ? atoi(argv[1]) : 8; long long extra = argc > 2 ? atoll(argv[2]) : 0; int threads = argc > 3 ? atoi(argv[3]) : 1;
     int k; string s;
     while (cin >> k >> s) {
         nest.clear(); size_t p = 0; int root = parse(s, p);
@@ -340,34 +376,58 @@ int main(int argc, char** argv) {
         limit_ = max(bestN, target) + extra / 2;
 
         aut.clear(); automorphisms(own, aut);
-        // fixed set S of D leaves: large symmetry first, then few characters constant on S
-        unsigned bestS = 0; double bestV = -1;
-        for (unsigned S = 0; S <= ALL; S++) if (__builtin_popcount(S) == D) {
-            set<vector<int>> act;
-            for (auto& g : aut) { unsigned im = 0; vector<int> a; for (int i = 0; i < n; i++) if (S >> i & 1) { im |= 1u << g[i]; a.push_back(g[i]); } if (im == S) act.insert(a); }
-            long long cons = 0;
-            for (int w = 0; w < W; w++) { u64 o = 0, z = ~0ull; for (int i = 0; i < n; i++) if (S >> i & 1) { o |= X[i][w]; z &= X[i][w]; } cons += __builtin_popcountll(~(o & ~z) & real[w]); }
-            double v = act.size() * (1 - (double)cons / A.size());
-            if (v > bestV) { bestV = v; bestS = S; }
-        }
-        stab.clear();
-        for (auto& g : aut) { unsigned im = 0; for (int i = 0; i < n; i++) if (bestS >> i & 1) im |= 1u << g[i]; if (im == bestS) stab.push_back(g); }
-        order_.clear(); for (int i = 0; i < n; i++) if (bestS >> i & 1) order_.push_back(i);
+        // Fixed leaf sets S2 and S inside it: large symmetry first, then few constant characters.
+        auto group = [&](const vector<Perm>& G, unsigned S) {
+            vector<Perm> r;
+            for (auto& g : G) { unsigned im = 0; for (int i = 0; i < n; i++) if (S >> i & 1) im |= 1u << g[i]; if (im == S) r.push_back(g); }
+            return r;
+        };
+        auto choose = [&](const vector<Perm>& G, unsigned inside, int size) {
+            unsigned bestS = 0; double bestV = -1;
+            for (unsigned S = 0; S <= ALL; S++) if (__builtin_popcount(S) == size && (S & inside) == S) {
+                set<unsigned long long> act;                    // action of the stabiliser on S, as a number
+                for (auto& g : G) {
+                    unsigned im = 0; unsigned long long a = 0;
+                    for (int i = 0; i < n; i++) if (S >> i & 1) { im |= 1u << g[i]; a = a * 23 + g[i]; }
+                    if (im == S) act.insert(a);
+                }
+                long long cons = 0;
+                for (int w = 0; w < W; w++) { u64 o = 0, z = ~0ull; for (int i = 0; i < n; i++) if (S >> i & 1) { o |= X[i][w]; z &= X[i][w]; } cons += __builtin_popcountll(~(o & ~z) & real[w]); }
+                double v = act.size() * (1 - (double)cons / A.size());
+                if (v > bestV) { bestV = v; bestS = S; }
+            }
+            return bestS;
+        };
+        D2 = D + 2 < n ? D + 2 : 0;
+        setS2 = D2 ? choose(aut, ALL, D2) : ALL; stab2 = group(aut, setS2);
+        setS = choose(stab2, setS2, D); stab = group(stab2, setS);
+        order_.clear();
+        for (int i = 0; i < n; i++) if (setS >> i & 1) order_.push_back(i);
+        for (int i = 0; i < n; i++) if ((setS2 & ~setS) >> i & 1) order_.push_back(i);
 
-        lev.assign(n, {});
-        for (auto& L : lev) {
-            size_t z = (size_t)2 * n * W; for (auto* v : {&L.da, &L.db, &L.ua, &L.ub, &L.ma, &L.mb}) v->assign(z, 0);
-            L.cons.assign(W, 0); L.c.assign((size_t)n * MAXE * W, 0); L.uni.assign(n, vector<u64>(W));
-        }
+        allocate();
         int a = order_[0], b = order_[1], c = order_[2]; long long len = 0;
         for (int w = 0; w < W; w++) {
             u64 o = X[a][w] | X[b][w] | X[c][w], z = X[a][w] & X[b][w] & X[c][w];
             len += __builtin_popcountll(o & ~z); lev[0].cons[w] = ~(o & ~z) & real[w];
         }
         P.root = a; P.nodes = 1; P.top = 0; P.par[0] = -1; P.leaf[0] = b; P.attach(0, c);
-        found.clear(); visited = tested = capped = levelD = levelDkept = 0;
+        found.clear(); visited = tested = capped = reps2 = 0; tasks.clear(); levelD = levelDkept = 0;
         auto t0 = chrono::steady_clock::now();
         search(0, ALL & ~(1u << a | 1u << b | 1u << c), len);
+        {
+            atomic<size_t> nextTask{0}; vector<thread> team; vector<map<Splits, long long>> part(threads);
+            vector<array<long long, 4>> stats(threads);
+            for (int i = 0; i < threads; i++) team.emplace_back([&, i] {
+                allocate(); visited = tested = capped = reps2 = 0; found.clear();
+                for (size_t j; (j = nextTask++) < tasks.size();) {
+                    const Task& t = tasks[j]; P = t.P; lev[t.depth].cons = t.cons; search(t.depth, t.rest, t.cur);
+                }
+                part[i] = found; stats[i] = {visited, tested, capped, reps2};
+            });
+            for (auto& t : team) t.join();
+            for (int i = 0; i < threads; i++) { found.insert(part[i].begin(), part[i].end()); visited += stats[i][0]; tested += stats[i][1]; capped += stats[i][2]; reps2 += stats[i][3]; }
+        }
         double sec = chrono::duration<double>(chrono::steady_clock::now() - t0).count();
 
         map<Splits, long long> all;
@@ -384,8 +444,8 @@ int main(int argc, char** argv) {
         }
         long long nniSame = 0; { set<Splits> u; for (auto& q : nb) if (q.second == bestN) u.insert(q.first); nniSame = u.size(); }
         printf("n=%d k=%d |A_k|=%zu best_NNI_excess=%lld better_than_T=%lld tie_with_T=%lld better_than_NNI=%lld equal_NNI=%lld of_which_NNI=%lld trees_within_limit=%zu "
-               "aut=%zu stab=%zu S_trees=%lld/%lld nodes=%lld tested=%lld capped=%lld sec=%.2f T=%s%s\n",
-               n, k, 2 * A.size(), 2 * (bestN - target), q1b, q1e, q2, same, nniSame, all.size() - 1, aut.size(), stab.size(), levelDkept, levelD, visited, tested, capped, sec, s.c_str(), ex.c_str());
+               "aut=%zu H2=%zu H=%zu S_trees=%lld/%lld S2_trees=%lld nodes=%lld tested=%lld capped=%lld sec=%.2f T=%s%s\n",
+               n, k, 2 * A.size(), 2 * (bestN - target), q1b, q1e, q2, same, nniSame, all.size() - 1, aut.size(), stab2.size(), stab.size(), levelDkept, levelD, reps2, visited, tested, capped, sec, s.c_str(), ex.c_str());
         fflush(stdout);
     }
 }

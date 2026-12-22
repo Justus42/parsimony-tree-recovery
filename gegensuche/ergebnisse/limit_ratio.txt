@@ -1,0 +1,7 @@
+n=15 k=4 min ratio=1.384615 at A=4, B=6
+n=24 k=7 min ratio=1.346821 at A=7, B=12
+n=45 k=14 min ratio=1.316996 at A=14, B=26
+n=90 k=29 min ratio=1.301009 at A=36, B=49
+n=150 k=49 min ratio=1.294811 at A=66, B=79
+n=300 k=99 min ratio=1.290233 at A=141, B=154
+n=600 k=199 min ratio=1.287966 at A=291, B=304
