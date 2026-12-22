@@ -40,6 +40,17 @@ The acceptance check is taken from
 | `Parsimony/FullTablesA.lean`, `B`, `C` | the 31 tables, tested by the kernel |
 | `Parsimony/FullCounting.lean` | the counting argument for `4n ≥ 17k + 48`, and for smaller `n` if `k ≤ 27` |
 | `Parsimony/SeventeenQuarters.lean` | Fischer's Conjecture 2 for `4n ≥ 17k + 48`, and two trees with 17 leaves that meet the hypotheses |
+| `Parsimony/Lossy.lean` | the flow lemma and the balance lemma with a share of characters that is lost |
+| `Parsimony/RateTable.lean` | a passed test of a table with integers gives the hypotheses of that lemma |
+| `Parsimony/RateTables.lean` | the 6 tables, tested by the kernel |
+| `Parsimony/Exceptions.lean` | explicit bounds for the number of characters with few raising or few lowering flips |
+| `Parsimony/SeparateMany.lean` | at least one 256th as many characters separate two different trees as have score `m` |
+| `Parsimony/LayerBound.lean` | an explicit lower bound for the number of characters with score `v` |
+| `Parsimony/RareCounting.lean` | the counting argument with explicit constants: one numerical condition is left |
+| `Parsimony/CellCheck.lean` | a passed test in integers gives this condition for all `n`, `k` in a cell |
+| `Parsimony/GrowthTablesA.lean`, `B` | the 6 tables for the exceptions, tested by the kernel |
+| `Parsimony/Cells.lean` | the 33 cells for the three lines, tested by the kernel |
+| `Parsimony/BelowFour.lean` | Fischer's Conjecture 2 for `2n ≥ 7k + 400`, `4n ≥ 15k + 520` and `4n ≥ 13k + 2080` |
 | `controls/Controls/` | deliberately inadmissible proofs that the check must reject after building them |
 | `controls/scan/` | texts that must be rejected before anything is built |
 | `scripts/check.sh` | the acceptance check run by GitHub Actions |
@@ -172,6 +183,32 @@ The proof follows the paper, with two differences:
 
 Recolouring single leaves, the bound (D), also with its additional 1, and charges on recolourings go back to The-Anh Vu-Le,
 as above; no Lean code is taken from there.
+
+## The theorems for `n ≥ 3.5k + 200`, `n ≥ 3.75k + 130` and `n ≥ 3.25k + 520`
+
+In `Parsimony/BelowFour.lean`: for every binary phylogenetic tree `T` with `n` leaves and every `k ≥ 1`, `T` is the unique
+maximum parsimony tree for `A_k(T)` as soon as one of these holds. Nothing else is assumed.
+
+| Condition | Theorem in `Parsimony.PhyloTree` |
+|---|---|
+| `2n ≥ 7k + 400` | `isUniqueMPTree_of_seven_mul_add_le` |
+| `4n ≥ 15k + 520` | `isUniqueMPTree_of_fifteen_mul_add_le` |
+| `4n ≥ 13k + 2080` | `isUniqueMPTree_of_thirteen_mul_add_le` |
+
+These are the theorems of `schranke-3-5k/BEWEIS.md` (pull request 54). The conjecture itself asks for `n ≥ 3k + 3`. For
+`k ≤ 236` they say nothing new, because `4n ≥ 17k + 48` is weaker there; that theorem is used for this part.
+
+The proof follows the paper: a flow that loses a small share, a bound for the exceptions, and enough characters that
+separate two trees. The tables for the flow and for the exceptions have the numbers from the paper, 6 of 6 and 6 of 21. Differences:
+
+- **Separating characters** (Lemma 2): the constant is 256 instead of 512, and the scores differ by at most 4.
+- **Final condition**: `4608 (1 + q^(R+1))^9` instead of `12288 (1 + q^(R+1))^12`, with `R` the field `high` of the table.
+- **Final computation**: the paper compares logarithms with many digits along each line. Here the range of
+  `(k - 5) / (n - k + 5)` is cut into 33 cells. In each cell all logarithms are bounded by integer multiples of
+  `log (65537 / 65536)`, and what is left is linear in `n` and `k`. Nobody has to trust how the cells were found.
+
+Recolouring single leaves, the bound (D) and charges on recolourings go back to The-Anh Vu-Le, as above; no Lean code is
+taken from there.
 
 ## What a green check means
 
