@@ -10,7 +10,7 @@ hat es nicht nach Abschnitt 4 des Protokolls geprüft.
 3. **Beide Varianten von Stufe 2 sind anderswo behauptet:** k = 3 ab n = 12, und alle Bäume für 3n ≥ 25k + 1 (C = 25/3 plus Rest).
 4. Offen bleibt danach für alle Bäume der Bereich 3k + 3 ≤ n < (25k + 1)/3 ab k = 4.
 5. `ZIEL.md` stimmt mit Fischers Original überein, mit den Anmerkungen unten.
-6. Der Volltext von Goloboff und Wilkinson 2018 war nicht erreichbar.
+6. Goloboff und Wilkinson 2018 ist reine Computersuche. Ihre Tabelle passt genau zur Grenze n = 3k + 3.
 
 Die Funde 2 und 3 liegen nur auf GitHub, sind nicht begutachtet und zum Teil ausdrücklich mit KI entstanden.
 
@@ -88,20 +88,38 @@ Fall behandelt der k = 3-Beweis oben mit Zählung und Computer. Beweis b) geht e
 
 Fischer zeigt außerdem: Für n = 2k, k ≥ 3 gibt es verschiedene Bäume mit gleichem A_k. Für n = 8, k = 2 gewinnt ein Nachbar 99 zu 100.
 
-## 3. Goloboff und Wilkinson 2018 (doi 10.1016/j.ympev.2018.01.020)
+## 3. Goloboff und Wilkinson 2018 (doi 10.1016/j.ympev.2018.01.020), ganz gelesen
 
-**Volltext nicht gelesen.** Laut Suchtreffer liegt er frei im CONICET-Archiv (ri.conicet.gov.ar/handle/11336/86348), der Host ist
-in dieser Umgebung gesperrt.
+Volltext frei im CONICET-Archiv (hdl 11336/86348). Die Zusatzdateien mit den Skripten habe ich nicht gesehen. t ist dort n, s ist k.
 
-- **Kurzfassung (nach PubMed):** Vollständige Aufzählung bis 20 Arten bei zwei Zuständen und bis 12 Arten bei vier Zuständen. Der
-  Ausgangsbaum kommt als einziger bester heraus, solange die Zahl der **zusätzlichen** Schritte höchstens etwa n/4 ist. Die n/4 werden
-  mit einer „general argumentation“ besprochen. Das gilt für Sparsamkeit und Likelihood.
-- **Laut Fischer 2019:** Aufzählung, ausdrücklich ohne formalen Beweis. Fischer macht daraus k < n/4.
-- **Laut Fischer 2025 und vltanh:** Tabelle 1 zeigt Erfolg für k = 3 ab 12, k = 4 ab 15, k = 5 ab 18, jeweils nur bis n = 20.
-- **Unklar bis zum Volltext:** Bei zwei Zuständen sind „zusätzliche Schritte“ k − 1, nicht k. Ob die Autoren ebenfalls k < n/4 meinen,
-  lässt sich aus der Kurzfassung nicht entscheiden. Offen ist auch, ob die Suche gegen alle Bäume exakt war oder heuristisch.
+**Behauptung:** Für s ≤ 0,25·t ist T der einzige sparsamste Baum für A_s(T), einzige Ausnahme t = 8. Dasselbe soll für Likelihood gelten.
 
-Nach allem Sichtbaren ist hier also alles Computersuche oder Plausibilität, kein Beweis.
+**Alles davon ist Computersuche, kein Beweis:**
+
+- Alle Baumformen bis t = 20, für t = 20 und s ≥ 7 nur 200 zufällige Formen. Bis t = 28 nur Stichproben.
+- Den besten Baum sucht das Programm TNT. Ob diese Suche exakt oder heuristisch war, steht nicht im Text. Ein „+“ in Tabelle 1 hängt daran.
+- Für die Zahl 1/4 gibt es eine anschauliche Begründung (Änderungen müssen mindestens 3 Knoten auseinanderliegen). Die Autoren nennen sie
+  selbst „informal“ bzw. „general argumentation“ und wünschen sich am Ende eine formale Analyse.
+
+**Tabelle 1 passt genau zu Vermutung 2, nicht zu 1/4.** Zahlen: Formen mit T als einzigem besten Baum / T gleichauf / T nicht bester.
+
+| k | alle Formen gelingen ab | bei n = 3k + 2 | bei n = 3k + 1 |
+|---|---|---|---|
+| 2 | 9 | 10 / 0 / 1 | 0 / 3 / 3 |
+| 3 | 12 | 80 / 3 / 15 | keine gelingt |
+| 4 | 15 | 813 / 0 / 170 | keine gelingt |
+| 5 | 18 | 8911 / 0 / 1994 | keine gelingt |
+| 6 | (n = 21 nicht gerechnet) | 102676 / 0 / 25236 | keine gelingt |
+
+Die Schwelle liegt in jedem gerechneten Fall bei n = 3k + 3. Schon bei n = 3k + 1 gelingt dort **kein** Baum als einziger bester, für
+s ≥ 0,3·t ist T laut Text nie auch nur gleichauf. Das ist für Ausbauziel 3 nützlich.
+
+**Weitere Aussagen, ebenfalls ohne Beweis:**
+
+- **Stichproben:** Ein Teil der Merkmale aus A_k(T) genügt meist. Für ihr eigenes Bauverfahren mit s = t/4 nennen sie mindestens 3t Merkmale für
+  „hohe Wahrscheinlichkeit“. Das betrifft Ausbauziel 2.
+- **Vier Zustände:** Alle Formen bis t = 12. Maßgeblich sind die **zusätzlichen** Schritte e ≤ 0,25·t, also s ≤ 0,25·t + 3. Bei zwei Zuständen
+  ist e = s − 1. Die Kurzfassung sagt durchgehend „extra steps“, der Text rechnet bei zwei Zuständen mit s.
 
 ## 4. Abgleich von ZIEL.md mit Fischer 2025 (arXiv 2403.01282v5, ganz gelesen)
 
