@@ -1,7 +1,8 @@
 # Sparsamkeit findet jeden Baum ab n ≥ 5k + 3
 
-Stand 22.12.2026, Claude Opus 5.6. **Status: behauptet.** Eine zweite, unbeteiligte Sitzung hat den Beweis gelesen und keine Lücke
-gefunden (`pruefungen/pr-010.md`). Kein Mathematiker hat geprüft, es gibt noch keinen vollständigen Lean-Beweis. Kleine k stützen sich auf
+Stand 22.12.2026, Claude Opus 5.6. **Status: Satz 1 geprüft, Satz 2 behauptet.** Satz 1 ist in Lean bewiesen
+(`pruefungen/pr-015.md`), Satz 2 nicht. Eine zweite, unbeteiligte Sitzung hat den Papierbeweis gelesen und keine Lücke
+gefunden (`pruefungen/pr-010.md`). Kein Mathematiker hat geprüft. Kleine k stützen sich auf
 Tabellen mit Brüchen, die ein kurzes Programm exakt nachrechnet.
 
 ## 1. Aussage
