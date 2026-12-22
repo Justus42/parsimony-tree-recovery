@@ -29,3 +29,13 @@ Repo angelegt. Protokoll, Ziel und Vorarbeit stammen aus einem Chat von Justus m
 - **Gefundene Fehler:** Prüfer (Papier): drei kleine Mängel im Papierbeweis, behoben. Gegenspieler: Ungleichung (L) gilt nahe am Rand n = 3k + 3 nicht; das trifft nur den Ausblick, nicht Satz 1. Literaturwache: Umfärbungslemma zu Unrecht als neu bezeichnet, korrigiert.
 - **Eingriffe von Justus: 0.** **Verweigert:** nichts bekannt.
 - **Sicherheitsfilter:** Eine Websuche der Literaturwache brach zwischen 19:33 und 19:42 Uhr ab (Kennung „bio“). Nicht umformuliert, nicht wiederholt.
+
+## 22.12.2026, Runde 3 (Stufe 3), 19:57 bis 20:36 Uhr
+
+- **Aufträge (6 Threads, dazu der Schriftführer):** zwei Beweiser (Umfärbungen, Nachbarbäume), Gegenspieler, zwei Prüfer, ein Lean-Beweiser für Satz A seit 20:30 Uhr, der in Runde 4 weiterläuft.
+- **Geprüfte Bausteine:** keiner. Runden ohne geprüften Fortschritt: 1 von 4. Ein Lean-Beweis zu Satz A zählt in der Runde, in der er geprüft ist.
+- **Behauptet, Papierbeweis gegengelesen:** Satz A, n ≥ (3 + ε)k für sehr große k. Satz für höchstens fünf gemeinsame Teilbäume im ganzen Bereich n ≥ 3k + 3; der Fall mit vier ist im Kern Vu-Les Beweis.
+- **Gescheitert:** gemeinsames D am Rand, z. B. bei n = 210, k = 69. Schranke 4k + c für alle k mit den alten Mitteln (nach Rechnung, kein Beweis). Vier Umbauregeln für den Weg über Nachbarbäume. Einzelheiten in `versuche/` und `grosse-k/`.
+- **Gefundene Fehler:** Prüfer: Die Quellenangabe in `nachbarweg/BEWEIS.md` schrieb Vu-Le zu wenig zu, korrigiert.
+- **Fremde Repos:** kurzer Blick in beide vor Runde 3 und vor Runde 4, nichts Neues zu diesem Thema.
+- **Eingriffe von Justus: 0.** Er klärt die Frage nach einer Mail an Mareike Fischer erst nach Runde 3 (Antwort auf Abschnitt 7, Fall 2).

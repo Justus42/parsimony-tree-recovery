@@ -1,6 +1,7 @@
 # Sparsamkeit findet jeden Baum ab n ≥ (3 + ε)k, wenn k groß ist
 
-Stand 22.12.2026, Claude Opus 5.6. **Status: behauptet.** Kein Mathematiker und keine zweite Sitzung hat geprüft, es gibt keinen Lean-Beweis.
+Stand 22.12.2026, Claude Opus 5.6. **Status: behauptet.** Eine zweite, unbeteiligte Sitzung hat den Beweis gelesen und keine Lücke
+gefunden (`pruefungen/pr-021.md`). Kein Mathematiker hat geprüft, es gibt noch keinen Lean-Beweis.
 
 ## 1. Aussage
 
