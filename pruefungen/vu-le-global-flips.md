@@ -92,7 +92,7 @@ Ordnung. `#print axioms` zeigt für `globalBound`, `fromSplits`, `fischer` und `
 `Challenge.lean` sind absichtliche Platzhalter und werden nicht importiert.
 
 Der einschlägige Satz ist `globalBound`: Aus `Pair F t s`, 1 ≤ k und 25k + 1 ≤ 3n folgt 0 < `gap t s k`. Dabei sind
-t, s beliebige ganzzahlige Funktionen auf einer beliebigen endlichen Menge und F beliebige Umkehrabbildungen.
+t, s ganzzahlige Funktionen auf einer beliebigen endlichen Menge und F n Vertauschungen dieser Menge.
 **Baum, Merkmal, Fortsetzung, Änderungszahl und Baumgleichheit kommen nicht vor.** Die Aussage lässt sich deshalb nicht
 Wort für Wort mit Fischer vergleichen.
 
