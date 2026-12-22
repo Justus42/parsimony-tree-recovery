@@ -19,11 +19,19 @@ T = (((0,1),2),(3,B)), S = (((1,3),0),(2,B)) mit B = (4,(5,(6,(7,8)))).
 Die Schranke ist in dieser Form bestmöglich: Bei n = 3k + 2, k ≥ 2 verliert T schon gegen den Nachbarn mit den Größen (2, 2, 2, n − 6)
 (Vu-Le, siehe Quellen; hier für k = 2 und 3 nachgerechnet).
 
-**Quellen und Eigenanteil.** Der Fall der Nachbarbäume ist nicht neu: The-Anh Vu-Le,
-<https://github.com/vltanh/phylogenetics-open-questions>, Commit `a657f5fb`, Paket `fischer2025-correctness.4-nni-parsimony-bound`
-(Apache 2.0), behauptet ihn im selben Bereich. Von dort stammt die Identität (2). Der Beweis hier benutzt sein Ergebnis nicht als
-Voraussetzung, sondern zeigt den Fall mit. Fragestellung: M. Fischer, arXiv 2403.01282v5, Vermutung 2. Die Abstandsformel für Nachbarn steht in
-`ZIEL.md`. Neu für dieses Projekt sind die Kegel-Schreibweise (3), Fall 3 in Abschnitt 4 und Abschnitt 6.
+**Quellen und Eigenanteil.** Der Fall mit vier Blöcken (Nachbarbäume) ist im Kern der Beweis von The-Anh Vu-Le in anderer Schreibweise:
+<https://github.com/vltanh/phylogenetics-open-questions>, Commit `a657f5fb`, Paket `fischer2025-correctness.4-nni-parsimony-bound`, `docs/paper.tex`
+(Apache 2.0). Dort stehen im selben Bereich n ≥ 3k + 3 schon:
+
+- die Zählung mit X_d und Y_d, die Polynome I_m und ihre Koeffizienten (Abschnitte 2 und 3 hier),
+- die Identität (2) und die Induktion mit dem Restglied 4z² für beliebig viele Faktoren,
+- der Quotientenschluss aus (3c) für ein einzelnes I_m,
+- Formel (4) mit dem Faktor 2(z − z²) und die Folgerung für [z^k]Δ,
+- die Gegenbeispiele bei n = 3k + 2.
+
+Eigen sind die Kegel-Schreibweise mit den Verschiebungen z^s, Formel (5), die Zerlegung von R und damit der Fall mit fünf Blöcken, dazu Abschnitt 6. Ob der Fall
+mit fünf Blöcken anderswo steht, wurde nicht gesucht. Vu-Les Ergebnis geht nicht als Voraussetzung ein, der Beweis unten ist vollständig ausgeschrieben.
+Fragestellung: M. Fischer, arXiv 2403.01282v5, Vermutung 2.
 
 ## 2. Zählen mit Blöcken
 
@@ -44,7 +52,7 @@ gleich. Ein Block mit Nachricht ∗ wirkt, als wäre sein Blatt aus T' und S' en
 ## 3. Der Kegel
 
 Setze I_0 = 1 und I_m = X_{m+2} für m ≥ 1, also I_1 = 1 + 2z, I_2 = 1 + 4z, I_m = I_{m−1} + 2zI_{m−2}. Dann ist X_d = I_{max(d−2, 0)}, und der Koeffizient von
-I_m bei z^j ist 2^j·C(m+1−j, j).
+I_m bei z^j ist 2^j·C(m+1−j, j), mit C = 0 für j > m + 1.
 
 > **(2)** Für a, b ≥ 2 ist I_a·I_b = I_{a+b} + 4z²·I_{a−2}·I_{b−2}.
 
@@ -139,6 +147,7 @@ Danach hinge Δ nur von B und den Größen d_i ab, **nicht von ihrer Reihenfolge
 
 **Teilfrage A (offen).** Ist in (7) der Koeffizient bei z^k positiv für alle n = B + A ≥ 3k + 3 und alle Größen mit l ≥ 2? Das wäre der Satz für jedes einzelne Umhängen.
 `scan_regraft.py` fand am Rand n = 3k + 3 für k = 2 bis 7 über alle Größen (bis zu 5.607 je k) nur positive Werte. Der kleinste gehört immer zum Nachbarn
-(2, 2, 2, n − 6), bei vier Teilen ist er dreimal so groß und wächst weiter mit der Zahl der Teile.
+(2, 2, 2, n − 6). Bei vier Teilen ist er für k = 3 bis 7 dreimal, für k = 2 viermal so groß. Mit mehr Teilen wächst er in diesen Tabellen weiter, nur für k = 2 ist er bei sechs und
+bei sieben oder mehr Teilen gleich (20).
 
 **Warum der Beweis aus Abschnitt 4 hier nicht reicht:** Ab fünf Teilen liegt R nicht mehr immer im Kegel, siehe `versuche/nachbarweg.md`, Punkt 5.
