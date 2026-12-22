@@ -20,3 +20,11 @@ public import Parsimony.Counting
 public import Parsimony.FiveK
 public import Parsimony.Rare
 public import Parsimony.LargeK
+public import Parsimony.Drift
+public import Parsimony.FullBalance
+public import Parsimony.FullTableCheck
+public import Parsimony.FullTablesA
+public import Parsimony.FullTablesB
+public import Parsimony.FullTablesC
+public import Parsimony.FullCounting
+public import Parsimony.SeventeenQuarters
