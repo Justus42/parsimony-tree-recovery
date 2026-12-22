@@ -1,7 +1,7 @@
 # Wie viele zufällig gezogene Merkmale reichen?
 
 Stand 22.12.2026, Claude Opus 5.6, Beweiser in Runde 4. **Status: alles hier ist behauptet.** Eine zweite, unbeteiligte Sitzung hat Text und
-Rechnung geprüft und keine Lücke gefunden (`../pruefungen/pr-042.md`), ihre fünf Anmerkungen sind eingearbeitet. Nichts davon steht in Lean, kein Mathematiker hat geprüft.
+Rechnung geprüft und keine Lücke gefunden (`../pruefungen/pr-042.md`), ihre fünf Anmerkungen sind eingearbeitet. Die Angaben zur Literatur gehören nicht zu dieser Prüfung. Nichts davon steht in Lean, kein Mathematiker hat geprüft.
 
 ## 1. Frage und Aussagen
 
@@ -42,17 +42,39 @@ Voraussetzung, dass diese Papierbeweise stimmen.** Lemma 5 stützt sich auf eine
 - Der Faktor 4^k in Satz 2 ist sicher nicht nötig. Bei k = 9 ist er schon wertlos.
 - Der Rand n = 3k + 3 ist nicht erfasst. C muss für ε → 0 wachsen, nach Satz 5 mindestens etwa wie 12/ε² (Abschnitt 3).
 
-**Einordnung.** Die Vorprüfung (`../literatur/2026-12-22-literaturwache-5k.md`, Abschnitt 3) fand keine Antwort auf die Frage, meine drei kurzen Websuchen auch nicht.
-- *Bekannt:* Goloboff/Wilkinson 2018 beobachten am Computer etwa 3n Merkmale bei k = n/4, ohne Beweis. m ≥ (2n−3)/k folgt aus Radel/Sand/Steel (arXiv 1306.1339). Dass ln n Merkmale das
-  Mindeste sind und wie viele Proben Maximum Likelihood braucht, untersuchen für zufällige Funktionen allgemein Steel und Székely („Inverting random functions“ I–III, z. B.
-  arXiv math/0608273; nur Kurzfassungen gesehen). Satz 5 ist das übliche Zählargument, Satz 1 das Sammelbilderproblem.
-- *Standardmittel:* Chernoff-Schranke mit dem Hellinger-Koeffizienten, zweites Moment, gemeinsame Kirschen und Ketten zusammenfassen (Allen/Steel 2001).
-- *Nach dieser dünnen Suche nicht gefunden:* Satz 2 bis 4 und die „Prüfstellen“ in Abschnitt 5. **Nebenprodukt** in Abschnitt 7.
+**Einordnung.** Grundlage sind die Vorprüfung (`../literatur/2026-12-22-literaturwache-5k.md`, Abschnitt 3) und die Suche speziell zu diesem Text
+(`../literatur/2026-12-22-literaturwache-stichproben.md`, dort auch der Suchumfang). „Neu“ heißt hier immer: nach unserer Suche nicht gefunden, behauptet, nicht geprüft.
+- *Bekannt, der Bauplan von Satz 3:* **Roch und Sly**, „Phase transition in the sample complexity of likelihood-based phylogeny inference“ (2017, arXiv 1508.01964). Dort findet Maximum
+  Likelihood den Baum mit C·ln n Merkmalen (Theorem 3), wenn die Merkmale durch zufällige Änderungen je Kante entstehen (CFN-Modell, beschränkte und gerasterte Kantenlängen unter einer
+  Schwelle). Dass ln n Merkmale reichen können, ist also nicht neu, und der Weg dorthin auch nicht. Genauer nach der Idee zu Satz 3.
+- *Bekannt, verwandte Schranken:* Mossel und Steel (arXiv q-bio/0406048, Theorem 5.1 (i)): Ändert sich jede Kante mit Wahrscheinlichkeit zwischen l und u < 1/2 und ist jeder neue Zustand noch nie dagewesen,
+  reichen C_u·ln(n/√δ)/l Merkmale. Steel und Székely („Inverting random functions III“, arXiv math/0608273, Theorem 3.3): eine Schranke für Maximum Likelihood in beliebigen Zufallsmodellen, linear in der
+  Zahl der möglichen Merkmale, bei uns bis zu 2^n. Vu-Le (<https://github.com/vltanh/phylogenetics-open-questions>, Stand a657f5fb, Apache 2.0, `steel2007-challenges.3` und `warnow1999.6`; nur über die
+  Literaturnotiz): Schranken mit ln n gegen NNI- bzw. TBR-Nachbarn in einem anderen Zufallsmodell.
+- *Bekannt, für Sparsamkeit:* Goloboff/Wilkinson 2018 beobachten am Computer etwa 3n Merkmale bei k = n/4, ohne Beweis. m ≥ (2n−3)/k folgt aus Radel/Sand/Steel (arXiv 1306.1339).
+- *Bekannte Methoden:* Satz 1 ist das Sammelbilderproblem, Satz 5 das übliche Zählargument (Quellen dort). Chernoff-Schranke mit dem Hellinger-Koeffizienten, zweites Moment, gemeinsame Kirschen und
+  Ketten zusammenfassen (Allen/Steel 2001). Dass Sparsamkeit bei Gewicht z^{t(x)} Maximum Likelihood ist, folgt in einer Zeile aus der gleichen Verteilung und ist verwandt mit Tuffley/Steel 1997.
+- *Neu im Sinn von oben:* Satz 2, 3 und 4 als Aussagen über zufällige Merkmale aus A_k(T); die Prüfstellen aus Umfärbungen für Sparsamkeit (Lemma 3 bis 6), wobei die Idee getrennter Tests
+  von Roch/Sly und früheren stammt; die Ungleichung in Abschnitt 7.
+- *Nicht beantwortet* ist Steels Frage PC2 (bei Vu-Le als offen geführt; nur über die Literaturnotiz): Reichen C·ln(n)/a² Merkmale für Sparsamkeit gegen alle Bäume, wenn die Kantenlängen klein und
+  vergleichbar sind? Das ist ein anderes Zufallsmodell als unseres.
 
-**Idee zu Satz 3.** Gewichtet man Merkmale mit z^{t(x)}, hat die Gesamtsumme für alle Bäume denselben Wert (gleiche Verteilung). Sparsamkeit ist dann genau Maximum
+**Idee zu Satz 3.** Der Bauplan steht schon bei Roch/Sly. Gewichtet man Merkmale mit z^{t(x)}, hat die Gesamtsumme für alle Bäume denselben Wert (gleiche Verteilung). Sparsamkeit ist dann genau Maximum
 Likelihood, und die Wahrscheinlichkeit, dass S gegen T gewinnt, fällt mit der m-ten Potenz einer Zahl, die misst, wie ähnlich sich die beiden Verteilungen sind. Unterscheiden
 sich T und S an vielen getrennten Stellen, ist diese Zahl exponentiell klein in der Zahl der Stellen. Und Bäume mit b Unterschieden gibt es nur etwa n^{8b} viele.
 Beides zusammen gibt ln n.
+
+| Baustein | bei Roch/Sly (nachgelesen: Abschnitt 2.3, 4.1, 5.1, 5.2, ohne die Beweise zu Proposition 3) | was hier anders ist |
+|---|---|---|
+| Lemma 2 (i): ≤ (2n)^{8b} Bäume mit b Unterschieden | Claim 5.1: ≤ (C·n²)^D Bäume im „blow-up“-Abstand D (Kanten entfernen und neu einsetzen, dem TBR-Abstand verwandt) | anderes Abstandsmaß |
+| Lemma 6: ≥ c₁·b getrennte Prüfstellen | Proposition 3: ≥ c·D getrennte Tests, am Ende auch dort durch Ausdünnen | Tests dort: rekonstruierte Zustände an zwei inneren Knoten vergleichen, dafür die Schwelle. Hier: einen Block umfärben (Lemma 3 bis 5), ohne Rekonstruktion |
+| Lemma 7: Ähnlichkeit ≤ (1 − c)^p | Lemma 1 und (6), (7): Fehler ≤ C·e^{−c·m·D} | Hellinger-Koeffizient auf Bahnen statt Konzentration einer Teststatistik |
+| Summe über b | „refined union bound“, S. 8 | gleich |
+| Lemma 8 und 9: Übergang zu genau k Änderungen, wenige Unterschiede | nicht vorhanden | nur hier nötig, weil aus A_k(T) gezogen wird |
+
+Satz 3 folgt nach unserer Einschätzung nicht aus der Arbeit: Die Gleichverteilung auf A_k(T) ist kein CFN-Modell, und Sparsamkeit ist dort nicht Maximum Likelihood. Wer die Arbeit kennt, findet den Weg aber naheliegend.
+Vorläufer der getrennten Stellen: Steel/Székely 2006 (arXiv math/0610323, Theorem 3.1) zeigen mit kantendisjunkten Wegen, dass die Verteilungen fast aller Baumpaare fast maximal weit auseinanderliegen. Dazu
+Steel/Székely, „Teasing apart two trees“ (Comb. Probab. Comput. 16 (2007) 903–922; nur Kurzfassung, über die Literaturnotiz): Zwei gegebene Bäume zu unterscheiden braucht weniger Merkmale, als den richtigen zu finden.
 
 ## 2. Grundlagen
 
@@ -98,7 +120,7 @@ also E U ≥ n^η/2. Weiter m ≤ 2n·ln(n)/k, also m z_{k−1}²/(1−π)² ≤
 
     (1−δ)(2n−5)!! ≤ Σ_T #{(x_j) ∈ A_k(T)^m : Antwort T}/|A_k|^m ≤ 2^{nm}/|A_k|^m,
 
-weil jedes Tupel nur eine Antwort hat. |A_k| hängt nicht von T ab. Mit (2n−5)!! ≥ (n−2)! und |A_k| ≥ 1 folgt der Rest. „T gewinnt“ ist so ein Verfahren. ∎
+weil jedes Tupel nur eine Antwort hat. (Das Argument ist bekannt: Steel/Székely, Mossel/Steel q-bio/0406048, Abschnitt 4.1, Roch/Sly, S. 2. Eigen ist nur das Einsetzen von |A_k|.) |A_k| hängt nicht von T ab. Mit (2n−5)!! ≥ (n−2)! und |A_k| ≥ 1 folgt der Rest. „T gewinnt“ ist so ein Verfahren. ∎
 
 Für k/n nahe 1/3 ist |A_k| fast so groß wie 2^n geteilt durch √n, dann trägt ein Merkmal kaum Information. Mit I = lim ln(2^n/|A_k|)/n verlangt Satz 5 etwa ln(n)/I Merkmale:
 
@@ -152,7 +174,7 @@ Es gibt e_𝒯 Knoten mit zwei hängenden Blöcken und e_𝒯 − 2 mit keinem, 
 Läufe. Läufe und einzelne nicht reguläre Blöcke geben c ≤ 2b Teile Y_1, …, Y_c der Blattmenge. Auf jedem Teil stimmen T und S überein, und in beiden Bäumen sind die aufgespannten Teilbäume verschiedener Teile
 disjunkt. Zieht man jeden Teil zusammen, entsteht ein Baum, dessen Blätter Teile sind (nicht jeder Teil ist ein Blatt, Läufe mitten in einer Kette werden Knoten vom Grad 2). Man kann also jeden der Bäume mit c − 1 Schnitten in die Teile zerlegen, in jedem Schritt wird ein Teil abgetrennt, dessen Teilbaum die anderen nicht
 trifft. (iii) ist die Beschreibung des TBR-Abstands durch gemeinsame Wälder (Allen/Steel). (ii): Jede Verbindung kostet 0 oder 1, also liegen t und s beide zwischen Σ_i t_{Y_i} und Σ_i t_{Y_i} + c − 1. (i): Es gibt
-≤ (2n)^{c−1} Wahlen der Schnitte in T. S entsteht durch Anfügen der Teile in einer Reihenfolge (≤ c! ≤ n^c) mit je ≤ (2n)² Verbindungen. Zusammen ≤ (2n)^{4c}. ∎
+≤ (2n)^{c−1} Wahlen der Schnitte in T. S entsteht durch Anfügen der Teile in einer Reihenfolge (≤ c! ≤ n^c) mit je ≤ (2n)² Verbindungen. Zusammen ≤ (2n)^{4c}. ∎ (Zu (i) vergleiche Roch/Sly, Claim 5.1.)
 
 **Prüfstelle.** Eine Prüfstelle ist eine Menge N von Blöcken, ein Block j ∈ N und eine Wahl ξ von Nachrichten aus {a, b} für N∖{j}, mit folgender Eigenschaft: Haben die Blöcke in N∖{j} die Nachrichten ξ und
 wechselt j von a nach b, dann ändert sich t um eine feste Zahl τ und s um eine feste Zahl σ ≠ τ, **egal, welche Nachrichten (a, b oder ∗) die Blöcke außerhalb von N haben**.
@@ -189,7 +211,7 @@ i ∈ E. Gibt es im Abstand ≤ 6 von j in 𝒯 und in 𝒮 keinen Gabelknoten, 
 in keiner der drei Mengen liegen. In 𝒯 kommt bei j join(b, a) = ∗ an, also τ = 0. In 𝒮 schickt D_1 = (E, E') eine Nachricht join(·, a) ∈ {a, ∗}, also kommt bei j join(·, a) = a an, und σ = 1. Das ist eine Prüfstelle mit höchstens 45Q + 2 Blöcken.
 Im Abstand ≤ 6 von einem Knoten liegen höchstens 96 Blätter. Nach Lemma 4 fallen also höchstens 96·(e_𝒯 + e_𝒮)/Q ≤ e/2 Kirschen aus, mindestens e/2 ≥ 1 bleiben.
 *Ketten.* Jeder der b' Blöcke gibt nach Lemma 5 eine Prüfstelle.
-*Disjunkt.* Jeder Block einer Prüfstelle hat in 𝒯 oder in 𝒮 einen beschränkten Abstand zu ihrem Block j. Also trifft jede Prüfstelle nur beschränkt viele andere, und gieriges Auswählen lässt einen festen Anteil von max(e/2, b') übrig. Mit (2) folgt die Behauptung. ∎
+*Disjunkt.* Jeder Block einer Prüfstelle hat in 𝒯 oder in 𝒮 einen beschränkten Abstand zu ihrem Block j. Also trifft jede Prüfstelle nur beschränkt viele andere, und gieriges Auswählen lässt einen festen Anteil von max(e/2, b') übrig. Mit (2) folgt die Behauptung. ∎ (Gegenstück bei Roch/Sly: Proposition 3.)
 
 ## 6. Beweis von Satz 3
 
@@ -206,7 +228,7 @@ der Bahn von x (2^{|A|} Merkmale) sind t und s Summen fester Änderungen τ_l, �
     Σ_{x ∈ O} √(μ_Tμ_S) = √(μ_T(O)μ_S(O))·Π_{l ∈ A} (1 + z^{(τ_l+σ_l)/2})/√((1+z^{τ_l})(1+z^{σ_l})).
 
 Mit u = z^{τ/2}, v = z^{σ/2} ist der Faktor cos(arctan u − arctan v), und wegen τ ≠ σ ∈ {−1, 0, 1} höchstens β = (1+√z)/√(2(1+z)) < 1. Mit Cauchy-Schwarz ist B ≤ (E_T β^{|A|}·E_S β^{|A|})^{1/2}. Unter μ_T hat das Ereignis l ∈ A, gegeben alle Nachrichten außerhalb von N_l,
-mindestens Wahrscheinlichkeit (z/4)^G: Eine Nachricht γ ∈ {a, b} eines Blocks mit m Blättern hat Gewicht X_m von 2X_m + Y_m ≤ (2+2z)X_m, und der Rest der Kosten schwankt je Block um höchstens 1. Die N_l sind disjunkt, also E_T β^{|A|} ≤ (1 − (z/4)^G(1−β))^p. Ebenso für S. ∎
+mindestens Wahrscheinlichkeit (z/4)^G: Eine Nachricht γ ∈ {a, b} eines Blocks mit m Blättern hat Gewicht X_m von 2X_m + Y_m ≤ (2+2z)X_m, und der Rest der Kosten schwankt je Block um höchstens 1. Die N_l sind disjunkt, also E_T β^{|A|} ≤ (1 − (z/4)^G(1−β))^p. Ebenso für S. ∎ (Gegenstück bei Roch/Sly: Lemma 1.)
 
 > **Lemma 8.** Für X gleichverteilt auf A_k(T) ist E z^{W(X)/2} ≤ C_1·B(T, S).
 
@@ -250,8 +272,11 @@ Nach Hoeffding ist P(Σ_j W(X_j) ≤ 0) ≤ exp(−m c_4²/(8b₁²)), und die S
 
 - **T gewinnt deutlich, nicht nur knapp.** Im Bereich von Satz 3 ist E W ≥ c·b(S) für jedes S ≠ T, also Σ_{A_k(T)} s − t ≥ c·b(S)·|A_k|. Für b ≥ b₁ folgt das aus z^{E W/2} ≤ E z^{W/2} (Jensen), sonst aus Lemma 9. Für b ≥ b₁ werden (U) und (L) dabei nicht gebraucht.
 - **Zwei Farben messen den TBR-Abstand bis auf einen festen Faktor.** Bei p disjunkten Prüfstellen lässt sich s − t um mindestens p verschieben, also gibt es ein Merkmal x mit |s(x) − t(x)| ≥ p/2. Mit Lemma 2 (iii) und 6 folgt d_TBR(T, S) ≤ C·max_x |l(x, T) − l(x, S)| über Merkmale mit
-  zwei Zuständen. Für beliebig viele Zustände ist das bekannt (Jones/Kelk/Stougie, arXiv 2004.02298). Für zwei Zustände beweisen Deen u. a. (arXiv 2211.00378, Theorem 13) nur einen Faktor mit ln n und nennen die Frage nach dem festen Faktor im Schlusskapitel offen. Laut Suchauszug behandelt sie auch arXiv 2409.08440
-  (2024, nicht gelesen) noch als offen. **Das wäre ein eigenes Ergebnis außerhalb unseres Ziels und braucht vor jeder weiteren Verwendung eine unabhängige Prüfung und eine richtige Literatursuche.** (U) und (L) werden dafür nicht gebraucht, die Rechnung zu Lemma 5 schon.
+  zwei Zuständen (dieses Maximum heißt d_2, bei beliebig vielen Zuständen d_MP). Stand der Literatur: Für d_MP ist so eine Ungleichung bekannt (Jones/Kelk/Stougie, arXiv 2004.02298); im Schlusskapitel steht dort,
+  es sei unklar, wie viel kleiner d_2 sein kann. Für d_2 beweisen Deen u. a. (arXiv 2211.00378, J. Comput. Syst. Sci. 140 (2024) 103477, Theorem 13) d_TBR ≤ 54·d_2·(log₂ n + 1) und fragen am Schluss, ob der Faktor
+  log echt ist (als Frage nach einem linearen Kern, also einer Verkleinerung der Bäume auf Größe O(d_2)). Dempsey u. a. (arXiv 2409.08440, Inf. Process. Lett., doi 10.1016/j.ipl.2025.106572, Abschnitt 6) führen
+  den Faktor auf die Lücke zwischen zwei ganzzahligen Programmen zurück und beschränken eine der beiden nötigen Größen (Theorem 4.3), die andere bleibt offen. **Die gefundenen Quellen nennen die Frage also offen, und unsere
+  Ungleichung ist nur behauptet. Wir sagen deshalb nicht, dass sie gelöst ist.** Das wäre ein eigenes Ergebnis außerhalb unseres Ziels und braucht vor jeder weiteren Verwendung eine eigene Prüfung. (U) und (L) werden dafür nicht gebraucht, die Rechnung zu Lemma 5 schon.
 
 ## 8. Rechenprobe
 
@@ -278,7 +303,7 @@ Gegen Nachbarbäume, 90 % Erfolg, m geteilt durch (n/k)·ln n (Spannweite über 
 | k = n/5 | 12,1–16,1 | 12,7–18,1 | 12,7–18,3 | 13,2–17,9 | 11,9–17,2 |
 | k = ⌊(n−3)/3⌋ | in keinem Fall bis m = 12·(n/k)·ln n + 200 erreicht | | | | |
 
-Bei festem n/k ändert sich der Wert mit n kaum. Das passt zur Ordnung (n/k)·ln n, auch im offenen Zwischenbereich. Für k = n/5 heißt das m ≈ 60 bis 90·ln n, wenigstens gegen Nachbarn.
+Bei festem n/k ändert sich der Wert mit n kaum. Das passt zur Ordnung (n/k)·ln n, auch im offenen Zwischenbereich. Dieselbe Ordnung hat die Schranke von Mossel/Steel (Abschnitt 1), wenn man l ≈ k/(2n) setzt. Das ist nur ein Vergleich: anderes Modell, anderes Verfahren. Für k = n/5 heißt das m ≈ 60 bis 90·ln n, wenigstens gegen Nachbarn.
 
 ```
 g++ -O2 -std=c++17 -o /tmp/win check_windows.cpp; /tmp/win 2; /tmp/win 3; /tmp/win 4

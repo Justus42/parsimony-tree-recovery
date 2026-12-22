@@ -34,6 +34,12 @@ The acceptance check is taken from
 | `Parsimony/SampleOne.lean` | random characters for `k = 1`: the exact probability |
 | `Parsimony/SampleLower.lean` | at least `(2n-5)!!` trees; a lower bound for every method |
 | `Parsimony/SampleExamples.lean` | the probability as a measure; trees that meet the hypotheses |
+| `Parsimony/Drift.lean` | the bound (D) with an additional 1, if `v ≥ 1` and `n > 4v` |
+| `Parsimony/FullBalance.lean` | the balance lemma for all pairs of scores at once |
+| `Parsimony/FullTableCheck.lean` | a passed test of a table gives the hypotheses of that lemma |
+| `Parsimony/FullTablesA.lean`, `B`, `C` | the 31 tables, tested by the kernel |
+| `Parsimony/FullCounting.lean` | the counting argument for `4n ≥ 17k + 48`, and for smaller `n` if `k ≤ 27` |
+| `Parsimony/SeventeenQuarters.lean` | Fischer's Conjecture 2 for `4n ≥ 17k + 48`, and two trees with 17 leaves that meet the hypotheses |
 | `controls/Controls/` | deliberately inadmissible proofs that the check must reject after building them |
 | `controls/scan/` | texts that must be rejected before anything is built |
 | `scripts/check.sh` | the acceptance check run by GitHub Actions |
@@ -145,6 +151,27 @@ replacement. `samples k m` is the set of all `m`-tuples from `A_k(T)`, `WinsSamp
 Nothing else is assumed. The number of trees is part of the proofs: `card_close_le` for the upper bound (Lemma 1 of the paper, with
 the same number but another proof, by removing leaves of cherries one by one) and `doubleFactorial_le_card_treeSplits` for the
 lower bound. Theorems 3 and 4 of the paper are not in Lean.
+
+## The theorem for `n ≥ (17k + 48) / 4`
+
+`PhyloTree.isUniqueMPTree_of_seventeen_mul_add_le` in `Parsimony/SeventeenQuarters.lean`: for every binary phylogenetic tree
+`T` with `n` leaves, every `k ≥ 1` and `4n ≥ 17k + 48`, `T` is the unique maximum parsimony tree for `A_k(T)`. Nothing else is
+assumed. This is the theorem of `schranke-4-25k/BEWEIS.md` (pull request 43). The conjecture itself asks for `n ≥ 3k + 3`.
+
+`PhyloTree.isUniqueMPTree_of_leafBound_le` is stronger for small `k`. It asks for `n ≥ leafBound k`, which is the number `n_k`
+of the paper for `k = 2, …, 27`, 2 for `k = 1`, and `(17k + 48) / 4`, rounded up, for `k ≥ 28`. A third form,
+`isUniqueMPTree_of_nine_mul_add_le`, asks for `2n ≥ 9k + 10`.
+
+The proof follows the paper, with two differences:
+
+- The paper checks polynomials of degree 3 in `1/k` with Bernstein coefficients. Here the share `2v / (n + 2 - 2v)` of the
+  flow lemma is replaced by a bound that is linear in `k` (`FullTable.lines`), itself checked. Then every condition is linear in
+  `k` and is tested at the ends of its range only.
+- 30 tables have the numbers from the paper. The table for all `k ≥ 122` was computed anew with a little more room. Nobody has to
+  trust how the tables were found.
+
+Recolouring single leaves, the bound (D), also with its additional 1, and charges on recolourings go back to The-Anh Vu-Le,
+as above; no Lean code is taken from there.
 
 ## What a green check means
 

@@ -28,3 +28,11 @@ public import Parsimony.Expand
 public import Parsimony.SampleOne
 public import Parsimony.SampleLower
 public import Parsimony.SampleExamples
+public import Parsimony.Drift
+public import Parsimony.FullBalance
+public import Parsimony.FullTableCheck
+public import Parsimony.FullTablesA
+public import Parsimony.FullTablesB
+public import Parsimony.FullTablesC
+public import Parsimony.FullCounting
+public import Parsimony.SeventeenQuarters
