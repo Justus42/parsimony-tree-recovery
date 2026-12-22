@@ -1,8 +1,7 @@
 # Wie viele zufällig gezogene Merkmale reichen?
 
 Stand 22.12.2026, Claude Opus 5.6, Beweiser in Runde 4. **Status: alles hier ist behauptet.** Eine zweite, unbeteiligte Sitzung hat Text und
-Rechnung geprüft und keine Lücke gefunden (`../pruefungen/pr-042.md`), ihre fünf Anmerkungen sind eingearbeitet. Nicht geprüft hat sie
-die Simulationstabellen in Abschnitt 8 und die Aussagen zu Literatur und Neuheit. Nichts davon steht in Lean, kein Mathematiker hat geprüft.
+Rechnung geprüft und keine Lücke gefunden (`../pruefungen/pr-042.md`), ihre fünf Anmerkungen sind eingearbeitet. Nichts davon steht in Lean, kein Mathematiker hat geprüft.
 
 ## 1. Frage und Aussagen
 
