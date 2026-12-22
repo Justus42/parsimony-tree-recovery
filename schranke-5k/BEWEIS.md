@@ -1,7 +1,8 @@
 # Sparsamkeit findet jeden Baum ab n ≥ 5k + 3
 
-Stand 22.12.2026, Claude Opus 5.6. **Status: behauptet.** Kein Mathematiker und keine zweite Sitzung hat geprüft, es gibt noch keinen
-Lean-Beweis. Kleine k stützen sich auf Tabellen mit Brüchen, die ein kurzes Programm exakt nachrechnet.
+Stand 22.12.2026, Claude Opus 5.6. **Status: behauptet.** Eine zweite, unbeteiligte Sitzung hat den Beweis gelesen und keine Lücke
+gefunden (`pruefungen/pr-010.md`). Kein Mathematiker hat geprüft, es gibt noch keinen vollständigen Lean-Beweis. Kleine k stützen sich auf
+Tabellen mit Brüchen, die ein kurzes Programm exakt nachrechnet.
 
 ## 1. Aussage
 
@@ -17,12 +18,44 @@ Voraussetzungen sind nur die genannten. Beispiel: n = 8, k = 1, zwei verschieden
 **Einordnung.** Bisher behauptet war 3n ≥ 25k + 1 (Vu-Le, siehe unten), also Faktor 25/3 ≈ 8,33. Offen bleibt für alle Bäume der Bereich
 3k + 3 ≤ n ≤ 5k + 2, soweit ihn die k = 2- und k = 3-Ergebnisse anderer nicht abdecken. Für k = 4 sind das n = 15 bis 22 statt 15 bis 33.
 
-**Quelle und Eigenanteil.** Ausgangspunkt ist The-Anh Vu-Le, „Global parsimony on exact score layers by leaf flips“,
-<https://github.com/vltanh/phylogenetics-open-questions>, Commit `a657f5fb2612fcbbbffa93258edf7d03aa18b4d6`, Ordner
-`answers/packages/fischer2025-correctness.2-global-flips` (Apache 2.0). Von dort stammen: Umfärben einzelner Blätter, die Schranken (D) in
-Abschnitt 3, die gleiche Verteilung (Abschnitt 2) als Werkzeug, P_1 > 0 über einen fehlenden Split und das Verrechnen von „Ladungen“ auf
-hin und zurück laufenden Umfärbungen. Neu sind hier: Umfärbungslemma und Flusslemma (3), das Aufteilen an der Zahl c (4), die
-Bilanz aus Ladungen und Flüssen (5) und die Tabellen. Fragestellung: M. Fischer, arXiv 2403.01282v5, Vermutung 2.
+**Quelle und Eigenanteil.** Fragestellung: M. Fischer, arXiv 2403.01282v5, Vermutung 2. Zwei fremde Arbeiten sind maßgeblich, beide nicht
+begutachtet:
+
+- **Vu-Le:** The-Anh Vu-Le, „Global parsimony on exact score layers by leaf flips“, <https://github.com/vltanh/phylogenetics-open-questions>,
+  Commit `a657f5fb2612fcbbbffa93258edf7d03aa18b4d6` (erste Fassung `0d660d23e`, 14.12.2026), Ordner
+  `answers/packages/fischer2025-correctness.2-global-flips` (Apache 2.0). Das ist unser Ausgangspunkt.
+- **Pomirleanu:** <https://github.com/sparklesviii23/solved-conjectures>, Commit `67f56a74` (26.11.2026), dort `Counting_Proof.md` und
+  `Cumulative.lean`; heute in `results/phylogenetics/fischer-k3/` (`notes/Counting_Proof.md`, `paper.tex`, `Proof.lean`). Beweist den Fall k = 3.
+  Alle Rechte vorbehalten, hier nur zitiert.
+
+*Schon bekannt:*
+
+- Umfärben einzelner Blätter, und dass sich v dabei um höchstens 1 ändert (beide).
+- Die Schranken (D): z + 2d ≤ 4v und d ≤ 2v stehen zuerst bei Pomirleanu, 18 Tage später bei Vu-Le, dort die erste sogar je Farbe. Beide haben auch
+  z + 2d ≤ 4v − 1, Vu-Le falls u > 0, Pomirleanu für n > 4v ≥ 4.
+- Die gleiche Verteilung samt Beweis über die Algebra w² = w + 2z und P_1 > 0 über einen fehlenden Split (Vu-Le).
+- Das Verrechnen von Ladungen auf hin und zurück laufenden Umfärbungen (Vu-Le).
+
+*Folgt daraus leicht, also kein eigenständiger Fund:*
+
+- **Das Umfärbungslemma (3), für n ≥ 4v(x) + 5.** Erhöht i, dann erhöht ein Blatt, das in x nicht erhöht, auch in y = x^i nicht. Dieses Argument
+  und seine Verbindung mit der Schranke für y benutzt Pomirleanu für k = 3, beim Schritt von 2 auf 3 Änderungen. Blatt i kommt in y neu dazu, also
+  (n − u(x)) + d(y) ≤ z(y) + 2d(y) − 1 ≤ 4(v(x) + 1) − 2 = 4v(x) + 2. Für n ≤ 4v(x) + 4 ist u(y) = 0 nicht ausgeschlossen, dann gibt dieser
+  Weg nur 4v(x) + 3. Unser Tabellenbeweis ist dort um 1 schärfer. Im Flusslemma betrifft das nur n = 4v + 2 bis 4v + 4.
+  Für allgemeines v haben wir das Lemma nirgends ausgesprochen gefunden.
+- **Das Flusslemma (3).** Es folgt aus dem Umfärbungslemma und (D) in zwei Zeilen. Als Aussage haben wir es nirgends gefunden.
+- **Gleichung (1) in Abschnitt 2.** Sie folgt aus der gleichen Verteilung durch Abziehen. Verwandte, aufsummierte Fassungen stehen bei
+  Vu-Le (seine Ungleichung für G_k) und bei Pomirleanu (`Cumulative.lean`).
+
+*Bisher bei niemandem gefunden, also nach unserem Stand neu:*
+
+- das Aufteilen in (U) und (L) an der Zahl c_{k−1} (4),
+- die Bilanz, die Ladungen und Flüsse zusammen verrechnet (5), und die Tabellen dazu (6),
+- die Schranken n ≥ 5k + 3 und n ≥ (4 + ε)k selbst.
+
+„Nicht gefunden“ heißt: nicht in den beiden Arbeiten und nicht im Suchumfang der Literaturnotiz aus Pull Request 16. Die Suche nach dem
+Umfärbungslemma war dort dünner als geplant. Ladungen verrechnen und Tabellen per linearem Programm suchen sind übliche Methoden, neu ist höchstens
+ihre Verwendung hier.
 
 **Wo die 25/3 entsteht.** Vu-Le verlangt, dass die Größen P_j sich von j zu j + 1 mindestens verdoppeln, und schätzt jede Umfärbung einzeln
 ab. Ein lineares Programm mit genau seinen Hilfsmitteln (beide Schranken (D), gleiche Verteilung) hat für k = 3 bis 7 die Schwelle
@@ -62,7 +95,8 @@ Splits bestimmen den Baum (Buneman). Also gibt es ein x mit t(x) = 1 und s(x) �
 
 Alles hier betrifft einen einzigen Baum mit Änderungszahl v.
 
-> **Schranken (D)** (Vu-Le, Lemma 1). Für nicht konstantes x: d(x) ≤ 2v(x) und u(x) − d(x) ≥ n − 4v(x). Insbesondere u(x) ≥ n − 4v(x).
+> **Schranken (D)** (Pomirleanu, `Counting_Proof.md`; Vu-Le, Lemma 1). Für nicht konstantes x: d(x) ≤ 2v(x) und
+> u(x) − d(x) ≥ n − 4v(x). Insbesondere u(x) ≥ n − 4v(x).
 >
 > **Umfärbungslemma.** Sei y = x^i mit v(y) = v(x) + 1. Dann ist (n − u(x)) + d(y) ≤ 4v(x) + 2, also **d(y) ≤ u(x) − (n − 4v(x) − 2)**.
 
