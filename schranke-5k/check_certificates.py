@@ -75,6 +75,12 @@ def inflow_max(z, k, t, s):
     return out
 
 
+def check_tail(z):
+    """(T): the last index stands for all larger values, so nothing there may depend on t or s"""
+    if z.kind == 'U': assert all(v[2] == 0 == v[3] for (r, e), v in z.v.items() if e == z.E), 'tail in e'
+    else: assert z.R >= 1 and all(not any(v) for (r, e), v in z.v.items() if r == z.R), 'tail in r'
+
+
 def check_fixed(z, k, n):
     pair_sums(z, k); flows(z, k, n)
     slack = None
@@ -110,8 +116,7 @@ def check_uniform(z):
         X = z.cap(k, t, s) + f + A
         p0, p1, p2 = 3 * X - 2 * m, c * X + 3 * B - (2 * i + 2) * m, c * B
         assert min(p0, p0 + p1 * U / 2, p0 + p1 * U + p2 * U * U) >= 0, (r, e)
-    # r >= R: only a*(n - 4t) changes with r, and it grows.  e >= E: b = 0, f = 0, capacity does not shrink.
-    assert all(v[2] == 0 == v[3] for (r, e), v in z.v.items() if e == z.E)
+    # r >= R: only a*(n - 4t) changes with r, and it grows.  e >= E: see check_tail, capacity does not shrink.
 
 
 def sum_condition(n, k):
@@ -128,6 +133,7 @@ if __name__ == '__main__':
     for path in sorted(glob.glob(os.path.join(HERE, 'zertifikate', '*.json'))):
         z = Cert(path)
         assert z.C == 3 and (z.kind == 'L' or z.D > 1)
+        check_tail(z)
         if z.uniform:
             assert z.kind == 'U'
             check_uniform(z)

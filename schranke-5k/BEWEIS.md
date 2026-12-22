@@ -10,7 +10,7 @@ t(x) = l(x, T) und s(x) = l(x, S) die Änderungszahlen. A_k(T) = {x : t(x) = k},
 
 > **Satz 1.** Für k ≥ 1 und n ≥ 5k + 3 ist Σ_{x ∈ A_k(T)} t(x) < Σ_{x ∈ A_k(T)} s(x).
 >
-> **Satz 2.** Dasselbe gilt für 0 < ε ≤ 1, k ≥ 800/ε³ und n ≥ (4 + ε)k.
+> **Satz 2.** Sei 0 < ε ≤ 1. Dann gilt dasselbe für k ≥ 800/ε³ und n ≥ (4 + ε)k. Für ε > 1 behauptet Satz 2 nichts.
 
 Voraussetzungen sind nur die genannten. Beispiel: n = 8, k = 1, zwei verschiedene Bäume mit 8 Blättern.
 
@@ -165,7 +165,8 @@ mit λ' = kλ und so weiter. (B) wird nach Multiplikation mit 3 + (3 − 2i)u > 
 Bernstein-Koeffizienten p_0, p_0 + p_1/14, p_0 + p_1/7 + p_2/49 es sind. Für r über 8 wächst nur α'(3 + 4r)u, für e über 6 ist β = f = 0 und cap fällt nicht. (M) gilt,
 also reicht n = 5k + 3 für alle n ≥ 5k + 3.
 
-**(U) für k = 2 bis 6.** Je eine Tabelle `U_k02.json` bis `U_k06.json` bei n = 5k + 3, mit (M) für alle größeren n.
+**(U) für k = 2 bis 6.** Je eine Tabelle `U_k02.json` bis `U_k06.json` bei n = 5k + 3, mit (M) für alle größeren n. Die letzte Spalte e = E gilt für alle größeren
+e. Dort ist β = f = 0, und cap fällt nicht.
 
 **(L) über eine Summe.** Sei a_r = #{t = k, s ≤ k−1−r} und b_j = #{t = k+j, s ≤ k−1}. Weil s ≥ 1 ist, ist die linke Seite von (L') gleich
 Σ_{r=1}^{k−2} a_r, die rechte ist Σ_{j≥1} b_j. Sei Π_j = ρ_k·ρ_{k+1}⋯ρ_{k+j−1}. Das Flusslemma auf den Stufen t = k, …, k+j−1 gibt für j ≤ r
@@ -185,7 +186,7 @@ a_r = Σ_j w_{rj}a_r ≤ Σ_j w_{rj}b_j/Π_j, und Summieren über r gibt Σ a_r 
   Σ Π_j ≥ 5((5/4)^J − 1). Für 10m ≤ k ≤ 10m+9 reicht 5((5/4)^{m+1} − 1) ≥ 10m + 7. Das stimmt für m = 15 (172 ≥ 157), und von m zu m+1
   wächst links um mehr als 40, rechts um 10.
 - **k = 6, 8 bis 22, 25, 26:** Je eine Tabelle `L_k….json` für das Bilanzlemma bei n = 5k + 3, mit (M) für alle größeren n. Hier ist r = t − k und
-  e = k − 1 − s, der letzte Wert von r gilt für alle größeren r.
+  e = k − 1 − s, der letzte Wert von r gilt für alle größeren r. In dieser letzten Zeile ist λ = α = β = f = 0 und cap = 1.
 
 Damit gelten (U) und (L) für alle k ≥ 2 und n ≥ 5k + 3. ∎
 
@@ -218,7 +219,7 @@ Klasse (t, k + e) höchstens qα(e+1) + qβ(e−1). Bilanz:
 Summieren über alle Merkmale gibt D·c_{k−1} ≤ P_k. Alle Bedingungen bleiben für kleinere k bei gleichem n richtig, mit denselben δ, E, η.
 
 **Einsetzen.** Sei δ = ε/4 und E = ⌊(16 + 12ε)/ε²⌋ + 1. Dann ist δ²E > 1 + 3δ und E ≤ 29/ε². ρ_{k+E} > 1 + δ heißt n > (4 + 2δ)(k + E) + 2 + 2δ. Das folgt aus
-(ε/2)k > 4,5·29/ε² + 2,5, also aus k ≥ 266/ε³.
+(ε/2)k > 4,5·29/ε² + 2,5, wegen 2,5 ≤ 2,5/ε² also aus k > 266/ε³. Vorausgesetzt ist k ≥ 800/ε³.
 
 **(L).** Für i ≤ (εk/2 − 2,5)/4,5 ist ebenso ρ_{k+i} ≥ 1 + δ. Das sind mindestens J ≥ εk/9 − 0,56 ≥ εk/10 Stufen, weil εk ≥ 800 ist. Also
 Σ_{j ≤ J} Π_j ≥ Σ_{j ≤ J} jδ ≥ δJ²/2 ≥ ε³k²/800 ≥ k, und (L\*) gilt. ∎
