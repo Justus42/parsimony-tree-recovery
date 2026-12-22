@@ -1,0 +1,18 @@
+n=8 k=2 in_range=no shapes=4/4 seed=1 trees_scored=30402614 descents=40809 shapes_with_T'_at_least_as_good=1 smallest_excess=-2 best_found_vs_best_NNI: better=0 same=4 worse=0 wall=1s
+    n=8 k=2 |A_k|=100 min_excess=-2 descents=9763 scored=7422608 T=((4,7),((5,2),((0,1),(3,6)))) T'=(0,(((7,4),((2,5),(6,3))),1))
+n=14 k=4 in_range=no shapes=20/135 seed=1 trees_scored=336264189 descents=68137 shapes_with_T'_at_least_as_good=11 smallest_excess=-30 best_found_vs_best_NNI: better=1 same=19 worse=0 wall=15s
+    n=14 k=4 |A_k|=5376 min_excess=-16 descents=3990 scored=20197221 T=((4,13),((5,(6,(7,(8,(9,(10,(11,2))))))),((0,1),(3,12)))) T'=(0,((((12,3),(5,((7,((9,((11,2),10)),8)),6))),(13,4)),1))
+    n=14 k=4 |A_k|=5376 min_excess=-16 descents=3000 scored=15219749 T=((5,13),((6,(7,(8,(9,(10,2))))),(((0,1),(3,11)),(4,12)))) T'=(0,((((13,5),(((8,((10,2),9)),7),6)),((4,12),(11,3))),1))
+    n=14 k=4 |A_k|=5376 min_excess=-16 descents=3016 scored=15122154 T=((6,13),((7,(8,(9,(10,2)))),(5,(((0,1),(3,11)),(4,12))))) T'=(0,((((((13,6),(((9,(2,10)),8),7)),5),(11,3)),(4,12)),1))
+    n=14 k=4 |A_k|=5376 min_excess=-16 descents=2839 scored=14260165 T=((7,13),((8,(9,(10,2))),(6,(5,(((0,1),(3,11)),(4,12)))))) T'=(0,(((5,(6,((8,((10,2),9)),(7,13)))),((4,12),(11,3))),1))
+    n=14 k=4 |A_k|=5376 min_excess=-16 descents=2346 scored=11837796 T=((8,13),((9,(10,2)),(7,(6,(5,(((0,1),(3,11)),(4,12))))))) T'=(0,((((5,(6,(7,((8,13),((10,2),9))))),(11,3)),(4,12)),1))
+    n=14 k=4 |A_k|=5376 min_excess=-16 descents=3348 scored=16662933 T=((9,13),((10,2),(8,(7,(6,(5,(((0,1),(3,11)),(4,12)))))))) T'=(0,((((3,11),(12,4)),(5,((7,(8,((13,9),(10,2)))),6))),1))
+    n=14 k=4 |A_k|=5376 min_excess=-16 descents=2992 scored=14781058 T=(((5,12),13),((6,(7,(8,(9,2)))),(((0,1),(3,10)),(4,11)))) T'=(0,((((13,(5,12)),((7,((2,9),8)),6)),((11,4),(10,3))),1))
+    n=14 k=4 |A_k|=5376 min_excess=-16 descents=3399 scored=17349323 T=((6,13),((7,(8,(9,2))),((((0,1),(3,10)),(4,11)),(5,12)))) T'=(0,((((4,11),(3,10)),((12,5),((6,13),(7,((9,2),8))))),1))
+    n=14 k=4 |A_k|=5376 min_excess=-16 descents=3524 scored=17793063 T=((7,13),((8,(9,2)),(6,((((0,1),(3,10)),(4,11)),(5,12))))) T'=(0,(1,((11,4),(((12,5),(6,((13,7),(8,(2,9))))),(3,10)))))
+    n=14 k=4 |A_k|=5376 min_excess=-16 descents=3290 scored=16754843 T=((8,13),((9,2),(7,(6,((((0,1),(3,10)),(4,11)),(5,12)))))) T'=(0,(1,(((4,11),(10,3)),((12,5),((((2,9),(8,13)),7),6)))))
+    n=14 k=4 |A_k|=5376 min_excess=-30 descents=3797 scored=18722404 T=((8,13),((9,2),((6,(5,(((0,1),(3,10)),(4,11)))),(7,12)))) T'=(0,((((6,((8,13),((7,12),(9,2)))),5),((3,10),(4,11))),1))
+n=12 k=3 in_range=yes shapes=37/37 seed=1 trees_scored=259580562 descents=89578 shapes_with_T'_at_least_as_good=0 smallest_excess=8 best_found_vs_best_NNI: better=0 same=37 worse=0 wall=10s
+n=15 k=4 in_range=yes shapes=265/265 seed=1 trees_scored=2411985943 descents=411611 shapes_with_T'_at_least_as_good=0 smallest_excess=40 best_found_vs_best_NNI: better=0 same=265 worse=0 wall=134s
+n=16 k=4 in_range=yes shapes=48/552 seed=2 trees_scored=502988141 descents=70871 shapes_with_T'_at_least_as_good=0 smallest_excess=152 best_found_vs_best_NNI: better=0 same=48 worse=0 wall=36s
+n=18 k=5 in_range=yes shapes=40/2410 seed=3 trees_scored=293562809 descents=28504 shapes_with_T'_at_least_as_good=0 smallest_excess=224 best_found_vs_best_NNI: better=0 same=40 worse=0 wall=90s

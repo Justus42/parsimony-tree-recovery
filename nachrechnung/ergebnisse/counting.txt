@@ -1,0 +1,2 @@
+tree generation: shapes n=4..12 and labelled trees n=4..8 have the known counts
+change number: Fitch = definition = Menger for 1456 (shape, character) pairs, n=4..8
