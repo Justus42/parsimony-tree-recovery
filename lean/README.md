@@ -9,7 +9,10 @@ The acceptance check is taken from
 | `Parsimony/Model.lean` | trees, sameness of trees, score, `A_k(T)`, and Fischer's Conjecture 2 as a `Prop` (the statement only) |
 | `Parsimony/Score.lean` | the minimum in the score is attained; score 0 means constant; `k = 0` must be excluded |
 | `Parsimony/Cherry.lean` | number of vertices, every tree has a cherry, contracting a cherry keeps the score |
-| `Parsimony/OneChange.lean` | the known case `k = 1` for every number of leaves (positive control) |
+| `Parsimony/OneChange.lean` | the known case `k = 1` for every number `n ≥ 2` of leaves (positive control) |
+| `Parsimony/Partial.lean` | leaves without a state, contracting *any* cherry (Fitch's rule), the message that a leaf receives |
+| `Parsimony/Flip.lean` | flipping one leaf: `u`, `d`, `z`, the bounds (D) and the flip lemma |
+| `Parsimony/Distribution.lean` | equally many characters with score `m` on every tree; score 0; a missing split |
 | `Parsimony/Examples.lean` | concrete trees with 4 and 6 leaves, their scores, an example that meets the hypotheses |
 | `Parsimony/Flow.lean` | the facts about trees that the counting argument uses, as hypotheses; charges on recolourings; the flow lemma |
 | `Parsimony/Balance.lean` | the balance lemma |
@@ -17,7 +20,7 @@ The acceptance check is taken from
 | `Parsimony/Tables.lean` | the 24 tables, tested by the kernel |
 | `Parsimony/SumCondition.lean` | the numerical condition (L*) for every `k` outside the 18 numbers with a table |
 | `Parsimony/Counting.lean` | the counting argument for `n ≥ 5k + 3` |
-| `Parsimony/CountingExample.lean` | an example with 8 leaves that meets its hypotheses |
+| `Parsimony/FiveK.lean` | Fischer's Conjecture 2 for `n ≥ 5k + 3`, and two trees with 8 leaves that meet the hypotheses |
 | `controls/Controls/` | deliberately inadmissible proofs that the check must reject after building them |
 | `controls/scan/` | texts that must be rejected before anything is built |
 | `scripts/check.sh` | the acceptance check run by GitHub Actions |
@@ -53,21 +56,37 @@ Two choices of ours: the paper identifies `X` with the set of leaves, here `leaf
 contracting a cherry can give the new leaf an old label. And `1 ≤ k` is written out, because the statement is
 false for `k = 0` (`Examples.quartetA_not_isUniqueMPTree_zero`).
 
-## The counting argument for `n ≥ 5k + 3`
+## Facts about trees for the bound `n ≥ 5k + 3`
 
-`TwoScores.sum_lt_sum` is Theorem 1 of `schranke-5k/BEWEIS.md` for two scores `t` and `s` on the same finite set of
-characters, **under the hypothesis `TwoScores`**. By itself it says nothing about trees: `TwoScores` lists what has
-to be proved about two different trees with the same `n` leaves. These are hypotheses, not axioms.
+`schranke-5k/BEWEIS.md` (pull request 10) uses the following facts about concrete trees, its Sections 2 and 3.
+They are theorems here, for the definitions in `Model.lean`, with nothing assumed. `v` is
+the score, `n` the number of leaves, `flip f i` is `x^i`. All statements are in `ℕ` and contain no subtraction. The bounds (D) are due to The-Anh Vu-Le,
+[phylogenetics-open-questions](https://github.com/vltanh/phylogenetics-open-questions) (commit a657f5f), the
+proofs here are our own.
 
-| Hypothesis | Lean (`Parsimony/Flow.lean`) |
+| Fact | Theorem in `Parsimony.PhyloTree` |
 |---|---|
-| recolouring a leaf twice changes nothing | `TwoScores.flip_flip` |
-| recolouring a leaf raises the score by at most 1 | `FlipScore.flip_le` |
-| score 0 means constant | `FlipScore.eq_zero_iff` |
-| (D), for `x` not constant: `d ≤ 2v` and `n + d ≤ u + 4v` | `FlipScore.down_le`, `FlipScore.card_add_down_le` |
-| recolouring lemma: if `v(xⁱ) = v(x) + 1`, then `d(xⁱ) + n ≤ u(x) + 4v(x) + 2` | `FlipScore.down_flip_le` |
-| equally many characters of every score on both trees | `TwoScores.card_eq` |
-| some `x` has `t(x) = 1` and `s(x) ≥ 2` | `TwoScores.exists_split` |
+| flipping a leaf twice changes nothing | `Parsimony.flip_flip`, `Parsimony.flip_involutive` |
+| a flip changes the score by at most 1 | `score_flip_le`, `score_le_score_flip` |
+| `u + d + z = n` | `up_add_down_add_same`, with `up`, `down`, `same` |
+| (D): `d ≤ 2v` and `n + d ≤ u + 4v`, if `n ≥ 2` | `down_le`, `card_add_down_le` |
+| flip lemma: if `v(x^i) = v(x) + 1`, then `d(x^i) + n ≤ u(x) + 4v(x) + 2` | `down_flip_add_card_le` |
+| two trees have equally many characters with score `m` | `card_alignment_eq` |
+| `v(x) = 0` exactly if `x` is constant | `score_eq_zero_iff`, `score_eq_zero_iff_const` |
+| different trees: some `x` has score 1 on the first and at least 2 on the second, if `n ≥ 2` | `exists_score_one_two_le` |
+
+The paper assumes for (D) that `x` is not constant. Then `n ≥ 2` holds (`two_le_card_of_ne`).
+
+## The theorem for `n ≥ 5k + 3`
+
+`PhyloTree.isUniqueMPTree_of_five_mul_add_three_le` in `Parsimony/FiveK.lean`: for every binary phylogenetic tree `T`
+with `n` leaves, every `k ≥ 1` and `n ≥ 5k + 3`, `T` is the unique maximum parsimony tree for `A_k(T)`. Nothing else is
+assumed. This is Theorem 1 of `schranke-5k/BEWEIS.md`. The conjecture itself asks for `n ≥ 3k + 3`.
+
+The proof has two parts. The facts about trees are above. The counting argument, `TwoScores.sum_lt_sum` in
+`Parsimony/Counting.lean`, is a statement about two scores `t` and `s` on a finite set of characters; it takes these
+facts as hypotheses (`FlipScore`, `TwoScores` in `Parsimony/Flow.lean`), and `PhyloTree.twoScores` proves them for
+two different trees.
 
 Recolouring single leaves, the bounds (D) and charges on recolourings are due to The-Anh Vu-Le,
 [phylogenetics-open-questions](https://github.com/vltanh/phylogenetics-open-questions) (commit a657f5f,
