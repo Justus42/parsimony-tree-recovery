@@ -1,0 +1,9 @@
+polynomials: |A_k| formula, p_e bound, block inequality ok (n <= 60)
+forced edges, pairs of edges, flow inequality ok (n = 6..11, 13, all characters)
+Theorem 2, n=80 k=2, ('rnd', 1) (r, g/|A_k|, N) = (7, 0.0836, 7)
+Theorem 2, n=80 k=2, ('cat', 1) (r, g/|A_k|, N) = (35, 0.345, 35)
+Theorem 2, n=80 k=2, ('rnd', 3) (r, g/|A_k|, N) = (14, 0.1651, 9)
+Theorem 2, n=80 k=2, ('cat', 3) (r, g/|A_k|, N) = (5, 0.0615, 5)
+Theorem 2, n=80 k=2, ('rnd', 0) (r, g/|A_k|, N) = (77, 0.7331, 24)
+Theorem 2, n=80 k=2, ('cat', 0) (r, g/|A_k|, N) = (77, 0.7334, 24)
+test places: pairs 400  cherry places verified 2506  largest b 79
