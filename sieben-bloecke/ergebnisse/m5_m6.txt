@@ -1,0 +1,39 @@
+m=5: 2 pairs
+m=5 tail   k>=14: OK  main part >= 1.083e-03, tail <= 5.491e-05; per step in k: tail factor <= 0.4632, main factor >= 0.9011
+m=5 middle y in [0.13,0.4], C=0.5, k>=14: OK  (2 pairs, 54 cells, 71812 nodes)
+m=5 middle y in [0.4,0.54], C=0, k>=14: OK  (2 pairs, 28 cells, 230149 nodes)
+m=5 small  y in [0,0.13], C=0.5, k>=14: OK  (2 pairs, 52 cells, 12458 nodes)
+m=5 k=1 n=6: 10 cases, minimum 4 at pair 0, sizes 1 1 1 1 2  OK
+m=5 k=2 n=9: 140 cases, minimum 8 at pair 0, sizes 1 2 2 2 2  OK
+m=5 k=3 n=12: 660 cases, minimum 24 at pair 0, sizes 2 2 2 4 2  OK
+m=5 k=4 n=15: 2002 cases, minimum 120 at pair 0, sizes 2 2 2 7 2  OK
+m=5 k=5 n=18: 4760 cases, minimum 672 at pair 0, sizes 2 2 2 10 2  OK
+m=5 k=6 n=21: 9690 cases, minimum 4032 at pair 0, sizes 2 2 2 13 2  OK
+m=5 k=7 n=24: 17710 cases, minimum 25344 at pair 0, sizes 2 2 2 16 2  OK
+m=5 k=8 n=27: 29900 cases, minimum 164736 at pair 0, sizes 2 2 2 19 2  OK
+m=5 k=9 n=30: 47502 cases, minimum 1098240 at pair 0, sizes 2 2 2 22 2  OK
+m=5 k=10 n=33: 71920 cases, minimum 7468032 at pair 0, sizes 2 2 2 25 2  OK
+m=5 k=11 n=36: 104720 cases, minimum 51597312 at pair 0, sizes 2 2 2 28 2  OK
+m=5 k=12 n=39: 147630 cases, minimum 361181184 at pair 0, sizes 2 2 2 31 2  OK
+m=5 k=13 n=42: 202540 cases, minimum 2556051456 at pair 0, sizes 2 2 2 34 2  OK
+m=6: 18 pairs
+m=6 tail   k>=14: OK  main part >= 1.083e-03, tail <= 2.119e-04; per step in k: tail factor <= 0.4632, main factor >= 0.9011
+m=6 middle y in [0.13,0.4], C=0.5, k>=14: OK  (18 pairs, 54 cells, 688440 nodes)
+m=6 middle y in [0.4,0.54], C=0, k>=14: OK  (18 pairs, 28 cells, 2771701 nodes)
+m=6 small  y in [0,0.13], C=0.5, k>=14: OK  (18 pairs, 52 cells, 170801 nodes)
+m=6 k=1 n=6: 18 cases, minimum 4 at pair 13, sizes 1 1 1 1 1 1  OK
+m=6 k=2 n=9: 1008 cases, minimum 14 at pair 6, sizes 1 1 1 2 2 2  OK
+m=6 k=3 n=12: 8316 cases, minimum 18 at pair 13, sizes 2 2 2 2 2 2  OK
+m=6 k=4 n=15: 36036 cases, minimum 124 at pair 13, sizes 2 2 2 2 2 5  OK
+m=6 k=5 n=18: 111384 cases, minimum 720 at pair 13, sizes 2 2 2 2 2 8  OK
+m=6 k=6 n=21: 279072 cases, minimum 4400 at pair 13, sizes 2 2 2 2 2 11  OK
+m=6 k=7 n=24: 605682 cases, minimum 27968 at pair 13, sizes 2 2 2 2 2 14  OK
+m=6 k=8 n=27: 1184040 cases, minimum 183168 at pair 13, sizes 2 2 2 2 2 17  OK
+m=6 k=9 n=30: 2137590 cases, minimum 1227776 at pair 13, sizes 2 2 2 2 2 20  OK
+m=6 k=10 n=33: 3624768 cases, minimum 8383232 at pair 13, sizes 2 2 2 2 2 23  OK
+m=6 k=11 n=36: 5843376 cases, minimum 58106880 at pair 13, sizes 2 2 2 2 2 26  OK
+m=6 k=12 n=39: 9034956 cases, minimum 407799808 at pair 13, sizes 2 2 2 2 2 29  OK
+m=6 k=13 n=42: 13489164 cases, minimum 2892095488 at pair 13, sizes 2 2 2 2 2 32  OK
+direct counts = formula in q, consistent with finite.cpp, Lemma H: 144
+sampled minimum of Re G / y^2 for y <= 0.4: {5: 3.0, 6: 3.676, 7: 6.169}
+OK
