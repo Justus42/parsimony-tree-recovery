@@ -1,0 +1,2 @@
+block excess = direct count in 1404 random cases, n = 6..12, m = 4..7
+best-NNI value for optimal block shapes = direct count in 324 cases

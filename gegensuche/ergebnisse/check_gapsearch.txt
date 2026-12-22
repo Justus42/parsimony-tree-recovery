@@ -1,0 +1,1 @@
+gapsearch = full enumeration in 138 runs, 7142584 trees listed in total, 69 runs with a tree better than all NNI neighbours (positive control for question 2)
