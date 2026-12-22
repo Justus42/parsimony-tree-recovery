@@ -1,0 +1,13 @@
+n= 4: 4 comparisons
+n= 5: 8 comparisons
+n= 6: 36 comparisons
+n= 7: 48 comparisons
+n= 8: 160 comparisons
+n= 9: 288 comparisons
+n=10: 770 comparisons
+n=11: 1440 comparisons
+  up to n=11: 163 distinct (size multiset, k)
+n=12: 3996 comparisons
+n=13: 7920 comparisons
+total 14670 comparisons, 361 distinct (size multiset, k), mismatches: 0
+T better: 8952, tie: 1032, neighbour better: 4686
