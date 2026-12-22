@@ -1,0 +1,5 @@
+60 random pairs: F agrees with direct counting (n <= 10), merging identity holds
+one-variable test: 83 of 300 random functions proved, none of them wrong for k < 60, 0 undecided
+negative control n >= 3k + 2, m = 4: not proved, as it must be; least value found -448
+negative control n >= 3k + 1, m = 5: not proved, as it must be; least value found -1632
+negative control n >= 3k + 1, m = 5: not proved, as it must be; least value found -1792

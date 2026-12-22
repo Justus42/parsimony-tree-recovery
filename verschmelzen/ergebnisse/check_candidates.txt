@@ -1,0 +1,8 @@
+1. conflicts at one node of S, n=6 k=1: 0 over A_k(T), 4 over A_k(S)
+2. agreements at one node of S, n=7 k=1: 16 over A_k(T), 14 over A_k(S)
+3. subtree of S with 8 leaves, n=9 k=2: changes 262, bound 264;  corrected (times 2) 490, bound 488
+4. H for n=12: [8, 46, 80], closest neighbour [1, 8, 12] (up to a factor)
+5. n=12 k=3: excess 328; after moving leaf a next to b in T: {(0, 7): 340, (7, 0): 340}
+6. common split, n=12 k=3: excess 280; left side replaced 290, right side replaced 8, mean 149.0
+7. V, tau with 14 of 15 leaves, n=15 k=4: 62578, bound 62592
+8. G(S1.S2) - G(T1.S2) by k: [0, 2, 8, -8, -2, 0], formula [0, 2, 8, -8, -2, 0]
