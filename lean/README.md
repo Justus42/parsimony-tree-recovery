@@ -23,6 +23,7 @@ The acceptance check is taken from
 | `Parsimony/FiveK.lean` | Fischer's Conjecture 2 for `n ≥ 5k + 3`, and two trees with 8 leaves that meet the hypotheses |
 | `Parsimony/Gadget.lean` | for large `n`, all but an exponentially small part of the characters have nearly the expected numbers of raising and lowering flips, uniformly for all trees |
 | `Parsimony/Layers.lean` | the number of characters with score `v`, and how these numbers grow |
+| `Parsimony/Separate.lean` | near every character there is one that has different scores on two different trees |
 | `controls/Controls/` | deliberately inadmissible proofs that the check must reject after building them |
 | `controls/scan/` | texts that must be rejected before anything is built |
 | `scripts/check.sh` | the acceptance check run by GitHub Actions |

@@ -11,6 +11,7 @@ public import Parsimony.Examples
 public import Parsimony.Flow
 public import Parsimony.Gadget
 public import Parsimony.Layers
+public import Parsimony.Separate
 public import Parsimony.Balance
 public import Parsimony.TableCheck
 public import Parsimony.Tables
