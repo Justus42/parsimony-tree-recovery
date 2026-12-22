@@ -9,9 +9,14 @@ public import Parsimony.Flip
 public import Parsimony.Distribution
 public import Parsimony.Examples
 public import Parsimony.Flow
+public import Parsimony.Gadget
+public import Parsimony.Layers
+public import Parsimony.Separate
 public import Parsimony.Balance
 public import Parsimony.TableCheck
 public import Parsimony.Tables
 public import Parsimony.SumCondition
 public import Parsimony.Counting
 public import Parsimony.FiveK
+public import Parsimony.Rare
+public import Parsimony.LargeK

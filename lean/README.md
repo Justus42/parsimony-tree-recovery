@@ -21,6 +21,11 @@ The acceptance check is taken from
 | `Parsimony/SumCondition.lean` | the numerical condition (L*) for every `k` outside the 18 numbers with a table |
 | `Parsimony/Counting.lean` | the counting argument for `n ≥ 5k + 3` |
 | `Parsimony/FiveK.lean` | Fischer's Conjecture 2 for `n ≥ 5k + 3`, and two trees with 8 leaves that meet the hypotheses |
+| `Parsimony/Gadget.lean` | for large `n`, all but an exponentially small part of the characters have nearly the expected numbers of raising and lowering flips, uniformly for all trees |
+| `Parsimony/Layers.lean` | the number of characters with score `v`, and how these numbers grow |
+| `Parsimony/Separate.lean` | near every character there is one that has different scores on two different trees |
+| `Parsimony/Rare.lean` | the counting argument with rare exceptions and error terms |
+| `Parsimony/LargeK.lean` | Fischer's Conjecture 2 for `n ≥ (3 + ε)k` and all large `k` |
 | `controls/Controls/` | deliberately inadmissible proofs that the check must reject after building them |
 | `controls/scan/` | texts that must be rejected before anything is built |
 | `scripts/check.sh` | the acceptance check run by GitHub Actions |
@@ -91,6 +96,28 @@ two different trees.
 Recolouring single leaves, the bounds (D) and charges on recolourings are due to The-Anh Vu-Le,
 [phylogenetics-open-questions](https://github.com/vltanh/phylogenetics-open-questions) (commit a657f5f,
 Apache 2.0); no Lean code is taken from there.
+
+## The theorem for `n ≥ (3 + ε)k` and large `k`
+
+`PhyloTree.exists_isUniqueMPTree` in `Parsimony/LargeK.lean`: for every real `ε > 0` there is a number `K` such that for all
+`k ≥ K` and every binary phylogenetic tree `T` with `n ≥ (3 + ε)k` leaves, `T` is the unique maximum parsimony tree for
+`A_k(T)`. Nothing else is assumed. This is Theorem A of `schranke-3k-eps/BEWEIS.md` (pull request 21).
+
+What it does not say: `K` is only shown to exist and no value is given, so nothing follows for a concrete `k`. The
+conjecture itself asks for `n ≥ 3k + 3` and every `k ≥ 1`. As usual in Lean, `X` ranges over the finite types of one
+universe, and `K` is chosen after `ε` and before `X`, `T` and `k`.
+
+The case `n ≥ 5k + 3` is the theorem above. The rest follows the plan of the paper proof, with two steps proved differently:
+
+| Step | Paper proof | Lean |
+|---|---|---|
+| nearly all characters have about the expected numbers of raising and lowering flips | cutting the tree and decoupling, sections 3 to 5 | exponential moments, by induction over cherries (`PhyloTree.exists_typical`) |
+| enough characters separate two different trees | section 8 | contracting common cherries; near every character there is a separating one (`PhyloTree.exists_near_ne`) |
+| the two inequalities (U) and (L) with errors | sections 6 and 7 | `upper_rare`, `lower_rare` |
+| conclusion | section 9 | `sum_lt_sum_of_errors`, `PhyloTree.exists_isUniqueMPTree` |
+
+Recolouring single leaves and comparing both sums by crossing numbers go back to The-Anh Vu-Le, as above. The number of
+characters with a given score is known (Carter et al. 1990, Steel 1993); `Parsimony/Layers.lean` proves what is needed.
 
 ## What a green check means
 
