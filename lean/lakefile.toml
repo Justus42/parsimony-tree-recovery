@@ -1,0 +1,19 @@
+name = "Parsimony"
+defaultTargets = ["Parsimony"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Parsimony"
+# Build every module below `Parsimony/`, even one that `Parsimony.lean` forgets to import.
+globs = ["Parsimony.*"]
+
+# Deliberately inadmissible proofs. Not a default target and never imported by `Parsimony`;
+# `scripts/check.sh` builds them and insists that every single one is rejected.
+[[lean_lib]]
+name = "Controls"
+srcDir = "controls"
+globs = ["Controls.+"]
