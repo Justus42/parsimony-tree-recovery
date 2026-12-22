@@ -25,8 +25,8 @@ theorem sharp [DecidableEq X] (T : PhyloTree X) :
   fun _ hf hn => T.card_add_down_add_one_le (fun h0 => hf (score_eq_zero_iff.1 h0)) hn
 
 /-- Let `T` be a binary phylogenetic tree with `n` leaves, `k ≥ 1` and `n ≥ leafBound k`. Then `T` is the unique
-maximum parsimony tree for `A_k(T)`: every other tree has a larger score. `leafBound k` is 2, 11, 16, 21, 26, 31, 35, 40,
-45, 50, 54, 58, 63, 68, 73, 77, 82, 86, 90, 94, 99, 103, 107, 112, 116, 121, 125 for `k = 1, …, 27` and
+maximum parsimony tree for `A_k(T)`: every other tree has a larger score. `leafBound k` is 2, 11, 16, 21, 26, 31, 35,
+40, 45, 50, 54, 58, 63, 68, 73, 77, 82, 86, 90, 94, 99, 103, 107, 112, 116, 121, 125 for `k = 1, …, 27` and
 `(17k + 48) / 4`, rounded up, for `k ≥ 28`. -/
 theorem isUniqueMPTree_of_leafBound_le (T : PhyloTree X) {k : ℕ} (hk : 1 ≤ k) (hn : leafBound k ≤ Fintype.card X) :
     T.IsUniqueMPTree (T.alignment k) := by
@@ -38,7 +38,8 @@ theorem isUniqueMPTree_of_leafBound_le (T : PhyloTree X) {k : ℕ} (hk : 1 ≤ k
   convert this
 
 /-- **The theorem of `schranke-4-25k/BEWEIS.md`.** Let `T` be a binary phylogenetic tree with `n` leaves, `k ≥ 1` and
-`n ≥ (17k + 48) / 4`. Then `T` is the unique maximum parsimony tree for `A_k(T)`: every other tree has a larger score. -/
+`n ≥ (17k + 48) / 4`. Then `T` is the unique maximum parsimony tree for `A_k(T)`: every other tree has a larger
+score. -/
 theorem isUniqueMPTree_of_seventeen_mul_add_le (T : PhyloTree X) {k : ℕ} (hk : 1 ≤ k)
     (hn : 17 * k + 48 ≤ 4 * Fintype.card X) : T.IsUniqueMPTree (T.alignment k) :=
   T.isUniqueMPTree_of_leafBound_le hk (leafBound_le_of_seventeen hk hn)
