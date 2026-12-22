@@ -1,7 +1,7 @@
 # T gewinnt gegen alle Bäume mit höchstens fünf gemeinsamen Teilbäumen, ganzer Bereich n ≥ 3k + 3
 
-Stand 22.12.2026, Claude Opus 5.6. **Status: behauptet.** Keine zweite Sitzung und kein Mathematiker hat geprüft, es gibt keinen
-Lean-Beweis. Die ganze Vermutung ist damit **nicht** bewiesen. Begriffe wie in `ZIEL.md`.
+Stand 22.12.2026, Claude Opus 5.6. **Status: behauptet.** Eine zweite, unbeteiligte Sitzung hat den Beweis gelesen und keine Lücke
+gefunden (`pruefungen/pr-023.md`). Kein Mathematiker hat geprüft, es gibt keinen Lean-Beweis. Die ganze Vermutung ist damit **nicht** bewiesen. Begriffe wie in `ZIEL.md`.
 
 ## 1. Aussage
 
