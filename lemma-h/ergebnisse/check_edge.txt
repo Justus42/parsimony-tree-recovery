@@ -1,0 +1,47 @@
+1. H = [0, 8, 136, 888, 2736, 3968, 2304, 256] has 4 real roots besides 0, degree would allow 6
+2. Newton's inequalities fail: H = [0, 12, 50, 72] smallest quotient 625/864
+3. cherry step at the edge n = 3k + 3: change of the sum over t = k, best cherry (negative = tree gets better)
+   mean of both moves   k =  5: excess of S 5840, best change / excess +0.02740
+   mean of both moves   k =  8: excess of S 1.818e+06, best change / excess +0.01715
+   mean of both moves   k = 12: excess of S 4.569e+09, best change / excess +0.01322
+   mean of both moves   k = 20: excess of S 3.934e+16, best change / excess +0.01070
+   mean of both moves   k = 40: excess of S 1.731e+34, best change / excess +0.00897
+   better of both moves k =  5: excess of S 5840, best change / excess +0.02740
+   better of both moves k =  8: excess of S 1.818e+06, best change / excess +0.01715
+   better of both moves k = 12: excess of S 4.569e+09, best change / excess +0.01322
+   better of both moves k = 20: excess of S 3.934e+16, best change / excess +0.01002
+   better of both moves k = 40: excess of S 1.731e+34, best change / excess +0.00776
+m = 5 n =  8: smallest mean(H) - (n-5)/3 = 0.66667, neighbours 0.00000 at (2, 2, 2, 2)
+m = 5 n =  9: smallest mean(H) - (n-5)/3 = 0.41667, neighbours 0.33333 at (2, 2, 2, 3)
+m = 5 n = 10: smallest mean(H) - (n-5)/3 = 0.13333, neighbours 0.13333 at (2, 2, 2, 4)
+m = 5 n = 11: smallest mean(H) - (n-5)/3 = 0.38462, neighbours 0.27273 at (2, 2, 2, 5)
+m = 5 n = 12: smallest mean(H) - (n-5)/3 = 0.23188, neighbours 0.19048 at (2, 2, 2, 6)
+m = 5 n = 13: smallest mean(H) - (n-5)/3 = 0.33333, neighbours 0.24031 at (2, 2, 2, 7)
+m = 5 n = 14: smallest mean(H) - (n-5)/3 = 0.27368, neighbours 0.21176 at (2, 2, 2, 8)
+m = 5 n = 15: smallest mean(H) - (n-5)/3 = 0.42003, neighbours 0.22807 at (2, 2, 2, 9)
+m = 5 n = 16: smallest mean(H) - (n-5)/3 = 0.36336, neighbours 0.21896 at (2, 2, 2, 10)
+m = 5 n = 17: smallest mean(H) - (n-5)/3 = 0.45811, neighbours 0.22401 at (2, 2, 2, 11)
+m = 5 n = 18: smallest mean(H) - (n-5)/3 = 0.40224, neighbours 0.22125 at (2, 2, 2, 12)
+m = 5 n = 19: smallest mean(H) - (n-5)/3 = 0.53125, neighbours 0.22275 at (2, 2, 2, 13)
+m = 5 n = 20: smallest mean(H) - (n-5)/3 = 0.47942, neighbours 0.22194 at (2, 2, 2, 14)
+m = 5 n = 21: smallest mean(H) - (n-5)/3 = 0.56501, neighbours 0.22237 at (2, 2, 2, 15)
+m = 5 n = 22: smallest mean(H) - (n-5)/3 = 0.51429, neighbours 0.22214 at (2, 2, 2, 16)
+m = 5 n = 23: smallest mean(H) - (n-5)/3 = 0.61814, neighbours 0.22227 at (2, 2, 2, 17)
+m = 5 n = 24: smallest mean(H) - (n-5)/3 = 0.57314, neighbours 0.22220 at (2, 2, 2, 18)
+m = 5 n = 25: smallest mean(H) - (n-5)/3 = 0.64562, neighbours 0.22223 at (2, 2, 2, 19)
+m = 5 n = 26: smallest mean(H) - (n-5)/3 = 0.60220, neighbours 0.22222 at (2, 2, 2, 20)
+m = 5 n = 27: smallest mean(H) - (n-5)/3 = 0.77895, neighbours 0.22223 at (2, 2, 2, 21)
+m = 5 n = 28: smallest mean(H) - (n-5)/3 = 0.73553, neighbours 0.22222 at (2, 2, 2, 22)
+m = 5 n = 29: smallest mean(H) - (n-5)/3 = 0.83609, neighbours 0.22222 at (2, 2, 2, 23)
+m = 5 n = 30: smallest mean(H) - (n-5)/3 = 0.79267, neighbours 0.22222 at (2, 2, 2, 24)
+m = 6 n =  8: smallest mean(H) - (n-5)/3 = 0.63636, neighbours 0.00000 at (2, 2, 2, 2)
+m = 6 n =  9: smallest mean(H) - (n-5)/3 = 0.66667, neighbours 0.33333 at (2, 2, 2, 3)
+m = 6 n = 10: smallest mean(H) - (n-5)/3 = 0.57576, neighbours 0.13333 at (2, 2, 2, 4)
+m = 6 n = 11: smallest mean(H) - (n-5)/3 = 0.42553, neighbours 0.27273 at (2, 2, 2, 5)
+m = 6 n = 12: smallest mean(H) - (n-5)/3 = 0.20325, neighbours 0.19048 at (2, 2, 2, 6)
+m = 6 n = 13: smallest mean(H) - (n-5)/3 = 0.38923, neighbours 0.24031 at (2, 2, 2, 7)
+m = 6 n = 14: smallest mean(H) - (n-5)/3 = 0.53919, neighbours 0.21176 at (2, 2, 2, 8)
+m = 6 n = 15: smallest mean(H) - (n-5)/3 = 0.65292, neighbours 0.22807 at (2, 2, 2, 9)
+m = 6 n = 16: smallest mean(H) - (n-5)/3 = 0.72603, neighbours 0.21896 at (2, 2, 2, 10)
+m = 6 n = 17: smallest mean(H) - (n-5)/3 = 0.81169, neighbours 0.22401 at (2, 2, 2, 11)
+m = 6 n = 18: smallest mean(H) - (n-5)/3 = 1.08943, neighbours 0.22125 at (2, 2, 2, 12)
