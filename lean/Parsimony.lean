@@ -18,3 +18,5 @@ public import Parsimony.Tables
 public import Parsimony.SumCondition
 public import Parsimony.Counting
 public import Parsimony.FiveK
+public import Parsimony.Rare
+public import Parsimony.LargeK
