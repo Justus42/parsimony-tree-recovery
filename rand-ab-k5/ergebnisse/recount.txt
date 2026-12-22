@@ -1,0 +1,6 @@
+n=17 k=5 (n-3k=2) boundary: moves=1 r=-2.428571 E/e_min=-0.3571
+   |A_k|, excess: 40128 -80
+n=18 k=5 (n-3k=3) boundary: moves=2 r=4.479911 E/e_min=1.9911
+   |A_k|, excess: 66528 446
+n=21 k=6 (n-3k=3) boundary: moves=2 r=4.163712 E/e_min=1.9807
+   |A_k|, excess: 512512 2662
