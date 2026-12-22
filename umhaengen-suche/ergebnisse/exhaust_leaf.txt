@@ -1,0 +1,72 @@
+== leaf blocks=5 k=3 sizes n=11: 43 patterns, done 43, pairs without improving move: 8
+  smallest gain 0 E(S)=0 leastE=0 S=(0,(((1,3),2),4)) fargain=4 farE=4 farS=(0,(((1,4),3),2)) | 3 2,2,2,3,2 ((((0,1),3),4),2)
+  smallest gain 4 E(S)=0 leastE=-4 S=(0,(((1,3),2),4)) fargain=8 farE=4 farS=(0,(((1,4),3),2)) | 3 2,2,2,2,3 ((((0,1),3),4),2)
+  smallest gain 12 E(S)=12 leastE=4 S=(0,(((3,4),1),2)) fargain=20 farE=24 farS=(0,(((1,4),3),2)) | 3 1,2,2,2,4 ((((0,1),3),4),2)
+== leaf blocks=5 k=3 sizes n=12: 63 patterns, done 63, pairs without improving move: 0
+  smallest gain 20 E(S)=36 leastE=16 S=(0,(((1,4),3),2)) fargain=20 farE=36 farS=(0,(((1,4),3),2)) | 3 2,2,2,4,2 ((((0,1),3),4),2)
+  smallest gain 24 E(S)=24 leastE=8 S=(0,(((1,3),2),4)) fargain=28 farE=36 farS=(0,(((1,4),3),2)) | 3 2,2,2,2,4 ((((0,1),3),4),2)
+  smallest gain 28 E(S)=44 leastE=16 S=(0,(((1,4),3),2)) fargain=28 farE=44 farS=(0,(((1,4),3),2)) | 3 2,2,2,3,3 ((((0,1),3),4),2)
+== leaf blocks=5 k=4 sizes n=15: 174 patterns, done 174, pairs without improving move: 0
+  smallest gain 96 E(S)=176 leastE=80 S=(0,(((1,4),3),2)) fargain=96 farE=176 farS=(0,(((1,4),3),2)) | 4 2,2,2,7,2 ((((0,1),3),4),2)
+  smallest gain 120 E(S)=120 leastE=40 S=(0,(((1,3),2),4)) fargain=136 farE=176 farS=(0,(((1,4),3),2)) | 4 2,2,2,2,7 ((((0,1),3),4),2)
+  smallest gain 152 E(S)=232 leastE=80 S=(0,(((1,4),3),2)) fargain=152 farE=232 farS=(0,(((1,4),3),2)) | 4 2,2,2,4,5 ((((0,1),3),4),2)
+== leaf blocks=5 k=5 sizes n=18: 386 patterns, done 386, pairs without improving move: 0
+  smallest gain 528 E(S)=976 leastE=448 S=(0,(((1,4),3),2)) fargain=528 farE=976 farS=(0,(((1,4),3),2)) | 5 2,2,2,10,2 ((((0,1),3),4),2)
+  smallest gain 672 E(S)=672 leastE=224 S=(0,(((1,3),2),4)) fargain=752 farE=976 farS=(0,(((1,4),3),2)) | 5 2,2,2,2,10 ((((0,1),3),4),2)
+  smallest gain 864 E(S)=1344 leastE=480 S=(0,(((1,4),3),2)) fargain=864 farE=1344 farS=(0,(((1,4),3),2)) | 5 2,2,2,8,4 ((((0,1),3),4),2)
+== leaf blocks=5 k=6 sizes n=21: 755 patterns, done 755, pairs without improving move: 0
+  smallest gain 3136 E(S)=5824 leastE=2688 S=(0,(((1,4),3),2)) fargain=3136 farE=5824 farS=(0,(((1,4),3),2)) | 6 2,2,2,13,2 ((((0,1),3),4),2)
+  smallest gain 4032 E(S)=4032 leastE=1344 S=(0,(((1,3),2),4)) fargain=4480 farE=5824 farS=(0,(((1,4),3),2)) | 6 2,2,2,2,13 ((((0,1),3),4),2)
+  smallest gain 5216 E(S)=8192 leastE=2976 S=(0,(((1,4),3),2)) fargain=5216 farE=8192 farS=(0,(((1,4),3),2)) | 6 2,2,2,11,4 ((((0,1),3),4),2)
+== leaf blocks=6 k=3 sizes n=12: 124 patterns, done 124, pairs without improving move: 0
+  smallest gain 10 E(S)=18 leastE=8 S=(0,(((2,4),5),(1,3))) fargain=10 farE=18 farS=(0,(((2,4),5),(1,3))) | 3 2,2,2,2,2,2 (((((0,1),3),4),5),2)
+  smallest gain 16 E(S)=80 leastE=28 S=(0,((((3,4),1),2),5)) fargain=16 farE=80 farS=(0,((((3,4),1),2),5)) | 3 2,2,2,1,1,4 (((((0,1),3),4),5),2)
+  smallest gain 18 E(S)=34 leastE=16 S=(0,((((1,5),3),2),4)) fargain=18 farE=34 farS=(0,((((1,5),3),2),4)) | 3 2,2,2,2,2,2 ((3,5),((0,1),(4,2)))
+== leaf blocks=6 k=4 sizes n=15: 448 patterns, done 448, pairs without improving move: 0
+  smallest gain 76 E(S)=196 leastE=40 S=(0,(((2,3),5),(1,4))) fargain=76 farE=196 farS=(0,(((2,3),5),(1,4))) | 4 2,2,2,2,2,5 (((((0,1),3),4),5),2)
+  smallest gain 84 E(S)=336 leastE=80 S=(0,(((3,4),(1,5)),2)) fargain=84 farE=336 farS=(0,(((3,4),(1,5)),2)) | 4 2,2,2,3,4,2 (((((0,1),3),4),5),2)
+  smallest gain 88 E(S)=496 leastE=152 S=(0,((((3,4),5),1),2)) fargain=88 farE=496 farS=(0,((((3,4),5),1),2)) | 4 2,2,2,1,1,7 (((((0,1),3),4),5),2)
+== leaf blocks=6 k=5 sizes n=18: 1287 patterns, done 1287, pairs without improving move: 0
+  smallest gain 376 E(S)=1304 leastE=448 S=(0,(((2,3),5),(1,4))) fargain=376 farE=1304 farS=(0,(((2,3),5),(1,4))) | 5 2,4,2,2,2,6 (((((0,1),3),4),5),2)
+  smallest gain 408 E(S)=1368 leastE=480 S=(0,(((2,3),5),(1,4))) fargain=408 farE=1368 farS=(0,(((2,3),5),(1,4))) | 5 2,5,2,2,2,5 (((((0,1),3),4),5),2)
+  smallest gain 432 E(S)=1104 leastE=224 S=(0,(((2,3),5),(1,4))) fargain=432 farE=1104 farS=(0,(((2,3),5),(1,4))) | 5 2,2,2,2,2,8 (((((0,1),3),4),5),2)
+== leaf blocks=6 k=6 sizes n=21: 3017 patterns, done 3017, pairs without improving move: 0
+  smallest gain 2400 E(S)=8064 leastE=2688 S=(0,(((2,3),5),(1,4))) fargain=2400 farE=8064 farS=(0,(((2,3),5),(1,4))) | 6 2,4,2,2,2,9 (((((0,1),3),4),5),2)
+  smallest gain 2528 E(S)=8480 leastE=2976 S=(0,(((2,3),5),(1,4))) fargain=2528 farE=8480 farS=(0,(((2,3),5),(1,4))) | 6 2,5,2,2,2,8 (((((0,1),3),4),5),2)
+  smallest gain 2640 E(S)=6672 leastE=1344 S=(0,(((2,3),5),(1,4))) fargain=2640 farE=6672 farS=(0,(((2,3),5),(1,4))) | 6 2,2,2,2,2,11 (((((0,1),3),4),5),2)
+== leaf blocks=7 k=3 sizes n=12: 190 patterns, done 190, pairs without improving move: 0
+  smallest gain 4 E(S)=100 leastE=28 S=(0,((((3,5),4),(1,6)),2)) fargain=4 farE=100 farS=(0,((((3,5),4),(1,6)),2)) | 3 2,2,2,1,2,1,2 ((((((0,1),3),4),5),6),2)
+  smallest gain 14 E(S)=110 leastE=28 S=(0,(((((3,4),5),6),1),2)) fargain=14 farE=110 farS=(0,(((((3,4),5),6),1),2)) | 3 2,2,2,1,1,1,3 ((((((0,1),3),4),5),6),2)
+  smallest gain 16 E(S)=82 leastE=16 S=(0,((((3,5),2),6),(1,4))) fargain=16 farE=82 farS=(0,((((3,5),2),6),(1,4))) | 3 1,2,2,2,2,1,2 ((((((0,1),3),4),5),6),2)
+== leaf blocks=7 k=4 sizes n=15: 1012 patterns, done 1012, pairs without improving move: 0
+  smallest gain 32 E(S)=512 leastE=40 S=(0,((((3,5),4),(1,6)),2)) fargain=32 farE=512 farS=(0,((((3,5),4),(1,6)),2)) | 4 2,2,2,2,1,4,2 ((((((0,1),3),4),5),6),2)
+  smallest gain 36 E(S)=512 leastE=40 S=(0,((((3,5),4),(1,6)),2)) fargain=36 farE=512 farS=(0,((((3,5),4),(1,6)),2)) | 4 2,2,2,1,4,2,2 ((((((0,1),3),4),5),6),2)
+  smallest gain 48 E(S)=88 leastE=40 S=(0,((((2,5),6),4),(1,3))) fargain=48 farE=88 farS=(0,((((2,5),6),4),(1,3))) | 4 2,2,2,2,3,2,2 ((((((0,1),3),4),5),6),2)
+== leaf blocks=7 k=5 sizes n=18: 3688 patterns, done 3688, pairs without improving move: 0
+  smallest gain 208 E(S)=2512 leastE=224 S=(0,((((3,5),4),(1,6)),2)) fargain=208 farE=2512 farS=(0,((((3,5),4),(1,6)),2)) | 5 2,2,2,2,4,4,2 ((((((0,1),3),4),5),6),2)
+  smallest gain 256 E(S)=480 leastE=224 S=(0,((((2,5),6),4),(1,3))) fargain=256 farE=480 farS=(0,((((2,5),6),4),(1,3))) | 5 2,2,2,2,6,2,2 ((((((0,1),3),4),5),6),2)
+  smallest gain 304 E(S)=2320 leastE=224 S=(0,((((3,5),4),(1,6)),2)) fargain=304 farE=2320 farS=(0,((((3,5),4),(1,6)),2)) | 5 2,2,2,2,2,6,2 ((((((0,1),3),4),5),6),2)
+== leaf blocks=8 k=3 sizes n=12: 249 patterns, done 249, pairs without improving move: 0
+  smallest gain 8 E(S)=124 leastE=28 S=(0,((((3,4),1),((5,6),2)),7)) fargain=8 farE=124 farS=(0,((((3,4),1),((5,6),2)),7)) | 3 2,2,2,1,1,1,1,2 (((((((0,1),3),4),5),6),7),2)
+  smallest gain 14 E(S)=136 leastE=28 S=(0,((((5,6),3),4),((1,7),2))) fargain=14 farE=136 farS=(0,((((5,6),3),4),((1,7),2))) | 3 1,2,2,1,2,1,1,2 (((((((0,1),3),4),5),6),7),2)
+  smallest gain 16 E(S)=148 leastE=8 S=(0,((((((3,4),6),5),7),1),2)) fargain=16 farE=148 farS=(0,((((((3,4),6),5),7),1),2)) | 3 1,2,2,1,1,1,2,2 (((((((0,1),3),4),5),6),7),2)
+== leaf blocks=6 k=inf:0 sizes 0,1,2,3,4,5,6: 13594 patterns, done 13594, pairs without improving move: 0
+  smallest gain 0.060546875 E(S)=0.23046875 leastE=0.03125 S=(0,(((3,4),(1,5)),2)) fargain=0.060546875 farE=0.23046875 farS=(0,(((3,4),(1,5)),2)) | inf:0 2,2,2,0,2,2 (((((0,1),3),4),5),2)
+  smallest gain 0.067382813 E(S)=0.16113281 leastE=0.03125 S=(0,(((2,3),5),(1,4))) fargain=0.067382813 farE=0.16113281 farS=(0,(((2,3),5),(1,4))) | inf:0 0,2,2,2,2,2 (((((0,1),3),4),5),2)
+  smallest gain 0.070068359 E(S)=0.20874023 leastE=0.0625 S=(0,(((2,3),5),(1,4))) fargain=0.070068359 farE=0.20874023 farS=(0,(((2,3),5),(1,4))) | inf:0 0,2,2,2,2,4 (((((0,1),3),4),5),2)
+== leaf blocks=7 k=inf:0 sizes 0,1,2,3,4: 17770 patterns, done 17770, pairs without improving move: 0
+  smallest gain 0.033203125 E(S)=0.064453125 leastE=0.03125 S=(0,((((2,5),6),4),(1,3))) fargain=0.033203125 farE=0.064453125 farS=(0,((((2,5),6),4),(1,3))) | inf:0 2,2,2,2,0,2,2 ((((((0,1),3),4),5),6),2)
+  smallest gain 0.063720703 E(S)=0.1262207 leastE=0.0625 S=(0,((((2,5),6),4),(1,3))) fargain=0.063720703 farE=0.1262207 farS=(0,((((2,5),6),4),(1,3))) | inf:0 2,2,2,4,0,2,4 ((((((0,1),3),4),5),6),2)
+  smallest gain 0.064208984 E(S)=0.095458984 leastE=0.03125 S=(0,((((2,5),6),4),(1,3))) fargain=0.064208984 farE=0.095458984 farS=(0,((((2,5),6),4),(1,3))) | inf:0 2,2,2,2,0,4,2 ((((((0,1),3),4),5),6),2)
+== leaf blocks=8 k=4 sizes n=15: 1890 patterns, done 1890, pairs without improving move: 0
+  smallest gain 24 E(S)=504 leastE=40 S=(0,(((((3,5),7),4),(1,6)),2)) fargain=24 farE=504 farS=(0,(((((3,5),7),4),(1,6)),2)) | 4 2,2,2,2,1,2,2,2 ((3,7),((0,1),(4,(5,(6,2)))))
+  smallest gain 54 E(S)=430 leastE=80 S=(0,((((((3,4),7),5),1),2),6)) fargain=54 farE=430 farS=(0,((((((3,4),7),5),1),2),6)) | 4 2,2,2,2,2,1,2,2 ((3,7),((0,1),(4,(5,(6,2)))))
+  smallest gain 56 E(S)=448 leastE=40 S=(0,((((2,3),(6,7)),5),(1,4))) fargain=56 farE=448 farS=(0,((((2,3),(6,7)),5),(1,4))) | 4 1,2,2,2,2,2,2,2 ((3,7),((0,1),(4,(5,(6,2)))))
+== leaf blocks=8 k=inf:0 sizes 0,1,2: 3642 patterns, done 3642, pairs without improving move: 0
+  smallest gain 0.031860352 E(S)=0.063110352 leastE=0.03125 S=(0,(((((2,6),7),5),4),(1,3))) fargain=0.031860352 farE=0.063110352 farS=(0,(((((2,6),7),5),4),(1,3))) | inf:0 2,2,2,2,0,1,2,2 (((((((0,1),3),4),5),6),7),2)
+  smallest gain 0.032145182 E(S)=0.063395182 leastE=0.03125 S=(0,(((((6,7),2),5),4),(1,3))) fargain=0.032145182 farE=0.063395182 farS=(0,(((((6,7),2),5),4),(1,3))) | inf:0 2,2,2,2,0,0,2,2 (((((((0,1),3),4),5),6),7),2)
+  smallest gain 0.032165527 E(S)=0.063415527 leastE=0.03125 S=(0,(((((2,6),7),5),4),(1,3))) fargain=0.032165527 farE=0.063415527 farS=(0,(((((2,6),7),5),4),(1,3))) | inf:0 2,2,2,2,0,2,2,2 (((((((0,1),3),4),5),6),7),2)
+== leaf blocks=9 k=3 sizes n=12: 244 patterns, done 244, pairs without improving move: 0
+  smallest gain 8 E(S)=144 leastE=28 S=(0,(((((5,6),4),3),1),((2,7),8))) fargain=8 farE=144 farS=(0,(((((5,6),4),3),1),((2,7),8))) | 3 1,2,1,1,1,1,1,2,2 ((((((((0,1),3),4),5),6),7),8),2)
+  smallest gain 12 E(S)=150 leastE=36 S=(0,(((((5,6),7),2),8),((3,4),1))) fargain=12 farE=150 farS=(0,(((((5,6),7),2),8),((3,4),1))) | 3 1,2,1,1,1,1,2,1,2 ((((((((0,1),3),4),5),6),7),8),2)
+  smallest gain 16 E(S)=158 leastE=36 S=(0,(((((5,6),7),2),8),((3,4),1))) fargain=16 farE=158 farS=(0,(((((5,6),7),2),8),((3,4),1))) | 3 1,1,1,1,1,1,1,2,3 ((((((((0,1),3),4),5),6),7),8),2)

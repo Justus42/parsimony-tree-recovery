@@ -1,0 +1,7 @@
+k=5 n=18 m=10 E=0.7013 best=0.0087 one-block=0.0087 quartets+=0.0087 leafquartets+=0.0087 one-block,quartets+=0.0087 NNI=0.0087 two-edges=0.0087 | 2,2,1,2,2,2,2,2,2,1
+k=5 n=18 m=10 E=0.7532 best=0.0162 one-block=0.0162 quartets+=0.0162 leafquartets+=0.0162 one-block,quartets+=0.0162 NNI=0.0162 two-edges=0.0162 | 1,2,2,2,2,2,2,2,2,1
+k=5 n=18 m=10 E=0.7229 best=0.0390 one-block=0.0390 quartets+=0.0390 leafquartets+=0.0390 one-block,quartets+=0.0390 NNI=0.0390 two-edges=0.0390 | 2,2,1,1,2,2,2,2,2,2
+k=5 n=18 m=10 E=1.3193 best=0.0563 one-block=0.0563 quartets+=0.0563 leafquartets+=0.0563 one-block,quartets+=0.0563 NNI=0.0541 two-edges=0.0563 | 2,1,2,1,2,2,2,2,2,2
+k=6 n=21 m=11 E=1.1637 best=0.0370 one-block=0.0370 quartets+=0.0370 leafquartets+=0.0370 one-block,quartets+=0.0370 NNI=0.0126 two-edges=0.0262 | 2,2,2,2,2,2,1,2,2,2,2
+k=7 n=24 m=12 E=1.0522 best=0.0339 one-block=0.0339 quartets+=0.0339 leafquartets+=0.0339 one-block,quartets+=0.0339 NNI=0.0199 two-edges=0.0339 | 2,2,2,2,2,2,2,2,2,2,2,2
+k=6 n=20 m=10 E=0.0678 best=-0.0111 one-block=-0.0111 quartets+=-0.0111 leafquartets+=-0.0111 one-block,quartets+=-0.0111 NNI=-0.0127 two-edges=-0.0111 | 2,2,2,2,2,2,2,2,2,2
