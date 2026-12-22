@@ -21,12 +21,14 @@ Programme in `lemma-h/`: `check_edge.py` rechnet exakt, `search_edge.py` sucht i
 
 - **M ist linear in s.** *M gilt für (T, S) genau dann, wenn E[(t − s)·t·(3t − 2n + 7)] ≥ 0.* Beweis: Zweimal Ableiten von Σ z^t(s − t) = (1 − z)H bei z = 1 gibt Σ t(t−1)(t − s) = 2H'(1), einmal Ableiten Σ t(t − s) = H(1). Einsetzen in H'(1) ≥ H(1)(n − 5)/3 ist die Behauptung. ∎
   M sagt also: Unter allen Bäumen S mit denselben Blättern macht S = T die Summe Σ_x s(x)·q(t(x)) am größten, mit q(t) = t(3t − 2n + 7). Das ist die Vermutung mit einem quadratischen Gewicht statt „t = k“.
-- **M\*, schärfer und für jedes n genau.** *Der kleinste Wert von H'(1)/H(1) − (n − 5)/3 über alle Paare mit n ≥ 8 Blättern wird von Nachbarbäumen mit Größen (2, 2, 2, n − 6) angenommen.* Er ist 0 bei n = 8, 1/3 bei 9, 2/15 bei 10, 3/11 bei 11, 4/21 bei 12 und geht gegen 2/9.
+- **M\*, schärfer und für jedes n genau.** **Nachtrag 23.12.2026: falsch, widerlegt durch Rechnung bei n = 16 (`m-stern.md`, Abschnitt 1).** *Der kleinste Wert von H'(1)/H(1) − (n − 5)/3 über alle Paare mit n ≥ 8 Blättern wird von Nachbarbäumen mit Größen (2, 2, 2, n − 6) angenommen.* Er ist 0 bei n = 8, 1/3 bei 9, 2/15 bei 10, 3/11 bei 11, 4/21 bei 12 und geht gegen 2/9.
   Exakt bestätigt für alle Paare ohne gemeinsame Kirsche auf 5 Blöcken (Größen 1 bis 6) und 6 Blöcken (Größen 1 bis 3). Gezielte Suche mit einem unendlich großen Block: 0,2328 (7 Blöcke), 0,2262 (8), 0,2235 (9), immer über 2/9. Mehr Blöcke bringen also zwei fast unabhängige Nachbarschritte, aber nichts Knapperes.
 - **H ist log-konkav,** h_j² ≥ h_{j−1}h_{j+1}. Kleinster gefundener Quotient 1,28 bei 5 bis 7 Blöcken und höchstens 44 Blättern. Gilt das, dann genügt für jedes n das größte erlaubte k: Wächst H von k − 1 nach k, wächst es auch vorher.
 - **„Irgendein Umhängen macht M knapper“** (Behauptung D auf der Ebene von M). Kein Gegenbeispiel, kleinster gefundener Gewinn 0,027, 0,015, 0,019 bei 6, 7, 8 Blöcken. Bei 8 Blöcken ist die Suche dünn. Eine Regel, welches Umhängen man nimmt, fehlt weiter.
 
 ## Plan für große k, mit der Lücke
+
+**Nachtrag 23.12.2026:** M\* und der Grenzwert 2/9 gelten nicht (`m-stern.md`). Wo der Plan sie benutzt, braucht man stattdessen irgendeine feste positive Schranke für H'(1)/H(1) − (n − 5)/3. Vorgeschlagen ist 2/15 ab n = 9, nur vermutet.
 
 Skizze, nichts davon ist geprüft. Ziel: Aus M\* folgt die Vermutung für alle k ab einer Schranke K, gleichmäßig für alle Baumpaare.
 
