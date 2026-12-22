@@ -14,10 +14,12 @@ Die Fälle mit drei und vier Teilen folgen auch aus dem Satz dort. Der Beweis hi
 
 **Verwandt.** Vu-Le, `steel2006.1-short-edges-tbr` (<https://github.com/vltanh/phylogenetics-open-questions>, Commit a657f5fb, Apache 2.0, nicht begutachtet),
 geht ebenfalls den Weg entlang und rechnet mit Fitch-Mengen, aber in einem anderen Modell (zufällige Änderungen je Kante). Unser Satz folgt daraus nicht.
-Gelesen wurden dort README und der größere Teil des Manuskripts.
+Gelesen wurden dort README und der größere Teil des Manuskripts. Schon M. A. Steel, Dissertation, Massey University 1989, Theorem 7.28 (S. 144–145), vergleicht einen speziellen Baum
+mit einem Nachbarbaum über Fitch-Mengen, ebenfalls bei zufälligen Änderungen je Kante.
 
-**Neuheit.** Den Satz für weites Umhängen und Formel (7) für mehr als drei Teile haben wir nach unserer Suche nirgends gefunden. Lücken: Steels Dissertation von 1989 ist nicht
-eingesehen, MathSciNet und Google Scholar sind nicht durchsucht (`literatur/2026-12-22-literaturwache-3k-eps.md`).
+**Neuheit.** Den Satz für weites Umhängen und Formel (7) für mehr als drei Teile haben wir nach unserer Suche nirgends gefunden. Steels Arbeit von 1993 ist ganz
+gelesen, seine Dissertation von 1989 nur in den einschlägigen Kapiteln, der Rest nach Stichworten bei schlechter Texterkennung. Lücken: dieser Rest, MathSciNet und Google Scholar
+(`literatur/2026-12-22-literaturwache-3k-eps.md`, Abschnitt 2a).
 
 ## 1. Bezeichnungen
 

@@ -6,8 +6,9 @@ Stand 22.12.2026, Claude Opus 5.6. **Status von Satz A: geprüft.** Lean-Satz `P
 - **Grenze:** K(ε) ist nicht beziffert. Für ein festes k, etwa k = 4, folgt nichts.
 - **Papierbeweis:** Geprüft ist die Aussage, nicht jeder Schritt hier. Lean beweist die Abschnitte 3 bis 5 und 8 auf anderem Weg. Den Text
   unten hat eine zweite, unbeteiligte Sitzung gelesen und keine Lücke gefunden (`pruefungen/pr-021.md`).
-- Kein Mathematiker hat geprüft. Nach unserer Suche gibt es keinen Vorläufer des Satzes. Lücken: Steels Dissertation von 1989
-  ist nicht eingesehen, MathSciNet und Google Scholar sind nicht durchsucht (`literatur/2026-12-22-literaturwache-3k-eps.md`).
+- Kein Mathematiker hat geprüft. Nach unserer Suche gibt es keinen Vorläufer des Satzes. Steels Arbeit von 1993 ist
+  ganz gelesen, seine Dissertation von 1989 nur in den einschlägigen Kapiteln, der Rest nach Stichworten bei schlechter Texterkennung. Lücken:
+  dieser Rest, MathSciNet und Google Scholar (`literatur/2026-12-22-literaturwache-3k-eps.md`, Abschnitt 2a).
 
 ## 1. Aussage
 
@@ -28,7 +29,8 @@ Bezeichnungen wie in `../schranke-5k/BEWEIS.md`: T ≠ S sind ungewurzelte binä
 
 **Einordnung.**
 - *Bekannt bzw. übernommen:* Umfärben einzelner Blätter und die gleiche Verteilung (Vu-Le, Quelle in `../schranke-5k/BEWEIS.md`), Fitch-Nachrichten,
-  die Anzahl |A_v| (Carter u. a. 1990, Steel 1993). Aus `../schranke-5k`: die Aufteilung in (U) und (L), die Flussgewichte aus dem Beweis von Satz 2
+  die Anzahl |A_v| (M. A. Steel, Dissertation, Massey University 1989, Theorem 5.22; Carter u. a. 1990; Steel, Discrete Appl. Math. 41 (1993)
+  245–261, Theorem 7.1). Aus `../schranke-5k`: die Aufteilung in (U) und (L), die Flussgewichte aus dem Beweis von Satz 2
   dort, (L\*). Das Zerschneiden des Baums in fast unabhängige Stücke und Ungleichung (5): M. Steel, L. Goldstein, M. S. Waterman, *A central limit
   theorem for the parsimony length of trees*, Adv. Appl. Probab. 28 (1996) 1051–1071, dort Lemma 3 und 4. Gelesen in automatischer
   Texterkennung, Seiten 1051 bis 1070, Formeln teils verstümmelt.
