@@ -1,0 +1,19 @@
+n=8 k=2 in_range=no shapes=4 complete=4 T_unique_best=3 partial_trees=2118 wall=0s
+    n=8 k=2 |A_k|=100 better=2 equal=0 complete nodes=545 insertions=6911 sec=0.0 T=((4,7),((5,2),((0,1),(3,6)))) | T'=(0,(((2,5),((3,6),(4,7))),1)) diff -1 | T'=(0,((((2,5),(3,6)),(4,7)),1)) diff -1
+n=7 k=1 in_range=yes shapes=2 complete=2 T_unique_best=2 partial_trees=8 wall=0s
+n=8 k=1 in_range=yes shapes=4 complete=4 T_unique_best=4 partial_trees=20 wall=0s
+n=9 k=1 in_range=yes shapes=6 complete=6 T_unique_best=6 partial_trees=36 wall=0s
+n=9 k=2 in_range=yes shapes=6 complete=6 T_unique_best=6 partial_trees=7339 wall=0s
+n=10 k=1 in_range=yes shapes=11 complete=11 T_unique_best=11 partial_trees=77 wall=0s
+n=10 k=2 in_range=yes shapes=11 complete=11 T_unique_best=11 partial_trees=30735 wall=0s
+n=11 k=1 in_range=yes shapes=18 complete=18 T_unique_best=18 partial_trees=144 wall=0s
+n=11 k=2 in_range=yes shapes=18 complete=18 T_unique_best=18 partial_trees=121142 wall=0s
+n=12 k=1 in_range=yes shapes=37 complete=37 T_unique_best=37 partial_trees=333 wall=0s
+n=12 k=2 in_range=yes shapes=37 complete=37 T_unique_best=37 partial_trees=615107 wall=0s
+n=12 k=3 in_range=yes shapes=37 complete=37 T_unique_best=37 partial_trees=74012374 wall=11s
+n=13 k=1 in_range=yes shapes=66 complete=66 T_unique_best=66 partial_trees=660 wall=0s
+n=13 k=2 in_range=yes shapes=66 complete=66 T_unique_best=66 partial_trees=2500901 wall=0s
+n=13 k=3 in_range=yes shapes=66 complete=66 T_unique_best=66 partial_trees=241875424 wall=54s
+n=14 k=3 in_range=yes shapes=135 complete=135 T_unique_best=135 partial_trees=1572505743 wall=390s
+n=14 k=1 in_range=yes shapes=135 complete=135 T_unique_best=135 partial_trees=1485 wall=0s
+n=14 k=2 in_range=yes shapes=135 complete=135 T_unique_best=135 partial_trees=12217281 wall=3s
