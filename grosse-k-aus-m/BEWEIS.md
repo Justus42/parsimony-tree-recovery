@@ -1,6 +1,6 @@
 # Vom Schwerpunkt von H zur Vermutung für große k
 
-Stand 22.12.2026, Claude Opus 5.6, Beweiser in Runde 6. **Status: behauptet, nicht geprüft.** Die ganze Vermutung folgt hieraus nicht, auch nicht für große k. Dazu fehlen zwei Dinge, siehe Abschnitt 8.
+Stand 22.12.2026, Claude Opus 5.6, Beweiser in Runde 6. **Status: behauptet.** Von einer frischen Sitzung auf Papier und Rechnung geprüft, keine Lücke gefunden (`../pruefungen/pr-067.md`), nicht in Lean. Die ganze Vermutung folgt hieraus nicht, auch nicht für große k. Dazu fehlen zwei Dinge, siehe Abschnitt 8.
 
 ## 1. Aussagen
 
@@ -12,7 +12,7 @@ P_n(z) = Σ_x z^t = X_n + X_{n+1} ist für alle Bäume gleich. Für komplexes z 
 **Zwei Voraussetzungen an ein Paar (T,S):**
 
 - **(S_δ), Schwerpunkt:** H'(1)/H(1) − (n−5)/3 ≥ δ.
-- **(Λ_{ε,M}), Glattheit:** |E_z W| ≤ M·b für alle komplexen z mit Abstand ≤ n^{−1/6+ε} von I. (Für reelle z gilt das immer mit M = 2.)
+- **(Λ_{ε,M}), Glattheit:** |E_z W| ≤ M·b für alle komplexen z mit Abstand ≤ n^{−1/6+ε} von I, n so groß, dass dort P_n(z) ≠ 0 ist (n^{−1/6+ε} < 3/8 genügt). (Für reelle z gilt das immer mit M = 2.)
 
 > **Satz 1.** Zu δ, ε, M > 0 gibt es ein K, so dass für alle k ≥ K, n ≥ 3k+3 und alle Paare T ≠ S mit (S_δ) und (Λ_{ε,M}) gilt: T gewinnt gegen S bei k.
 
@@ -25,8 +25,8 @@ P_n(z) = Σ_x z^t = X_n + X_{n+1} ist für alle Bäume gleich. Für komplexes z 
 > **Folgerung 5 (bedingt, ganze Aussage).** Gelten (S_δ) mit einem festen δ > 0 und (Λ_{ε,M}) mit festen ε, M für alle Paare mit genügend vielen Blättern, dann gilt die Vermutung für alle k ab einer Schranke K und alle Baumpaare.
 
 **Was von wo kommt.** (S_δ) geht nur an einer Stelle ein: in Abschnitt 6 beim Startwert y(1) ≥ δ. Alles andere ist ohne (S_δ) hergeleitet. (S_δ) ist eine Vermutung. Die frühere Fassung M\* aus `../versuche/rand-3k3.md` ist nach Pull Request 65
-widerlegt (dort gerechnet, von mir nicht nachgezählt), hier wird sie nicht benutzt. K, c, C sind nicht beziffert.
-**Benutzt aus dem Repo:** Lemma H und gleiche Verteilung von t und s, Lemma 2, 3, 4, 6 und das Argument von Lemma 7 und 8 aus `../stichproben/BEWEIS.md` (Papierbeweis, gegengelesen, nicht in Lean), sowie die geprüfte Schranke n ≥ 4,25k + 12 (`../schranke-4-25k/BEWEIS.md`).
+widerlegt (dort gerechnet, von mir nicht nachgezählt), hier wird sie nicht benutzt. K, c, C sind nicht beziffert, K ist nach dem Prüfurteil auf diesem Weg riesig (grob eine Million Dezimalstellen).
+**Benutzt aus dem Repo:** Lemma H und gleiche Verteilung von t und s, Lemma 2 bis 6 und das Argument von Lemma 7 und 8 aus `../stichproben/BEWEIS.md` (Papierbeweis, gegengelesen, nicht in Lean; Lemma 5 ist eine Rechnung über 1.415.075 Fälle, alles außer Satz 2 ist also rechnergestützt), sowie die geprüfte Schranke n ≥ 4,25k + 12 (`../schranke-4-25k/BEWEIS.md`).
 Für n ≥ 4,25k+12 ist also nichts zu zeigen, und **ab jetzt ist 3k + 3 ≤ n < 4,25k + 12**. c, C, c₀, … sind feste positive Zahlen, von Zeile zu Zeile verschieden, unabhängig von T, S, n, b.
 
 **Idee.** h_k − h_{k−1} ist ein Fourier-Integral über H auf dem Kreis |z| = ρ. Schreibt man H = P_n·R, ist P_n fast eine n-te Potenz und gibt eine Glockenkurve, deren Breite und Schiefe nicht von den Bäumen abhängen. Ist R nahe ρ glatt genug, verschiebt R nur den Schwerpunkt.
@@ -117,7 +117,7 @@ in Abstand d vom Durchmesser höchstens C·d/r₀, sofern |z−ρ₀| ≤ r₀/2
 
     |H(ρe^{iθ})| ≤ Σ_x ρ^tG_W(ρ)·e^{−c|A(x)|θ²}.
 
-*|A| ist fast immer groß.* Sei ν(x) = ρ^t(1 + G_W(ρ)). Ändert man ein Blatt, ändern sich t um ≤ 1 und W um ≤ 2, und 1 + G_w(ρ) ändert sich höchstens um einen festen Faktor (für w ≥ 0 wächst G_w höchstens quadratisch, für w < 0 ist G_{w−1}(ρ) ≤ C·G_w(ρ) wegen ρ ≥ 1/4). Also ist, gegeben alles außerhalb von N_j,
+*|A| ist fast immer groß.* Sei ν(x) = ρ^t(1 + G_W(ρ)). Ändert man ein Blatt, ändern sich t um ≤ 1 und W um ≤ 2, und 1 + G_w(ρ) ändert sich höchstens um einen festen Faktor (für w ≥ 0 ist G_{w+1}(ρ) − G_w(ρ) = Σ_{i<w} ρ^i ≤ 1 + G_w(ρ), also höchstens Faktor 2 je Schritt, für w < 0 ist G_{w−1}(ρ) ≤ C·G_w(ρ) wegen ρ ≥ 1/4). Also ist, gegeben alles außerhalb von N_j,
 j ∈ A mit ν-Wahrscheinlichkeit ≥ c. Die N_j sind disjunkt, damit ist |A| ≥ c'n bis auf ν-Masse ≤ e^{−c'n}·ν(alle). Und ν(alle) = P_n(ρ) + H(ρ) ≤ C·H(ρ) nach Lemma 1. ∎
 
 ## 6. Beweis von Satz 1
