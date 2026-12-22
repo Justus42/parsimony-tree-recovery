@@ -1,0 +1,10 @@
+constants at z = 1: mean n/3, variance 2n/27, third cumulant -2n/81, so k3/(2 k2) = -1/6
+weights G_u: identity and lower bounds for |u| <= 12
+chains: additive cost after an equal pair (3000 cases); free sums are X_{M+1} and prod (X+Y) (200 cases)
+runs: eigenvector (200 cases); largest |type sum| / |lambda|^M at distance 0.1 from the segment: 5 blocks 0.520, 20 blocks 0.317, 60 blocks 0.300
+ratio R: smallest value 0.0135, largest |R(z)|/R(rho) at |z - rho| = 0.2: 1.379
+tail: |H(rho e^{i theta})| <= H(rho) exp(-c n theta^2) with c = 0.0241 in all cases tried
+local formula, 4 blocks, rho = 1: largest error for |y| <= 3: n=30 1.786, n=60 1.185, n=120 0.696, n=240 0.380
+local formula, 4 blocks, rho = 4/5: largest error for |y| <= 3: n=30 1.094, n=60 1.167, n=120 0.657, n=240 0.331
+local formula, 6 blocks, rho = 1: largest error for |y| <= 3: n=30 1.322, n=60 1.382, n=120 0.887, n=240 0.259
+local formula, 6 blocks, rho = 4/5: largest error for |y| <= 3: n=30 1.789, n=60 0.819, n=120 0.764, n=240 0.240

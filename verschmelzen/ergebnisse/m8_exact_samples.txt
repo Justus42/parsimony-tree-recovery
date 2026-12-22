@@ -1,0 +1,5 @@
+exact check (merge_check.py) of single pairs with m=8, line numbers in the output of pairs.py 8
+line 3: proved, 65286 one-variable families
+line 700: proved, 58935
+line 1400: proved, 276071
+line 2100: proved, 156801

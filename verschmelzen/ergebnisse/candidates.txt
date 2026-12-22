@@ -1,0 +1,22 @@
+g++ -O3 -march=native candidates.cpp, then: candidates MODE n k SECONDS SEED      (values count half of all characters)
+raw n=9 k=2 seed 1: 506067 comparisons, smallest value -4
+side n=12 k=3 seed 1: 239418 comparisons, smallest value -5
+subtree n=9 k=2 seed 7: 15903468 comparisons, smallest value 0
+subtree n=12 k=3 seed 9: 8347032 comparisons, smallest value 0
+subtree n=15 k=4 seed 7: 1910590 comparisons, smallest value -6
+subtree n=15 k=4 seed 8: 1878316 comparisons, smallest value -7
+subtree n=16 k=4 seed 7: 939056 comparisons, smallest value 0
+mean n=9 k=2 seed 7: 10608595 comparisons, smallest value 6
+mean n=12 k=3 seed 4: 10255830 comparisons, smallest value 10
+mean n=13 k=3 seed 7: 3201802 comparisons, smallest value 30
+mean n=15 k=4 seed 3: 2543719 comparisons, smallest value 46
+mean n=15 k=4 seed 9: 1245529 comparisons, smallest value 42
+mean n=18 k=5 seed 1: 191242 comparisons, smallest value 396
+mean n=18 k=5 seed 2: 171545 comparisons, smallest value 404
+below the range:
+subtree n=8 k=2 seed 1: 1917892 comparisons, smallest value -1
+subtree n=11 k=3 seed 1: 1037528 comparisons, smallest value -6
+mean n=8 k=2 seed 1: 1246100 comparisons, smallest value 2
+mean n=11 k=3 seed 1: 731694 comparisons, smallest value 4
+mean n=14 k=4 seed 1: 292812 comparisons, smallest value -14
+subtree n=14 k=4 seed 1: 565437 comparisons, smallest value -80

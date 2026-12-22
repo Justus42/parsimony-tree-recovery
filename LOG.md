@@ -63,3 +63,16 @@ Repo angelegt. Protokoll, Ziel und Vorarbeit stammen aus einem Chat von Justus m
 - **Eingriffe von Justus: 0.** Er hat zwei angeforderte PDFs von Steel geliefert, Pull Request 38 (`ZIEL.md`) gemergt und Webseiten freigegeben. Das zählt nach Abschnitt 9 als Freigabe und Merge, die PDFs ebenso, weil sie weder Richtung noch Auftrag änderten.
 - **Sicherheitsfilter:** Eine Websuche der Literaturwache brach gegen 22:43 Uhr ab (Kennung „bio“). Nicht umformuliert. **Verweigert:** nichts bekannt.
 - **Fremde Repos:** vor Runde 6 geprüft, Hauptstand unverändert (vltanh a657f5fb, sparklesviii23 104ee334).
+
+## 22.12.2026, Runde 6 (Stufe 3), seit 23:08 Uhr, läuft
+
+- **Eingriffe von Justus: 1, insgesamt 2.** Um 23:19 Uhr: „Schauen wir erstmal, ob wir weiter in Richtung der ganzen Vermutung kommen“. Das zählt als Eingriff, weil der Koordinator danach das zweite Ziel zurückgestellt und die Plätze auf den Rand n = 3k + 3 verteilt hat.
+- **Freigabe, kein Eingriff:** Um 23:23 Uhr hat Justus zwei weitere Plätze freigegeben, jetzt höchstens fünf Threads gleichzeitig. Abweichend davon nennt `PROTOKOLL.md`, Abschnitt 6, weiter drei.
+- **Geprüfter Baustein:** Satz 1, 2 und 5 zu zufällig gezogenen Merkmalen, Satz 5 nur für Verfahren ohne eigenen Zufall (55, 58). Zählt als geprüfter Fortschritt beim zweiten Ziel.
+- **Sicherheitsfilter:** Um 23:28 Uhr brach ein Filter einen Zug des Beweisers zur Form von H ab. Schritt: an Beispielen prüfen, ob H nur reelle Nullstellen hat oder log-konkav ist. Der Koordinator ließ ihn einmal mit unverändertem Auftrag weiterarbeiten.
+- **Behauptet, auf Papier und Rechnung gegengelesen:** n ≥ 3,5k + 200 für alle k, besser als 4,25k + 12 erst ab k = 252 (54, 59). Der Prüfer fand keine Lücke, aber zwei ungenaue Zahlen (252 statt 251, 1283 statt 1281) und einen zu knappen Schritt, berichtigt.
+- **Gescheitert:** Der Weg zum Rand über die Form von H (62, `versuche/rand-3k3.md`). H hat nicht immer nur reelle Nullstellen (n = 17, vom Schriftführer mit eigenem Programm nachgezählt), und das Umhängen eines Kirschenblatts hilft ab 8 Blöcken nicht immer. Offen bleibt daraus Vermutung M\*.
+- **Nachtrag zum Sicherheitsfilter von 23:28 Uhr:** Er griff beim Nachdenken direkt nach dem Lesen der alten Versuche, danach lief die Arbeit ohne Unterbrechung.
+- **Geprüfter Baustein:** alle Bäume, alle k ≥ 1, n ≥ 3,5k + 200, ebenso n ≥ 3,75k + 130 und n ≥ 3,25k + 520 (60, 64). Besser als 4,25k + 12 erst ab k = 252, 237 und 509. Zählt als geprüfter Fortschritt beim Hauptziel.
+- **Widerlegt durch Rechnung:** Hilfsvermutung M\*, n = 16 (65). Der Schriftführer hat mit eigenem Programm nachgezählt. Kein Gegenbeispiel zu Fischers Vermutung. Hilfsvermutung M bleibt vermutet.
+- **Behauptet, noch nicht gegengelesen:** Satz D, höchstens acht gemeinsame Teilbäume, ganzer Bereich n ≥ 3k + 3 (66). Satz für große k am Rand, nur unter zwei offenen Voraussetzungen (67). **Gescheitert:** sieben verschärfte Aussagen für eine Induktion, Gegenbeispiele in `versuche/kirschen-induktion.md`.

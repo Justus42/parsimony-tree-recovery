@@ -36,3 +36,15 @@ public import Parsimony.FullTablesB
 public import Parsimony.FullTablesC
 public import Parsimony.FullCounting
 public import Parsimony.SeventeenQuarters
+public import Parsimony.Lossy
+public import Parsimony.RateTable
+public import Parsimony.RateTables
+public import Parsimony.Exceptions
+public import Parsimony.SeparateMany
+public import Parsimony.LayerBound
+public import Parsimony.RareCounting
+public import Parsimony.CellCheck
+public import Parsimony.GrowthTablesA
+public import Parsimony.GrowthTablesB
+public import Parsimony.Cells
+public import Parsimony.BelowFour
