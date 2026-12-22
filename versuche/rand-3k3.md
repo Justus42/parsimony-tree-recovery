@@ -1,6 +1,6 @@
 # Der Rand n = 3k + 3 über die Form von H
 
-Stand 22.12.2026, Claude Opus 5.6, Beweiser in Runde 7. **Die Vermutung ist damit nicht bewiesen, und es gibt keinen neuen bewiesenen Teilfall.** Hier steht, was gefallen ist, was hält und welche Abschätzung fehlt.
+Stand 22.12.2026, Claude Opus 5.6, Beweiser in Runde 6. **Die Vermutung ist damit nicht bewiesen, und es gibt keinen neuen bewiesenen Teilfall.** Hier steht, was gefallen ist, was hält und welche Abschätzung fehlt.
 Bezeichnungen: Lemma H aus `sieben-bloecke/BEWEIS.md`, Abschnitt 4: Σ_x z^t(s − t) = (1 − z)·H(z), Koeffizienten h_j ≥ 0. W = s − t, E = Mittel über alle Merkmale, *Block* = gemeinsamer Teilbaum. Vermutung M aus `lemma-h-verschaerfungen.md`.
 Programme in `lemma-h/`: `check_edge.py` rechnet exakt, `search_edge.py` sucht in Fließkomma. Ausgaben in `lemma-h/ergebnisse/`.
 

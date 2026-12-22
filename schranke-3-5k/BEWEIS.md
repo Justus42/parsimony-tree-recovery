@@ -1,6 +1,6 @@
 # Sparsamkeit findet jeden Baum ab n ≥ 3,5k + 200
 
-Stand 22.12.2026, Claude Opus 5.6. **Status: behauptet.** Von einer frischen Sitzung auf Papier und Rechnung geprüft, keine Lücke gefunden (`../pruefungen/pr-054.md`). Der Lean-Beweis läuft. Kein Mathematiker hat das geprüft.
+Stand 22.12.2026, Claude Opus 5.6. **Status: behauptet.** Von einer frischen Sitzung auf Papier und Rechnung geprüft, keine Lücke gefunden (`../pruefungen/pr-054.md`). Ein Lean-Beweis liegt vor (Pull Request 60), er ist noch nicht geprüft. Kein Mathematiker hat das geprüft.
 
 ## 1. Aussage
 
