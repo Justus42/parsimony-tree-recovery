@@ -1,0 +1,1 @@
+bnb = enumeration for all 46 (shape, k) cases with n = 6..9, 23 of them with better or equal trees
