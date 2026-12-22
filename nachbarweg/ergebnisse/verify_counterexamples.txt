@@ -1,0 +1,5 @@
+A: T = ((((((0, 2), 3), 4), 5), 6), 1) sizes (2, 2, 2, 1, 1, 2, 2) S = ((0, 6), (2, (1, (4, (3, 5))))) E(S) = 98
+   T-cherry (1, 6) E after either move: 102 100
+   T-cherry (0, 2) E after either move: 102 102
+C: smallest E over steps gaining a common split: 100 | over all steps (claim D): 82
+B: sizes (1, 1, 2, 2, 2, 2, 2) S = ((0, 6), (5, (4, (3, (2, 1))))) E(S) = 120 smallest E over neighbour trees of S: 122 | over all steps: 88
