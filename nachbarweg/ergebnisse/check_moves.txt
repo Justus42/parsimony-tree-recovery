@@ -1,0 +1,51 @@
+m=4 n=9 k=2 patterns of T: 10, trees S each: 2,  {'T loses or ties': 0, 'A fails': 0, "A' fails": 0, 'B fails': 0, 'C fails': 0, 'D fails': 0}
+m=5 n=9 k=2 patterns of T: 17, trees S each: 14,  {'T loses or ties': 0, 'A fails': 0, "A' fails": 0, 'B fails': 0, 'C fails': 0, 'D fails': 0}
+m=5 n=12 k=3 patterns of T: 63, trees S each: 14,  {'T loses or ties': 0, 'A fails': 0, "A' fails": 0, 'B fails': 0, 'C fails': 0, 'D fails': 0}
+m=5 n=15 k=4 patterns of T: 174, trees S each: 14,  {'T loses or ties': 0, 'A fails': 0, "A' fails": 0, 'B fails': 0, 'C fails': 0, 'D fails': 0}
+m=5 n=18 k=5 patterns of T: 386, trees S each: 14,  {'T loses or ties': 0, 'A fails': 0, "A' fails": 0, 'B fails': 0, 'C fails': 0, 'D fails': 0}
+m=6 n=9 k=2 patterns of T: 19, trees S each: 104,  {'T loses or ties': 0, 'A fails': 0, "A' fails": 0, 'B fails': 0, 'C fails': 0, 'D fails': 0}
+m=6 n=12 k=3 patterns of T: 124, trees S each: 104,  {'T loses or ties': 0, 'A fails': 0, "A' fails": 0, 'B fails': 0, 'C fails': 0, 'D fails': 0}
+m=5 n=21 k=6 patterns of T: 755, trees S each: 14,  {'T loses or ties': 0, 'A fails': 0, "A' fails": 0, 'B fails': 0, 'C fails': 0, 'D fails': 0}
+m=6 n=15 k=4 patterns of T: 448, trees S each: 104,  {'T loses or ties': 0, 'A fails': 0, "A' fails": 0, 'B fails': 0, 'C fails': 0, 'D fails': 0}
+m=6 n=18 k=5 patterns of T: 1287, trees S each: 104,  {'T loses or ties': 0, 'A fails': 0, "A' fails": 0, 'B fails': 0, 'C fails': 0, 'D fails': 0}
+m=7 n=9 k=2 patterns of T: 19, trees S each: 944,  {'T loses or ties': 0, 'A fails': 0, "A' fails": 0, 'B fails': 0, 'C fails': 0, 'D fails': 0}
+m=5 n=11 k=3 patterns of T: 43, trees S each: 14,  {'T loses or ties': 22, 'A fails': 0, "A' fails": 8, 'B fails': 0, 'C fails': 8, 'D fails': 16}
+    first case, T loses or ties: (((((0, 2), 3), 4), 1), (1, 2, 1, 2, 5), (((0, 2), 4), (3, 1)), -4)
+    first case, C fails: (((((0, 2), 3), 4), 1), (1, 2, 1, 2, 5), (((0, 2), 4), (3, 1)), -4)
+    first case, D fails: (((((0, 2), 3), 4), 1), (1, 2, 1, 2, 5), (((0, 2), 4), (3, 1)), -4)
+    first case, A' fails: (((((0, 2), 3), 4), 1), (2, 2, 2, 3, 2), ((0, 4), (2, (3, 1))), 0)
+m=7 n=12 k=3 patterns of T: 190, trees S each: 944,  {'T loses or ties': 0, 'A fails': 20, "A' fails": 20, 'B fails': 1, 'C fails': 20, 'D fails': 0}
+    first case, B fails: (((((((0, 2), 3), 4), 5), 6), 1), (1, 1, 2, 2, 2, 2, 2), ((0, 6), (5, (4, (3, (2, 1))))), 120)
+    first case, A fails: (((((((0, 2), 3), 4), 5), 6), 1), (2, 2, 2, 1, 1, 2, 2), ((0, 6), (2, (1, (4, (3, 5))))), 98)
+    first case, A' fails: (((((((0, 2), 3), 4), 5), 6), 1), (2, 2, 2, 1, 1, 2, 2), ((0, 6), (2, (1, (4, (3, 5))))), 98)
+    first case, C fails: (((((((0, 2), 3), 4), 5), 6), 1), (2, 2, 2, 1, 1, 2, 2), ((0, 6), (2, (1, (4, (3, 5))))), 98)
+m=6 n=11 k=3 patterns of T: 69, trees S each: 104,  {'T loses or ties': 60, 'A fails': 0, "A' fails": 10, 'B fails': 1, 'C fails': 20, 'D fails': 36}
+    first case, T loses or ties: ((((((0, 2), 3), 4), 5), 1), (1, 1, 1, 2, 2, 4), ((1, 5), (3, ((0, 2), 4))), -4)
+    first case, C fails: ((((((0, 2), 3), 4), 5), 1), (1, 1, 1, 2, 2, 4), ((1, 5), (3, ((0, 2), 4))), -4)
+    first case, D fails: ((((((0, 2), 3), 4), 5), 1), (1, 1, 1, 2, 2, 4), ((1, 5), (3, ((0, 2), 4))), -4)
+    first case, B fails: ((((((0, 2), 3), 4), 5), 1), (1, 1, 2, 2, 1, 4), ((0, 5), (3, (4, (2, 1)))), 58)
+    first case, A' fails: ((((((0, 2), 3), 4), 5), 1), (2, 2, 2, 1, 1, 3), (((3, 4), 5), (0, (2, 1))), 32)
+m=6 n=14 k=4 patterns of T: 306, trees S each: 104,  {'T loses or ties': 126, 'A fails': 38, "A' fails": 58, 'B fails': 0, 'C fails': 86, 'D fails': 76}
+    first case, T loses or ties: ((((((0, 2), 3), 4), 5), 1), (1, 1, 1, 2, 2, 7), ((1, 5), (3, ((0, 2), 4))), -16)
+    first case, C fails: ((((((0, 2), 3), 4), 5), 1), (1, 1, 1, 2, 2, 7), ((1, 5), (3, ((0, 2), 4))), -16)
+    first case, D fails: ((((((0, 2), 3), 4), 5), 1), (1, 1, 1, 2, 2, 7), ((1, 5), (3, ((0, 2), 4))), -16)
+    first case, A fails: ((((((0, 2), 3), 4), 5), 1), (2, 2, 2, 1, 1, 6), (((3, 4), 5), (0, (2, 1))), 176)
+    first case, A' fails: ((((((0, 2), 3), 4), 5), 1), (2, 2, 2, 1, 1, 6), (((3, 4), 5), (0, (2, 1))), 176)
+m=7 n=11 k=3 patterns of T: 98, trees S each: 944,  {'T loses or ties': 114, 'A fails': 152, "A' fails": 316, 'B fails': 11, 'C fails': 82, 'D fails': 66}
+    first case, B fails: (((((((0, 2), 3), 4), 5), 6), 1), (1, 1, 1, 1, 2, 1, 4), ((3, 6), (4, (5, ((0, 2), 1)))), 58)
+    first case, T loses or ties: (((((((0, 2), 3), 4), 5), 6), 1), (1, 1, 1, 2, 2, 1, 3), ((1, 6), (5, (3, ((0, 2), 4)))), -4)
+    first case, C fails: (((((((0, 2), 3), 4), 5), 6), 1), (1, 1, 1, 2, 2, 1, 3), ((1, 6), (5, (3, ((0, 2), 4)))), -4)
+    first case, D fails: (((((((0, 2), 3), 4), 5), 6), 1), (1, 1, 1, 2, 2, 1, 3), ((1, 6), (5, (3, ((0, 2), 4)))), -4)
+    first case, A' fails: (((((((0, 2), 3), 4), 5), 6), 1), (1, 1, 2, 1, 1, 1, 4), (((2, 1), 6), (4, ((0, 3), 5))), 62)
+    first case, A fails: (((((((0, 2), 3), 4), 5), 6), 1), (1, 2, 2, 1, 1, 2, 2), ((0, 6), (2, (4, (5, (3, 1))))), 48)
+m=7 n=15 k=4 patterns of T: 1012, trees S each: 944,  {'T loses or ties': 0, 'A fails': 0, "A' fails": 16, 'B fails': 8, 'C fails': 0, 'D fails': 0}
+    first case, B fails: (((((((0, 2), 3), 4), 5), 6), 1), (1, 2, 2, 1, 1, 1, 7), ((3, 6), ((4, (2, 1)), (0, 5))), 1340)
+    first case, A' fails: (((((((0, 2), 3), 4), 5), 6), 1), (2, 2, 2, 1, 1, 5, 2), ((0, 6), (2, (1, (4, (3, 5))))), 680)
+m=8 n=9 k=2 patterns of T: 11, trees S each: 10394,  {'T loses or ties': 0, 'A fails': 0, "A' fails": 0, 'B fails': 0, 'C fails': 0, 'D fails': 0}
+m=8 n=12 k=3 patterns of T: 249, trees S each: 10394,  {'T loses or ties': 0, 'A fails': 110, "A' fails": 142, 'B fails': 45, 'C fails': 96, 'D fails': 0}
+    first case, B fails: ((((((((0, 2), 3), 4), 5), 6), 7), 1), (1, 1, 1, 1, 1, 1, 1, 5), ((0, 7), (3, (4, (5, (6, (2, 1)))))), 282)
+    first case, C fails: ((((((((0, 2), 3), 4), 5), 6), 7), 1), (1, 2, 1, 2, 1, 1, 2, 2), (((0, 2), 7), (3, (1, (5, (4, 6))))), 98)
+    first case, A' fails: ((((((((0, 2), 3), 4), 5), 6), 7), 1), (1, 2, 2, 1, 1, 1, 2, 2), (((2, 1), 7), (6, (0, (3, (4, 5))))), 120)
+    first case, A fails: ((((((((0, 2), 3), 4), 5), 6), 7), 1), (2, 2, 2, 1, 1, 1, 1, 2), ((0, 7), (2, (1, (((3, 4), 5), 6)))), 122)
+m=7 n=18 k=5 patterns of T: 3688, trees S each: 944,  {'T loses or ties': 0, 'A fails': 0, "A' fails": 0, 'B fails': 18, 'C fails': 0, 'D fails': 0}
+    first case, B fails: (((((((0, 2), 3), 4), 5), 6), 1), (1, 2, 2, 1, 8, 1, 3), ((3, 6), ((4, (2, 1)), (0, 5))), 7680)
