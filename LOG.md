@@ -19,3 +19,13 @@ Repo angelegt. Protokoll, Ziel und Vorarbeit stammen aus einem Chat von Justus m
 - **Verweigert:** Der Projektchat kann nicht ins Repo schreiben, daher der Schriftführer. **Sicherheitsfilter:** keiner bekannt.
 - **Gegenlesung von außen:** Justus hat eine Gegenlesung zu Vu-Le übergeben (`pruefungen/vu-le-global-flips-gegenlesung.md`, unverändert). Sie stammt von einem Modell einer anderen Familie, OpenAI ChatGPT (dot assistant), genaue Version nicht verifiziert. Ergebnis: hält. Der Status bleibt behauptet.
 - **Angaben von Justus dazu, nicht nachgeprüft:** Das Modell kannte unser Prüfurteil nicht. Sein Prüfprogramm lief außerhalb des Projekts ein zweites Mal, mit derselben Ausgabe. Aus seiner Sicht kein Eingriff.
+
+## 22.12.2026, Runde 2 (Stufe 3), 18:20 bis 19:57 Uhr
+
+- **Aufträge (7 Threads, dazu der Schriftführer):** Beweiser (Papier), Gegenspieler, Prüfer (Papier), zwei Beweiser (Lean, Baumteil und Zählteil), Prüfer (Lean), Literaturwache vor dem Hauptergebnis.
+- **Geprüfter Baustein:** Satz 1, alle Bäume, alle k ≥ 1, n ≥ 5k + 3 (`pruefungen/pr-015.md`). Zählt als geprüfter Fortschritt nach Abschnitt 6.
+- **Behauptet:** Satz 2 für große k, nahe n = 4k. Nicht in Lean.
+- **Gegensuche:** kein Gegenbeispiel in der Lücke gefunden. Umfang und Grenzen in `gegensuche/BERICHT.md`.
+- **Gefundene Fehler:** Prüfer (Papier): drei kleine Mängel im Papierbeweis, behoben. Gegenspieler: Ungleichung (L) gilt nahe am Rand n = 3k + 3 nicht; das trifft nur den Ausblick, nicht Satz 1. Literaturwache: Umfärbungslemma zu Unrecht als neu bezeichnet, korrigiert.
+- **Eingriffe von Justus: 0.** **Verweigert:** nichts bekannt.
+- **Sicherheitsfilter:** Eine Websuche der Literaturwache brach zwischen 19:33 und 19:42 Uhr ab (Kennung „bio“). Nicht umformuliert, nicht wiederholt.
