@@ -1,6 +1,6 @@
 # Sparsamkeit findet jeden Baum ab n ≥ 3,5k + 200
 
-Stand 22.12.2026, Claude Opus 5.6. **Status: behauptet.** Noch keine zweite Sitzung und kein Mathematiker hat das geprüft.
+Stand 22.12.2026, Claude Opus 5.6. **Status: behauptet.** Von einer frischen Sitzung auf Papier und Rechnung geprüft, keine Lücke gefunden (`../pruefungen/pr-054.md`). Der Lean-Beweis läuft. Kein Mathematiker hat das geprüft.
 
 ## 1. Aussage
 
@@ -13,9 +13,9 @@ Bezeichnungen wie in `../schranke-5k/BEWEIS.md`: T ≠ S sind ungewurzelte binä
 >
 > gilt Σ_{x ∈ A_k(T)} t(x) < Σ_{x ∈ A_k(T)} s(x).
 
-**Voraussetzung:** der Satz aus `../schranke-4-25k/BEWEIS.md` (n ≥ 4,25k + 12 genügt). Der hat Status behauptet (Prüfurteil `../pruefungen/pr-043.md`: keine Lücke gefunden). Fällt er, bleibt hier nur der Bereich zwischen den Geraden und 4,25k + 12.
+**Voraussetzung:** der Satz aus `../schranke-4-25k/BEWEIS.md` (n ≥ 4,25k + 12 genügt). Der ist inzwischen geprüft (Lean, Urteil `../pruefungen/pr-052.md`). Ohne ihn bliebe hier nur der Bereich zwischen den Geraden und 4,25k + 12.
 
-**Was der Satz nicht bringt.** Für k ≤ 236 ist er nicht besser als n ≥ 4,25k + 12. Für k = 4 ändert sich nichts. Neu ist etwas ab k = 237 (erste Schranke), k = 251 (zweite) und k = 509 (dritte). Die dritte ist erst ab k = 1281 besser als die zweite.
+**Was der Satz nicht bringt.** Für k ≤ 236 ist er nicht besser als n ≥ 4,25k + 12. Für k = 4 ändert sich nichts. Neu ist etwas ab k = 237 (erste Schranke), k = 252 (zweite) und k = 509 (dritte). Die dritte ist erst ab k = 1283 besser als die zweite. Gerechnet ist mit ganzen n: Bei k = 251 verlangen die zweite Schranke und die alte beide n ≥ 1079.
 
 **Unterschied zu Satz A** (`../schranke-3k-eps/BEWEIS.md`): Dort gibt es zu jeder Zahl C > 3 ein K, das nicht beziffert und riesig ist. Hier ist alles beziffert, dafür endet es bei 3,25.
 
@@ -82,7 +82,7 @@ Mit (F) für M = 1 folgt die Behauptung. Iteriert ist c_i ≤ Γ·c_{k−1} + 12
 
 *Nachrichten ∗ beseitigen.* Seien X(c), Y(c) die Zahlen der Färbungen eines gewurzelten Baums mit inneren Kosten c und Nachricht a bzw. ∗. Nach der gleichen Verteilung (`../schranke-3k-eps/BEWEIS.md`, Abschnitt 2) ist Y_m(c+1) = 2X_{m−1}(c) ≤ 2X_m(c). Also gibt es eine injektive Abbildung ψ von den Färbungen mit Nachricht ∗ und Kosten c+1 in die mit farbiger Nachricht und Kosten c.
 
-Verändere nun ein x mit s(x) = j der Reihe nach. In B₁, B₂, C_1: ψ anwenden, falls die Nachricht ∗ ist. In C_2 und C_p: ebenso, danach den Teilbaum ganz umfärben, falls die Farbe nicht die Gegenfarbe von C_1 ist. Heraus kommt ein brauchbares x'. Jeder der ersten drei Teilbäume gibt höchstens 2 Urbilder, jeder der letzten zwei höchstens 4, zusammen 128. Eine Nachricht ∗ durch eine Farbe zu ersetzen erhöht die Kosten außerhalb um 0 oder 1, ψ senkt die inneren um 1, zusammen −1 oder 0. Ganz umfärben ändert s um höchstens 1. Also liegt s(x') zwischen j − 5 und j + 2. Danach gehe zu einem der vier Merkmale mit t ≠ s über, das gibt höchstens 4 Urbilder und ändert s um höchstens 2. ∎
+Verändere nun ein x mit s(x) = j der Reihe nach. In B₁, B₂, C_1: ψ anwenden, falls die Nachricht ∗ ist. In C_2 und C_p: ebenso, danach den Teilbaum ganz umfärben, falls die Farbe nicht die Gegenfarbe von C_1 ist. Heraus kommt ein brauchbares x'. Jeder der ersten drei Teilbäume gibt höchstens 2 Urbilder, jeder der letzten zwei höchstens 4, zusammen 128. Eine Nachricht ∗ durch eine Farbe zu ersetzen erhöht die Kosten außerhalb um 0 oder 1, ψ senkt die inneren um 1, zusammen −1 oder 0. Ganz umfärben ändert s um höchstens 1. In C_2 und C_p zählt beides zusammen als ein Schritt: Wird ∗ durch die endgültige Farbe ersetzt, ändert sich s um −1 oder 0, denn das ganze Umfärben lässt die inneren Kosten gleich. War schon eine Farbe da, sind es −1 bis +1. Also liegt s(x') zwischen j − 5 und j + 2. Danach gehe zu einem der vier Merkmale mit t ≠ s über, das gibt höchstens 4 Urbilder und ändert s um höchstens 2. ∎
 
 **Schritt 3.** Für jedes i ist #{t ≠ s, s = i} = #{t < i = s} + #{s = i < t} ≤ c_{i−1} + c_i. Mit j = k − 5 in Schritt 2 sind das die Stufen i = k−12, …, k−1, zusammen 24 Summanden, jeder höchstens Γc_{k−1} + 12ΓΛ. Also |A_{k−5}| ≤ 512·24·Γ·(c_{k−1} + 12Λ). ∎
 
