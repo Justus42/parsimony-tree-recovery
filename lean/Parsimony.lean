@@ -20,3 +20,7 @@ public import Parsimony.Counting
 public import Parsimony.FiveK
 public import Parsimony.Rare
 public import Parsimony.LargeK
+public import Parsimony.SplitFamily
+public import Parsimony.TreeCount
+public import Parsimony.SampleGrowth
+public import Parsimony.Sampling
