@@ -1,6 +1,6 @@
 # Sparsamkeit findet jeden Baum ab n ≥ 4,25k + 12
 
-**Status: behauptet, nicht geprüft.** Stand 22.12.2026, Claude Opus 5.6, Beweiser in Runde 5. Rechnergestützt, alle Tabellen mit Brüchen exakt nachgerechnet. Nicht in Lean.
+**Status: geprüft** (Satz und Folgerung in Abschnitt 1). Lean-Sätze `isUniqueMPTree_of_seventeen_mul_add_le`, `isUniqueMPTree_of_leafBound_le` und `isUniqueMPTree_of_nine_mul_add_le` in `../lean/Parsimony/SeventeenQuarters.lean`, Commit `29725c3`, Urteil in `../pruefungen/pr-052.md`. Der Lean-Beweis weicht an zwei Stellen ab: Die Tabelle ab k = 122 ist dort eine andere als `tabellen/ab122.json`, und statt Bernstein-Koeffizienten prüft er lineare Schranken. Den Papierbeweis unten mit `ab122.json` hat eine frische Sitzung auf Papier und Rechnung geprüft und keine Lücke gefunden (`../pruefungen/pr-043.md`). Stand 22.12.2026, Claude Opus 5.6, Beweiser in Runde 5. Rechnergestützt, alle Tabellen mit Brüchen exakt nachgerechnet.
 
 ## 1. Aussage
 

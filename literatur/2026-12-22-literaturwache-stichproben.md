@@ -58,7 +58,7 @@ d_2 sei die größte Differenz |l(x, T) − l(x, S)| über Merkmale mit zwei Zus
 
 | Arbeit | Stand |
 |---|---|
-| Jones/Kelk/Stougie 2021 (arXiv 2004.02298) | d_TBR ≤ 1120·d_MP bei beliebig vielen Zuständen. Fragt am Ende, wie viel kleiner d_2 als d_MP sein kann |
+| Jones/Kelk/Stougie 2021 (arXiv 2004.02298) | d_TBR ≤ 2α·d_MP mit α = 560 bei beliebig vielen Zuständen (Theorem 5 dort, α aus Theorem 1). Die Zahl 1120 = 2·560 steht nicht wörtlich in der Arbeit, sie ist daraus ausgerechnet. Fragt am Ende, wie viel kleiner d_2 als d_MP sein kann |
 | Deen u. a. (arXiv 2211.00378; J. Comput. Syst. Sci. 140 (2024) 103477) | Theorem 13: d_TBR ≤ 54·d_2·(log₂ n + 1). Hauptfrage am Ende: Gibt es einen linearen Kern, oder ist der Faktor log echt? |
 | Dempsey u. a. (arXiv 2409.08440; Inf. Process. Lett., doi 10.1016/j.ipl.2025.106572) | Bei Deen u. a. entsteht der Faktor log aus der Lücke zwischen zwei ganzzahligen Programmen. Bleiben beide je um einen festen Faktor bei ihrer Lockerung, ist der Kern linear. **Für das erste ist das dort bewiesen (Theorem 4.3), das zweite bleibt offen** |
 | Fischer/Kelk/Vazquez Alferez (arXiv 2506.09888; Theor. Comput. Sci. 2026) | 2·d_MP Zustände genügen für d_MP. Nichts zu genau zwei Zuständen |
@@ -111,7 +111,7 @@ q-bio/0406048 (Abschnitte 4.1 und 5 in Teilen); 2004.02298 (Schluss); `parsimony
 
 **Nur Kurzfassung oder Auszug:** math/0610323 (Einleitung, Theorem 4.1), *Teasing apart two trees*, *Inverting random functions* II, 2506.09888, 0807.1756, 0808.3609, 2508.15533, 2607.22097.
 
-**Nicht erreichbar:** Volltexte von *Inverting random functions* I und II (die Seiten der Autoren sperrt unser Netzwerk), Chai/Housworth 2011 (Anmeldung nötig), Gorbunov/Lyubetsky 2026.
+**Nicht erreichbar:** Volltexte von *Inverting random functions* I und II (auch nach Freigabe beider Uni-Seiten: Auf der einen gibt es die Dateien nicht mehr, die andere meldet „vorübergehend nicht verfügbar“), Chai/Housworth 2011 (Anmeldung nötig), Gorbunov/Lyubetsky 2026.
 
 ## 6. Suchumfang
 
