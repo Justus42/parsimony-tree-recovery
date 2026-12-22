@@ -1,0 +1,3 @@
+r=2 cases=195 without test colouring=36
+r=3 cases=12909 without test colouring=148
+r=4 cases=1415075 without test colouring=0
