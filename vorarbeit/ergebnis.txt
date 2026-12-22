@@ -1,0 +1,8 @@
+1. formula equals direct count in 219 cases (60 random NNI pairs, n = 4..11)
+2. size patterns: 24735 | violations with k <= (n-3)/3: 0
+   n where the first failure is not at floor((n-3)/3) + 1: [(4, 2, 0), (5, 2, 0)]
+3. n=8 k=2: 400 trees, 70772 competitors, not worse than T: 240, smallest margin -0.0200 (outside the range, failure expected)
+3. n=9 k=2: 400 trees, 71116 competitors, not worse than T: 0, smallest margin 0.0139 (in range)
+3. n=12 k=3: 300 trees, 53775 competitors, not worse than T: 0, smallest margin 0.0071 (in range)
+3. n=13 k=3: 200 trees, 35876 competitors, not worse than T: 0, smallest margin 0.0172 (in range)
+3. n=15 k=4: 80 trees, 14383 competitors, not worse than T: 0, smallest margin 0.0093 (in range)
