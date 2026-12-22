@@ -3,7 +3,7 @@
 Eine Bildschirmseite. Führt der Koordinator. Stand 22.12.2026.
 
 - **Stufe:** 3, das Hauptziel. Stufe 0 erfüllt, Prüfung in Stufe 2 bestanden (`pruefungen/vu-le-global-flips.md`).
-- **Runden:** 4 von 15 abgeschlossen. Runde 5 läuft seit 21:52 Uhr: ein Beweiser für den direkten Vergleich von S und T bei beliebig vielen Blöcken (gemeinsamen Teilbäumen), ein Beweiser für das zweite Ziel, wie viele zufällig gezogene Merkmale reichen (seit 21:48 Uhr).
+- **Runden:** 4 von 15 abgeschlossen. Runde 5 läuft seit 21:52 Uhr: ein Prüfer für Pull Request 43 (neue Schranke n ≥ 4,25k + 12, behauptet, noch nicht gegengelesen), ein Lean-Beweis dieser Schranke, eine Literaturwache zum zweiten Ziel.
 - **Runden ohne geprüften Fortschritt:** 1 von höchstens 4 (Runde 3). Runde 4 hatte geprüften Fortschritt (Satz A).
 - **Geprüft:**
   - **Satz 1: T gewinnt gegen alle Bäume für alle k ≥ 1 und n ≥ 5k + 3.** Lean-Beweis in `lean/`, Urteil in `pruefungen/pr-015.md` zu Commit `32ac7d6`. Seitdem kamen in `lean/` nur neue Dateien, Importe und ein README-Abschnitt dazu.
@@ -13,6 +13,10 @@ Eine Bildschirmseite. Führt der Koordinator. Stand 22.12.2026.
   - Teilfall im ganzen Bereich n ≥ 3k + 3: T gewinnt gegen jeden Baum, der aus höchstens fünf gemeinsamen Teilbäumen anders zusammengesetzt ist (`nachbarweg/BEWEIS.md`, Urteil in `pruefungen/pr-023.md`). Der Fall mit vier (Nachbarbäume) ist im Kern Vu-Les Beweis.
   - Einmaliges Umhängen, ganzer Bereich n ≥ 3k + 3: T gewinnt gegen jeden Baum, der durch Umhängen **eines einzigen** Teilbaums entsteht (`umhaengen/BEWEIS.md`). Rechnergestützt. Eine frische Sitzung hat Text und Rechnung geprüft und keine Lücke gefunden (`pruefungen/pr-027.md`). Ein Lean-Beweis fehlt.
   - Derselbe Teilfall mit höchstens sieben gemeinsamen Teilbäumen: T gewinnt ab n = 3k + 3 (`sieben-bloecke/BEWEIS.md`). Rechnergestützt. Von einer frischen Sitzung auf Papier und Rechnung geprüft, keine Lücke gefunden (`pruefungen/pr-035.md`), ohne Lean.
+  - **Zweites Ziel, teilweise beantwortet:** Wie viele zufällig aus A_k(T) gezogene Merkmale reichen, damit T mit hoher Wahrscheinlichkeit gewinnt (`stichproben/BEWEIS.md`)? Von einer frischen Sitzung auf Papier und Rechnung geprüft, keine Lücke gefunden (`pruefungen/pr-042.md`), ohne Lean.
+    - k = 1: exakte Formel (Satz 1 dort). Festes k und großes n: Ordnung n·ln n, bis auf einen Faktor, der von k abhängt (Satz 2 und 4 dort).
+    - k zwischen n/K und n/(3 + ε), n groß: Ordnung ln n, Faktor nicht beziffert (Satz 3 und 5 dort). **Satz 3 steht unter der Voraussetzung der Ungleichungen (U) und (L), die es nur als Papierbeweis gibt.**
+    - Offen: der Bereich, in dem k wächst und k/n gegen 0 geht. Ob die Ergebnisse neu sind, ist noch nicht gründlich gesucht.
   - Satz 2: für große k schon nahe n = 4k (`schranke-5k/BEWEIS.md`, Urteil in `pruefungen/pr-010.md`). Nicht in Lean.
   - Vu-Les eigener Beweis für 3n ≥ 25k + 1 (fremdes Ergebnis). Die Aussage selbst folgt inzwischen aus Satz 1.
 - **Offen:** 3k + 3 ≤ n < 5k + 3 ab k = 4. Dort ist kein Gegenbeispiel gefunden (`gegensuche/BERICHT.md` und `grosse-k/BERICHT.md`, nur Rechnung). Für k = 2 und k = 3 gibt es fremde Ergebnisse (`literatur/`). Auch Behauptung D ist offen: Jeder falsche Baum lässt sich durch ein Umhängen verbessern. Auch dazu fand die Suche kein Gegenbeispiel (`umhaengen-suche/BERICHT.md`, nur Rechnung).
