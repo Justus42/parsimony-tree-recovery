@@ -11,6 +11,13 @@ The acceptance check is taken from
 | `Parsimony/Cherry.lean` | number of vertices, every tree has a cherry, contracting a cherry keeps the score |
 | `Parsimony/OneChange.lean` | the known case `k = 1` for every number of leaves (positive control) |
 | `Parsimony/Examples.lean` | concrete trees with 4 and 6 leaves, their scores, an example that meets the hypotheses |
+| `Parsimony/Flow.lean` | the facts about trees that the counting argument uses, as hypotheses; charges on recolourings; the flow lemma |
+| `Parsimony/Balance.lean` | the balance lemma |
+| `Parsimony/TableCheck.lean` | a passed test of a table gives the hypotheses of the balance lemma |
+| `Parsimony/Tables.lean` | the 24 tables, tested by the kernel |
+| `Parsimony/SumCondition.lean` | the numerical condition (L*) for every `k` outside the 18 numbers with a table |
+| `Parsimony/Counting.lean` | the counting argument for `n ≥ 5k + 3` |
+| `Parsimony/CountingExample.lean` | an example with 8 leaves that meets its hypotheses |
 | `controls/Controls/` | deliberately inadmissible proofs that the check must reject after building them |
 | `controls/scan/` | texts that must be rejected before anything is built |
 | `scripts/check.sh` | the acceptance check run by GitHub Actions |
@@ -45,6 +52,26 @@ Paper: Fischer, [arXiv:2403.01282v5](https://arxiv.org/abs/2403.01282), Section 
 Two choices of ours: the paper identifies `X` with the set of leaves, here `leaf` is a map, so that
 contracting a cherry can give the new leaf an old label. And `1 ≤ k` is written out, because the statement is
 false for `k = 0` (`Examples.quartetA_not_isUniqueMPTree_zero`).
+
+## The counting argument for `n ≥ 5k + 3`
+
+`TwoScores.sum_lt_sum` is Theorem 1 of `schranke-5k/BEWEIS.md` for two scores `t` and `s` on the same finite set of
+characters, **under the hypothesis `TwoScores`**. By itself it says nothing about trees: `TwoScores` lists what has
+to be proved about two different trees with the same `n` leaves. These are hypotheses, not axioms.
+
+| Hypothesis | Lean (`Parsimony/Flow.lean`) |
+|---|---|
+| recolouring a leaf twice changes nothing | `TwoScores.flip_flip` |
+| recolouring a leaf raises the score by at most 1 | `FlipScore.flip_le` |
+| score 0 means constant | `FlipScore.eq_zero_iff` |
+| (D), for `x` not constant: `d ≤ 2v` and `n + d ≤ u + 4v` | `FlipScore.down_le`, `FlipScore.card_add_down_le` |
+| recolouring lemma: if `v(xⁱ) = v(x) + 1`, then `d(xⁱ) + n ≤ u(x) + 4v(x) + 2` | `FlipScore.down_flip_le` |
+| equally many characters of every score on both trees | `TwoScores.card_eq` |
+| some `x` has `t(x) = 1` and `s(x) ≥ 2` | `TwoScores.exists_split` |
+
+Recolouring single leaves, the bounds (D) and charges on recolourings are due to The-Anh Vu-Le,
+[phylogenetics-open-questions](https://github.com/vltanh/phylogenetics-open-questions) (commit a657f5f,
+Apache 2.0); no Lean code is taken from there.
 
 ## What a green check means
 

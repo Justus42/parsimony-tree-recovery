@@ -5,3 +5,10 @@ public import Parsimony.Score
 public import Parsimony.Cherry
 public import Parsimony.OneChange
 public import Parsimony.Examples
+public import Parsimony.Flow
+public import Parsimony.Balance
+public import Parsimony.TableCheck
+public import Parsimony.Tables
+public import Parsimony.SumCondition
+public import Parsimony.Counting
+public import Parsimony.CountingExample
