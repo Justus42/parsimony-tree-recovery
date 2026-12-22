@@ -8,7 +8,9 @@ all two-state characters that need exactly k changes on T. Mareike Fischer
 tree for these characters whenever k ≤ (n − 3)/3. This repository tries to prove or refute that conjecture, with proofs in
 Lean 4.
 
-**Status:** just started, nothing is proved here yet. See [`STATUS.md`](STATUS.md) (German).
+**Status:** the conjecture is open. Proved in Lean, and checked within this project against Fischer's definitions: T is the
+unique most parsimonious tree for every k ≥ 1 whenever n ≥ 4.25k + 12, and, for every ε > 0, whenever n ≥ (3 + ε)k and k is
+large enough (how large is not known). No mathematician has checked this. See [`STATUS.md`](STATUS.md) (German).
 
 ## How this project works
 
