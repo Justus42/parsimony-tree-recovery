@@ -3,6 +3,9 @@
 Ergänzt `2026-12-22-literaturwache.md` und `2026-12-22-literaturwache-5k.md`, wiederholt sie nicht. Geschrieben von Claude Opus 5.6, kein Mathematiker hat
 die Notiz geprüft. „Nicht gefunden“ heißt: im Suchumfang unten nicht gefunden.
 
+**Nachtrag, 22.12.2026, spät abends:** Steels Dissertation von 1989 war über das Webarchiv doch lesbar. Das Flusslemma steht nicht in den gelesenen Seiten (Abschnitt 2a). Geändert
+sind dafür auch die Tabelle in Abschnitt 2 und die Abschnitte 4 bis 6.
+
 Gesucht wurde zu zwei eigenen, bisher nur behaupteten Sätzen:
 
 - **Satz A:** alle Bäume, n ≥ (3 + ε)k, k sehr groß (`schranke-3k-eps/BEWEIS.md`).
@@ -46,11 +49,11 @@ jedes Blatt unabhängig gefärbt, und untersucht wird die Verteilung der Änderu
 | Bei uns | Bei SGW | Einordnung |
 |---|---|---|
 | Ein Blatt umfärben ändert die Änderungszahl um höchstens 1 | Beweis von Theorem 1 | **bekannt** |
-| Anzahl \|A_v\|, unabhängig von der Baumform | zitiert nach Steel 1993; schon Carter u. a. 1990 | **bekannt**, bei uns genannt |
+| Anzahl \|A_v\|, unabhängig von der Baumform | zitiert nach Steel 1993; schon Steel 1989, Theorem 5.22 (Abschnitt 2a), und Carter u. a. 1990 | **bekannt**, bei uns genannt |
 | Lemma 3: Baum in Stücke beschränkter Größe schneiden | Lemma 3 („tree-chopping lemma“): Stücke mit k bis 2k − 2 Blättern, höchstens eines kleiner | **im Kern bekannt.** Unser Zusatz: jedes Stück stößt an höchstens 4 Schnittkanten |
 | (5): Σ Stücke ≤ t ≤ Σ Stücke + Zahl der Schnitte | Lemma 4: 0 ≤ L − Σ L(Stück) ≤ r − 1 bei r Stücken | **bekannt**, dieselbe Schranke |
 | Stücke als unabhängig behandeln, dann ein Grenzwertsatz bzw. eine exponentielle Schranke | Beweis von Theorem 3 | **Idee bekannt** |
-| Wahrscheinlichkeit der Nachricht an der Wurzel strebt gegen 1/3, hier (2) bei z = 1 | S. 1069, zitiert nach Charleston/Steel 1995 für ausgeglichene Bäume | Spezialfall **bekannt** |
+| Wahrscheinlichkeit der Nachricht an der Wurzel strebt gegen 1/3, hier (2) bei z = 1 | S. 1069, zitiert nach Charleston/Steel 1995 für ausgeglichene Bäume; dafür schon Steel 1989, Theorem 7.22 | Spezialfall **bekannt** |
 | Lemma 1 und 2: Status weit entfernter Blätter fast unabhängig | nicht vorhanden | nicht gefunden |
 | Lemma 4: u(x) und d(x) liegen außer mit exponentiell kleiner Wahrscheinlichkeit nahe am Mittel, gleichmäßig für alle Bäume und alle z | nicht vorhanden. SGW beschränkt nur L selbst (Theorem 1, Azuma-Hoeffding) | nicht gefunden |
 | Lemma 5: daraus ein Fluss zwischen A_v und A_{v+1} | nicht vorhanden | nicht gefunden |
@@ -58,6 +61,31 @@ jedes Blatt unabhängig gefärbt, und untersucht wird die Verteilung der Änderu
 **Folgt Lemma 4 aus SGW?** Nach meiner Einschätzung nicht direkt. Theorem 1 dort nutzt, dass ein umgefärbtes Blatt L um höchstens 1 ändert. Für u und d gilt das
 nicht, denn ein Blatt kann den Status vieler anderer ändern. Außerdem sind die Blätter bei Gewicht z^t mit z < 1 nicht unabhängig gefärbt. Wer SGW kennt, findet aber den
 Weg über das Zerschneiden naheliegend.
+
+## 2a. Nachtrag: Steels Dissertation von 1989
+
+M. A. Steel, *Distributions on bicoloured evolutionary trees*, Massey University, 1989, archivierte Kopie:
+<https://web.archive.org/web/20260308000000id_/https://mro.massey.ac.nz/server/api/core/bitstreams/3b02d86e-c511-48a1-9f44-bba96d6a7f81/content>.
+Seitenzahlen sind die gedruckten.
+
+**Ergebnis: In den gelesenen Seiten steht weder das Flusslemma noch eine Vorstufe davon.** Es gibt dort keine Zählung der Blätter, deren Umfärben die Änderungszahl hebt oder senkt,
+keine Konzentration solcher Anzahlen, keinen Fluss zwischen A_v und A_{v+1} und keinen Vergleich zweier Bäume über die Summe aller Merkmale aus A_k(T).
+
+Was dort steht und uns berührt:
+
+- **Theorem 5.22 (S. 94–96):** Die Zahl der Färbungen mit Änderungszahl k ist (C(n−k, k) + C(n−k−1, k))·2^k, unabhängig von der Baumform, dazu Mittelwert (rund n/3)
+  und Varianz (rund 2n/27). Der Beweis ersetzt zwei Geschwisterblätter durch eins (gleiche Farbe) oder entfernt sie (verschiedene Farbe, k sinkt um 1). Beides ist also
+  spätestens seit 1989 bekannt.
+- **Corollary 5.24 (S. 97–98):** Bei sehr vielen rein zufälligen Merkmalen ist der beste Baum im Mittel je Merkmal nicht besser als jeder feste. Das betrifft alle
+  Färbungen, nicht nur A_k(T).
+- **Theorem 5.9 und 5.16 (S. 85–90):** wann eine Menge von Kanten mit Änderungen kleinstmöglich ist, und wann sie die einzige kleinstmögliche ist. Hinreichend für Letzteres: Je zwei
+  dieser Kanten sind durch mindestens drei andere getrennt.
+- **Theorem 7.22 (S. 139–141):** Wahrscheinlichkeiten der drei Nachrichten an der Wurzel ausgeglichener Bäume. Bei Änderungswahrscheinlichkeit p ≥ 1/8 je Kante streben alle gegen 1/3.
+- **S. 155 und 159:** Offen bleibt dort, ob Sparsamkeit bei genügend kleinen Kantenlängen den richtigen Baum findet (Conjecture 7.40). Das ist das Zufallsmodell, nicht unsere Vermutung.
+
+**Grenzen:** Gelesen wurde maschinelle Texterkennung mit vielen Fehlern, über ein Werkzeug, das nur ausgewählte Seiten liefert. Abschnitt 5 (Sparsamkeit, S. 82–104) liegt bis auf S. 99
+und 102 vor, Abschnitt 7 in großen Teilen, aus den übrigen Abschnitten nur einzelne Seiten. Gezielte Abfragen nach Umfärbungen, Konzentration und Vergleich zweier Bäume
+brachten nichts Weiteres. Ganz gelesen ist die Arbeit nicht.
 
 ## 3. Baustein: Formeln beim Umhängen (Pull Request 27)
 
@@ -85,6 +113,7 @@ Immer mit dem Zusatz „nach unserer Suche“ und, solange es zutrifft, „behau
 
 **Nein:**
 
+- Die Formel für |A_v| und das Verkleinern des Baums an zwei Geschwisterblättern: Steel 1989, Theorem 5.22.
 - Das Zerschneiden des Baums und Ungleichung (5): SGW 1996, Lemma 3 und 4.
 - Der Fall der Nachbarbäume: Vu-Le. Das Umfärben einzelner Blätter als Methode: Vu-Le und Pomirleanu (siehe zweite Notiz).
 - Behauptung D für k = 1: Urheim, Ford, St. John.
@@ -94,6 +123,8 @@ Immer mit dem Zusatz „nach unserer Suche“ und, solange es zutrifft, „behau
 
 1. `schranke-3k-eps/BEWEIS.md`, Einordnung und Abschnitt 4: SGW 1996, Lemma 3 und 4, als Quelle nennen. Das Lemma dort steht jetzt unter „neu gegenüber dem Repo (3 bis 5)“.
 2. `umhaengen/BEWEIS.md`: Urheim u. a. bei Behauptung D nennen, `steel2006.1-short-edges-tbr` als verwandte Rechnung (Stand a657f5fb, Apache 2.0).
+3. Nachtrag: `schranke-3k-eps/BEWEIS.md`, `umhaengen/BEWEIS.md` und `STATUS.md` nennen Steels Dissertation „nicht eingesehen“. Richtig ist jetzt: „in Auszügen gelesen, das
+   Lemma nicht gefunden“ (Abschnitt 2a).
 
 ## 5. Was gelesen wurde
 
@@ -105,6 +136,7 @@ Immer mit dem Zusatz „nach unserer Suche“ und, solange es zutrifft, „behau
 
 **Nur Kurzfassung, README oder Auszug**
 
+- Steel, Dissertation 1989: Abschnitt 5 fast ganz, Abschnitt 7 in großen Teilen, sonst einzelne Seiten (Abschnitt 2a). Der Server der Universität selbst war nicht erreichbar.
 - Vu-Le, `steel2006.1-short-edges-tbr` (README und größerer Teil des Manuskripts), `steel2007-challenges.3-nni-parsimony`, `steel1995.2-first-shape-coefficient`,
   `steel2006.3-parsimony-character-capacity`, `sul2008.3-rf-spr-parsimony`, `fischer2025-correctness.3-global-scope`.
 - Steel 1993, Discrete Appl. Math. 41, 245–261 (Besprechung in zbMATH): zählt auch die Färbungen eines festen Baums mit gegebener Änderungszahl, mit Mittelwert und Varianz.
@@ -114,15 +146,13 @@ Immer mit dem Zusatz „nach unserer Suche“ und, solange es zutrifft, „behau
 
 **Nicht erreichbar**
 
-- Steel, Dissertation (Massey University, 1989): Host gesperrt, zwei Abrufe über alphaXiv ohne Antwort. Nur die einseitige Zusammenfassung (Bull. Austral. Math. Soc. 41, 159–160) gelesen. Sie nennt Verteilungen
-  auf zweifarbigen Bäumen und die Konsistenz von Sparsamkeit, nichts zu Umfärbungen. **Das ist die wichtigste Lücke dieser Suche.**
 - Moon/Steel 1993 (Appl. Math. Lett. 6): nur Titel und Zitat bei SGW, danach die Normalverteilung im zweifarbigen Fall.
 
 ## 6. Suchumfang
 
 arXiv-Schnittstelle (acht Abfragen, neueste zuerst; die zwei Autorensuchen nach Fischer und Wilde lieferten nichts), Semantic Scholar (Zitate zu fünf Arbeiten; 2403.01282 erneut mit leerer Liste, 2111.04385
 wegen Abfragegrenze nicht erhalten), zbMATH (14 Abfragen), alphaXiv (fünf Suchen), Websuche (zehn Anfragen), GitHub-Suche nach Code, Issues, Pull Requests und Repos, je nur
-die ersten Treffer. In den Anfragen stand nur die mathematische Frage, nichts über unsere Ergebnisse. Nirgends wurde etwas geschrieben.
+die ersten Treffer. Im Nachtrag dazu mehrere Abfragen an die archivierte Dissertation. In den Anfragen stand nur die mathematische Frage, nichts über unsere Ergebnisse. Nirgends wurde etwas geschrieben.
 
 - **Nicht durchsucht:** MathSciNet, Google Scholar, Zenodo. Palomar: Suchabfrage lieferte „Not found“, es gilt der Stand der ersten Notiz.
 - **Sicherheitsfilter:** kein Abbruch bemerkt.
