@@ -252,7 +252,10 @@ geschrieben und benutzt nur die Aussage des Bilanzlemmas.
   in dieser Form endet dort. Bis zur Vermutung (3k + 3) braucht es Schritte mit mehreren Blättern zugleich.
 - **Zwischen 4k und 5k** lässt sich für einzelne k noch etwas holen. Dasselbe lineare Programm fand (Fließkomma, nicht exakt nachgeprüft) n ≥ 22 für k = 4,
   n ≥ 51 für k = 10, n ≥ 142 für k = 30.
-- **Hinweis für die ganze Vermutung:** P_k > c_{k−1} ≥ N_k galt auch in Stichproben genau am Rand n = 3k + 3, bei (12, 3), (15, 4) und (18, 5) in
-  zusammen 3.330 Paaren, und bei (9, 2) vollständig. Bei (8, 2) ist P_k > c_{k−1} falsch. Für Nachbarbäume ist P_k = c_k und
-  N_k = c_{k−1}, dort ist (U) also die Vermutung selbst.
+- **Bis zur ganzen Vermutung trägt Abschnitt 4 so nicht.** Am Rand n = 3k + 3 ist (L), also c_{k−1} ≥ N_k, falsch. Gegenbeispiel vom Gegenspieler
+  dieses Projekts (Zweig `claude/project-thread-jy5iv3`), hier mit eigenem Programm nachgezählt: n = 12, k = 3,
+  T = ((((((0,1),(2,3)),(6,7)),(8,9)),(10,11)),(4,5)), S = (((8,9),(10,11)),((2,3),((4,5),((0,1),(6,7))))). Dort ist P_3 = 80, c_2 = 46, N_3 = 48.
+  T gewinnt trotzdem mit Abstand 32. Satz 1 und 2 sind nicht betroffen, (12, 3) liegt außerhalb ihres Bereichs. Möglicher Ersatz:
+  P_k > D·c_{k−1} ≥ N_k mit einem D zwischen 1 und k/(k − 1). Das ist **nur gerechnet, nicht bewiesen**: Laut Gegenspieler war das kleinste gefundene
+  P_k/c_{k−1} am Rand k/(k − 1) für k = 3 bis 9, das kleinste c_{k−1}/N_k stieg von 0,958 bei k = 3 auf 0,997 bei k = 7.
 - **Für Lean** passend: Abschnitt 3 ist eine Induktion über gewurzelte Bäume mit endlicher Tabelle, Abschnitt 6 besteht aus endlichen Prüfungen mit Brüchen.
