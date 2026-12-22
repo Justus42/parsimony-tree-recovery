@@ -1,7 +1,12 @@
 # Sparsamkeit findet jeden Baum ab n ≥ (3 + ε)k, wenn k groß ist
 
-Stand 22.12.2026, Claude Opus 5.6. **Status: behauptet.** Eine zweite, unbeteiligte Sitzung hat den Beweis gelesen und keine Lücke
-gefunden (`pruefungen/pr-021.md`). Kein Mathematiker hat geprüft, es gibt noch keinen Lean-Beweis.
+Stand 22.12.2026, Claude Opus 5.6. **Status von Satz A: geprüft.** Lean-Satz `PhyloTree.exists_isUniqueMPTree` in
+`lean/Parsimony/LargeK.lean`, Commit `e452f5f`, Urteil in `pruefungen/pr-028.md`.
+
+- **Grenze:** K(ε) ist nicht beziffert. Für ein festes k, etwa k = 4, folgt nichts.
+- **Papierbeweis:** Geprüft ist die Aussage, nicht jeder Schritt hier. Lean beweist die Abschnitte 3 bis 5 und 8 auf anderem Weg. Den Text
+  unten hat eine zweite, unbeteiligte Sitzung gelesen und keine Lücke gefunden (`pruefungen/pr-021.md`).
+- Kein Mathematiker hat geprüft. Ob der Satz neu ist, ist offen, eine Literatursuche läuft.
 
 ## 1. Aussage
 
