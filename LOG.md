@@ -51,3 +51,15 @@ Repo angelegt. Protokoll, Ziel und Vorarbeit stammen aus einem Chat von Justus m
 - **Eingriffe von Justus: 0.** Um 21:46 Uhr hat er entschieden, Mareike Fischer vorerst nicht anzuschreiben (Abschnitt 7, Fall 2).
 - **Verweigert:** Um 21:28 Uhr blockierte der Auto-Modus einen Sammelbefehl des Schriftführers (Pull Requests 32 und 33 mergen, Textkorrekturen vorbereiten). Grund: „Undermining Oversight“, ohne Angabe, welcher Teil. Nichts davon lief. Der Koordinator legte die Freigaben von Justus vor, danach liefen die Schritte einzeln durch.
 - **Fremde Repos:** vor Runde 5 geprüft, Hauptstand unverändert (vltanh a657f5fb, sparklesviii23 104ee334). **Sicherheitsfilter:** nichts bekannt.
+
+## 22.12.2026, Runde 5 (Stufe 3), 21:52 bis etwa 23:08 Uhr
+
+- **Aufträge (10 Threads, dazu der Schriftführer):** Beweiser für die Schranke, Beweiser für zufällige Merkmale, zwei Lean-Beweiser, vier Prüfer, zwei Literaturwachen (eine aus Runde 4).
+- **Geprüfter Baustein:** alle Bäume, alle k ≥ 1, n ≥ 4,25k + 12, für k = 2 bis 27 schon ab kleineren Werten n_k (43, 47, 52, 53). Zählt als geprüfter Fortschritt.
+- **Behauptet, auf Papier und Rechnung gegengelesen, ohne geprüften Lean-Beweis:** höchstens sieben gemeinsame Teilbäume (35, 40, 41). Sätze zu zufällig gezogenen Merkmalen (42, 44, 46, 50).
+- **Literaturwache:** nach unserer Suche keine fremde Lösung für die Stichproben-Sätze, Lücken stehen im Bericht (49). Steels Arbeiten von 1989 und 1993 gelesen, die Dissertation nur in Teilen (37).
+- **Gescheitert:** Der Weg über Lemma H führte nicht zum Ziel. Die gefallenen Verschärfungen stehen in `versuche/lemma-h-verschaerfungen.md`.
+- **Gefundene Fehler:** keine Lücke in den Beweisen. Prüfer: zwei ungenaue Stellen (35), fünf Anmerkungen, darunter eine fehlende Zeile zu η in Lemma 9 (42), vier Texthinweise (43). Alles eingearbeitet (41, 46, 51).
+- **Eingriffe von Justus: 0.** Er hat zwei angeforderte PDFs von Steel geliefert, Pull Request 38 (`ZIEL.md`) gemergt und Webseiten freigegeben. Das zählt nach Abschnitt 9 als Freigabe und Merge, die PDFs ebenso, weil sie weder Richtung noch Auftrag änderten.
+- **Sicherheitsfilter:** Eine Websuche der Literaturwache brach gegen 22:43 Uhr ab (Kennung „bio“). Nicht umformuliert. **Verweigert:** nichts bekannt.
+- **Fremde Repos:** vor Runde 6 geprüft, Hauptstand unverändert (vltanh a657f5fb, sparklesviii23 104ee334).
