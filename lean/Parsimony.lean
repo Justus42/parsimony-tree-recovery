@@ -20,6 +20,14 @@ public import Parsimony.Counting
 public import Parsimony.FiveK
 public import Parsimony.Rare
 public import Parsimony.LargeK
+public import Parsimony.SplitFamily
+public import Parsimony.TreeCount
+public import Parsimony.SampleGrowth
+public import Parsimony.Sampling
+public import Parsimony.Expand
+public import Parsimony.SampleOne
+public import Parsimony.SampleLower
+public import Parsimony.SampleExamples
 public import Parsimony.Drift
 public import Parsimony.FullBalance
 public import Parsimony.FullTableCheck

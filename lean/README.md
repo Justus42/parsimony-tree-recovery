@@ -26,6 +26,14 @@ The acceptance check is taken from
 | `Parsimony/Separate.lean` | near every character there is one that has different scores on two different trees |
 | `Parsimony/Rare.lean` | the counting argument with rare exceptions and error terms |
 | `Parsimony/LargeK.lean` | Fischer's Conjecture 2 for `n ≥ (3 + ε)k` and all large `k` |
+| `Parsimony/SplitFamily.lean` | the characters with score at most 1, restricted to a part of the leaves; a leaf and the edge at which it hangs |
+| `Parsimony/TreeCount.lean` | at most `(2n)^(2r)` trees lack at most `r` splits of `T` |
+| `Parsimony/SampleGrowth.lean` | how many characters with score `k` tell two trees apart, for `n ≥ 16k² + 8k` |
+| `Parsimony/Sampling.lean` | random characters from `A_k(T)`: how many suffice, for `n ≥ 16k² + 8k` |
+| `Parsimony/Expand.lean` | replacing a leaf by a cherry |
+| `Parsimony/SampleOne.lean` | random characters for `k = 1`: the exact probability |
+| `Parsimony/SampleLower.lean` | at least `(2n-5)!!` trees; a lower bound for every method |
+| `Parsimony/SampleExamples.lean` | the probability as a measure; trees that meet the hypotheses |
 | `Parsimony/Drift.lean` | the bound (D) with an additional 1, if `v ≥ 1` and `n > 4v` |
 | `Parsimony/FullBalance.lean` | the balance lemma for all pairs of scores at once |
 | `Parsimony/FullTableCheck.lean` | a passed test of a table gives the hypotheses of that lemma |
@@ -124,6 +132,25 @@ The case `n ≥ 5k + 3` is the theorem above. The rest follows the plan of the p
 
 Recolouring single leaves and comparing both sums by crossing numbers go back to The-Anh Vu-Le, as above. The number of
 characters with a given score is known (Carter et al. 1990, Steel 1993); `Parsimony/Layers.lean` proves what is needed.
+
+## Randomly drawn characters
+
+Theorems 1, 2 and 5 of `stichproben/BEWEIS.md`. `m` characters are drawn independently and uniformly from `A_k(T)`, with
+replacement. `samples k m` is the set of all `m`-tuples from `A_k(T)`, `WinsSample` says that every tree that is not the same as
+`T` has a larger sum of scores on the tuple, and `winProb k m` is the number of tuples that `T` wins, divided by the number of all.
+`measure_winsSample` shows that this is the probability in the sense of measure theory (`Measure.pi` of `uniformOn`).
+
+| Paper | Theorem in `Parsimony.PhyloTree` | Differences |
+|---|---|---|
+| Theorem 1, exact probability for `k = 1`, `n ≥ 4` | `winProb_one` | none |
+| Theorem 1, `m ≥ (2n-3) ln((n-3)/δ)` suffices | `one_sub_le_winProb_one` | every `δ > 0` |
+| Theorem 2, `k ≥ 1`, `n ≥ 16k² + 8k`, `m ≥ (32/9) k 4^(k-1) (2n-3) (2 ln(2n) + ln(2/δ))` | `one_sub_le_winProb` | same constant; `δ ≤ 1` instead of `δ ≤ 1/2` |
+| Theorem 5, `m ≥ ln((1-δ)(2n-5)!!) / ln(2^n/\|A_k\|)` for every method | `one_sub_mul_le_of_method`, `log_div_log_le_of_method` | assumes `2k ≤ n`, otherwise `A_k(T)` is empty; a method is a function of the sample, without randomness of its own |
+| Theorem 5, at least `log₂ n - O(1)` | `card_le_of_method`, `card_le_of_winProb` | explicit: `n ≤ 12 * 2^m`, for `δ ≤ 1/2`, `n ≥ 3`, `2k ≤ n` |
+
+Nothing else is assumed. The number of trees is part of the proofs: `card_close_le` for the upper bound (Lemma 1 of the paper, with
+the same number but another proof, by removing leaves of cherries one by one) and `doubleFactorial_le_card_treeSplits` for the
+lower bound. Theorems 3 and 4 of the paper are not in Lean.
 
 ## The theorem for `n ≥ (17k + 48) / 4`
 
