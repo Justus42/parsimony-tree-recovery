@@ -6,7 +6,8 @@ Stand 22.12.2026, Claude Opus 5.6. **Status von Satz A: geprüft.** Lean-Satz `P
 - **Grenze:** K(ε) ist nicht beziffert. Für ein festes k, etwa k = 4, folgt nichts.
 - **Papierbeweis:** Geprüft ist die Aussage, nicht jeder Schritt hier. Lean beweist die Abschnitte 3 bis 5 und 8 auf anderem Weg. Den Text
   unten hat eine zweite, unbeteiligte Sitzung gelesen und keine Lücke gefunden (`pruefungen/pr-021.md`).
-- Kein Mathematiker hat geprüft. Ob der Satz neu ist, ist offen, eine Literatursuche läuft.
+- Kein Mathematiker hat geprüft. Nach unserer Suche gibt es keinen Vorläufer des Satzes. Lücken: Steels Dissertation von 1989
+  ist nicht eingesehen, MathSciNet und Google Scholar sind nicht durchsucht (`literatur/2026-12-22-literaturwache-3k-eps.md`).
 
 ## 1. Aussage
 
@@ -28,10 +29,12 @@ Bezeichnungen wie in `../schranke-5k/BEWEIS.md`: T ≠ S sind ungewurzelte binä
 **Einordnung.**
 - *Bekannt bzw. übernommen:* Umfärben einzelner Blätter und die gleiche Verteilung (Vu-Le, Quelle in `../schranke-5k/BEWEIS.md`), Fitch-Nachrichten,
   die Anzahl |A_v| (Carter u. a. 1990, Steel 1993). Aus `../schranke-5k`: die Aufteilung in (U) und (L), die Flussgewichte aus dem Beweis von Satz 2
-  dort, (L\*).
+  dort, (L\*). Das Zerschneiden des Baums in fast unabhängige Stücke und Ungleichung (5): M. Steel, L. Goldstein, M. S. Waterman, *A central limit
+  theorem for the parsimony length of trees*, Adv. Appl. Probab. 28 (1996) 1051–1071, dort Lemma 3 und 4. Gelesen in automatischer
+  Texterkennung, Seiten 1051 bis 1070, Formeln teils verstümmelt.
 - *Leicht:* Abschnitt 2 und die Rechnungen in 6 und 7, wenn man das typische Flusslemma hat.
-- *Neu gegenüber dem Repo:* das typische Flusslemma (3 bis 5) und die untere Schranke für c_{k−1} (8). Eine eigene Literatursuche dazu habe ich nicht
-  gemacht.
+- *Neu gegenüber dem Repo:* das Entkoppeln (3), das typische Flusslemma (5) und die untere Schranke für c_{k−1} (8). Zu (3) und (5) wurde nach unserer
+  Suche nichts gefunden, mit den Lücken von oben. Zu (8) wurde nicht eigens gesucht.
 
 **Idee.** Das alte Flusslemma rechnet mit dem schlechtesten Merkmal und verliert den Faktor 4 statt 3. Merkmale mit wenigen erhöhenden Umfärbungen
 sind aber exponentiell selten. Für fast alle Merkmale in A_v ist das Verhältnis von senkenden zu erhöhenden Umfärbungen etwa
@@ -108,6 +111,8 @@ und die Summe über p, γ ist höchstens 2·2^{−ℓ/2} nach (2). Der Rest, kei
 übrigen je höchstens ω_R. ∎
 
 ## 4. Zerschneiden
+
+Lemma 3 und Ungleichung (5) stehen im Kern bei Steel, Goldstein und Waterman 1996 (dort Lemma 3 und 4). Zusatz hier: höchstens 4 Schnittkanten je Stück.
 
 > **Lemma 3.** Sei W ≥ 2. Man kann in T höchstens m ≤ 2n/W Kanten so durchschneiden, dass jedes Stück höchstens 2W Blätter hat und an höchstens 4
 > Schnittkanten stößt.
