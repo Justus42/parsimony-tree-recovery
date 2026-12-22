@@ -1,6 +1,7 @@
 # T gewinnt gegen jeden Baum, der durch einmaliges Umhängen entsteht
 
-**Status: behauptet, nicht geprüft.** Stand 22.12.2026, Claude Opus 5.6, Beweiser in Runde 4 (Teilfrage A aus `nachbarweg/BEWEIS.md`, Abschnitt 6).
+**Status: behauptet.** Stand 22.12.2026, Claude Opus 5.6, Beweiser in Runde 4 (Teilfrage A aus `nachbarweg/BEWEIS.md`, Abschnitt 6).
+Eine frische, unbeteiligte Sitzung hat Text und Rechnung geprüft und keine Lücke gefunden (`pruefungen/pr-027.md`). Ein Lean-Beweis fehlt.
 Der Beweis ist rechnergestützt: Zwei Abschätzungen (Lemma K und T) und die Fälle k ≤ 19 stehen auf Programmen in diesem Ordner. Nichts davon ist in Lean.
 
 > **Satz A.** Sei k ≥ 1 und n ≥ 3k + 3. Entsteht S ≠ T aus dem binären Baum T, indem man einen Teilbaum abschneidet und irgendwo anders ansetzt, dann ist
@@ -10,6 +11,13 @@ Der Satz sagt nichts über Bäume S, die weiter als ein Umhängen von T entfernt
 
 **Vorarbeit.** Formel (6) und die Polynome stammen aus `nachbarweg/BEWEIS.md`. Die Nachbarbäume (drei Teile) hat Vu-Le behandelt, siehe die Quellenangabe dort.
 Die Fälle mit drei und vier Teilen folgen auch aus dem Satz dort. Der Beweis hier benutzt das nicht.
+
+**Verwandt.** Vu-Le, `steel2006.1-short-edges-tbr` (<https://github.com/vltanh/phylogenetics-open-questions>, Commit a657f5fb, Apache 2.0, nicht begutachtet),
+geht ebenfalls den Weg entlang und rechnet mit Fitch-Mengen, aber in einem anderen Modell (zufällige Änderungen je Kante). Unser Satz folgt daraus nicht.
+Gelesen wurden dort README und der größere Teil des Manuskripts.
+
+**Neuheit.** Den Satz für weites Umhängen und Formel (7) für mehr als drei Teile haben wir nach unserer Suche nirgends gefunden. Lücken: Steels Dissertation von 1989 ist nicht
+eingesehen, MathSciNet und Google Scholar sind nicht durchsucht (`literatur/2026-12-22-literaturwache-3k-eps.md`).
 
 ## 1. Bezeichnungen
 
@@ -82,7 +90,7 @@ P/2^{3k+1} ändert sich von k nach k+1 um den Faktor (2k+3)/(2k+6) ≥ 3/4. Also
 ## 5. Integralformel
 
 Setze z = −q/(2(1+q)²), nahe q = 0 umkehrbar, und N_d = 1 + q + … + q^{d−1}. Dann ist X_d = N_d/(1+q)^{d−1} (Rekursion nachrechnen) und Y_d = −qN_{d−1}/(1+q)^d = (1−N_d)/(1+q)^d.
-Sei H = J/(1+q), also H² = −q/2, und Π(1 − N_{d_i} + N_{d_i}H) = δ̂ + ηH. Dann ist (1+q)^A·2γ = −qη/(1+q), und mit dz/z = (1−q)/(q(1+q))·dq folgt für A = 3k + 1
+Sei H = (1+q)·J, also H² = (1+q)²z = −q/2, und Π(1 − N_{d_i} + N_{d_i}H) = δ̂ + ηH. Dann ist (1+q)^A·2γ = −qη/(1+q), und mit dz/z = (1−q)/(q(1+q))·dq folgt für A = 3k + 1
 
     [z^k](Π − 2γ) = (−2)^k/(2πi)·∮ w(q)/((1+q)²·(q(1+q))^{k+1}) dq,   w = (1−q)·( (1+q)·Π N_{d_i+1} + qη ).           (3)
 
@@ -133,6 +141,10 @@ mindestens M(k) − 3·2^{−3k−1}·2Y_1·4^{k+1} − R > 0. (R2) geht genauso
 ## 7. Reicht das für die ganze Vermutung? Nein
 
 Behauptung D (`versuche/nachbarweg.md`): Für n ≥ 3k + 3 hat jedes S ≠ T durch einmaliges Umhängen einen Baum S' mit kleinerer Summe über A_k(T). Aus D folgt die Vermutung.
+
+**Für k = 1 ist D bekannt:** E. Urheim, E. Ford, K. St. John, *Characterizing local optima for maximum parsimony*, Bull. Math. Biol. 78 (2016) 1058–1075, Theorem 2.
+Passen Merkmale ohne Mehrfachänderung auf genau einen binären Baum, dann hat jeder andere Baum durch ein Umhängen einen Nachbarn mit kleinerer Summe. A_1(T) erfüllt die Voraussetzung
+(eigene Folgerung). Für k ≥ 2 sagt die Arbeit nichts. Gelesen wurde die Autorenfassung in Auszügen, nicht die Druckfassung (`literatur/2026-12-22-literaturwache-3k-eps.md`, Abschnitte 3 und 5).
 
 **Warum Satz A dafür nicht genügt.** Satz A vergleicht S mit T, und die Merkmale kommen aus A_k(T). In D vergleicht man S mit S', die Merkmale kommen aber aus A_k(T) für einen dritten, vielleicht weit entfernten Baum T.
 Satz A auf das Paar (S, S') angewandt sagt nur etwas über A_k(S'), also über die falschen Merkmale. Auch die Rechnung überträgt sich nicht: (6) braucht, dass T selbst entlang des Wegs D_0, …, D_l gebaut ist.

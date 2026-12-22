@@ -126,7 +126,10 @@ Numerik ist ein Hinweis, kein Beleg. `python3 check_theorem.py`, unter einer Min
 | Vorzeichen für alle k mit n ≥ 3k + 3 | alle Größen: 4 Blöcke bis n = 40, 5 Blöcke bis n = 24, 777.836 Muster | immer positiv |
 | Gegenprobe bei n = 3k + 2 | dieselben Muster | 506 Muster nicht positiv, wie erwartet |
 
-## 6. Beliebig weites Umhängen: Formel, aber kein Beweis
+## 6. Beliebig weites Umhängen: Formel, Beweis an anderer Stelle
+
+**Nachtrag, 22.12.2026:** `../umhaengen/BEWEIS.md` beweist Formel (7) (Abschnitt 2) und beantwortet Teilfrage A mit Ja. Status dort: behauptet, von einer frischen Sitzung auf Papier
+und Rechnung geprüft (`pruefungen/pr-027.md`), nicht in Lean. Das betrifft nur ein einzelnes Umhängen. Der Text unten ist der Stand davor.
 
 Hier wird nichts als Satz behauptet. Ein Teilbaum B hängt in T am Anfang und in S am Ende eines Wegs mit Teilbäumen D_0, …, D_l (Größen d_i, Summe A):
 T = ((B, D_0), D_1, …, D_l), S = (D_0, D_1, …, (D_l, B)), sonst gleich. l = 2 sind die Nachbarn, l = 3 ist Fall (3a).
@@ -139,13 +142,13 @@ geben V' = V(X + Y) + (1 − z)Xδ, δ' = δY + γX, γ' = γY + zδX für δ = 
 
     Δ = 2z(1 − z)·X_B·Σ_{i=0}^{l−2} U(d_0, …, d_i)·X_{d_{i+1}}·X_{d_{i+2}+…+d_l}.                              (6)
 
-U hat nur nichtnegative Koeffizienten. **Nur angepasst und nachgerechnet, nicht bewiesen**, ist die geschlossene Form
+U hat nur nichtnegative Koeffizienten. **Hier nur angepasst und nachgerechnet** (Beweis siehe Nachtrag) ist die geschlossene Form
 
     Δ = X_B·( X_{A+1} − 2zX_A − Π X_{d_i+1} + 2Σ_{|M| ungerade} z^{(|M|+1)/2} Π_{i∈M} X_{d_i} Π_{i∉M} Y_{d_i} ).           (7)
 
 Danach hinge Δ nur von B und den Größen d_i ab, **nicht von ihrer Reihenfolge**. (6) und (7) stimmen in 125 Fällen mit 3 bis 6 Teilen mit direktem Auszählen überein.
 
-**Teilfrage A (offen).** Ist in (7) der Koeffizient bei z^k positiv für alle n = B + A ≥ 3k + 3 und alle Größen mit l ≥ 2? Das wäre der Satz für jedes einzelne Umhängen.
+**Teilfrage A (hier offen, siehe Nachtrag).** Ist in (7) der Koeffizient bei z^k positiv für alle n = B + A ≥ 3k + 3 und alle Größen mit l ≥ 2? Das wäre der Satz für jedes einzelne Umhängen.
 `scan_regraft.py` fand am Rand n = 3k + 3 für k = 2 bis 7 über alle Größen (bis zu 5.607 je k) nur positive Werte. Der kleinste gehört immer zum Nachbarn
 (2, 2, 2, n − 6). Bei vier Teilen ist er für k = 3 bis 7 dreimal, für k = 2 viermal so groß. Mit mehr Teilen wächst er in diesen Tabellen weiter, nur für k = 2 ist er bei sechs und
 bei sieben oder mehr Teilen gleich (20).
