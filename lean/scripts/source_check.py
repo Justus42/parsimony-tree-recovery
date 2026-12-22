@@ -9,7 +9,7 @@
 Tree: no symbolic links; every Lean file is one that the later steps look at. Challenge.lean (the
 statements, each with a gap), Solution.lean (the proofs) and comparator.json come together or not at all.
 Text: no gaps outside Challenge.lean, and nothing that runs code during the build or changes how a
-statement reads. A file either has no module header, or exactly the header described at `HEADER`.
+statement reads. A file starts with its imports, or with exactly the header described at `HEADER`.
 The text rules are deliberately crude. They also match comments; reword the comment then.
 """
 import json
@@ -59,10 +59,10 @@ def without_header(path, text, rel):
     if not text.startswith("module\n"):
         if rel in PALOMAR:
             return [bad + "this file needs the module header"], text
-        # A header behind a comment or a space would escape the rules below.
-        before = re.split(r"^import ", text, maxsplit=1, flags=re.MULTILINE)[0]
-        if re.search(r"(?<![A-Za-z_])module(?![A-Za-z_])", before):
-            return [bad + "module header not in the one admissible form"], text
+        # A header behind a space or a comment would escape the rules below, whatever the comment says.
+        # Lean reads `module` only before the first import, so nothing may come before that import.
+        if not text.startswith("import "):
+            return [bad + "module header not in the one admissible form, or text before the imports"], text
         return [], text
     m = HEADER.match(text)
     if not m or (m.group("section") is None) != (rel == "Parsimony.lean"):
