@@ -1,6 +1,15 @@
 # Sparsamkeit findet jeden Baum ab n ≥ 3,5k + 200
 
-Stand 22.12.2026, Claude Opus 5.6. **Status: behauptet.** Von einer frischen Sitzung auf Papier und Rechnung geprüft, keine Lücke gefunden (`../pruefungen/pr-054.md`). Ein Lean-Beweis liegt vor (Pull Request 60), er ist noch nicht geprüft. Kein Mathematiker hat das geprüft.
+Stand 22.12.2026, Claude Opus 5.6. **Status: geprüft** ist der Satz in Abschnitt 1 mit allen drei Schranken, und zwar durch den Lean-Beweis: `PhyloTree.isUniqueMPTree_of_seven_mul_add_le`, `…_of_fifteen_mul_add_le` und `…_of_thirteen_mul_add_le` in `../lean/Parsimony/BelowFour.lean`, Commit `9cc3618`, Urteil in `../pruefungen/pr-060.md`.
+Neu gegenüber n ≥ 4,25k + 12 ist er erst ab k = 252 (3,5k + 200), 237 (3,75k + 130) und 509 (3,25k + 520).
+
+Der Beweis hier auf Papier ist gegengelesen, keine Lücke gefunden (`../pruefungen/pr-054.md`). Lean weicht an drei Stellen von ihm ab:
+
+- Lemma 2 (trennende Merkmale): Konstante 256 statt 512, die Werte weichen höchstens um 4 ab.
+- Schlussbedingung: 4608·(1 + q^(R+1))^9 statt 12288·(1 + q^(R+1))^12.
+- Schlussrechnung: 33 Zellen für (k − 5)/(n − k + 5) statt vielstelliger Logarithmen entlang jeder Geraden. Von den 21 Tabellen für die Ausnahmen braucht Lean nur 6.
+
+Kein Mathematiker hat das geprüft.
 
 ## 1. Aussage
 
