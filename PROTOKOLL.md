@@ -1,6 +1,6 @@
 # Protokoll: Findet Sparsamkeit den richtigen Stammbaum?
 
-Version 1.0 vom 22.12.2026. Gilt, sobald Justus diese Datei nach `main` gemergt hat. Änderungen nur durch Justus.
+Version 1.1 vom 22.12.2026. Gilt, sobald Justus diese Datei nach `main` gemergt hat. Änderungen nur durch Justus.
 Der mathematische Stand steht in `ZIEL.md`. Vorlage ist das Protokoll von `Justus42/sirs-global-stability`, angepasst
 nach dessen `AUSWERTUNG.md`.
 
@@ -92,7 +92,8 @@ die Pull Requests der Runde und bittet Justus einmal darum.
 Nur in diesen Fällen:
 
 1. Eine fremde Lösung ist erschienen, auch eine teilweise.
-2. **Stufe 1 ist geprüft:** Der Koordinator legt einen kurzen englischen Mailentwurf an Mareike Fischer bei (Abschnitt 8).
+2. **Stufe 1 ist geprüft:** Justus wägt ab, ob Mareike Fischer jetzt angeschrieben wird. Der Koordinator nennt kurz, was dafür und
+   was dagegen spricht. Einen Mailentwurf schreibt er nur auf Wunsch. Die Arbeit läuft währenddessen weiter.
 3. Ein Hauptergebnis (Stufe 2, Stufe 3 oder Gegenbeispiel) ist geprüft.
 4. Budget verbraucht oder Halt nach Abschnitt 6.
 5. Merge verweigert, Zugriff oder Freigabe fehlt, oder ein wichtiger Volltext ist nicht erreichbar.
@@ -106,8 +107,8 @@ ist geprüft, was ist gescheitert, was kommt als Nächstes.
 - Literaturwache in Stufe 0, danach vor jeder dritten Runde und **vor jedem Hauptergebnis als eigener Auftrag**: neue Fassungen und
   Zitate von arXiv 2403.01282, 1808.07098 und 2408.07011, neue Arbeiten von Fischer, Wilde, Wu, Qian und Xie, arXiv allgemein,
   Palomar, GitHub.
-- **Fairness:** Ziel ist Nutzen, nicht Vorrang. Die Gruppe in Greifswald arbeitet im selben Gebiet. Deshalb wird sie nach dem
-  ersten geprüften Teilergebnis angeschrieben und nicht erst am Ende. Arbeitet sie selbst am Beweis, entscheidet Justus neu.
+- **Fairness:** Ziel ist Nutzen, nicht Vorrang. Die Gruppe in Greifswald arbeitet im selben Gebiet. Ob und wann
+  sie angeschrieben wird, entscheidet Justus, erstmals nach Stufe 1. Eine Pflicht ist das nicht. Arbeitet sie selbst am Beweis, entscheidet Justus neu.
 - Nichts geht nach außen: keine Mails, Issues, Kommentare oder Einreichungen. Das macht nur Justus.
 - Vor einer Einreichung liest ein Modell einer anderen Familie Aussage und Beweis gegen.
 - Jede Ergebnisnotiz nennt die KI-Nutzung und dass kein Mathematiker geprüft hat, solange das zutrifft.
