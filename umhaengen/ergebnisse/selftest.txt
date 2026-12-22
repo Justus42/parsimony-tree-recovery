@@ -1,0 +1,7 @@
+(6) = (7): 1023 ordered families
+merge formula: 2425
+reductions in one part and in B: 896
+coefficient formula in q: 887
+enclosures contain plain values: 26700
+smallest sampled quotient in Lemma K by number of parts (5 = five or more): {3: (0.712, [16, 3, 3]), 4: (1.766, [25, 3, 3, 3]), 5: (2.845, [6, 3, 3, 3, 3])}
+OK
