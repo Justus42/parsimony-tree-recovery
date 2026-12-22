@@ -18,7 +18,9 @@ Bezeichnungen wie in `../schranke-5k/BEWEIS.md`: T ≠ S sind ungewurzelte binä
 | n_k | 73 | 77 | 82 | 86 | 90 | 94 | 99 | 103 | 107 | 112 | 116 | 121 | 125 |
 | zum Vergleich 5k + 3 | 78 | 83 | 88 | 93 | 98 | 103 | 108 | 113 | 118 | 123 | 128 | 133 | 138 |
 
-Folgerung in einer Formel: Der Satz gilt auch für alle k mit n ≥ 4,5k + 5.
+Für k = 1 gilt er sogar für jedes n (Abschnitt 4, „Warum das genügt“).
+
+Folgerung in einer Formel: Der Satz gilt auch für alle k ≥ 1 mit n ≥ 4,5k + 5.
 
 **Was offen bleibt.** Der Bereich 3k + 3 ≤ n unter diesen Schranken, für k = 4 also n = 15 bis 20 (vorher bis 22). Die Vermutung ist nicht bewiesen.
 
@@ -85,6 +87,7 @@ Die Tabellen für j < k gelten bei demselben n, weil die Schranken mit k wachsen
 ## 5. Die Tabellen
 
 Schreibe i = t − k, j = s − k. Gespeichert sind ganze Zahlen über einem gemeinsamen Nenner Q: kλ, kα, kβ, f, h je Klasse, g je Stufe. Klassen, die fehlen, haben überall 0. Das sind alle mit i = j oder i·j > 0.
+Ein Eintrag hat fünf Zahlen in der Reihenfolge kλ, kα, kβ, f, h. Am unteren Ende bei s < k hat er zehn: erst die fünf Grundwerte, dann die fünf Steigungen.
 
 - **Oberes Ende.** Der letzte Index R steht für alle größeren i bzw. j. In dieser Zeile ist α = 0 und f = 0 (bzw. β = 0 und h = 0), darum hängt (B) dort nicht weiter von t (bzw. s) ab.
 - **Unteres Ende bei t < k.** Der erste Index −L steht für alle kleineren i. (B) wird dabei nur leichter: n − 4t wächst, 1/ρ_{t−1} fällt.
@@ -93,9 +96,9 @@ Schreibe i = t − k, j = s − k. Gespeichert sind ganze Zahlen über einem gem
 - **k = 28 bis 121:** vier Tabellen (`ab028`, `ab045`, `ab056`, `ab081`), jede für einen Bereich. Geprüft wird jedes k einzeln bei n = ⌈(17k + 48)/4⌉.
 - **k ≥ 122:** eine Tabelle für alle k (`ab122.json`). Mit u = 1/k und n = 17k/4 + 12 ist
 
-      nλ = kλ·(17/4 + 12u),   α(n − 4t) = kα·(1/4 + (12 − 4i)u),   1/ρ_{k+i−1} = (2 + 2iu)/(9/4 + (14 − 2i)u),
+      nλ = kλ·(17/4 + 12u),   α(n − 4t + δ_t) = kα·(1/4 + (12 − 4i + δ_t)u),   1/ρ_{k+i−1} = (2 + 2iu)/(9/4 + (14 − 2i)u),
 
-  ebenso für s. Nach Multiplikation mit den zwei positiven Nennern ist (B) ein Polynom vom Grad ≤ 3 in u. Es ist ≥ 0 auf [0, 1/122], wenn seine Bernstein-Koeffizienten es sind, notfalls nach Halbieren. Am unteren Ende
+  ebenso für s. Dabei ist δ_t = 1, wenn n > 4t schon für k = 122 gilt (dann für alle k ≥ 122), sonst wird 0 eingesetzt. Dieses δ wird gebraucht, ohne das +1 aus Lemma 1 reichen die Tabellen nicht. Nach Multiplikation mit den zwei positiven Nennern ist (B) ein Polynom vom Grad ≤ 3 in u. Es ist ≥ 0 auf [0, 1/122], wenn seine Bernstein-Koeffizienten es sind, notfalls nach Halbieren. Am unteren Ende
   j = −L − m wird 1/ρ_{s−1} durch den größeren Wert bei m = 0 ersetzt. Dann ist die linke Seite ein quadratisches Polynom in m. Der Koeffizient von m² ist 4u·(Steigung von kβ) ≥ 0, die beiden anderen werden wie oben geprüft.
 
 `check_tables.py` prüft das alles exakt. Es ist aus dem Bilanzlemma geschrieben und benutzt keinen Code des Suchprogramms. Damit ist der Satz bewiesen, soweit die Prüfung stimmt. ∎
@@ -108,6 +111,8 @@ python3 check_drift.py           # Tabelle zu Lemma 1, dazu alle Baumformen und 
 python3 check_balance.py         # Bilanz an echten Baumpaaren, etwa 10 s
 python3 make_tables.py           # Suche der Tabellen (scipy), dem muss man nicht trauen
 ```
+
+`check_drift.py` und `check_balance.py` brauchen zusätzlich `../nachbarweg/blocklib.py` und numpy, `check_tables.py` nicht.
 
 `check_balance.py` geht für zufällige Baumpaare bei k = 2, 3, 4 am Rand (n = 11, 12, 16, 17, 21) jedes Merkmal einzeln durch: Ladungen zusammen ≤ 0, alles Verschickte kommt an, (B) stimmt mit den wirklichen statt den
 geschätzten Werten. 101 Paare, keine Abweichung. Das ist ein Hinweis, kein Beleg.
