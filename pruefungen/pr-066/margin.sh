@@ -1,8 +1,8 @@
 #!/bin/bash
 # The reviewed program merge_fast.cpp with two extra counters: smallest (value / sum of moduli) of an accepted row, and rows too close to call.
-# Nothing else is changed.  usage: ./margin.sh DIR_OF_verschmelzen_AT_7fb7642      about 15 min on 4 cores
+# Nothing else is changed.  usage: ./margin.sh DIR_OF_verschmelzen_AT_7fb7642 [m]      m = 8 takes about 10 min on 4 cores
 set -euo pipefail
-R=$(cd "$1" && pwd); B=$(mktemp -d); trap 'rm -rf "$B"' EXIT
+m=${2:-8}; R=$(cd "$1" && pwd); B=$(mktemp -d); trap 'rm -rf "$B"' EXIT
 python3 - "$R/merge_fast.cpp" "$B/margin.cpp" <<'P'
 import sys
 s = open(sys.argv[1]).read()
@@ -16,5 +16,5 @@ put('%ld mergers\\n", av[2], first, step, good, total, families, mergers);', '%l
 open(sys.argv[2], "w").write(s)
 P
 g++ -O3 -march=native "$B/margin.cpp" -o "$B/margin"
-python3 "$R/weights.py" 72 "$B/weights.bin"; python3 "$R/../sieben-bloecke/pairs.py" 8 > "$B/pairs_8.txt"; cd "$B"
-for i in 0 1 2 3; do ./margin weights.bin pairs_8.txt $i 4 > out$i & done; wait; cat out?
+python3 "$R/weights.py" 72 "$B/weights.bin"; python3 "$R/../sieben-bloecke/pairs.py" $m > "$B/pairs_$m.txt"; cd "$B"
+for i in 0 1 2 3; do ./margin weights.bin pairs_$m.txt $i 4 > out$i & done; wait; cat out?

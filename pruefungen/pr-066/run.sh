@@ -1,6 +1,6 @@
 #!/bin/bash
 # Everything behind pruefungen/pr-066.md.  usage: ./run.sh DIR_OF_verschmelzen_AT_7fb7642      needs g++ (OpenMP), python3, numpy (for the list under review)
-# About 10 min on 4 cores.  The rerun of the reviewed program with its margin is in margin.sh.
+# About 9 min on 4 cores.  The rerun of the reviewed program with its margin is in margin.sh.
 set -euo pipefail
 export LC_ALL=C
 R=$(cd "$1" && pwd); cd "$(dirname "$0")"
