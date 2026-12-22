@@ -1,0 +1,7 @@
+2264 size patterns, all G > 0: True, all slack > 0: True
+smallest G: (2, 2, 2, 'oo'): 1/32 = 0.0312; (2, 2, 4, 'oo'): 1/16 = 0.0625; (2, 2, 6, 'oo'): 39/512 = 0.0762; (2, 2, 8, 'oo'): 83/1024 = 0.0811; (2, 2, 10, 'oo'): 677/8192 = 0.0826; (2, 2, 12, 'oo'): 681/8192 = 0.0831
+smallest slack: (2, 2, 2, 'oo'): 2/9 = 0.2222; (2, 2, 4, 'oo'): 16/45 = 0.3556; (2, 2, 6, 'oo'): 26/63 = 0.4127; (2, 2, 8, 'oo'): 332/765 = 0.4340; (2, 2, 10, 'oo'): 1354/3069 = 0.4412; (2, 2, 12, 'oo'): 1816/4095 = 0.4435
+n=30: largest possible n * (best-neighbour excess) / |A_k| = 0.54545
+n=45: largest possible n * (best-neighbour excess) / |A_k| = 0.53125
+n=60: largest possible n * (best-neighbour excess) / |A_k| = 0.52381
+n=75: largest possible n * (best-neighbour excess) / |A_k| = 0.51923

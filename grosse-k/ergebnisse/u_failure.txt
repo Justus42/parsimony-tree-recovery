@@ -1,0 +1,28 @@
+== table
+n=84  n=3k+3: k=27 P/c=1.1966 N/c=0.6252 E/|A_k|=0.5949 | n=3k+6: k=26 P/c=1.7927 N/c=0.5003 E/|A_k|=1.1862 | n=3k+9: k=25 P/c=2.5753 N/c=0.4042 E/|A_k|=1.7389
+n=126  n=3k+3: k=41 P/c=1.0891 N/c=0.6417 E/|A_k|=0.5952 | n=3k+6: k=40 P/c=1.5051 N/c=0.5241 E/|A_k|=1.1983 | n=3k+9: k=39 P/c=2.0270 N/c=0.4290 E/|A_k|=1.7765
+n=168  n=3k+3: k=55 P/c=1.0333 N/c=0.6538 E/|A_k|=0.5953 | n=3k+6: k=54 P/c=1.3619 N/c=0.5431 E/|A_k|=1.2042 | n=3k+9: k=53 P/c=1.7627 N/c=0.4512 E/|A_k|=1.7947
+n=189  n=3k+3: k=62 P/c=1.0140 N/c=0.6587 E/|A_k|=0.5954 | n=3k+6: k=61 P/c=1.3136 N/c=0.5512 E/|A_k|=1.2062 | n=3k+9: k=60 P/c=1.6751 N/c=0.4609 E/|A_k|=1.8007
+n=210  n=3k+3: k=69 P/c=0.9983 N/c=0.6631 E/|A_k|=0.5954 | n=3k+6: k=68 P/c=1.2746 N/c=0.5584 E/|A_k|=1.2077 | n=3k+9: k=67 P/c=1.6049 N/c=0.4699 E/|A_k|=1.8055
+n=252  n=3k+3: k=83 P/c=0.9739 N/c=0.6705 E/|A_k|=0.5955 | n=3k+6: k=82 P/c=1.2150 N/c=0.5710 E/|A_k|=1.2101 | n=3k+9: k=81 P/c=1.4989 N/c=0.4856 E/|A_k|=1.8126
+n=336  n=3k+3: k=111 P/c=0.9418 N/c=0.6817 E/|A_k|=0.5956 | n=3k+6: k=110 P/c=1.1378 N/c=0.5904 E/|A_k|=1.2130 | n=3k+9: k=109 P/c=1.3637 N/c=0.5106 E/|A_k|=1.8214
+n=420  n=3k+3: k=139 P/c=0.9211 N/c=0.6899 E/|A_k|=0.5956 | n=3k+6: k=138 P/c=1.0891 N/c=0.6051 E/|A_k|=1.2147 | n=3k+9: k=137 P/c=1.2799 N/c=0.5298 E/|A_k|=1.8266
+== others
+n=60 k=19  1 NNI: P/c=1.2844 N/c=1.0000 | 2 NNI: P/c=1.2948 N/c=0.9723
+n=120 k=39  1 NNI: P/c=1.1331 N/c=1.0000 | 2 NNI: P/c=1.1374 N/c=0.9859
+n=180 k=59  1 NNI: P/c=1.0869 N/c=1.0000 | 2 NNI: P/c=1.0896 N/c=0.9906
+n=252 k=83  1 NNI: P/c=1.0613 N/c=1.0000 | 2 NNI: P/c=1.0632 N/c=0.9932
+== verify
+chain (14,3): both programs agree; P - c < 0: False, N - c = 0: False, T better: True, P/c=7.780142, N/c=0.624113
+chain (42,13): both programs agree; P - c < 0: False, N - c = 0: False, T better: True, P/c=1.521146, N/c=0.603758
+chain (210,69): both programs agree; P - c < 0: True, N - c = 0: False, T better: True, P/c=0.998278, N/c=0.663059
+chain (252,83): both programs agree; P - c < 0: True, N - c = 0: False, T better: True, P/c=0.973939, N/c=0.670459
+one NNI (252,83): both programs agree; P - c < 0: False, N - c = 0: True, T better: True, P/c=1.061317, N/c=1.000000
+two NNI (252,83): both programs agree; P - c < 0: False, N - c = 0: False, T better: True, P/c=1.063178, N/c=0.993239
+== gauss
+rho=0: P/c at the mode 0.6366; P < c predicted for n < 3k + 0.307 sqrt(n) - 0.5, on n = 3k+3 from n ~ 130
+rho=0.2: P/c at the mode 0.7155; P < c predicted for n < 3k + 0.275 sqrt(n) - 0.5, on n = 3k+3 from n ~ 162
+rho=0.374: P/c at the mode 0.7810; P < c predicted for n < 3k + 0.244 sqrt(n) - 0.5, on n = 3k+3 from n ~ 206
+rho=0.6: P/c at the mode 0.8627; P < c predicted for n < 3k + 0.195 sqrt(n) - 0.5, on n = 3k+3 from n ~ 323
+rho=0.8: P/c at the mode 0.9324; P < c predicted for n < 3k + 0.138 sqrt(n) - 0.5, on n = 3k+3 from n ~ 648
+rho=0.9: P/c at the mode 0.9664; P < c predicted for n < 3k + 0.097 sqrt(n) - 0.5, on n = 3k+3 from n ~ 1297

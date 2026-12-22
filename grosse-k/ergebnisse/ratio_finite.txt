@@ -1,0 +1,5 @@
+limit: G, slack = 3/8 2/3
+n=30 k=9: smallest ratio 1.333730 at A=10, B=15
+n=45 k=14: smallest ratio 1.316996 at A=14, B=26
+n=60 k=19: smallest ratio 1.308913 at A=20, B=35
+n=90 k=29: smallest ratio 1.301009 at A=30, B=55

@@ -1,0 +1,10 @@
+limit neighbour (2,2,2,oo): G, slack = 1/32 2/9 | pattern (oo,2,oo,1,2): 3/8 2/3
+n=30 = 3k+3: n E/|A_k| neighbour 0.04644, pattern 0.43660
+n=90 = 3k+3: n E/|A_k| neighbour 0.03568, pattern 0.39523
+n=300 = 3k+3: n E/|A_k| neighbour 0.03252, pattern 0.38105
+n=900 = 3k+3: n E/|A_k| neighbour 0.03167, pattern 0.37701
+n=29 = 3k+2: n E/|A_k| neighbour -0.02389, pattern 0.21165
+n=89 = 3k+2: n E/|A_k| neighbour -0.01783, pattern 0.19527
+n=299 = 3k+2: n E/|A_k| neighbour -0.01624, pattern 0.18980
+n=899 = 3k+2: n E/|A_k| neighbour -0.01583, pattern 0.18827
+control n = 3k+2, limit neighbour (2,2,2,oo): G, slack = -1/64 -1/9 (must be negative)
