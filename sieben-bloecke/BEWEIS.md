@@ -1,9 +1,11 @@
 # T gewinnt gegen jeden Baum mit höchstens sieben gemeinsamen Teilbäumen
 
-**Status: behauptet, nicht geprüft.** Stand 22.12.2026, Claude Opus 5.6, Beweiser in Runde 4 (Auftrag: Behauptung D angreifen).
+**Status: behauptet.** Von einer frischen Sitzung auf Papier und Rechnung geprüft, keine Lücke gefunden (`pruefungen/pr-035.md`), ohne Lean.
+Stand 22.12.2026, Claude Opus 5.6, Beweiser in Runde 4 (Auftrag: Behauptung D angreifen).
 Rechnergestützt wie `umhaengen/BEWEIS.md`. Nichts davon ist in Lean. **Behauptung D und die ganze Vermutung sind damit nicht bewiesen**, siehe Abschnitt 5.
 
-*Block* heißt: gemeinsamer Teilbaum von T und S, der an einer Kante hängt. Zerlegt man die Blattmenge in m Blöcke, so sind T und S zwei Bäume mit denselben m Blöcken als Blättern.
+*Block* heißt: Eine Kante schneidet in T und in S dieselbe Blattmenge ab, und der abgeschnittene **gewurzelte** Teilbaum ist in beiden Bäumen gleich (wie in `nachbarweg/BEWEIS.md`, Abschnitt 1).
+Dass nur die Einschränkungen von T und S auf die Blattmenge übereinstimmen, genügt nicht. Zerlegt man die Blattmenge in m Blöcke, so sind T und S zwei Bäume mit denselben m Blöcken als Blättern.
 
 > **Satz C.** Sei k ≥ 1, n ≥ 3k + 3 und S ≠ T. Lässt sich die Blattmenge in höchstens sieben gemeinsame Blöcke von T und S zerlegen, dann ist
 > Σ_{x ∈ A_k(T)} l(x,S) > Σ_{x ∈ A_k(T)} l(x,T).
@@ -33,7 +35,8 @@ Bei q = −1/2 ist z = 1 und Δ(1) = Σ_x (l(x,S) − l(x,T)) = 0, weil l(·,S) 
 ## 2. Zurückführen
 
 **(a) Gemeinsame Kirschen.** Bilden zwei Blöcke in T und S eine Kirsche, so sind sie zusammen ein Block. Man darf also annehmen, dass T und S auf den Blöcken **keine gemeinsame Kirsche** haben. Dann ist m ≥ 4.
-Bei m = 4 sind T und S Nachbarn, und Satz A gilt. Es bleiben m = 5, 6, 7. Bis auf Umbenennen sind das 2, 18 und 146 Paare (T, S) (`pairs.py`).
+Bei m = 4 sind T und S Nachbarn, und Satz A aus `umhaengen/BEWEIS.md` gilt (Status dort: behauptet). Satz C hängt davon nicht ab: Das Prüfprogramm hat das eine Paar bei m = 4 mit demselben Verfahren
+mitgerechnet, k ≤ 13 exakt und k ≥ 14 mit der Abschätzung, und beides hält (`pruefungen/pr-035.md`, Befund 2). Es bleiben m = 5, 6, 7. Bis auf Umbenennen sind das 2, 18 und 146 Paare (T, S) (`pairs.py`).
 
 **(b) n = 3k + 3 genügt.** Induktion nach m und bei festem m nach n. Sei n > 3k + 3. Ist ein d_i ≥ 2, so gilt w_{d_i} = w_{d_i−1} + 2z·w_{d_i−2} mit w_0 = (0, 0, 1), also
 [z^k]Δ(d_i) = [z^k]Δ(d_i−1) + 2[z^{k−1}]Δ(d_i−2). Der erste Term ist nach Induktion positiv (n − 1 ≥ 3k + 3). Der zweite ist ≥ 0: n − 2 ≥ 3(k−1) + 3, bei k = 1 zählt er nur konstante Merkmale und ist 0,
