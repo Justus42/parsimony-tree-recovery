@@ -18,7 +18,7 @@ Beweise stimmen, habe ich nicht geprüft.
 | Satz bei uns | Nächste bekannte Arbeit | Einordnung |
 |---|---|---|
 | 1 (k = 1, exakt) | Sammelbilderproblem; dass die Splits den Baum festlegen, ist der Satz von Buneman | Rechnung mit bekannten Mitteln. Die Formel selbst habe ich nirgends gesehen |
-| 2 (festes k, c_k·n·ln n) | Vu-Le, `steel2007-challenges.3`: Schranke gegen alle TBR-Nachbarn | nicht gefunden. Dort anderes Modell und nur Nachbarn |
+| 2 (festes k, c_k·n·ln n) | Vu-Le, `steel2007-challenges.3` (NNI-Nachbarn) und `warnow1999.6` (TBR-Nachbarn): Schranken mit log n | nicht gefunden. Dort anderes Modell und nur Nachbarn |
 | 3 (k ≈ n, C·ln n) | Roch/Sly, Theorem 3 | Aussage nicht gefunden, **Bauplan bekannt**, siehe unten |
 | 4 (untere Schranke etwa (2n/k)·ln n) | Radel/Sand/Steel: m ≥ (2n − 3)/k, ohne ln n | Aussage nicht gefunden. Mittel Standard (zweites Moment) |
 | 5 (untere Schranke für jedes Verfahren) | Zählargument bei Steel/Székely, Mossel/Steel (q-bio/0406048, Abschnitt 4.1) und Roch/Sly (S. 2) | **Argument bekannt.** Eigen ist nur das Einsetzen von \|A_k\| |
@@ -100,7 +100,7 @@ Immer mit „nach unserer Suche“ und „behauptet, nicht geprüft“.
 1. Roch/Sly, arXiv 1508.01964: bei der „Idee zu Satz 3“, bei Lemma 2 (i), 6 und 7. **Am wichtigsten.**
 2. Mossel/Steel, q-bio/0406048, Abschnitt 4.1: beim Zählargument (Satz 5). Theorem 5.1 dort als Vergleich zur Ordnung (n/k)·ln n.
 3. Steel/Székely, math/0610323 und *Teasing apart two trees* (Comb. Probab. Comput. 16 (2007) 903–922): bei den Prüfstellen.
-4. Vu-Le, `steel2007-challenges.3` und `warnow1999.6` (Stand a657f5fb, Apache 2.0): Stichproben gegen TBR-Nachbarn. Dazu Steels Frage PC2.
+4. Vu-Le, `steel2007-challenges.3` und `warnow1999.6` (Stand a657f5fb, Apache 2.0): Stichproben gegen NNI- bzw. TBR-Nachbarn. Dazu Steels Frage PC2.
 5. Jones/Kelk/Stougie: die Frage nach d_2 gegen d_MP im Schlusskapitel. Bei Deen u. a. die Zeitschriftenfassung.
 6. Zu 2409.08440 steht dort „nicht gelesen“. Jetzt gelesen, Ergebnis in Abschnitt 2.
 
@@ -115,7 +115,7 @@ q-bio/0406048 (Abschnitte 4.1 und 5 in Teilen); 2004.02298 (Schluss); `parsimony
 
 ## 6. Suchumfang
 
-arXiv-Schnittstelle (sechs auswertbare Abfragen), Semantic Scholar (Zitate zu 15 Arbeiten; die vier Stichwortsuchen brachten nichts Brauchbares), zbMATH (zwei), alphaXiv (drei), Websuche (neun, davon eine
+arXiv-Schnittstelle (rund zehn Abfragen), Semantic Scholar (Zitate zu rund 15 Arbeiten; die vier Stichwortsuchen brachten nichts Brauchbares), zbMATH (zwei), alphaXiv (drei), Websuche (neun, davon eine
 gesperrt), GitHub (Code, Issues, Repos, je nur erste Treffer). In den Anfragen stand nur die mathematische Frage, nichts über unsere Ergebnisse. Nirgends wurde etwas geschrieben.
 
 - **Nicht durchsucht:** MathSciNet, Google Scholar, Palomar.
