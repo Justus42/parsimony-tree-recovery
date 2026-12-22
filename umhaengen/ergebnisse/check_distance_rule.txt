@@ -1,0 +1,15 @@
+m=5 n=9 k=2: 17 patterns of T, 14 trees S each; pairs by distance: {'d=1': 204, 'd=1 fails': 0, 'd=2': 34, 'd=2 fails': 0}
+m=5 n=12 k=3: 63 patterns of T, 14 trees S each; pairs by distance: {'d=1': 756, 'd=1 fails': 0, 'd=2': 126, 'd=2 fails': 0}
+m=5 n=15 k=4: 174 patterns of T, 14 trees S each; pairs by distance: {'d=1': 2088, 'd=1 fails': 0, 'd=2': 348, 'd=2 fails': 0}
+m=6 n=9 k=2: 19 patterns of T, 104 trees S each; pairs by distance: {'d=1': 570, 'd=1 fails': 0, 'd=2': 1406, 'd=2 fails': 0}
+m=6 n=12 k=3: 124 patterns of T, 104 trees S each; pairs by distance: {'d=1': 3720, 'd=1 fails': 0, 'd=2': 9176, 'd=2 fails': 0}
+m=6 n=15 k=4: 448 patterns of T, 104 trees S each; pairs by distance: {'d=1': 13440, 'd=1 fails': 0, 'd=2': 33152, 'd=2 fails': 0}
+m=7 n=9 k=2: 19 patterns of T, 944 trees S each; pairs by distance: {'d=1': 1064, 'd=1 fails': 0, 'd=2': 10332, 'd=2 fails': 0, 'd=3': 6540, 'd=3 fails': 0}
+m=7 n=12 k=3: 190 patterns of T, 944 trees S each; pairs by distance: {'d=1': 10640, 'd=1 fails': 0, 'd=2': 103590, 'd=2 fails': 4, 'd=3': 65130, 'd=3 fails': 0}
+    first failure at distance 2 (((((((0, 2), 3), 4), 5), 6), 1), (2, 2, 2, 1, 2, 1, 2), (((3, 1), 6), (4, (2, (0, 5)))), 118, 'best closer tree:', 122)
+m=7 n=15 k=4: 1012 patterns of T, 944 trees S each; pairs by distance: {'d=1': 56672, 'd=1 fails': 0, 'd=2': 552516, 'd=2 fails': 0, 'd=3': 346140, 'd=3 fails': 0}
+m=7 n=18 k=5: 3688 patterns of T, 944 trees S each; pairs by distance: {'d=1': 206528, 'd=1 fails': 0, 'd=2': 2015184, 'd=2 fails': 0, 'd=3': 1259760, 'd=3 fails': 0}
+|A_3(T)| = 1120, trees one step from S: 56, of these one step from T: 2
+E(S) = 118
+E of the trees one step from both S and T: [122, 122]
+smallest E one step from S: 94

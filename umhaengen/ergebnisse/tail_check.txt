@@ -1,0 +1,4 @@
+k0=20: parts 3..15, all-ones A 3..9
+main part >= 1.577e-04, loss at y=0 2.6e-19, largest tail 5.662e-06 (parts), 5.178e-07 (all ones)
+per step in k: tail factor <= 0.6860, main factor >= 0.9276
+OK

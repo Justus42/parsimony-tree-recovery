@@ -1,0 +1,7 @@
+D=14 C=0.125 Y0=0.54 Y1=0.1
+m>=5   y in [0.0,0.1] order 2: OK  cells 100, multisets x cells 20511918, most parts 13, smallest constant 2.4766 (needed 0.125)
+m>=5   y in [0.1,0.54] order 0: OK  cells 440, multisets x cells 16914746, most parts 11, smallest constant 2.1281 (needed 0.125)
+m=3,4  y in [0.0,0.1] order 2: OK  cells 200, multisets x cells 160000, most parts 4, smallest constant 0.6110 (needed 0.125)
+m=3,4  y in [0.1,0.54] order 0: OK  cells 880, multisets x cells 704000, most parts 4, smallest constant 0.1833 (needed 0.125)
+ones   y in [0.0,0.1] order 2: OK  cells 100, multisets x cells 5900, most parts 60, smallest constant 13.0107 (needed 0.125)
+ones   y in [0.1,0.54] order 0: OK  cells 440, multisets x cells 25960, most parts 60, smallest constant 1.0048 (needed 0.125)

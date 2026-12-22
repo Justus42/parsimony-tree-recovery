@@ -1,0 +1,19 @@
+k= 1 A=4: 2 multisets, minimum 2 at (2, 1, 1); all ones, B>=3: minimum 2  OK
+k= 2 A=7: 11 multisets, minimum 2 at (3, 2, 2); all ones, B>=3: minimum 14  OK
+k= 3 A=10: 36 multisets, minimum 8 at (6, 2, 2); all ones, B>=3: minimum 92  OK
+k= 4 A=13: 94 multisets, minimum 40 at (9, 2, 2); all ones, B>=3: minimum 608  OK
+k= 5 A=16: 222 multisets, minimum 224 at (12, 2, 2); all ones, B>=3: minimum 4080  OK
+k= 6 A=19: 480 multisets, minimum 1344 at (15, 2, 2); all ones, B>=3: minimum 27456  OK
+k= 7 A=22: 990 multisets, minimum 8448 at (18, 2, 2); all ones, B>=3: minimum 183040  OK
+k= 8 A=25: 1945 multisets, minimum 54912 at (21, 2, 2); all ones, B>=3: minimum 1244672  OK
+k= 9 A=28: 3703 multisets, minimum 366080 at (24, 2, 2); all ones, B>=3: minimum 8599552  OK
+k=10 A=31: 6826 multisets, minimum 2489344 at (27, 2, 2); all ones, B>=3: minimum 60196864  OK
+k=11 A=34: 12292 multisets, minimum 17199104 at (30, 2, 2); all ones, B>=3: minimum 426008576  OK
+k=12 A=37: 21618 multisets, minimum 120393728 at (33, 2, 2); all ones, B>=3: minimum 3042918400  OK
+k=13 A=40: 37317 multisets, minimum 852017152 at (36, 2, 2); all ones, B>=3: minimum 21909012480  OK
+k=14 A=43: 63239 multisets, minimum 6085836800 at (39, 2, 2); all ones, B>=3: minimum 158840340480  OK
+k=15 A=46: 105534 multisets, minimum 43818024960 at (42, 2, 2); all ones, B>=3: minimum 1158600130560  OK
+k=16 A=49: 173500 multisets, minimum 317680680960 at (45, 2, 2); all ones, B>=3: minimum 8496400957440  OK
+k=17 A=52: 281562 multisets, minimum 2317200261120 at (48, 2, 2); all ones, B>=3: minimum 62605059686400  OK
+k=18 A=55: 451248 multisets, minimum 16992801914880 at (51, 2, 2); all ones, B>=3: minimum 463277441679360  OK
+k=19 A=58: 715190 multisets, minimum 125210119372800 at (54, 2, 2); all ones, B>=3: minimum 3441489566760960  OK
