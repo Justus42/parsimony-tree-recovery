@@ -24,3 +24,7 @@ public import Parsimony.SplitFamily
 public import Parsimony.TreeCount
 public import Parsimony.SampleGrowth
 public import Parsimony.Sampling
+public import Parsimony.Expand
+public import Parsimony.SampleOne
+public import Parsimony.SampleLower
+public import Parsimony.SampleExamples
