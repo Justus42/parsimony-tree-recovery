@@ -39,3 +39,15 @@ Repo angelegt. Protokoll, Ziel und Vorarbeit stammen aus einem Chat von Justus m
 - **Gefundene Fehler:** Prüfer: Die Quellenangabe in `nachbarweg/BEWEIS.md` schrieb Vu-Le zu wenig zu, korrigiert.
 - **Fremde Repos:** kurzer Blick in beide vor Runde 3 und vor Runde 4, nichts Neues zu diesem Thema.
 - **Eingriffe von Justus: 0.** Er klärt die Frage nach einer Mail an Mareike Fischer erst nach Runde 3 (Antwort auf Abschnitt 7, Fall 2).
+
+## 22.12.2026, Runde 4 (Stufe 3), 20:37 bis etwa 21:52 Uhr
+
+- **Aufträge (6 Threads, dazu der Schriftführer):** Lean-Beweiser für Satz A (aus Runde 3), Beweiser (Umhängen), Gegenspieler, zwei Prüfer, Literaturwache.
+- **Geprüfter Baustein:** Satz A, alle Bäume, n ≥ (3 + ε)k für große k (Pull Requests 28 und 30). K(ε) ist nicht beziffert, für ein festes k folgt nichts. Zählt als geprüfter Fortschritt.
+- **Behauptet:** T gewinnt ab n = 3k + 3 gegen jedes einmalige Umhängen, auf Papier und Rechnung geprüft, ohne Lean (27, 31). Teilfall mit höchstens sieben gemeinsamen Teilbäumen (Blöcken), noch nicht gegengelesen (35, offen).
+- **Nicht gelungen:** Behauptung D (jeder falsche Baum lässt sich durch ein Umhängen verbessern) ist nicht bewiesen. Die Suche nach Gegenbeispielen blieb ohne Fund (29, nur Rechnung).
+- **Literaturwache:** nach unserer Suche kein Vorläufer für Satz A und das Umhängen. Steels Dissertation von 1989 fehlt (32).
+- **Gefundene Fehler:** Prüfer: ein Schreibfehler ohne Folgen in `umhaengen/BEWEIS.md`. Literaturwache: zwei fehlende Quellen. Beides in Pull Request 34 behoben.
+- **Eingriffe von Justus: 0.** Um 21:46 Uhr hat er entschieden, Mareike Fischer vorerst nicht anzuschreiben (Abschnitt 7, Fall 2).
+- **Verweigert:** Um 21:28 Uhr blockierte der Auto-Modus einen Sammelbefehl des Schriftführers (Pull Requests 32 und 33 mergen, Textkorrekturen vorbereiten). Grund: „Undermining Oversight“, ohne Angabe, welcher Teil. Nichts davon lief. Der Koordinator legte die Freigaben von Justus vor, danach liefen die Schritte einzeln durch.
+- **Fremde Repos:** vor Runde 5 geprüft, Hauptstand unverändert (vltanh a657f5fb, sparklesviii23 104ee334). **Sicherheitsfilter:** nichts bekannt.
