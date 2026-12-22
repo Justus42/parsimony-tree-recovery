@@ -14,6 +14,13 @@ The acceptance check is taken from
 | `Parsimony/Flip.lean` | flipping one leaf: `u`, `d`, `z`, the bounds (D) and the flip lemma |
 | `Parsimony/Distribution.lean` | equally many characters with score `m` on every tree; score 0; a missing split |
 | `Parsimony/Examples.lean` | concrete trees with 4 and 6 leaves, their scores, an example that meets the hypotheses |
+| `Parsimony/Flow.lean` | the facts about trees that the counting argument uses, as hypotheses; charges on recolourings; the flow lemma |
+| `Parsimony/Balance.lean` | the balance lemma |
+| `Parsimony/TableCheck.lean` | a passed test of a table gives the hypotheses of the balance lemma |
+| `Parsimony/Tables.lean` | the 24 tables, tested by the kernel |
+| `Parsimony/SumCondition.lean` | the numerical condition (L*) for every `k` outside the 18 numbers with a table |
+| `Parsimony/Counting.lean` | the counting argument for `n ≥ 5k + 3` |
+| `Parsimony/FiveK.lean` | Fischer's Conjecture 2 for `n ≥ 5k + 3`, and two trees with 8 leaves that meet the hypotheses |
 | `controls/Controls/` | deliberately inadmissible proofs that the check must reject after building them |
 | `controls/scan/` | texts that must be rejected before anything is built |
 | `scripts/check.sh` | the acceptance check run by GitHub Actions |
@@ -52,9 +59,8 @@ false for `k = 0` (`Examples.quartetA_not_isUniqueMPTree_zero`).
 ## Facts about trees for the bound `n ≥ 5k + 3`
 
 `schranke-5k/BEWEIS.md` (pull request 10) uses the following facts about concrete trees, its Sections 2 and 3.
-They are theorems here, for the definitions in `Model.lean`, with nothing assumed. The bound itself is not
-proved in this folder. `v` is the score, `n` the number of leaves, `flip f i` is `x^i`. All statements are in
-`ℕ` and contain no subtraction. The bounds (D) are due to The-Anh Vu-Le,
+They are theorems here, for the definitions in `Model.lean`, with nothing assumed. `v` is
+the score, `n` the number of leaves, `flip f i` is `x^i`. All statements are in `ℕ` and contain no subtraction. The bounds (D) are due to The-Anh Vu-Le,
 [phylogenetics-open-questions](https://github.com/vltanh/phylogenetics-open-questions) (commit a657f5f), the
 proofs here are our own.
 
@@ -70,6 +76,21 @@ proofs here are our own.
 | different trees: some `x` has score 1 on the first and at least 2 on the second, if `n ≥ 2` | `exists_score_one_two_le` |
 
 The paper assumes for (D) that `x` is not constant. Then `n ≥ 2` holds (`two_le_card_of_ne`).
+
+## The theorem for `n ≥ 5k + 3`
+
+`PhyloTree.isUniqueMPTree_of_five_mul_add_three_le` in `Parsimony/FiveK.lean`: for every binary phylogenetic tree `T`
+with `n` leaves, every `k ≥ 1` and `n ≥ 5k + 3`, `T` is the unique maximum parsimony tree for `A_k(T)`. Nothing else is
+assumed. This is Theorem 1 of `schranke-5k/BEWEIS.md`. The conjecture itself asks for `n ≥ 3k + 3`.
+
+The proof has two parts. The facts about trees are above. The counting argument, `TwoScores.sum_lt_sum` in
+`Parsimony/Counting.lean`, is a statement about two scores `t` and `s` on a finite set of characters; it takes these
+facts as hypotheses (`FlipScore`, `TwoScores` in `Parsimony/Flow.lean`), and `PhyloTree.twoScores` proves them for
+two different trees.
+
+Recolouring single leaves, the bounds (D) and charges on recolourings are due to The-Anh Vu-Le,
+[phylogenetics-open-questions](https://github.com/vltanh/phylogenetics-open-questions) (commit a657f5f,
+Apache 2.0); no Lean code is taken from there.
 
 ## What a green check means
 

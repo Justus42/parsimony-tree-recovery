@@ -8,3 +8,10 @@ public import Parsimony.Partial
 public import Parsimony.Flip
 public import Parsimony.Distribution
 public import Parsimony.Examples
+public import Parsimony.Flow
+public import Parsimony.Balance
+public import Parsimony.TableCheck
+public import Parsimony.Tables
+public import Parsimony.SumCondition
+public import Parsimony.Counting
+public import Parsimony.FiveK
