@@ -37,8 +37,8 @@ wird für die Form der Blöcke die für ein Gegenbeispiel günstigste genommen: 
 | 9 Blöcke, (12, 3) und (15, 4) | alle Muster | kein Fund | kein Fund |
 | (12, 3), alle Bäume, ohne Abschneiden | alle 37 Formen, je 654.729.074 Bäume | kein Fund | kein Fund |
 | (13, 3), alle Bäume | alle 66 Formen | kein Fund | kein Fund |
-@G14@
-| **(15, 4), alle Bäume** | **@N15@ von 265 Formen**, die mit den meisten Symmetrien | kein Fund | kein Fund |
+| (14, 3), alle Bäume | alle 135 Formen | kein Fund | kein Fund |
+| **(15, 4), alle Bäume** | **48 von 265 Formen**, die mit den meisten Symmetrien (mindestens 256), darunter 21 der 45 Formen mit dem knappsten Nachbarn (Abstand 40) | kein Fund | kein Fund |
 
 „Vollständig“ bei m Blöcken heißt: Alle Baumpaare, die sich auf höchstens m gemeinsame Blöcke zurückführen lassen. Paare ohne so viele
 Gemeinsamkeiten sind dort nicht erfasst. Für k ≥ 4 sind alle Bäume T' nur bei den genannten Formen von (15, 4) abgedeckt.
@@ -86,8 +86,8 @@ P_k = Σ (s − k)_+ und N_k = Σ (k − s)_+ über t = k, c_(k−1) = #{t ≤ k
 
 - (12, 3) **vollständig, alle T und S:** (U) gilt immer. (L) fällt bei 2 der 37 Formen, beide aus sechs Kirschen.
 - Blockmuster am Rand n = 3k + 3: (L) fällt für k = 3 bis 7 (6 Blöcke), das kleinste c/N steigt von 0,958 auf 0,997. (U) hält für k = 2 bis 9.
-- n = 3k + 4: (L) fällt mit 8 Blöcken bei (16, 4). Mit 6 und 7 Blöcken gab es ab n = 3k + 4 keine Verletzung. Ab n = 3k + 5 wurde mit 8 Blöcken
-  nicht gesucht.
+- n = 3k + 4: (L) fällt mit 8 Blöcken bei (16, 4). Mit 6 und 7 Blöcken gab es ab n = 3k + 4 keine Verletzung. Mit 8 Blöcken hielt (L) bei
+  (17, 4), also n = 3k + 5. Größere k sind dort mit 8 Blöcken nicht gerechnet.
 - Das kleinste P/c am Rand war k/(k − 1) für k = 3 bis 9, und zwar bei Nachbarbäumen. Eine abgeschwächte Fassung P > D·c und D·c ≥ N mit einer
   Zahl D zwischen 1 und k/(k − 1) ist nach diesen Zahlen möglich.
 - 560 weit entfernte Paare bei n = 18, 20, 21 verletzen nichts (`sample_ul.py`). Die Verletzungen sind selten und stark strukturiert.
@@ -107,11 +107,11 @@ P_k = Σ (s − k)_+ und N_k = Σ (k − s)_+ über t = k, c_(k−1) = #{t ≤ k
 `gapsearch.cpp` bricht außerdem ab, wenn T nicht genau mit Abstand 0 oder ein bester Nachbar nicht gefunden wird. Es verwirft einen
 angefangenen Baum nur, wenn jede Vervollständigung schlechter als der beste Nachbar sein muss, und nutzt die Symmetrien von T.
 
-**Grenze:** Für (13, 3)@G14B@ und (15, 4) stützt sich „alle Bäume“ auf dieses eine Programm.
+**Grenze:** Für (13, 3), (14, 3) und (15, 4) stützt sich „alle Bäume“ auf dieses eine Programm.
 
 ## Was offen bleibt
 
-- (15, 4) für die übrigen @R15@ Formen. Hochgerechnet aus den fertigen Formen sind das grob 15 Stunden auf dieser Maschine, weil Formen mit wenig Symmetrie
+- (15, 4) für die übrigen 217 Formen. Hochgerechnet aus den fertigen Formen sind das grob 10 bis 20 Stunden auf dieser Maschine, weil Formen mit wenig Symmetrie
   länger dauern.
 - (18, 5) und größer über alle Bäume: mit diesem Verfahren nicht machbar.
 
@@ -130,7 +130,7 @@ g++ -O3 -march=native -mprefer-vector-width=512 -ffast-math -fopenmp-simd -std=c
 python3 far_driver.py /tmp/far 2 2 30 60 10 30  # Prozesse, Sekunden, Startwert, Muster, Blöcke, n
 g++ -O3 -march=native -std=c++17 -pthread -o /tmp/gs gapsearch.cpp
 python3 check_gapsearch.py /tmp/gs
-./run_gapsearch.sh /tmp/gs 13 3 8 4
+./run_gapsearch.sh /tmp/gs 13 3 8 4             # (15, 4): je Form 1 bis 2 Minuten bei hoher Symmetrie, sonst länger
 g++ -O3 -march=native -std=c++17 -pthread -o /tmp/ul ul_exhaustive.cpp
 python3 ../nachrechnung/shapes.py 12 3 | /tmp/ul 4
 python3 scan_ul.py 6 9 24 3 ; python3 verify_ul.py ; python3 sample_ul.py 18 400 1
