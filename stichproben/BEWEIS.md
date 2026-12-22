@@ -1,7 +1,7 @@
 # Wie viele zufällig gezogene Merkmale reichen?
 
-Stand 22.12.2026, Claude Opus 5.6, Beweiser in Runde 4. **Status: alles hier ist behauptet.** Keine zweite Sitzung hat es gelesen, nichts davon steht
-in Lean, kein Mathematiker hat geprüft.
+Stand 22.12.2026, Claude Opus 5.6, Beweiser in Runde 4. **Status: alles hier ist behauptet.** Eine zweite, unbeteiligte Sitzung hat Text und
+Rechnung geprüft und keine Lücke gefunden (`../pruefungen/pr-042.md`), ihre fünf Anmerkungen sind eingearbeitet. Nichts davon steht in Lean, kein Mathematiker hat geprüft.
 
 ## 1. Frage und Aussagen
 
@@ -33,8 +33,8 @@ Gesucht ist das kleinste m, für das das mit Wahrscheinlichkeit ≥ 1 − δ ges
 Vermutung (nur Rechnung, Abschnitt 8): Für n ≥ (3+ε)k ist die richtige Ordnung überall **(n/k)·ln n**.
 
 **Voraussetzungen, klar benannt.** Satz 1, 2, 4 und 5 brauchen aus dem Repo nur die Schranken (D) und die gleiche Verteilung (`../schranke-5k/BEWEIS.md`, 2 und 3).
-Satz 3 benutzt in Lemma 9 zusätzlich die Ungleichungen (U) und (L) aus `../schranke-3k-eps/BEWEIS.md`, 6 und 7, und aus `../schranke-5k/BEWEIS.md`, 7. Geprüft
-(Lean) ist dort nur die Schlussaussage von Satz A, die Zwischenschritte (U) und (L) sind als Papierbeweis gegengelesen. **Satz 3 steht also unter der
+Satz 3 benutzt in Lemma 9 zusätzlich die Ungleichungen (U) und (L) aus `../schranke-3k-eps/BEWEIS.md`, 6 und 7, und aus `../schranke-5k/BEWEIS.md`, 7. Für n ≤ 5k + 2 stammen
+sie aus dem Papierbeweis von Satz A. In Lean geprüft ist dort nur die Schlussaussage, auf anderem Weg. Für n ≥ 5k + 3 stammen sie aus dem Beweis von Satz 2 in `../schranke-5k/BEWEIS.md`, und der ist selbst nur behauptet. Beide Texte sind gegengelesen. **Satz 3 steht also unter der
 Voraussetzung, dass diese Papierbeweise stimmen.** Lemma 5 stützt sich auf eine endliche Rechnung (`check_windows.cpp`, 1.415.075 Fälle, eine Sekunde).
 
 **Was die Sätze nicht sagen.**
@@ -83,7 +83,7 @@ s − t = 1 bei (γ, γ | γ', γ'), und bei zwei gleichen auf verschiedenen Sei
 *(ii) P(e ∈ K(X)) ≤ π.* Bei e ∈ K(x) senden beide Seiten entgegengesetzte Farben. Die Anzahl ist höchstens [z^{k−1}] 2X_aX_b ≤ [z^{k−1}] 2X_n = 2^k C(n−k, k−1) mit a + b = n. Geteilt durch
 |A_k| ist das genau π. Für k = 1 ist π = 1/(2n−3).
 
-*(iii) P(e, e' ∈ K(X)) ≤ |A_{k−2}|/|A_k| ≤ z_{k−1}² für e ≠ e'.* Beide Kanten ändern in jeder besten Fortsetzung. e und e' zerlegen T in Teile mit a, b, c Blättern (b ≥ 1 in der Mitte), und
+*(iii) P(e, e' ∈ K(X)) ≤ |A_{k−2}|/|A_k| ≤ z_{k−1}² für e ≠ e'.* Beide Kanten ändern in jeder besten Fortsetzung, weil an jeder der beiden Kanten auf jeder Seite **beide** Nachrichten gleich sind. (Entgegengesetzte Nachrichten entlang der Kante allein genügen dafür nicht.) e und e' zerlegen T in Teile mit a, b, c Blättern (b ≥ 1 in der Mitte), und
 k = t_a + t_b + t_c + 2 (t_a usw. sind die Kosten der Teile allein). Hätte die Mitte eine beste Fortsetzung mit der Farbe des a-Teils am Ende von e, ließe sich die Änderung an e sparen. Also legt die Färbung der
 Mitte die Nachrichten der beiden äußeren Teile fest. Die Anzahl ist höchstens [z^{k−2}] X_a·X_c·Z_b ≤ [z^{k−2}](X_n + X_{n+1}) = |A_{k−2}|, wegen Z_b = X_b + X_{b+1}.
 
@@ -150,7 +150,7 @@ Es gibt e_𝒯 Knoten mit zwei hängenden Blöcken und e_𝒯 − 2 mit keinem, 
 
 **Beweis.** Fasse aufeinanderfolgende reguläre Blöcke zu Läufen zusammen. An beiden Enden eines Laufs sitzt ein nicht regulärer Block der Kette, und jeder solche Block grenzt an höchstens zwei Läufe. Also gibt es höchstens b
 Läufe. Läufe und einzelne nicht reguläre Blöcke geben c ≤ 2b Teile Y_1, …, Y_c der Blattmenge. Auf jedem Teil stimmen T und S überein, und in beiden Bäumen sind die aufgespannten Teilbäume verschiedener Teile
-disjunkt. Zieht man jeden Teil zusammen, entsteht ein Baum, dessen Blätter Teile sind. Man kann also jeden der Bäume mit c − 1 Schnitten in die Teile zerlegen, in jedem Schritt wird ein Teil abgetrennt, dessen Teilbaum die anderen nicht
+disjunkt. Zieht man jeden Teil zusammen, entsteht ein Baum, dessen Blätter Teile sind (nicht jeder Teil ist ein Blatt, Läufe mitten in einer Kette werden Knoten vom Grad 2). Man kann also jeden der Bäume mit c − 1 Schnitten in die Teile zerlegen, in jedem Schritt wird ein Teil abgetrennt, dessen Teilbaum die anderen nicht
 trifft. (iii) ist die Beschreibung des TBR-Abstands durch gemeinsame Wälder (Allen/Steel). (ii): Jede Verbindung kostet 0 oder 1, also liegen t und s beide zwischen Σ_i t_{Y_i} und Σ_i t_{Y_i} + c − 1. (i): Es gibt
 ≤ (2n)^{c−1} Wahlen der Schnitte in T. S entsteht durch Anfügen der Teile in einer Reihenfolge (≤ c! ≤ n^c) mit je ≤ (2n)² Verbindungen. Zusammen ≤ (2n)^{4c}. ∎
 
@@ -168,7 +168,8 @@ Setze **Q = 384**. Eine Richtung heißt *schwer*, wenn sie mehr als Q Kirschen e
 
 > **Lemma 4.** (i) Ein Baum mit e Kirschen hat höchstens e/Q Gabelknoten. (ii) Gibt es in D im Abstand ≤ 3 von der Wurzel von D keinen Gabelknoten, wird D von höchstens 15Q Blöcken erzwungen, alle im Abstand ≤ 2Q + 6 von der Wurzel.
 
-**Beweis.** (i) Seien h ≥ 1 Gabelknoten gegeben und d(v) ihr Grad im aufgespannten Teilbaum (h = 1: d = 0). Alle Blätter dieses Teilbaums sind Gabelknoten, also Σ_v (2 − d(v)) ≥ 2 und Σ_v (3 − d(v)) ≥ h + 2. So viele schwere, paarweise disjunkte Richtungen
+**Beweis.** (i) Seien h ≥ 1 Gabelknoten gegeben und d(v) ihr Grad im aufgespannten Teilbaum (h = 1: d = 0). Alle Blätter dieses Teilbaums sind Gabelknoten, seine übrigen Knoten haben Grad ≥ 2. Über alle seine Knoten summiert ist
+Σ(2 − d) = 2, also **nur über die h Gabelknoten summiert** Σ_v (2 − d(v)) ≥ 2 und Σ_v (3 − d(v)) ≥ h + 2. So viele schwere, paarweise disjunkte Richtungen
 zeigen nach außen. Also e > Q(h + 2).
 (ii) Ist D leicht, gilt Lemma 3. Sei D = (D_1, D_2) schwer.
 *Fall 1, beide leicht:* Lemma 3 für beide. *Fall 2, beide schwer:* Betrachte D_1 = (G_1, G_2). An seiner Wurzel ist die Richtung zurück schwer (sie enthält D_2), also ist G_1 oder G_2 leicht, sagen wir G_1. Ist auch G_2 leicht, sind beide erzwingbar. Sonst ist G_2 = (H_1, H_2), und
@@ -226,7 +227,10 @@ e^{−c'n}, und kein Wert einer Binomialzahl mit |A| Versuchen hat mehr als C/�
 
 **Beweis.** Sei c_j = #{t ≤ j, s ≥ j+1} = #{t ≥ j+1, s ≤ j}, P_j = Σ_{t=j}(s−j)_+, N_j = Σ_{t=j}(j−s)_+. „Winzig“ heißt ≤ Cn^Ce^{−γn}|A_k|.
 
-*Benutzt wird:* (1+η)c_{j−1} ≤ P_j + winzig und N_j ≤ c_{j−1} + winzig für alle j mit k − C ≤ j ≤ k, mit η = η(ε) > 0. Für n ≤ 5k+2 ist das (U) und (L) aus `../schranke-3k-eps/BEWEIS.md`, 6 und 7. Für n ≥ 5k+3 steht es in `../schranke-5k/BEWEIS.md`, 7, mit ε = 1, ohne winzige Terme.
+*Benutzt wird:* (1+η)c_{j−1} ≤ P_j + winzig und N_j ≤ c_{j−1} + winzig für alle j mit k − C ≤ j ≤ k, mit η = η(ε) > 0. Für n ≤ 5k+2 ist das (U) und (L) aus `../schranke-3k-eps/BEWEIS.md`, 6 und 7. Für n ≥ 5k+3 steht es in `../schranke-5k/BEWEIS.md`, 7 (Beweis von Satz 2 dort, behauptet), mit ε = 1, ohne winzige Terme.
+
+*η hängt nicht von n und k ab.* Für n ≤ 5k+2 ist η die Zahl δ aus `../schranke-3k-eps/BEWEIS.md`, 6, die nur von ε abhängt. Für n ≥ 5k+3 wähle dort δ = 1/4, E = 29 und η = 1/1000. Dann ist δ²E = 29/16 > 7/4 = 1 + 3δ. Für j ≥ 800 und n ≥ 5j+3 ist
+ρ_{j+E} = (n−2j−58)/(2j+60) ≥ (3j−55)/(2j+60) ≥ 1,41 > 1,251 = 1 + η + δ, denn der Bruch wächst in j. Und A = (1 + η + 2qδ)/(1 − q) mit q = 1/1,251 ist kleiner als 6,99 < 7,25 = δE. Das sind alle Bedingungen dort.
 
 *Ein Niveau mit vielen Unterschieden.* Nimm eine Prüfstelle N mit g ≤ G Blöcken der Größen m_1, …, m_g (Lemma 6). In der Algebra w² = w + 2z ist w^m = Y_m + X_mw ≤ X_m(2z + w), und ein zusätzliches Blatt verkleinert keinen Koeffizienten der Zählung. Ersetzt man die Blöcke durch einzelne Blätter, folgt
 
@@ -287,4 +291,4 @@ g++ -O3 -march=native -std=c++17 -o /tmp/nni simulate_neighbours.cpp; ./run_neig
 
 1. **Zwischenbereich** k → ∞, k/n → 0. Lemma 7 verliert dort Potenzen von z ≈ k/(2n), weil die Prüfstellen viele Blöcke festlegen. Nötig wäre, dass jede Prüfstelle mit Wahrscheinlichkeit ≥ c·z wirkt. Näheres in `../versuche/stichproben.md`.
 2. **Der Rand** n = 3k + 3 und eine brauchbare Zahl C.
-3. **Prüfung.** Am meisten hängt an Lemma 4, 6, 7 und 9. Für Lean eignen sich zuerst Satz 1, 2 und 5: elementar, mit ausdrücklichen Zahlen, und (D) steht schon in `../lean/`.
+3. **Lean.** Es gibt noch keinen Lean-Beweis. Zuerst eignen sich Satz 1, 2 und 5: elementar, mit ausdrücklichen Zahlen, und (D) steht schon in `../lean/`.
