@@ -113,7 +113,8 @@ Primzahlen. Beide Programme stimmen bei (14, 3), (42, 13), (210, 69), (252, 83) 
 
 **Wie weit reicht der Schaden? Nur eine Schätzung.** Nähert man die beiden Längen durch eine zweidimensionale Normalverteilung, versagt (U) für n unter etwa
 3k + 0,31·√n. Für das Paar oben sagt sie n ≈ 206 voraus, exakt ist es 210. Danach wäre n ≥ (3 + ε)k für jedes feste ε und großes k **nicht** von diesem Hindernis
-betroffen. Auch bei 3k + 6 fällt P_k/c_(k−1) mit n und dürfte irgendwann unter 1 sinken, gerechnet ist das nicht.
+betroffen. Jeder feste Zuschlag wie 3k + 6 reicht
+danach aber nicht. Bei n = 3k + 6 gibt die Kette 1,0194 für (630, 208) und 0,9906 für (777, 257), hier nur mit einem Programm gezählt (`ergebnisse/u_failure_3k6.txt`).
 
 ## Was offen bleibt
 
@@ -133,6 +134,7 @@ python3 neighbours_limit.py
 python3 ratio_limit.py 5 0,1,2,3,4,5,6,7,8        # Abschnitt 3
 python3 ratio_finite.py
 python3 u_failure.py                              # Abschnitt 4 mit Gegenprobe, 80 s
+python3 u_failure.py plus6                        # dieselbe Kette bei n = 3k + 6, 6 min
 ./run_sample.sh                                   # Stichprobe, rund 5 min
 python3 cherry_chain.py 8 | ./limit_search 20 1 far   # Raupen aus Kirschen, limit_search vorher uebersetzen
 ```

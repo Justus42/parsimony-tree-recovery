@@ -3,6 +3,7 @@
 table    exact P/c, N/c and excess for the chain of a 7-leaf gadget, at and above n = 3k+3
 others   the largest N/c: one NNI move (always 1) and two NNI moves (non-neighbour)
 verify   recount of the decisive pairs with verify_chain.py (other method, no shared code)
+plus6    the chain at n = 3k+6, slow, only on request
 gauss    heuristic: (t, s) as bivariate normal with variance 2n/27 and correlation rho
 """
 import sys
@@ -26,6 +27,14 @@ def table():
             assert A == (2 * n - 3 * k) * 2**k * comb(n - k - 1, k - 1) // k
             row.append(f"n=3k+{r}: k={k} P/c={float(F(P, c)):.4f} N/c={float(F(N, c)):.4f} E/|A_k|={float(F(P - N, A)):.4f}")
         print(f"n={n}  " + " | ".join(row), flush=True)
+
+
+def plus6():
+    for m in (90, 111):
+        n, J = chain.joint([(G, H)] * m)
+        k = (n - 6) // 3
+        P, c, N, _ = chain.pcn(J, k)
+        print(f"n={n} = 3k+6: k={k} P/c={float(F(P, c)):.4f} N/c={float(F(N, c)):.4f}", flush=True)
 
 
 def swaps(n, count):
