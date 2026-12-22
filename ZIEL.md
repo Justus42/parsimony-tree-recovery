@@ -71,10 +71,14 @@ Vergleichen keinen Baum, der mindestens so gut ist wie T. Außerhalb des Bereich
 - **Nachbarbäume** (nur falls für Stufe 3 gebraucht, siehe Vu-Le): Die P_m haben vermutlich nur reelle Nullstellen. Dann wäre Q
   log-konkav, und es genügt, die Lage des größten Koeffizienten abzuschätzen. Alternativ Induktion über die Rekursion.
 - **Alle Bäume:** Induktion durch Entfernen einer Kirsche. A_k(T) zerfällt in A_k eines Baums mit n − 1 und zwei Kopien von
-  A_(k−1) eines Baums mit n − 2 Blättern (Wilde und Fischer). Das passt zu n ≥ 3k + 3, denn (n − 2) ≥ 3(k − 1) + 3 bleibt erhalten.
+  A_(k−1) eines Baums mit n − 2 Blättern (Wilde und Fischer; schon Steel 1993, S. 257, und 1989, S. 94–95). Das passt zu n ≥ 3k + 3,
+  denn (n − 2) ≥ 3(k − 1) + 3 bleibt erhalten.
   Kritisch ist, dass T' die Kirsche nicht haben muss und n − 1 am Rand zu klein wird.
 - **Alle Bäume, schwächer:** n ≥ C·k mit C deutlich unter 25/3. Irgendeine feste Zahl C wäre nicht mehr neu, falls der Beweis von Vu-Le hält.
-- **Umformulierung:** l(f, T) ist die größte Zahl kantendisjunkter Wege zwischen a- und b-Blättern (Menger).
+- **Umformulierung:** l(f, T) ist die größte Zahl kantendisjunkter Wege zwischen a- und b-Blättern (Menger;
+  so schon bei Steel 1993, S. 253).
+- **Quellen zu Steel:** M. A. Steel, *Distributions on bicoloured binary trees arising from the principle of parsimony*, Discrete Appl. Math. 41
+  (1993) 245–261, und *Distributions on bicoloured evolutionary trees*, Dissertation, Massey University, 1989.
 - **Warnung:** Von Nachbar zu Nachbar zu gehen reicht nicht. T gewinnt gegen seine Nachbarn, daraus folgt nichts für entfernte Bäume.
 
 ## Mögliche Ausbauziele (erst nach Rücksprache mit Justus)

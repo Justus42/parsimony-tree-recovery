@@ -1,0 +1,184 @@
+== pair lists
+m=4: 3 trees, 6 ordered pairs without common cherry, 1 orbits by label spreading, 1 by Burnside
+m=5: 15 trees, 150 ordered pairs without common cherry, 2 orbits by label spreading, 2 by Burnside; file has 2 lines, exactly one per orbit: True
+m=6: 105 trees, 8040 ordered pairs without common cherry, 18 orbits by label spreading, 18 by Burnside; file has 18 lines, exactly one per orbit: True
+m=7: 945 trees, 684180 ordered pairs without common cherry, 146 orbits by label spreading, 146 by Burnside; file has 146 lines, exactly one per orbit: True
+m=8: 10395 trees, 2237 orbits by Burnside
+== small cases from the definitions
+n=5 k=1 (3k+2): 1 shapes of T, 15 trees S
+  2 blocks: 1 pairs, minimum 0, 0 negative, 1 zero
+  4 blocks: 4 pairs, minimum 2, 0 negative, 0 zero
+  5 blocks: 10 pairs, minimum 4, 0 negative, 0 zero
+n=6 k=1 (3k+3): 2 shapes of T, 105 trees S
+  2 blocks: 2 pairs, minimum 0, 0 negative, 2 zero
+  4 blocks: 12 pairs, minimum 2, 0 negative, 0 zero
+  5 blocks: 50 pairs, minimum 4, 0 negative, 0 zero
+  6 blocks: 146 pairs, minimum 4, 0 negative, 0 zero
+n=7 k=1 (3k+4): 2 shapes of T, 945 trees S
+  2 blocks: 2 pairs, minimum 0, 0 negative, 2 zero
+  4 blocks: 16 pairs, minimum 2, 0 negative, 0 zero
+  5 blocks: 70 pairs, minimum 4, 0 negative, 0 zero
+  6 blocks: 380 pairs, minimum 4, 0 negative, 0 zero
+  7 blocks: 1422 pairs, minimum 4, 0 negative, 0 zero
+n=8 k=1 (3k+5): 4 shapes of T, 10395 trees S
+  2 blocks: 4 pairs, minimum 0, 0 negative, 4 zero
+  4 blocks: 40 pairs, minimum 2, 0 negative, 0 zero
+  5 blocks: 200 pairs, minimum 4, 0 negative, 0 zero
+  6 blocks: 1364 pairs, minimum 4, 0 negative, 0 zero
+  7 blocks: 8454 pairs, minimum 4, 0 negative, 0 zero
+  8 blocks: 31518 pairs, minimum 4, 0 negative, 0 zero
+n=8 k=2 (3k+2): 4 shapes of T, 10395 trees S
+  2 blocks: 4 pairs, minimum 0, 0 negative, 4 zero
+  4 blocks: 40 pairs, minimum -2, 2 negative, 0 zero
+  5 blocks: 200 pairs, minimum 4, 0 negative, 0 zero
+  6 blocks: 1364 pairs, minimum 6, 0 negative, 0 zero
+  7 blocks: 8454 pairs, minimum 8, 0 negative, 0 zero
+  8 blocks: 31518 pairs, minimum 14, 0 negative, 0 zero
+n=9 k=2 (3k+3): 6 shapes of T, 135135 trees S
+  2 blocks: 6 pairs, minimum 0, 0 negative, 6 zero
+  4 blocks: 72 pairs, minimum 2, 0 negative, 0 zero
+  5 blocks: 370 pairs, minimum 8, 0 negative, 0 zero
+  6 blocks: 2738 pairs, minimum 14, 0 negative, 0 zero
+  7 blocks: 22236 pairs, minimum 18, 0 negative, 0 zero
+  8 blocks: 152418 pairs, minimum 20, 0 negative, 0 zero
+  9 blocks: 632970 pairs, minimum 28, 0 negative, 0 zero
+n=11 k=3 (3k+2): 1500 random pairs, minimum -4, 21 negative, 16 zero; block numbers drawn: S=T:164 4:257 5:353 6:366 7:360
+n=12 k=3 (3k+3): 1000 random pairs, minimum 8, 0 negative, 0 zero; block numbers drawn: S=T:113 4:170 5:226 6:232 7:259
+n=14 k=4 (3k+2): 200 random pairs, minimum -16, 3 negative, 0 zero; block numbers drawn: S=T:23 4:30 5:44 6:58 7:45
+n=15 k=4 (3k+3): 150 random pairs, minimum 80, 0 negative, 0 zero; block numbers drawn: S=T:15 4:24 5:41 6:31 7:39
+T = [0, 3, 2, 1, 4, -1, -1, 6, -1, -1, 5, -1, -1] 
+S = [0, 3, 5, 1, 2, 4, -1, -1, 6, -1, -1, -1, -1] 
+sum over l(f,T)=k of l(f,S)-l(f,T): {0: 0, 1: 4, 2: 42, 3: 110, 4: -28, 5: -128, 6: 0, 7: 0}
+== formula (1), transition, limit constants
+formula (1) by numerical integration, 40 random cases, k = 3..20: largest relative error 2.2e-15
+k = 14, n = 45, 100 random cases: smallest value in the units of (2) 2.174e-03; the proof guarantees 1.081e-3 - R > 0
+m=4: limit constant for sizes (2,...,2,large) 1.0000, relative to the closest neighbour 1.000
+m=5: limit constant for sizes (2,...,2,large) 3.0000, relative to the closest neighbour 3.000
+m=6: limit constant for sizes (2,...,2,large) 3.4687, relative to the closest neighbour 3.469
+m=7: limit constant for sizes (2,...,2,large) 2.0625, relative to the closest neighbour 2.063
+== estimates for k >= 14
+M(14)/4^15 in [1.081199e-03, 1.084757e-03], growth factor >= 0.89817
+m=4 tail: R/4^15 <= 3.3354e-05 at k=14, factor per step in k <= 0.4629
+m=4 small [0,0.100001] C=0.5: OK (1 pairs, 1 cells, 1573 nodes)
+m=4 middle [0.100001,0.130001] C=0.5: OK (1 pairs, 12 cells, 17885 nodes)
+m=4 middle [0.130001,0.400001] C=0.5: OK (1 pairs, 54 cells, 47301 nodes)
+m=4 middle [0.400001,0.540001] C=0: OK (1 pairs, 28 cells, 32364 nodes)
+m=5 tail: R/4^15 <= 5.3624e-05 at k=14, factor per step in k <= 0.4629
+m=5 small [0,0.100001] C=0.5: OK (2 pairs, 1 cells, 4462 nodes)
+m=5 middle [0.100001,0.130001] C=0.5: OK (2 pairs, 12 cells, 25558 nodes)
+m=5 middle [0.130001,0.400001] C=0.5: OK (2 pairs, 54 cells, 12325 nodes)
+m=5 middle [0.400001,0.540001] C=0: OK (2 pairs, 28 cells, 26726 nodes)
+m=6 tail: R/4^15 <= 2.0536e-04 at k=14, factor per step in k <= 0.4629
+m=6 small [0,0.100001] C=0.5: OK (18 pairs, 1 cells, 157973 nodes)
+m=6 middle [0.100001,0.130001] C=0.5: OK (18 pairs, 12 cells, 999925 nodes)
+m=6 middle [0.130001,0.400001] C=0.5: OK (18 pairs, 54 cells, 290536 nodes)
+m=6 middle [0.400001,0.540001] C=0: OK (18 pairs, 28 cells, 526590 nodes)
+m=7 tail: R/4^15 <= 5.9206e-04 at k=14, factor per step in k <= 0.4629
+m=7 small [0,0.100001] C=0.5: OK (146 pairs, 1 cells, 2087077 nodes)
+m=7 middle [0.100001,0.130001] C=0.5: OK (146 pairs, 12 cells, 14012792 nodes)
+m=7 middle [0.130001,0.400001] C=0.5: OK (146 pairs, 54 cells, 3942900 nodes)
+m=7 middle [0.400001,0.540001] C=0: OK (146 pairs, 28 cells, 9366668 nodes)
+== controls, must fail
+m=4 middle [0.130001,0.400001] C=1.05001: FAILED (1 pairs, 54 cells, 3961 nodes)
+m=5 middle [0.130001,0.400001] C=3.20001: FAILED (2 pairs, 54 cells, 72671 nodes)
+m=5 small [0,0.100001] C=0.5: FAILED (2 pairs, 1 cells, 48 nodes)
+== exact, n = 3k+3
+m=4 k=1 n=6: 10 cases, 0 not positive, minimum 2, pair 0 sizes 1 1 1 3
+m=4 k=2 n=9: 56 cases, 0 not positive, minimum 2, pair 0 sizes 2 2 2 3
+m=4 k=3 n=12: 165 cases, 0 not positive, minimum 8, pair 0 sizes 2 2 2 6
+m=4 k=4 n=15: 364 cases, 0 not positive, minimum 40, pair 0 sizes 2 2 2 9
+m=4 k=5 n=18: 680 cases, 0 not positive, minimum 224, pair 0 sizes 2 2 2 12
+m=4 k=6 n=21: 1140 cases, 0 not positive, minimum 1344, pair 0 sizes 2 2 2 15
+m=4 k=7 n=24: 1771 cases, 0 not positive, minimum 8448, pair 0 sizes 2 2 2 18
+m=4 k=8 n=27: 2600 cases, 0 not positive, minimum 54912, pair 0 sizes 2 2 2 21
+m=4 k=9 n=30: 3654 cases, 0 not positive, minimum 366080, pair 0 sizes 2 2 2 24
+m=4 k=10 n=33: 4960 cases, 0 not positive, minimum 2489344, pair 0 sizes 2 2 2 27
+m=4 k=11 n=36: 6545 cases, 0 not positive, minimum 17199104, pair 0 sizes 2 2 2 30
+m=4 k=12 n=39: 8436 cases, 0 not positive, minimum 120393728, pair 0 sizes 2 2 2 33
+m=4 k=13 n=42: 10660 cases, 0 not positive, minimum 852017152, pair 0 sizes 2 2 2 36
+m=5 k=1 n=6: 10 cases, 0 not positive, minimum 4, pair 1 sizes 1 1 1 1 2
+m=5 k=2 n=9: 140 cases, 0 not positive, minimum 8, pair 0 sizes 1 2 2 2 2
+m=5 k=3 n=12: 660 cases, 0 not positive, minimum 24, pair 0 sizes 2 2 2 4 2
+m=5 k=4 n=15: 2002 cases, 0 not positive, minimum 120, pair 0 sizes 2 2 2 7 2
+m=5 k=5 n=18: 4760 cases, 0 not positive, minimum 672, pair 0 sizes 2 2 2 10 2
+m=5 k=6 n=21: 9690 cases, 0 not positive, minimum 4032, pair 0 sizes 2 2 2 13 2
+m=5 k=7 n=24: 17710 cases, 0 not positive, minimum 25344, pair 0 sizes 2 2 2 16 2
+m=5 k=8 n=27: 29900 cases, 0 not positive, minimum 164736, pair 0 sizes 2 2 2 19 2
+m=5 k=9 n=30: 47502 cases, 0 not positive, minimum 1098240, pair 0 sizes 2 2 2 22 2
+m=5 k=10 n=33: 71920 cases, 0 not positive, minimum 7468032, pair 0 sizes 2 2 2 25 2
+m=5 k=11 n=36: 104720 cases, 0 not positive, minimum 51597312, pair 0 sizes 2 2 2 28 2
+m=5 k=12 n=39: 147630 cases, 0 not positive, minimum 361181184, pair 0 sizes 2 2 2 31 2
+m=5 k=13 n=42: 202540 cases, 0 not positive, minimum 2556051456, pair 0 sizes 2 2 2 34 2
+m=6 k=1 n=6: 18 cases, 0 not positive, minimum 4, pair 6 sizes 1 1 1 1 1 1
+m=6 k=2 n=9: 1008 cases, 0 not positive, minimum 14, pair 6 sizes 1 1 1 2 2 2
+m=6 k=3 n=12: 8316 cases, 0 not positive, minimum 18, pair 6 sizes 2 2 2 2 2 2
+m=6 k=4 n=15: 36036 cases, 0 not positive, minimum 124, pair 6 sizes 2 2 2 2 2 5
+m=6 k=5 n=18: 111384 cases, 0 not positive, minimum 720, pair 6 sizes 2 2 2 2 2 8
+m=6 k=6 n=21: 279072 cases, 0 not positive, minimum 4400, pair 6 sizes 2 2 2 2 2 11
+m=6 k=7 n=24: 605682 cases, 0 not positive, minimum 27968, pair 6 sizes 2 2 2 2 2 14
+m=6 k=8 n=27: 1184040 cases, 0 not positive, minimum 183168, pair 6 sizes 2 2 2 2 2 17
+m=6 k=9 n=30: 2137590 cases, 0 not positive, minimum 1227776, pair 6 sizes 2 2 2 2 2 20
+m=6 k=10 n=33: 3624768 cases, 0 not positive, minimum 8383232, pair 6 sizes 2 2 2 2 2 23
+m=6 k=11 n=36: 5843376 cases, 0 not positive, minimum 58106880, pair 6 sizes 2 2 2 2 2 26
+m=6 k=12 n=39: 9034956 cases, 0 not positive, minimum 407799808, pair 6 sizes 2 2 2 2 2 29
+m=6 k=13 n=42: 13489164 cases, 0 not positive, minimum 2892095488, pair 6 sizes 2 2 2 2 2 32
+m=7 k=2 n=9: 4088 cases, 0 not positive, minimum 18, pair 68 sizes 1 1 1 1 2 2 1
+m=7 k=3 n=12: 67452 cases, 0 not positive, minimum 38, pair 68 sizes 1 2 2 2 2 2 1
+m=7 k=4 n=15: 438438 cases, 0 not positive, minimum 88, pair 68 sizes 2 2 2 2 2 2 3
+m=7 k=5 n=18: 1806896 cases, 0 not positive, minimum 480, pair 68 sizes 2 2 2 2 2 2 6
+m=7 k=6 n=21: 5658960 cases, 0 not positive, minimum 2848, pair 68 sizes 2 2 2 2 2 2 9
+m=7 k=7 n=24: 14738262 cases, 0 not positive, minimum 17792, pair 68 sizes 2 2 2 2 2 2 12
+m=7 k=8 n=27: 33613580 cases, 0 not positive, minimum 115200, pair 68 sizes 2 2 2 2 2 2 15
+m=7 k=9 n=30: 69352920 cases, 0 not positive, minimum 765952, pair 68 sizes 2 2 2 2 2 2 18
+m=7 k=10 n=33: 132304032 cases, 0 not positive, minimum 5198336, pair 68 sizes 2 2 2 2 2 2 21
+m=7 k=11 n=36: 236981360 cases, 0 not positive, minimum 35862528, pair 68 sizes 2 2 2 2 2 2 24
+m=7 k=12 n=39: 403059426 cases, 0 not positive, minimum 250744832, pair 68 sizes 2 2 2 2 2 2 27
+m=7 k=13 n=42: 656472648 cases, 0 not positive, minimum 1772830720, pair 68 sizes 2 2 2 2 2 2 30
+m=7 k=1 n=7: 146 cases, 0 not positive, minimum 4, pair 68 sizes 1 1 1 1 1 1 1
+m=4 k=14 n=45: 13244 cases, 0 not positive, minimum 6085836800, pair 0 sizes 2 2 2 39
+m=4 k=15 n=48: 16215 cases, 0 not positive, minimum 43818024960, pair 0 sizes 2 2 2 42
+m=4 k=16 n=51: 19600 cases, 0 not positive, minimum 317680680960, pair 0 sizes 2 2 2 45
+m=4 k=17 n=54: 23426 cases, 0 not positive, minimum 2317200261120, pair 0 sizes 2 2 2 48
+m=4 k=18 n=57: 27720 cases, 0 not positive, minimum 16992801914880, pair 0 sizes 2 2 2 51
+m=5 k=14 n=45: 271502 cases, 0 not positive, minimum 18257510400, pair 0 sizes 2 2 2 37 2
+m=5 k=15 n=48: 356730 cases, 0 not positive, minimum 131454074880, pair 0 sizes 2 2 2 40 2
+m=5 k=16 n=51: 460600 cases, 0 not positive, minimum 953042042880, pair 0 sizes 2 2 2 43 2
+m=5 k=17 n=54: 585650 cases, 0 not positive, minimum 6951600783360, pair 0 sizes 2 2 2 46 2
+m=5 k=18 n=57: 734580 cases, 0 not positive, minimum 50978405744640, pair 0 sizes 2 2 2 49 2
+m=6 k=14 n=45: 19548144 cases, 0 not positive, minimum 20694491136, pair 6 sizes 2 2 2 2 2 35
+m=6 k=15 n=48: 27610902 cases, 0 not positive, minimum 149224718336, pair 6 sizes 2 2 2 2 2 38
+== exact, n = 3k+2 (the claim need not hold)
+m=4 k=1 n=5: 4 cases, 0 not positive, minimum 2, pair 0 sizes 1 1 1 2
+m=4 k=2 n=8: 35 cases, 1 not positive, minimum -2, pair 0 sizes 2 2 2 2
+m=4 k=3 n=11: 120 cases, 4 not positive, minimum -4, pair 0 sizes 2 2 2 5
+m=4 k=4 n=14: 286 cases, 4 not positive, minimum -16, pair 0 sizes 2 2 2 8
+m=4 k=5 n=17: 560 cases, 4 not positive, minimum -80, pair 0 sizes 2 2 2 11
+m=4 k=6 n=20: 969 cases, 4 not positive, minimum -448, pair 0 sizes 2 2 2 14
+m=4 k=7 n=23: 1540 cases, 4 not positive, minimum -2688, pair 0 sizes 2 2 2 17
+m=4 k=8 n=26: 2300 cases, 4 not positive, minimum -16896, pair 0 sizes 2 2 2 20
+m=5 k=1 n=5: 2 cases, 0 not positive, minimum 4, pair 0 sizes 1 1 1 1 1
+m=5 k=2 n=8: 70 cases, 0 not positive, minimum 4, pair 0 sizes 1 1 2 2 2
+m=5 k=3 n=11: 420 cases, 4 not positive, minimum 0, pair 0 sizes 2 2 2 3 2
+m=5 k=4 n=14: 1430 cases, 4 not positive, minimum -8, pair 0 sizes 2 2 2 6 2
+m=5 k=5 n=17: 3640 cases, 4 not positive, minimum -48, pair 0 sizes 2 2 2 9 2
+m=5 k=6 n=20: 7752 cases, 4 not positive, minimum -288, pair 0 sizes 2 2 2 12 2
+m=5 k=7 n=23: 14630 cases, 4 not positive, minimum -1792, pair 0 sizes 2 2 2 15 2
+m=5 k=8 n=26: 25300 cases, 4 not positive, minimum -11520, pair 0 sizes 2 2 2 18 2
+m=6 k=2 n=8: 378 cases, 0 not positive, minimum 6, pair 15 sizes 1 1 2 2 1 1
+m=6 k=3 n=11: 4536 cases, 0 not positive, minimum 6, pair 6 sizes 1 2 2 2 2 2
+m=6 k=4 n=14: 23166 cases, 10 not positive, minimum 0, pair 8 sizes 2 2 2 2 4 2
+m=6 k=5 n=17: 78624 cases, 0 not positive, minimum 16, pair 8 sizes 2 2 2 2 7 2
+m=6 k=6 n=20: 209304 cases, 0 not positive, minimum 96, pair 8 sizes 2 2 2 2 10 2
+m=6 k=7 n=23: 474012 cases, 0 not positive, minimum 256, pair 15 sizes 2 2 2 2 2 13
+m=6 k=8 n=26: 956340 cases, 0 not positive, minimum 256, pair 15 sizes 2 2 2 2 2 16
+m=7 k=2 n=8: 1022 cases, 0 not positive, minimum 8, pair 51 sizes 1 1 1 1 1 2 1
+m=7 k=3 n=11: 30660 cases, 0 not positive, minimum 18, pair 68 sizes 1 1 2 2 2 2 1
+m=7 k=4 n=14: 250536 cases, 9 not positive, minimum -28, pair 68 sizes 2 2 2 2 2 2 2
+m=7 k=5 n=17: 1169168 cases, 13 not positive, minimum -136, pair 68 sizes 2 2 2 2 2 2 5
+m=7 k=6 n=20: 3961272 cases, 7 not positive, minimum -768, pair 68 sizes 2 2 2 2 2 2 8
+m=7 k=7 n=23: 10893498 cases, 7 not positive, minimum -4640, pair 68 sizes 2 2 2 2 2 2 11
+m=7 k=8 n=26: 25856600 cases, 7 not positive, minimum -29312, pair 68 sizes 2 2 2 2 2 2 14
+
+real	2m32.476s
+user	9m15.510s
+sys	0m0.715s
