@@ -1,0 +1,12 @@
+k=2 n=9 cases 42, all positive: True, neighbour (2,2,2,n-6): 2; smallest by number of parts (7 = 7 or more): {3: 2, 4: 8, 5: 16, 6: 20, 7: 20}
+k=3 n=12 cases 153, all positive: True, neighbour (2,2,2,n-6): 8; smallest by number of parts (7 = 7 or more): {3: 8, 4: 24, 5: 34, 6: 80, 7: 104}
+k=4 n=15 cases 444, all positive: True, neighbour (2,2,2,n-6): 40; smallest by number of parts (7 = 7 or more): {3: 40, 4: 120, 5: 204, 6: 296, 7: 434}
+k=5 n=18 cases 1122, all positive: True, neighbour (2,2,2,n-6): 224; smallest by number of parts (7 = 7 or more): {3: 224, 4: 672, 5: 1168, 6: 1656, 7: 2128}
+k=6 n=21 cases 2593, all positive: True, neighbour (2,2,2,n-6): 1344; smallest by number of parts (7 = 7 or more): {3: 1344, 4: 4032, 5: 7088, 6: 10128, 7: 13120}
+k=3 n=13 cases 223, all positive: True, neighbour (2,2,2,n-6): 28; smallest by number of parts (7 = 7 or more): {3: 28, 4: 64, 5: 98, 6: 144, 7: 192}
+k=3 n=14 cases 317, all positive: True, neighbour (2,2,2,n-6): 56; smallest by number of parts (7 = 7 or more): {3: 56, 4: 120, 5: 178, 6: 224, 7: 304}
+k=4 n=16 cases 612, all positive: True, neighbour (2,2,2,n-6): 152; smallest by number of parts (7 = 7 or more): {3: 152, 4: 360, 5: 560, 6: 744, 7: 882}
+k=4 n=17 cases 834, all positive: True, neighbour (2,2,2,n-6): 336; smallest by number of parts (7 = 7 or more): {3: 336, 4: 744, 5: 1124, 6: 1464, 7: 1762}
+k=2 n=8 cases 25, all positive: False, neighbour (2,2,2,n-6): -2; smallest by number of parts (7 = 7 or more): {3: -2, 4: 4, 5: 8, 6: 8, 7: 20}
+k=3 n=11 cases 103, all positive: False, neighbour (2,2,2,n-6): -4; smallest by number of parts (7 = 7 or more): {3: -4, 4: 0, 5: 10, 6: 32, 7: 40}
+k=7 n=24 cases 5607, all positive: True, neighbour (2,2,2,n-6): 8448; smallest by number of parts (7 = 7 or more): {3: 8448, 4: 25344, 5: 44864, 6: 64480, 7: 83680}

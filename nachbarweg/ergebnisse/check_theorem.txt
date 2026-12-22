@@ -1,0 +1,3 @@
+R against direct counting of all characters, n <= 11: 520 pairs, no deviation
+regraft formulas (section 6) against direct counting, 3 to 6 parts, n <= 12: 125 pairs, no deviation
+theorem, all sizes: 4 blocks n <= 40, 5 blocks n <= 24: 777836 size patterns, always positive for n >= 3k+3; 506 patterns are not positive at n = 3k+2
