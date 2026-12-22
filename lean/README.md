@@ -9,7 +9,10 @@ The acceptance check is taken from
 | `Parsimony/Model.lean` | trees, sameness of trees, score, `A_k(T)`, and Fischer's Conjecture 2 as a `Prop` (the statement only) |
 | `Parsimony/Score.lean` | the minimum in the score is attained; score 0 means constant; `k = 0` must be excluded |
 | `Parsimony/Cherry.lean` | number of vertices, every tree has a cherry, contracting a cherry keeps the score |
-| `Parsimony/OneChange.lean` | the known case `k = 1` for every number of leaves (positive control) |
+| `Parsimony/OneChange.lean` | the known case `k = 1` for every number `n ≥ 2` of leaves (positive control) |
+| `Parsimony/Partial.lean` | leaves without a state, contracting *any* cherry (Fitch's rule), the message that a leaf receives |
+| `Parsimony/Flip.lean` | flipping one leaf: `u`, `d`, `z`, the bounds (D) and the flip lemma |
+| `Parsimony/Distribution.lean` | equally many characters with score `m` on every tree; score 0; a missing split |
 | `Parsimony/Examples.lean` | concrete trees with 4 and 6 leaves, their scores, an example that meets the hypotheses |
 | `controls/Controls/` | deliberately inadmissible proofs that the check must reject after building them |
 | `controls/scan/` | texts that must be rejected before anything is built |
@@ -45,6 +48,28 @@ Paper: Fischer, [arXiv:2403.01282v5](https://arxiv.org/abs/2403.01282), Section 
 Two choices of ours: the paper identifies `X` with the set of leaves, here `leaf` is a map, so that
 contracting a cherry can give the new leaf an old label. And `1 ≤ k` is written out, because the statement is
 false for `k = 0` (`Examples.quartetA_not_isUniqueMPTree_zero`).
+
+## Facts about trees for the bound `n ≥ 5k + 3`
+
+`schranke-5k/BEWEIS.md` (pull request 10) uses the following facts about concrete trees, its Sections 2 and 3.
+They are theorems here, for the definitions in `Model.lean`, with nothing assumed. The bound itself is not
+proved in this folder. `v` is the score, `n` the number of leaves, `flip f i` is `x^i`. All statements are in
+`ℕ` and contain no subtraction. The bounds (D) are due to The-Anh Vu-Le,
+[phylogenetics-open-questions](https://github.com/vltanh/phylogenetics-open-questions) (commit a657f5f), the
+proofs here are our own.
+
+| Fact | Theorem in `Parsimony.PhyloTree` |
+|---|---|
+| flipping a leaf twice changes nothing | `Parsimony.flip_flip`, `Parsimony.flip_involutive` |
+| a flip changes the score by at most 1 | `score_flip_le`, `score_le_score_flip` |
+| `u + d + z = n` | `up_add_down_add_same`, with `up`, `down`, `same` |
+| (D): `d ≤ 2v` and `n + d ≤ u + 4v`, if `n ≥ 2` | `down_le`, `card_add_down_le` |
+| flip lemma: if `v(x^i) = v(x) + 1`, then `d(x^i) + n ≤ u(x) + 4v(x) + 2` | `down_flip_add_card_le` |
+| two trees have equally many characters with score `m` | `card_alignment_eq` |
+| `v(x) = 0` exactly if `x` is constant | `score_eq_zero_iff`, `score_eq_zero_iff_const` |
+| different trees: some `x` has score 1 on the first and at least 2 on the second, if `n ≥ 2` | `exists_score_one_two_le` |
+
+The paper assumes for (D) that `x` is not constant. Then `n ≥ 2` holds (`two_le_card_of_ne`).
 
 ## What a green check means
 
