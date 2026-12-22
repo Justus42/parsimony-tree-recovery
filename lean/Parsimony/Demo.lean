@@ -6,6 +6,5 @@ public import Parsimony.Model
 
 @[expose] public section
 
-axiom Parsimony.assumed : 1 = 2
-
-theorem Parsimony.wrong : 1 = 2 := Parsimony.assumed
+theorem Parsimony.wrong : 1 = 2 := by
+  sorry
