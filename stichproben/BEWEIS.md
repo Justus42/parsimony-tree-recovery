@@ -1,7 +1,8 @@
 # Wie viele zufällig gezogene Merkmale reichen?
 
-Stand 22.12.2026, Claude Opus 5.6, Beweiser in Runde 4. **Status: alles hier ist behauptet.** Eine zweite, unbeteiligte Sitzung hat Text und
-Rechnung geprüft und keine Lücke gefunden (`../pruefungen/pr-042.md`), ihre fünf Anmerkungen sind eingearbeitet. Die Angaben zu Literatur und Neuheit und die Simulationstabellen in Abschnitt 8 gehören nicht zu dieser Prüfung. Nichts davon steht in Lean, kein Mathematiker hat geprüft.
+Stand 22.12.2026, Claude Opus 5.6, Beweiser in Runde 4. **Status: Satz 1, 2 und 5 sind geprüft,
+Satz 5 nur für Verfahren ohne eigenen Zufall. Alles andere ist behauptet, auch Satz 3 und 4.** Lean-Sätze in `../lean/Parsimony/` (`Sampling.lean`, `SampleOne.lean`, `SampleLower.lean`), Commit `5214173`,
+Urteil in `../pruefungen/pr-055.md`. Den Papiertext hat eine zweite, unbeteiligte Sitzung mit Rechnung geprüft und keine Lücke gefunden (`../pruefungen/pr-042.md`), ihre fünf Anmerkungen sind eingearbeitet. Die Angaben zu Literatur und Neuheit und die Simulationstabellen in Abschnitt 8 gehören nicht zu dieser Prüfung. Kein Mathematiker hat geprüft.
 
 ## 1. Frage und Aussagen
 
@@ -19,8 +20,9 @@ Gesucht ist das kleinste m, für das das mit Wahrscheinlichkeit ≥ 1 − δ ges
 > **Satz 4 (untere Schranke).** Sei 1 ≤ k ≤ n/10, π = k(n−k)/((n−2k+1)(2n−3k)) und 0 < η < 1. Für jedes T und jedes
 > m ≤ (1−η)(1−π)·ln(n)/π ist P(T gewinnt) ≤ 2n^{−η} + exp(2,3·k·ln(n)/n) − 1.
 >
-> **Satz 5 (untere Schranke für jedes Verfahren).** Bestimmt irgendein Verfahren aus m gezogenen Merkmalen jeden Baum T mit n Blättern mit Wahrscheinlichkeit
+> **Satz 5 (untere Schranke für jedes Verfahren).** Bestimmt irgendein Verfahren ohne eigenen Zufall (eine feste Regel, die nicht selbst würfelt) aus m gezogenen Merkmalen jeden Baum T mit n Blättern mit Wahrscheinlichkeit
 > ≥ 1 − δ richtig, dann ist m ≥ ln((1−δ)(2n−5)!!) / ln(2^n/|A_k|). Für k ≤ n/2 ist das mindestens log₂ n − O(1).
+> In Lean steht der letzte Satz als Aussage über m: m ≥ log₂ n − log₂ 12 für δ ≤ 1/2, n ≥ 3 und k ≤ n/2. Die Formel davor steht dort für 1 ≤ k ≤ n/2.
 
 **In einfachen Worten.**
 
@@ -43,7 +45,7 @@ Voraussetzung, dass diese Papierbeweise stimmen.** Lemma 5 stützt sich auf eine
 - Der Rand n = 3k + 3 ist nicht erfasst. C muss für ε → 0 wachsen, nach Satz 5 mindestens etwa wie 12/ε² (Abschnitt 3).
 
 **Einordnung.** Grundlage sind die Vorprüfung (`../literatur/2026-12-22-literaturwache-5k.md`, Abschnitt 3) und die Suche speziell zu diesem Text
-(`../literatur/2026-12-22-literaturwache-stichproben.md`, dort auch der Suchumfang). „Neu“ heißt hier immer: nach unserer Suche nicht gefunden, behauptet, nicht geprüft.
+(`../literatur/2026-12-22-literaturwache-stichproben.md`, dort auch der Suchumfang). „Neu“ heißt hier immer: nach unserer Suche nicht gefunden. Die Neuheit selbst ist nur behauptet, nicht geprüft.
 - *Bekannt, der Bauplan von Satz 3:* **Roch und Sly**, „Phase transition in the sample complexity of likelihood-based phylogeny inference“ (2017, arXiv 1508.01964). Dort findet Maximum
   Likelihood den Baum mit C·ln n Merkmalen (Theorem 3), wenn die Merkmale durch zufällige Änderungen je Kante entstehen (CFN-Modell, beschränkte und gerasterte Kantenlängen unter einer
   Schwelle). Dass ln n Merkmale reichen können, ist also nicht neu, und der Weg dorthin auch nicht. Genauer nach der Idee zu Satz 3.
@@ -316,4 +318,4 @@ g++ -O3 -march=native -std=c++17 -o /tmp/nni simulate_neighbours.cpp; ./run_neig
 
 1. **Zwischenbereich** k → ∞, k/n → 0. Lemma 7 verliert dort Potenzen von z ≈ k/(2n), weil die Prüfstellen viele Blöcke festlegen. Nötig wäre, dass jede Prüfstelle mit Wahrscheinlichkeit ≥ c·z wirkt. Näheres in `../versuche/stichproben.md`.
 2. **Der Rand** n = 3k + 3 und eine brauchbare Zahl C.
-3. **Lean.** Es gibt noch keinen Lean-Beweis. Zuerst eignen sich Satz 1, 2 und 5: elementar, mit ausdrücklichen Zahlen, und (D) steht schon in `../lean/`.
+3. **Lean.** Satz 1, 2 und 5 stehen in Lean und sind geprüft (`../pruefungen/pr-055.md`), Satz 3 und 4 nicht.
