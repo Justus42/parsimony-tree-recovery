@@ -76,7 +76,16 @@ Damit ist Satz E bewiesen, soweit Text und Programme stimmen. ∎
 
 `search.cpp` baut beide Seiten aus vielen kleinen Umbauten zusammen, auch ineinander geschachtelt und balanciert (das Muster, das M\* widerlegt hat). Es speichert je Seite nur die Zählung der Nachrichtenpaare und wertet (1) aus. So sind viel größere Bäume erreichbar als beim Auszählen aller 2^n Merkmale.
 
-@SEARCH@
+| Blätter der größeren Seite | größter Wert von −2Z/(Δ₁ + Δ₂), W fällt über 1 |
+|---|---|
+| 5 | 0,73 |
+| 6 bis 8 | 0,64 |
+| 9 bis 12 | 0,59 |
+| 13 bis 16 | 0,52 |
+| 17 bis 20 | 0,47 |
+| 21 bis 24 | 0,47 |
+
+Seiten bis 24 Blätter, zusammen also bis 48, immer n = 3k + 3, höchstens 4 Milliarden Paare von Seiten. Kein Gegenbeispiel, und der Abstand zu 1 schrumpft mit n nicht. Seiten bis 6 Blätter sind vollständig erzeugt, größere und die Auswahl der Paare sind Stichproben. Das ist ein Hinweis, kein Beleg. Gerechnet wird mit doppelter Genauigkeit.
 
 **Ein eigener Fehler:** Die erste Fassung übersprang Paare, bei denen Δ₁ + Δ₂ ≤ 0 ist, also gerade verdächtige. Sie meldete deshalb „kein Gegenbeispiel“. Aufgefallen ist das an der Positivkontrolle bei n = 3k + 2, die das bekannte negative Beispiel nicht fand.
 Nach der Korrektur findet sie dort bei (14, 4) den Wert −28 (doppelt gezählt, passt zu −14 in `../versuche/kirschen-induktion.md`). Der erste Lauf wurde verworfen, die Zahlen oben stammen aus dem neuen.
@@ -96,7 +105,8 @@ g++ -O3 -march=native -fopenmp search.cpp -o search && ./search 10 1000 7 25000 
 ## 6. Was fehlt
 
 1. **W für beliebig viele Blöcke.** Der Aufwand wächst je Block etwa auf das Hundertfache (mehr Fälle mal mehr Familien). Zehn Blöcke sind so nicht sinnvoll, und keine feste Zahl gibt die ganze Vermutung.
-2. **Auch mit W bliebe** die Vermutung für Paare ohne gemeinsamen Schnitt.
+2. **Auch mit W bliebe viel übrig.** W verlangt, dass sich beide Seiten unterscheiden. Nach dem Schritt ist eine Seite gleich, sie wird zu einem Block. Wiederholt man das, bleiben die Paare, deren Blockbäume keinen gemeinsamen echten Schnitt haben, mit Blöcken beliebiger Größe,
+   angefangen bei den Nachbarbäumen. Bis acht Blöcke behauptet Satz D diese Paare, ab neun ist nichts bekannt.
 3. **Ein möglicher allgemeiner Weg** ist (2): Man müsste Z auf jeder Seite einzeln durch Δ₁ und Δ₂ abschätzen. Der Term −2(1 − z)Q₁Q₂ ist das Hindernis. Naheliegend ist eine Ungleichung für eine Seite allein, Δ₁ ≥ c·(1 − z)·X_{n₂}Q₁. Eine Suche (nicht abgelegt, nur ein Hinweis) fand dafür
    bis c = 3/2 kein Gegenbeispiel, wenn n₂ ≥ 3 ist. Der Rest der Abschätzung, [z^k]((3/2)(1 − z)(Q₁X_{n₂} + Q₂X_{n₁}) + Z) ≥ 0, ist in dieser Form aber falsch: Es gibt seltene Paare, bei denen beide Teile leicht negativ sind. Der Weg braucht also noch eine bessere Größe als Q.
 
