@@ -1,0 +1,46 @@
+ab028.json k = 28 to 44 n >= 17/4 k + 12
+ab045.json k = 45 to 55 n >= 17/4 k + 12
+ab056.json k = 56 to 80 n >= 17/4 k + 12
+ab081.json k = 81 to 121 n >= 17/4 k + 12
+ab122.json all k >= 122 n >= 17/4 k + 12
+k02.json k = 2 n >= 11
+k03.json k = 3 n >= 16
+k04.json k = 4 n >= 21
+k05.json k = 5 n >= 26
+k06.json k = 6 n >= 31
+k07.json k = 7 n >= 35
+k08.json k = 8 n >= 40
+k09.json k = 9 n >= 45
+k10.json k = 10 n >= 50
+k11.json k = 11 n >= 54
+k12.json k = 12 n >= 58
+k13.json k = 13 n >= 63
+k14.json k = 14 n >= 68
+k15.json k = 15 n >= 73
+k16.json k = 16 n >= 77
+k17.json k = 17 n >= 82
+k18.json k = 18 n >= 86
+k19.json k = 19 n >= 90
+k20.json k = 20 n >= 94
+k21.json k = 21 n >= 99
+k22.json k = 22 n >= 103
+k23.json k = 23 n >= 107
+k24.json k = 24 n >= 112
+k25.json k = 25 n >= 116
+k26.json k = 26 n >= 121
+k27.json k = 27 n >= 125
+k >= 2 covered: n >= 17k/4 + 12 for every k
+table: 75 cases fine
+n = 4: bound holds for all shapes and characters, equality for v in [1]
+n = 5: bound holds for all shapes and characters, equality for v in [1]
+n = 6: bound holds for all shapes and characters, equality for v in [1, 2]
+n = 7: bound holds for all shapes and characters, equality for v in [1, 2]
+n = 8: bound holds for all shapes and characters, equality for v in [1, 2, 3]
+n = 9: bound holds for all shapes and characters, equality for v in [1, 2, 3]
+n = 10: bound holds for all shapes and characters, equality for v in [1, 2, 3, 4]
+n = 11: bound holds for all shapes and characters, equality for v in [1, 2, 3, 4]
+k = 2, n = 11: 38 pairs fine, smallest margin 18
+k = 2, n = 12: 38 pairs fine, smallest margin 22
+k = 3, n = 16: 11 pairs fine, smallest margin 974
+k = 3, n = 17: 12 pairs fine, smallest margin 316
+k = 4, n = 21: 2 pairs fine, smallest margin 32592
