@@ -1,0 +1,56 @@
+== all blocks=5 k=3 sizes n=11: 43 patterns, done 43, pairs without improving move: 16
+  smallest gain 0 E(S)=-4 leastE=-4 S=(0,(((2,3),4),1)) fargain=28 farE=24 farS=(0,(((1,4),3),2)) | 3 1,4,2,2,2 ((((0,1),3),4),2)
+  smallest gain 4 E(S)=4 leastE=4 S=(0,(((2,3),4),1)) fargain=20 farE=24 farS=(0,(((1,4),3),2)) | 3 1,2,2,2,4 ((((0,1),3),4),2)
+  smallest gain 8 E(S)=8 leastE=8 S=(0,(((2,3),4),1)) fargain=36 farE=44 farS=(0,(((1,4),3),2)) | 3 1,5,2,1,2 ((((0,1),3),4),2)
+== all blocks=6 k=4 sizes n=14: 306 patterns, done 306, pairs without improving move: 76
+  smallest gain 0 E(S)=-16 leastE=-16 S=(0,((((2,4),3),5),1)) fargain=124 farE=188 farS=(0,(((2,5),4),(1,3))) | 4 1,1,1,2,7,2 ((3,5),((0,1),(4,2)))
+  smallest gain 8 E(S)=8 leastE=8 S=(0,((((2,4),3),5),1)) fargain=152 farE=160 farS=(0,(((2,3),(4,5)),1)) | 4 1,1,1,2,4,5 ((3,5),((0,1),(4,2)))
+  smallest gain 16 E(S)=72 leastE=24 S=(0,((((3,4),1),2),5)) fargain=16 farE=72 farS=(0,((((3,4),1),2),5)) | 4 2,2,2,3,3,2 (((((0,1),3),4),5),2)
+== all blocks=7 k=3 sizes n=11: 98 patterns, done 98, pairs without improving move: 66
+  smallest gain 0 E(S)=-4 leastE=-4 S=(0,(((((2,5),4),3),6),1)) fargain=20 farE=32 farS=(0,(((((2,6),5),3),4),1)) | 3 1,1,1,2,1,3,2 ((3,6),((0,1),(4,(5,2))))
+  smallest gain 4 E(S)=36 leastE=8 S=(0,((((1,6),2),(4,5)),3)) fargain=4 farE=36 farS=(0,((((1,6),2),(4,5)),3)) | 3 1,2,2,2,1,1,2 ((((((0,1),3),4),5),6),2)
+  smallest gain 6 E(S)=32 leastE=8 S=(0,(((((4,5),3),2),6),1)) fargain=6 farE=32 farS=(0,(((((4,5),3),2),6),1)) | 3 1,1,2,3,1,1,2 ((((((0,1),3),4),5),6),2)
+== all blocks=5 k=3 sizes n=12: 63 patterns, done 63, pairs without improving move: 0
+  smallest gain 8 E(S)=8 leastE=8 S=(0,(((2,3),4),1)) fargain=56 farE=64 farS=(0,(((1,4),3),2)) | 3 1,5,2,2,2 ((((0,1),3),4),2)
+  smallest gain 16 E(S)=16 leastE=16 S=(0,(((2,3),4),1)) fargain=48 farE=64 farS=(0,(((1,4),3),2)) | 3 1,2,2,2,5 ((((0,1),3),4),2)
+  smallest gain 24 E(S)=24 leastE=24 S=(0,(((2,3),4),1)) fargain=48 farE=72 farS=(0,(((1,4),3),2)) | 3 1,2,2,3,4 ((((0,1),3),4),2)
+== all blocks=6 k=4 sizes n=15: 448 patterns, done 448, pairs without improving move: 0
+  smallest gain 40 E(S)=40 leastE=40 S=(0,((((2,4),3),5),1)) fargain=320 farE=528 farS=(0,(((2,5),4),(1,3))) | 4 1,1,1,2,8,2 ((3,5),((0,1),(4,2)))
+  smallest gain 76 E(S)=236 leastE=80 S=(0,(((2,3),5),(1,4))) fargain=76 farE=236 farS=(0,(((2,3),5),(1,4))) | 4 2,3,2,2,2,4 (((((0,1),3),4),5),2)
+  smallest gain 80 E(S)=80 leastE=80 S=(0,((((2,4),3),5),1)) fargain=152 farE=232 farS=(0,(((2,3),(4,5)),1)) | 4 1,1,2,2,4,5 ((3,5),((0,1),(4,2)))
+== all blocks=7 k=3 sizes n=12: 190 patterns, done 190, pairs without improving move: 0
+  smallest gain 4 E(S)=100 leastE=28 S=(0,((((3,5),4),(1,6)),2)) fargain=4 farE=100 farS=(0,((((3,5),4),(1,6)),2)) | 3 2,2,2,1,2,1,2 ((((((0,1),3),4),5),6),2)
+  smallest gain 8 E(S)=8 leastE=8 S=(0,(((((2,5),4),3),6),1)) fargain=10 farE=18 farS=(0,(((((2,4),5),3),6),1)) | 3 1,1,2,2,2,2,2 ((3,6),((0,1),(4,(5,2))))
+  smallest gain 14 E(S)=110 leastE=28 S=(0,(((((3,4),5),6),1),2)) fargain=14 farE=110 farS=(0,(((((3,4),5),6),1),2)) | 3 2,2,2,1,1,1,3 ((((((0,1),3),4),5),6),2)
+== all blocks=7 k=4 sizes n=15: 1012 patterns, done 1012, pairs without improving move: 0
+  smallest gain 32 E(S)=512 leastE=40 S=(0,((((3,5),4),(1,6)),2)) fargain=32 farE=512 farS=(0,((((3,5),4),(1,6)),2)) | 4 2,2,2,2,1,4,2 ((((((0,1),3),4),5),6),2)
+  smallest gain 36 E(S)=512 leastE=40 S=(0,((((3,5),4),(1,6)),2)) fargain=36 farE=512 farS=(0,((((3,5),4),(1,6)),2)) | 4 2,2,2,1,4,2,2 ((((((0,1),3),4),5),6),2)
+  smallest gain 40 E(S)=40 leastE=40 S=(0,(((((2,5),4),3),6),1)) fargain=116 farE=236 farS=(0,(((((3,4),6),2),5),1)) | 4 1,1,3,2,2,4,2 ((3,6),((0,1),(4,(5,2))))
+== all blocks=7 k=5 sizes n=18: 3688 patterns, done 3688, pairs without improving move: 0
+  smallest gain 208 E(S)=2512 leastE=224 S=(0,((((3,5),4),(1,6)),2)) fargain=208 farE=2512 farS=(0,((((3,5),4),(1,6)),2)) | 5 2,2,2,2,4,4,2 ((((((0,1),3),4),5),6),2)
+  smallest gain 224 E(S)=224 leastE=224 S=(0,(((((2,5),4),3),6),1)) fargain=1120 farE=1344 farS=(0,((((2,5),3),(4,6)),1)) | 5 1,1,1,2,4,7,2 ((3,6),((0,1),(4,(5,2))))
+  smallest gain 376 E(S)=1304 leastE=448 S=(0,(((((2,4),6),3),5),1)) fargain=376 farE=1304 farS=(0,(((((2,4),6),3),5),1)) | 5 1,1,2,4,2,2,6 ((((((0,1),3),4),5),6),2)
+== all blocks=8 k=3 sizes n=12: 249 patterns, done 249, pairs without improving move: 0
+  smallest gain 4 E(S)=100 leastE=28 S=(0,(((((4,6),5),(2,3)),7),1)) fargain=4 farE=100 farS=(0,(((((4,6),5),(2,3)),7),1)) | 3 1,1,2,2,1,2,1,2 (((((((0,1),3),4),5),6),7),2)
+  smallest gain 8 E(S)=124 leastE=28 S=(0,((((3,4),1),((5,6),2)),7)) fargain=8 farE=124 farS=(0,((((3,4),1),((5,6),2)),7)) | 3 2,2,2,1,1,1,1,2 (((((((0,1),3),4),5),6),7),2)
+  smallest gain 14 E(S)=110 leastE=28 S=(0,((((((5,6),4),3),2),7),1)) fargain=14 farE=110 farS=(0,((((((5,6),4),3),2),7),1)) | 3 1,1,2,3,1,1,1,2 (((((((0,1),3),4),5),6),7),2)
+== all blocks=8 k=4 sizes n=15: 1890 patterns, done 1890, pairs without improving move: 0
+  smallest gain 24 E(S)=504 leastE=40 S=(0,(((((3,5),7),4),(1,6)),2)) fargain=24 farE=504 farS=(0,(((((3,5),7),4),(1,6)),2)) | 4 2,2,2,2,1,2,2,2 ((3,7),((0,1),(4,(5,(6,2)))))
+  smallest gain 32 E(S)=512 leastE=40 S=(0,(((((2,3),(6,7)),4),5),1)) fargain=32 farE=512 farS=(0,(((((2,3),(6,7)),4),5),1)) | 4 1,1,2,2,1,4,2,2 ((3,7),((0,1),(4,(5,(6,2)))))
+  smallest gain 36 E(S)=512 leastE=40 S=(0,(((((2,3),(6,7)),4),5),1)) fargain=36 farE=512 farS=(0,(((((2,3),(6,7)),4),5),1)) | 4 1,1,2,2,4,1,2,2 ((3,7),((0,1),(4,(5,(6,2)))))
+== all blocks=6 k=inf:0 sizes 0,1,2,3,4,5,6: 13594 patterns, done 13594, pairs without improving move: 0
+  smallest gain 0.03125 E(S)=0.03125 leastE=0.03125 S=(0,((((2,4),3),5),1)) fargain=0.1015625 farE=0.1328125 farS=(0,(((1,3),(2,4)),5)) | inf:0 0,2,1,2,1,2 ((3,5),((0,1),(4,2)))
+  smallest gain 0.0625 E(S)=0.0625 leastE=0.0625 S=(0,((((2,4),3),5),1)) fargain=0.0703125 farE=0.1328125 farS=(0,(((2,3),(4,5)),1)) | inf:0 0,1,2,2,2,2 ((3,5),((0,1),(4,2)))
+  smallest gain 0.071105957 E(S)=0.22833252 leastE=0.076171875 S=(0,(((2,3),5),(1,4))) fargain=0.071105957 farE=0.22833252 farS=(0,(((2,3),5),(1,4))) | inf:0 0,2,2,2,2,6 (((((0,1),3),4),5),2)
+== all blocks=7 k=inf:0 sizes 0,1,2,3,4: 17770 patterns, done 17770, pairs without improving move: 0
+  smallest gain 0.03125 E(S)=0.03125 leastE=0.03125 S=(0,(((((2,5),4),3),6),1)) fargain=0.060546875 farE=0.23046875 farS=(0,((((2,3),(5,6)),4),1)) | inf:0 1,1,2,2,0,2,2 ((3,6),((0,1),(4,(5,2))))
+  smallest gain 0.0625 E(S)=0.0625 leastE=0.0625 S=(0,(((((2,5),4),3),6),1)) fargain=0.070068359 farE=0.20874023 farS=(0,(((((3,4),6),2),5),1)) | inf:0 1,1,0,2,2,2,4 ((3,6),((0,1),(4,(5,2))))
+  smallest gain 0.071105957 E(S)=0.22833252 leastE=0.076171875 S=(0,((((2,6),3),5),(1,4))) fargain=0.071105957 farE=0.22833252 farS=(0,((((2,6),3),5),(1,4))) | inf:0 0,2,3,2,2,2,3 ((((((0,1),3),4),5),6),2)
+== all blocks=8 k=inf:0 sizes 0,1,2: 3642 patterns, done 3642, pairs without improving move: 0
+  smallest gain 0.03125 E(S)=0.03125 leastE=0.03125 S=(0,((((((2,6),5),4),3),7),1)) fargain=0.033203125 farE=0.064453125 farS=(0,((((((2,5),6),4),3),7),1)) | inf:0 1,1,2,2,0,2,2,2 ((3,7),((0,1),(4,(5,(6,2)))))
+  smallest gain 0.0625 E(S)=0.0625 leastE=0.0625 S=(0,((((((2,6),5),4),3),7),1)) fargain=0.069152832 farE=0.39001465 farS=(0,((((((4,7),3),5),1),6),2)) | inf:0 2,2,2,2,2,0,2,2 ((3,7),((0,1),(4,(5,(6,2)))))
+  smallest gain 0.067220052 E(S)=0.47599284 leastE=0.083333333 S=(0,(((((6,7),3),2),5),(1,4))) fargain=0.067220052 farE=0.47599284 farS=(0,(((((6,7),3),2),5),(1,4))) | inf:0 0,2,2,2,2,0,2,2 ((3,7),((0,1),(4,(5,(6,2)))))
+== all blocks=9 k=3 sizes n=12: 244 patterns, done 244, pairs without improving move: 0
+  smallest gain 4 E(S)=100 leastE=28 S=(0,(((((2,8),3),((4,6),5)),7),1)) fargain=4 farE=100 farS=(0,(((((2,8),3),((4,6),5)),7),1)) | 3 1,1,1,2,1,2,1,2,1 ((((((((0,1),3),4),5),6),7),8),2)
+  smallest gain 8 E(S)=128 leastE=28 S=(0,((((((4,5),(6,7)),2),3),8),1)) fargain=8 farE=128 farS=(0,((((((4,5),(6,7)),2),3),8),1)) | 3 1,1,2,2,1,1,1,1,2 ((((((((0,1),3),4),5),6),7),8),2)
+  smallest gain 14 E(S)=110 leastE=28 S=(0,((((((4,5),6),(2,8)),3),7),1)) fargain=14 farE=110 farS=(0,((((((4,5),6),(2,8)),3),7),1)) | 3 1,1,1,2,1,1,1,2,2 ((((((((0,1),3),4),5),6),7),8),2)

@@ -1,0 +1,18 @@
+M=6 n=12 k=3: 124 patterns, 104 trees S each
+  any regrafting                   fails       0   
+  one block moves                  fails       0   
+  at most two blocks move          fails       0   
+  new common split                 fails       0   
+  no common split lost             fails       0   
+  new common cherry                fails     194   ((((((0, 1), 3), 4), 5), 2), (1, 1, 1, 1, 1, 7), ((2, 5), (3, ((0, 1), 4))))
+  more common quartets             fails       0   
+  most common quartets             fails       0   
+  one block, more common quartets  fails       0   
+  one edge (NNI)                   fails      21   ((((((0, 1), 3), 4), 5), 2), (1, 1, 1, 1, 1, 7), ((3, 5), ((1, 2), (0, 4))))
+  at most two edges                fails       0   
+  at most three edges              fails       0   
+  R: reduced, one block            fails       0   
+  R, no common split lost          fails       0   
+  R, more common quartets          fails       0   
+  R, at most three edges           fails       0   
+  R, most common quartets          fails       0   
