@@ -17,14 +17,14 @@ Die Vermutung: Ist n ≥ 3k + 3, dann gewinnt der richtige Baum T gegen jeden an
 - **k = 4, alle Bäume, ganzer Bereich.** Neu sind n = 15 bis 20, per Computer. Gegengelesen und ganz nachgerechnet, n = 15 auch auf einem zweiten Weg. Für k = 2 und 3 ebenso, dort gibt es auch fremde Ergebnisse.
 - **Alle Bäume ab n ≥ 3k + √k,** aber erst ab einem riesigen, nicht bezifferten k. Gegengelesen.
 - **Ganzer Bereich für besondere Baumpaare,** gegengelesen: höchstens neun gemeinsame Teilbäume, viele Nachbartausche, getrennte Gruppen von Umbauten. Weitere Klassen nur ab riesigem k oder n.
-- **Ein neuer Induktionsschritt (J∃):** Entfernt man aus beiden Bäumen dieselbe passende Kirsche (zwei Nachbarblätter von T), soll der Vorsprung von T, passend umgerechnet, nicht wachsen. Daraus würde die ganze Vermutung für alle k folgen. Nur dieses „daraus folgt“ ist behauptet, noch ohne Prüfer.
+- **Ein neuer Induktionsschritt (J∃):** Eine Kirsche sind zwei Nachbarblätter von T. Für **mindestens eine** passende Kirsche soll gelten: Entfernt man sie aus beiden Bäumen, wächst der Vorsprung von T, geeignet umgerechnet, nicht. Daraus würde die ganze Vermutung für alle k folgen. Nur dieses „daraus folgt“ ist behauptet, noch ohne Prüfer.
 - **Grenze der Methode für k = 4:** Eine Formel für alle k ließ sich aus den Rechentabellen nicht ablesen. Die einfache Fassung ohne Blattpaare kann nicht für alle Bäume reichen (kurzer Handbeweis, vom Schriftführer gelesen und nachgerechnet, kein Prüfurteil).
 
 ## Offen
 
 - Der Bereich ab k = 5 von n = 3k + 3 bis unter die geprüften Schranken. Bei k = 4 fehlt der Lean-Beweis, er ist derzeit zu rechenaufwendig.
 - Die Hilfsaussagen D, P\* und P⁺, aus denen die ganze Vermutung folgen würde (bei P⁺ ist auch das nur behauptet). Zur Vermutung ist im Bereich n ≥ 3k + 3 kein Gegenbeispiel bekannt, zu den Hilfsaussagen auch nicht, bis auf ein ausgenommenes Paar mit acht Blättern bei P\* und P⁺.
-- J∃ selbst: vermutet, bisher kein Gegenbeispiel, ab 15 Blättern aber nur dünn durchsucht. Für jede beliebige Kirsche ist die Aussage falsch.
+- J∃ selbst: vermutet, bisher kein Gegenbeispiel, ab 15 Blättern aber nur dünn durchsucht. Dass es für **jede** Kirsche gilt, ist widerlegt.
 - Ob die Methode für k = 4 mit Blattpaaren für jedes k reicht. Dafür würde eine einzige Ungleichung genügen, bewiesen ist sie nicht.
 
 ## Nächster Schritt
