@@ -22,3 +22,15 @@ ok, smallest sum(s-k) and c: (608, 288)
 4 sum(s-k) = 100  cost_T/Q = 50.749  cost_S/Q = 48.811
 5 sum(s-k) = 740  cost_T/Q = 373.324  cost_S/Q = 364.616
 ok, smallest sum(s-k) and c: (100, 44)
+## n = 16, n16/au16_98eca50836 (pair 2: the random regraft gave S = T again)
+0 sum(s-k) = 1504  cost_T/Q = 774.680  cost_S/Q = 721.960
+1 sum(s-k) = 11614  cost_T/Q = 5301.484  cost_S/Q = 6281.396
+2 sum(s-k) = 0  cost_T/Q = 3.223  cost_S/Q = -3.223
+3 sum(s-k) = 10390  cost_T/Q = 4866.447  cost_S/Q = 5494.113
+ok, smallest sum(s-k) and c: (1504, 736)
+## n = 17, n17/05981e5514
+0 sum(s-k) = 3184  cost_T/Q = 1626.496  cost_S/Q = 1542.604
+1 sum(s-k) = 19988  cost_T/Q = 9461.282  cost_S/Q = 10486.538
+2 sum(s-k) = 3420  cost_T/Q = 1632.695  cost_S/Q = 1774.545
+3 sum(s-k) = 20828  cost_T/Q = 10226.118  cost_S/Q = 10561.442
+ok, smallest sum(s-k) and c: (3184, 1490)
