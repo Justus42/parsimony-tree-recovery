@@ -1,0 +1,18 @@
+n 96  caterpillar / balanced                        e =  0.9646 +- 0.0027   E[W^2]/n = 0.0408
+n 96  balanced / caterpillar                        e =  0.9635 +- 0.0056   E[W^2]/n = 0.0408
+n 96  uniform / other uniform                       e =  0.8246 +- 0.0037   E[W^2]/n = 0.1365
+n 96  caterpillar / relabelled at random            e =  0.7932 +- 0.0046   E[W^2]/n = 0.1438
+n 96  balanced / relabelled at random               e =  0.8344 +- 0.0023   E[W^2]/n = 0.1348
+n 96  caterpillar / odd-even order                  e =  1.0227 +- 0.0038   E[W^2]/n = 0.0936
+n 96  balanced / odd-even order                     e =  0.9913 +- 0.0021   E[W^2]/n = 0.0998
+n 96  caterpillar / neighbours swapped              e =  0.9896 +- 0.0065   E[W^2]/n = 0.0396
+n 96  caterpillar / shuffled in windows of 8        e =  0.9351 +- 0.0053   E[W^2]/n = 0.0780
+n 96  balanced / shuffled in windows of 8           e =  0.9105 +- 0.0014   E[W^2]/n = 0.0890
+n 96  caterpillar / one far swap                    e =  0.8753 +- 0.0070   E[W^2]/n = 0.0070
+n 96  balanced / one far swap                       e =  0.8940 +- 0.0143   E[W^2]/n = 0.0060
+n 96  balanced / one cherry moved far               e =  0.4738 +- 0.0095   E[W^2]/n = 0.0143
+n 96  caterpillar of cherries / shifted by one      e =  0.6596 +- 0.0201   E[W^2]/n = 0.0023
+n 96  balanced triples, each exchanged              e =  1.1033 +- 0.0031   E[W^2]/n = 0.0421
+n 96  caterpillar of triples, each exchanged        e =  1.1116 +- 0.0027   E[W^2]/n = 0.0423
+n 96  balanced six-blocks, each exchanged           e =  0.2522 +- 0.0109   E[W^2]/n = 0.0033
+n 96  caterpillar of six-blocks, each exchanged     e =  0.2304 +- 0.0058   E[W^2]/n = 0.0033

@@ -91,6 +91,11 @@ int main(int argc, char** argv) {
             sort(out.begin(), out.end());
             for (int i = 0; i < 2 && i < (int)out.size(); i++) printf("doubled, start size %d: %s\n", n, out[i].second.c_str());
         }
+        if (recc.p) {                                // best pair of this size, in the format of glue_exact.py pairs
+            Node x; x.type = recc.type; x.p = recc.p; x.q = recc.q; x.r = recc.r; int nx = 0; string T, S; label(&x, nx, T, S);
+            string b = to_string(nx++); for (int d = 1; d < recctx; d++) b = "(" + b + "," + to_string(nx++) + ")";
+            printf("PAIR %d -1 0 (%s,%s) (%s,%s)\n", n + recctx, T.c_str(), b.c_str(), S.c_str(), b.c_str());
+        }
         printf("size %d jobs %zu kept %zu smallest e closed with a common block: %.6f (total n %d) %.0fs\n", n, jobs.size(), best[n].size(), eb, n + recctx, secs());
         fflush(stdout);
     }

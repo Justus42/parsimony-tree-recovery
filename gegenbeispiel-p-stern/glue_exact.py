@@ -151,7 +151,9 @@ if __name__ == "__main__":
                 d = delta_glued(T, S)
                 m = excess(d, n) if a < 0 else margin(d, n, a, k)
                 bad, proof = pstar(d, n, amax=60)
-                print(n, "e" if a < 0 else f"a={a},k={k}", m, round(float(m), 6), "violations", bad, "all a, k settled" if proof else "NOT settled")
+                k0 = (n - 3) // 3
+                edge = f"margin at a=0,k={k0}: {float(margin(d, n, 0, k0)):.5f}" if a < 0 else ""
+                print(n, "e" if a < 0 else f"a={a},k={k}", m, round(float(m), 6), "violations", bad, "all a, k settled" if proof else "NOT settled", edge)
     else:
         T, S = eval(sys.argv[1]), eval(sys.argv[2])
         n = len(leaves(T))
