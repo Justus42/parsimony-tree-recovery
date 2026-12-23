@@ -62,3 +62,9 @@ public import Parsimony.StartTable
 public import Parsimony.FewBlocks
 public import Parsimony.SmallBlocks
 public import Parsimony.SmallBlocksExample
+public import Parsimony.RegraftCone
+public import Parsimony.EdgeScore
+public import Parsimony.RegraftSum
+public import Parsimony.Graft
+public import Parsimony.Regraft
+public import Parsimony.RegraftExamples

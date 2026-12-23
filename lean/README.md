@@ -63,6 +63,12 @@ The acceptance check is taken from
 | `Parsimony/FewBlocks.lean` | from the test to all pairs of trees without a common cherry |
 | `Parsimony/SmallBlocks.lean` | Theorem 1 of `kleine-bloecke/BEWEIS.md`; the conjecture for at most six common subtrees; the kernel computes |
 | `Parsimony/SmallBlocksExample.lean` | two trees with 9 leaves and six common subtrees that meet the hypotheses for `k = 2` |
+| `Parsimony/RegraftCone.lean` | polynomials only: the coefficient that has to be positive for a single regraft is positive |
+| `Parsimony/EdgeScore.lean` | the score with an additional demand at an edge, and how it changes when a cherry is contracted |
+| `Parsimony/RegraftSum.lean` | sums over all characters along the path from one edge to another |
+| `Parsimony/Graft.lean` | hanging a subtree onto an edge: the new tree and its score |
+| `Parsimony/Regraft.lean` | `T` beats every tree that arises by moving one subtree, for `n ≥ 3k + 3`; what would be enough for the conjecture |
+| `Parsimony/RegraftExamples.lean` | the definition on two trees with 4 leaves, and trees with 6 leaves that meet the hypotheses |
 | `controls/Controls/` | deliberately inadmissible proofs that the check must reject after building them |
 | `controls/scan/` | texts that must be rejected before anything is built |
 | `scripts/check.sh` | the acceptance check run by GitHub Actions |
@@ -251,6 +257,45 @@ into one large number. The kernel evaluates this test (`check_four`, `check_five
 
 The recursion of the numbers of characters goes back to the sources named in `nachbarweg/BEWEIS.md`; no Lean code is taken
 from there.
+## Moving one subtree, for `n ≥ 3k + 3`
+
+`PhyloTree.IsRegraft.totalScore_lt` in `Parsimony/Regraft.lean`: let `k ≥ 1`, let `T` be a binary phylogenetic tree with
+`n ≥ 3k + 3` leaves, and let `S` be a tree that arises from `T` by moving one subtree and is not the same as `T`. Then `S` has
+a larger total score on `A_k(T)` than `T`. Nothing else is assumed. This is Theorem A (Satz A) of `umhaengen/BEWEIS.md`, for every `k`
+at once and without computed cases.
+
+What it does not say: nothing about trees `S` that are more than one move away from `T`. So it does not prove the
+conjecture for any new pair of `n` and `k`.
+
+**Moving one subtree** (`IsRegraft`) is defined by putting trees together, not by cutting:
+
+| In words | Lean |
+|---|---|
+| the leaves are divided into those of the subtree, `Z` (at least one), and the others, `Y` | `φ : Y ⊕ Z ≃ X`, `Nonempty Z` |
+| the rest is a binary tree `R` with leaves `Y` | `R : PhyloTree Y` |
+| the subtree with its root; the root counts as one more leaf | `P : PhyloTree (Option Z)`, the root is `P.leaf none` |
+| hang the subtree onto the edge `a b` of `R`: remove the edge, join the root to `a` and to `b` | `graft R P hab`, graph `graftGraph` |
+| `T` is the result for one edge of `R`, `S` for another or the same edge | `T.Same (…)`, `S.Same (…)` |
+
+This is subtree pruning and regrafting on unrooted trees: cut an edge of `T`, keep one side as subtree with the end of the
+edge as root, smooth out the vertex of degree 2 on the other side, and hang the subtree onto an edge there. That each such cut
+gives an `R` and a `P` as above is not a theorem here; a reader has to agree with the definition.
+`Examples.quartetA_isRegraft_quartetB` tests it on two trees that were written down independently. If both edges are the same, so
+are the trees (`graft_same`). If they differ and `n ≥ 6`, then `S` differs from `T` (use `totalScore_lt_of_graft` for `k = 1`).
+
+| Paper, `umhaengen/BEWEIS.md` | Lean |
+|---|---|
+| (7): `Δ = X_B Φ(d)`, where `d` are the sizes along the path | `PhyloTree.sum_graft` |
+| fewer than three parts: `S = T` | in `sum_graft`: three parts or the same edge |
+| section 3 and the rest: positive coefficients, with integrals, two estimates and computed cases for `k ≤ 19` | replaced by another proof, `Regraft.coeff_pos` |
+
+`PhyloTree.isUniqueMPTree_of_exists_better` states what would be enough: if every tree `S` that is not the same as `T` can be improved by
+moving one subtree, then `T` is the unique maximum parsimony tree. `conjecture_of_exists_better` is the same for Fischer's
+Conjecture 2. This hypothesis (Behauptung D in this repository) is **open**, and both theorems have it as a visible
+hypothesis. They do not need `IsRegraft.totalScore_lt`.
+
+Going along the path with Fitch's sets and the polynomials `xs` go back to The-Anh Vu-Le, as above, who treats neighbouring trees; no Lean
+code is taken from there.
 
 ## What a green check means
 
