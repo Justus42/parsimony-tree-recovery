@@ -1,0 +1,8 @@
+5542 reached points
+   0s 62 facets, 1054 vertices, closed after 38, min a 0.00184, growth 1.573
+   1s 76 facets, 1422 vertices, closed after 39, min a 0.00184, growth 0.952
+   4s 84 facets, 1575 vertices, closed after 59, min a 0.00184, growth 0.642
+   5s 88 facets, 1629 vertices, closed after 46, min a 0.00184, growth 0.497
+   7s 94 facets, 1744 vertices, closed after 46, min a 0.00184, growth 0.306
+   9s 97 facets, 1836 vertices, closed after 45, min a 0.00184, growth 0.166
+  11s 102 facets, 1886 vertices, closed after 45, min a 0.00184, growth 0.082
