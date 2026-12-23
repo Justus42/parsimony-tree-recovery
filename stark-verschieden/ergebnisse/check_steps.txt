@@ -1,0 +1,4 @@
+identities on 12 random pairs with 6 to 9 leaves: ok
+ratio expansions: error times n^2/(1+d^2) at most 153.7 and 560.9 (n = 300, 3000)
+G(L) <= L^0.47 for L <= 160, largest quotient for L >= 2: 0.7818
+sizes >= 3: 2 b^2 with exponent 0.95: 0.9814 (< 1)
