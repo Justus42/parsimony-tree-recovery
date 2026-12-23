@@ -1,0 +1,4 @@
+n = 12: 37 shapes, complete (sum n!/|Aut| = (2n-5)!!)
+tabellen/n12_ohne_w.txt: k=3  37 x 37 pairs, covered 1369, min A = -4164, min B = 0, eps = 10000000 (unit 1/1000000000)
+n = 12, k = 3: covered 1369 of 1369 shape pairs
+ALL PAIRS COVERED

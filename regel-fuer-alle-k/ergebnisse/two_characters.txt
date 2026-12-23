@@ -1,0 +1,18 @@
+n = 8, k = 2: 1 of 4 shapes have such a pair
+  shape 3 w, counts for e = -1, +1: (4, 0, 0) x0: 1 x1: 2 first 75 39
+n = 9, k = 2: 0 of 6 shapes have such a pair
+n = 11, k = 3: 2 of 18 shapes have such a pair
+  shape 13 w, counts for e = -1, +1: (5, 1, 0) x0: 1 x1: 4 first 399 595
+  shape 14 w, counts for e = -1, +1: (5, 1, 0) x0: 4 x1: 4 first 399 167
+n = 12, k = 3: 0 of 37 shapes have such a pair
+n = 15, k = 4: 9 of 265 shapes have such a pair
+  shape 188 w, counts for e = -1, +1: (7, 1, 0) x0: 1 x1: 8 first 9807 10579
+  shape 189 w, counts for e = -1, +1: (7, 1, 0) x0: 4 x1: 8 first 6836 2711
+  shape 191 w, counts for e = -1, +1: (7, 1, 0) x0: 2 x1: 8 first 10451 2647
+  shape 239 w, counts for e = -1, +1: (7, 1, 0) x0: 4 x1: 8 first 9331 1367
+  shape 241 w, counts for e = -1, +1: (7, 1, 0) x0: 4 x1: 8 first 9331 1335
+  shape 247 w, counts for e = -1, +1: (7, 1, 0) x0: 2 x1: 8 first 14435 5431
+  shape 251 w, counts for e = -1, +1: (7, 1, 0) x0: 4 x1: 8 first 2863 3251
+  shape 252 w, counts for e = -1, +1: (7, 1, 0) x0: 12 x1: 8 first 1367 2407
+  shape 254 w, counts for e = -1, +1: (7, 1, 0) x0: 4 x1: 8 first 2863 3383
+n = 18, k = 5: 0 of 2410 shapes have such a pair

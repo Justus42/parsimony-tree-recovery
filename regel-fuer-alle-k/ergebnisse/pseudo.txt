@@ -1,0 +1,4 @@
+pseudo/n15_252.txt: n = 15, k = 4, characters 16383, statistics compared 16, E/c = -1.000000, c = 2.0000: NO TABLE EXISTS
+pseudo/n15_U.txt: n = 15, k = 4, characters 16383, statistics compared 16, E/c = -1.000000, c = 2.6667: NO TABLE EXISTS
+pseudo/n18.txt: n = 18, k = 5, characters 131071, statistics compared 24, E/c = -1.000000, c = 4.0000: NO TABLE EXISTS
+pseudo/n21.txt: n = 21, k = 6, characters 1048575, statistics compared 489, E/c = -0.172482, c = 36.8992: NO TABLE EXISTS
