@@ -1,6 +1,6 @@
 # Status
 
-Eine Bildschirmseite, führt der Koordinator. Stand 23.12.2026, Stufe 3, Runde 7 von 15 läuft. Voraussetzungen, Belege und Urteile zu jedem Punkt: `STATUS-EINZELHEITEN.md`.
+Eine Bildschirmseite, führt der Koordinator. Stand 23.12.2026, Stufe 3, Runde 8 von 15 läuft. Voraussetzungen, Belege und Urteile zu jedem Punkt: `STATUS-EINZELHEITEN.md`.
 
 Die Vermutung: Ist n ≥ 3k + 3, dann gewinnt der richtige Baum T gegen jeden anderen Baum (n Blätter, Merkmale mit genau k Änderungen). **Sie ist im Ganzen offen.** Kein Mathematiker hat etwas hier geprüft.
 
@@ -25,11 +25,12 @@ Die Vermutung: Ist n ≥ 3k + 3, dann gewinnt der richtige Baum T gegen jeden an
 
 - Der Bereich ab k = 5 von n = 3k + 3 bis unter die geprüften Schranken. Bei k = 4 fehlt der Lean-Beweis, er ist derzeit zu rechenaufwendig.
 - Die Hilfsaussagen D, P\* und P⁺, aus denen die ganze Vermutung folgen würde (bei P⁺ ist auch das nur behauptet). Zur Vermutung ist im Bereich n ≥ 3k + 3 kein Gegenbeispiel bekannt, zu den Hilfsaussagen auch nicht, bis auf ein ausgenommenes Paar mit acht Blättern bei P\* und P⁺.
-- J∃ und J_Σ selbst: vermutet. Ein Gegenspieler fand kein Gegenbeispiel, bis 12 Blätter für alle Paare gerechnet, ab 15 Blättern nur in Stichproben. Dass es für **jede** Kirsche gilt, ist widerlegt.
+- J∃ und J_Σ selbst: vermutet. Ein Gegenspieler fand kein Gegenbeispiel, bis 12 Blätter für alle Paare gerechnet, ab 15 Blättern nur in Stichproben. Dass es für **jede** Kirsche gilt, ist widerlegt. Offen ist auch die verwandte Ungleichung (E), die über bestimmte Kirschen von T mittelt. Aus ihr würde P⁺ folgen, wenn zwei noch fehlende Schritte gelingen.
 - Ob die Methode für k = 4 für jedes k reicht. Dafür würde eine einzige Ungleichung genügen. Sie ist weder bewiesen noch widerlegt. Nutzt man zusätzlich eine Eigenschaft, die jeder Baum hat (Submodularität), genügen vielleicht schon direkte Nachbarn (Vermutung U, nur Gleitkomma).
 
 ## Nächster Schritt
 
-- Runde 7 läuft seit 23.12.2026, 10:35 Uhr, bisher mit zehn Aufträgen, damit ist die Grenze erreicht. Einer läuft: Ein Gegenspieler sucht, ob die gemittelte Störung immer durch den Vorsprung beschränkt ist. Der Angriff auf die Ungleichung zur Methode für k = 4 blieb ohne Gegenbeleg. Die Induktion im neuen Zugang ist gescheitert, ebenso der Versuch, das Umfärben einzelner Blätter auf alle Ordnungen zugleich zu übertragen.
+- Runde 8 läuft seit 23.12.2026, 13:45 Uhr, bisher mit drei Aufträgen: Literaturwache (fertig, keine neue fremde Lösung gefunden), ein Beweiser zur Ungleichung (E) oder zum Kirschenschritt ab Ordnung 2, und neue Ideen für P⁺ aus anderen Gebieten.
+- Runde 7 ist zu Ende (zehn Aufträge, kein geprüfter Baustein). Gescheitert sind die Induktion im neuen Zugang, das Umfärben einzelner Blätter für alle Ordnungen zugleich und eine feste Schranke für die Störung, die dabei entsteht. Der Angriff auf die Ungleichung zur Methode für k = 4 blieb ohne Gegenbeleg.
 - Vorgabe von Justus vom 23.12.2026: weiter an der ganzen Vermutung, auch auf unwahrscheinlichen Wegen, aber keine Sonderfälle mehr ohne erkennbaren Nutzen für alle k. Eine Runde hat höchstens 10 Aufträge oder 6 Stunden.
-- Runden ohne geprüften Fortschritt: 1 von höchstens 4.
+- Runden ohne geprüften Fortschritt: 2 von höchstens 4.
