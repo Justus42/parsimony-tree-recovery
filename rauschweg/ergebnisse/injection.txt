@@ -1,0 +1,8 @@
+m=1 p=5: rooted shapes 3, no injection for 0
+m=1 p=6: rooted shapes 6, no injection for 0
+m=1 p=7: rooted shapes 11, no injection for 0
+m=1 p=8: rooted shapes 23, no injection for 0
+m=2 p=8: rooted shapes 23, no injection for 14
+m=2 p=9: rooted shapes 46, no injection for 26
+m=2 p=10: rooted shapes 98, no injection for 51
+m=3 p=11: rooted shapes 207, no injection for 194

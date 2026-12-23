@@ -1,0 +1,5 @@
+n=6 k=1 a=0 part 0/1: shapes 2, pairs 208, lead <= 0: 0, noise path not monotone: 0 (undecided 0), no leaf order: 0, some first leaf fails: 0  
+n=6 k=2 a=2 part 0/1: shapes 2, pairs 208, lead <= 0: 0, noise path not monotone: 0 (undecided 0), no leaf order: 0, some first leaf fails: 0  
+n=7 k=1 a=0 part 0/1: shapes 2, pairs 1888, lead <= 0: 0, noise path not monotone: 0 (undecided 0), no leaf order: 0, some first leaf fails: 0  
+n=7 k=2 a=1 part 0/1: shapes 2, pairs 1888, lead <= 0: 0, noise path not monotone: 0 (undecided 0), no leaf order: 0, some first leaf fails: 0  
+n=7 k=3 a=3 part 0/1: shapes 2, pairs 1888, lead <= 0: 0, noise path not monotone: 0 (undecided 0), no leaf order: 0, some first leaf fails: 0  
