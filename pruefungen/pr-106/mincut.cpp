@@ -97,6 +97,7 @@ static Result minimum(const Shape& X, Table& c, bool sideT) {
     if (lo != hi) fail("bound not tight"); return {(i64)lo, (i64)hi};
 }
 
+// For T = S the balance gives P + R = 0, hence A + B <= 0 for equal shapes: used below as a test of the program.
 int main(int argc, char** argv) {
     int n, th = atoi(argv[2]); auto sh = load_shapes(argv[1], n); bool sym = true; int limit = 1 << 30; vector<Table> tabs;
     for (int i = 3; i < argc; i++) { string a = argv[i]; if (a == "-nosym") sym = false; else if (a == "-limit") limit = atoi(argv[++i]); else tabs.push_back(read_table(a)); }
@@ -107,7 +108,7 @@ int main(int argc, char** argv) {
         int z = ++ready; if (z % 100 == 0) { fprintf(stderr, "%d shapes done\n", z); } });
     vector<char> cov((size_t)M * M, 0);
     for (int t = 0; t < T; t++) { i64 ma = INT64_MAX, mb = INT64_MAX, worst = INT64_MAX; size_t c = 0; for (int i : tabs[t].T) if (i < limit) ma = std::min(ma, A[t][i]); for (int j : tabs[t].S) if (j < limit) mb = std::min(mb, B[t][j]);
-        for (int i : tabs[t].T) for (int j : tabs[t].S) if (i < limit && j < limit) { i128 s = (i128)A[t][i] + B[t][j]; worst = std::min<i64>(worst, s); if (s > -(i128)tabs[t].eps) { cov[(size_t)i * M + j] = 1; c++; } }
+        for (int i : tabs[t].T) for (int j : tabs[t].S) if (i < limit && j < limit) { i128 s = (i128)A[t][i] + B[t][j]; if (i == j && s > 0) fail("A + B > 0 for T = S"); worst = std::min<i64>(worst, s); if (s > -(i128)tabs[t].eps) { cov[(size_t)i * M + j] = 1; c++; } }
         printf("%s: %zu x %zu, accepted %zu, min A = %ld, min B = %ld, min A+B = %ld, eps = %ld\n", tabs[t].name.substr(tabs[t].name.rfind('/') + 1).c_str(), tabs[t].T.size(), tabs[t].S.size(), c, (long)ma, (long)mb, (long)worst, (long)tabs[t].eps); }
     size_t c = 0, diag = 0; for (int i = 0; i < M; i++) { diag += cov[(size_t)i * M + i]; for (int j = 0; j < M; j++) c += cov[(size_t)i * M + j]; }
     printf("n = %d, k = %d%s: %zu of %zu ordered pairs of shapes accepted, %zu of %d pairs (i,i)\n%s\n", n, k, sym ? "" : " (no symmetries)", c, (size_t)M * M, diag, M, c == (size_t)M * M ? "COMPLETE" : "NOT COMPLETE"); return c != (size_t)M * M;
