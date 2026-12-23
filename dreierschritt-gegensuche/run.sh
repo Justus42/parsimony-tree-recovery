@@ -8,3 +8,4 @@ echo "== three-leaf step, 56 and 112 leaves"; for h in 3 4; do python3 exact.py 
 echo "== paid cherry step, caterpillar family"; "$B/jq" 0 0 0 0 61 < beispiele/raupenfamilie.txt; sed -n 4p beispiele/raupenfamilie.txt | python3 quartcheck.py cherry 200
 echo "== quartet bound, coin weights"; "$B/jq" 0 0 0 0 61 < beispiele/vierer_paare.txt; python3 quartcheck.py pair 200 coin < beispiele/vierer_paare.txt
 sed -n 2p beispiele/vierer_bloecke.txt | python3 quartcheck.py big 4 47; sed -n 1p beispiele/vierer_bloecke.txt | python3 quartcheck.py big 5 63; sed -n 2p beispiele/vierer_bloecke.txt | python3 quartcheck.py big 5 95; sed -n 3p beispiele/vierer_bloecke.txt | python3 quartcheck.py big 5 750
+echo "== large trees, path packing"; python3 packing_big.py step 3 40 < beispiele/dreierschritt_block_56.txt; for q in "2 4" "1 5" "2 5"; do set -- $q; sed -n ${1}p beispiele/vierer_bloecke.txt | python3 packing_big.py ratio $2; done

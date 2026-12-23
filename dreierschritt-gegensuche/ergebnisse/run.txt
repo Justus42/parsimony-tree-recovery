@@ -1,3 +1,10 @@
+== three-leaf step, Fitch
+n=15 strong -0.000983 (cherry 9,14 leaf 11) weak -0.000983 at row 4
+n=16 strong -0.000438 (cherry 2,6 leaf 0) weak -0.000438 at row 7
+n=18 strong -0.000332 (cherry 3,8 leaf 0) weak -0.000332 at row 13
+n=17 strong -0.002212 (cherry 3,6 leaf 0) weak -0.002212 at row 6
+n=20 strong -0.002465 (cherry 2,0 leaf 4) weak -0.002465 at row 7
+== three-leaf step, Menger
 n = 15 T = (0,((3,(((7,(10,(((6,(13,((12,(9,14)),11))),8),1))),2),5)),4)) S = (0,(4,((3,(8,(((1,(7,((12,(13,11)),(9,14)))),10),6))),(2,5))))
   D_k: [0, 20, 280, 1286, 2034, -180, -2400, -1040]
   cherries [(9, 14), (0, 4)] | choices (cherry, l): 26 | all fail somewhere in the range: True
@@ -23,3 +30,34 @@ n = 20 T = ((3,((8,(5,(1,((7,(4,(2,0))),6)))),9)),(13,((18,(15,(11,((17,(14,(12,
   cherries [(2, 0), (12, 10)] | choices (cherry, l): 36 | all fail somewhere in the range: True
   (k,a) at which EVERY choice fails: [(7, 2), (9, 5), (11, 8), (13, 11), (15, 14), (17, 17), (19, 20), (21, 23), (23, 26), (25, 29), (27, 32), (29, 35)] ...
   at (k,a) = (7, 2) : A(T,S) = 450354 , best choice ((2, 0), 7) misses by -1110 , worst -21310 | smallest A(T,S) in range: 28
+== three-leaf step, 56 and 112 leaves
+n 56 min c_k(Delta) > 0: True
+  (cherry, l) up to symmetry: 26 failing: 26 | best (value, k, cherry, l, level): (-0.0004946006236298895, 19, (2, 6), 7, 0) | COUNTEREXAMPLE up to K
+n 112 min c_k(Delta) > 0: True
+  (cherry, l) up to symmetry: 33 failing: 33 | best (value, k, cherry, l, level): (-0.0007048625606666818, 37, (2, 6), 7, 0) | COUNTEREXAMPLE up to K
+== paid cherry step, caterpillar family
+n=8  [1] 0.35714 lim0  [2] 1.52381 k=3  [3] 0.94545 lim0  [4] 0.82540 lim0  [5] 0.68750 k=1
+n=10  [1] 0.28750 lim0  [2] 1.10526 k=3  [3] 0.99514 lim0  [4] 0.83142 lim0  [5] 0.48958 k=1
+n=12  [1] 0.27302 lim0  [2] 1.02072 k=9  [3] 1.00293 lim0  [4] 0.82772 lim0  [5] 0.37305 k=1
+n=14  [1] 0.27153 lim0  [2] 0.99996 lim0  [3] 1.00220 lim0  [4] 0.82439 lim0  [5] 0.29961 k=1
+n=16  [1] 0.27201 lim0  [2] 0.99746 lim0  [3] 1.00102 lim0  [4] 0.82270 lim0  [5] 0.24992 k=1
+n=18  [1] 0.27242 lim0  [2] 0.99853 lim0  [3] 1.00040 lim0  [4] 0.82199 lim0  [5] 0.21427 k=1
+n 14 min gain F / gain Q = 0.273337 (199, 293, (12, 13))
+== quartet bound, coin weights
+n=8  [1] 0.77778 k=13  [2] 0.77778 k=13  [3] 0.91667 k=29  [4] 0.50000 lim0  [5] 0.75000 k=1
+n=16  [1] 0.64878 k=5  [2] 0.64878 k=5  [3] 0.80859 k=5  [4] 0.50236 lim0  [5] 0.42871 k=1
+n=18  [1] 0.64865 k=5  [2] 0.64865 k=5  [3] 0.80409 k=5  [4] 0.49813 lim0  [5] 0.34785 k=1
+n=20  [1] 0.65247 k=7  [2] 0.65247 k=7  [3] 0.81885 k=7  [4] 0.49663 lim0  [5] 0.29114 k=1
+n 8 min F/Q = 0.504541 at (k,a) = (199, 296) | Q <= 0 at [] | first (k,a) with F/Q < 1/2: [] []
+n 16 min F/Q = 0.504155 at (k,a) = (199, 292) | Q <= 0 at [] | first (k,a) with F/Q < 1/2: [] []
+n 18 min F/Q = 0.499708 at (k,a) = (199, 291) | Q <= 0 at [] | first (k,a) with F/Q < 1/2: [(169, 246)] ['87046233658760/174097392573967']
+n 20 min F/Q = 0.498108 at (k,a) = (199, 290) | Q <= 0 at [] | first (k,a) with F/Q < 1/2: [(87, 122)] ['1070552803936/2141120846279']
+n 144 min F/Q = 0.488594 at (k,a) = (47, 0)
+n 192 min F/Q = 0.487816 at (k,a) = (63, 0)
+n 288 min F/Q = 0.480016 at (k,a) = (95, 0)
+n 320 min F/Q = 0.439613 at (k,a) = (749, 965)
+== large trees, path packing
+n 56 (cherry, l) up to symmetry: 26 failing: 26
+n 144 k 47 a 0  F/Q = 0.488594  D_k = 504760862214646315382447212332242872098816
+n 192 k 63 a 0  F/Q = 0.487816  D_k = 79357225291577775376469833012099464762063719227582379168
+n 288 k 95 a 0  F/Q = 0.480016  D_k = 8037190361472858635917214758852388004566446122514804650062143425147871292375454187520
