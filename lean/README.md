@@ -257,6 +257,7 @@ into one large number. The kernel evaluates this test (`check_four`, `check_five
 
 The recursion of the numbers of characters goes back to the sources named in `nachbarweg/BEWEIS.md`; no Lean code is taken
 from there.
+
 ## Moving one subtree, for `n ≥ 3k + 3`
 
 `PhyloTree.IsRegraft.totalScore_lt` in `Parsimony/Regraft.lean`: let `k ≥ 1`, let `T` be a binary phylogenetic tree with
