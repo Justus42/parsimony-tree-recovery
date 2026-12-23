@@ -1,0 +1,13 @@
+all single NNI: 1048365 cases, K<0: 0, lead<=0: 0; n=21 k=6 a=0 best K/lead=0.102841 evals=0  d=2,2,2 u=9 path: 2 2 2
+all single NNI: 130918 cases, K<0: 0, lead<=0: 0; n=18 k=5 a=0 best K/lead=0.074777 evals=0  d=2,2,2 u=6 path: 2 2 2
+all single NNI: 16278 cases, K<0: 0, lead<=0: 0; n=15 k=6 a=3 best K/lead=0.081731 evals=0  d=2,2,2 u=3 path: 2 2 2
+all single NNI: 16278 cases, K<0: 2, lead<=0: 0; n=15 k=4 a=0 best K/lead=-0.175000 evals=0  d=2,2,2 u=1 path: 2 2 2 2
+all single NNI: 1981 cases, K<0: 0, lead<=0: 0; n=12 k=3 a=0 best K/lead=0.125000 evals=0  d=2,2,2 u=1 path: 2 1 2
+all single NNI: 219 cases, K<0: 0, lead<=0: 0; n=9 k=2 a=0 best K/lead=0.250000 evals=0  d=4,2,1 u=2 path:
+all single NNI: 32647 cases, K<0: 0, lead<=0: 0; n=16 k=4 a=0 best K/lead=0.250000 evals=0  d=1,3,10 u=2 path:
+all single NNI: 32647 cases, K<0: 0, lead<=0: 0; n=16 k=5 a=1 best K/lead=0.121528 evals=0  d=2,2,2 u=4 path: 2 2 2
+all single NNI: 4017 cases, K<0: 0, lead<=0: 0; n=13 k=4 a=1 best K/lead=-0.000000 evals=0  d=2,2,2 u=1 path: 2 2 2
+all single NNI: 466 cases, K<0: 0, lead<=0: 0; n=10 k=3 a=1 best K/lead=0.250000 evals=0  d=2,2,2 u=1 path: 2 1
+all single NNI: 65399 cases, K<0: 0, lead<=0: 0; n=17 k=5 a=1 best K/lead=0.250000 evals=0  d=1,5,9 u=2 path:
+all single NNI: 8100 cases, K<0: 0, lead<=0: 0; n=14 k=4 a=1 best K/lead=0.250000 evals=0  d=2,8,2 u=2 path:
+all single NNI: 968 cases, K<0: 0, lead<=0: 0; n=11 k=3 a=1 best K/lead=0.250000 evals=0  d=2,1,6 u=2 path:
