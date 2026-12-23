@@ -1,0 +1,6 @@
+product formula equals the direct sum for 1296 choices of blocks
+z = 0.30  sum W(z)/Delta(z) for D = 0..8: 6.63 7.12 7.10 7.16 7.22 7.29 7.35 7.42 7.50  growth of the increments 1.0517, 2*lambda = 1.0518
+z = 0.50  sum W(z)/Delta(z) for D = 0..8: 6.50 7.25 7.36 7.62 7.92 8.28 8.70 9.20 9.79  growth of the increments 1.1852, 2*lambda = 1.1852
+z = 0.70  sum W(z)/Delta(z) for D = 0..8: 6.42 7.30 7.49 7.89 8.38 9.00 9.79 10.78 12.04  growth of the increments 1.2621, 2*lambda = 1.2621
+z = 0.90  sum W(z)/Delta(z) for D = 0..8: 6.36 7.33 7.56 8.04 8.69 9.53 10.63 12.08 13.99  growth of the increments 1.3134, 2*lambda = 1.3134
+z = 0.95  sum W(z)/Delta(z) for D = 0..8: 6.34 7.33 7.57 8.07 8.75 9.63 10.81 12.37 14.43  growth of the increments 1.3237, 2*lambda = 1.3237

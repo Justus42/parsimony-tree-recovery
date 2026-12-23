@@ -1,0 +1,16 @@
+n = 12 k = 3 mode 0 lead 0.0500 W mean +0.0046  sum W / lead 1.107
+n = 12 k = 3 mode 1 lead 0.0571 W mean +0.0031  sum W / lead 0.656
+n = 12 k = 3 mode 2 lead 0.6179 W mean +0.0219  sum W / lead 0.425
+n = 12 k = 3 mode 3 lead 0.5036 W mean +0.0213  sum W / lead 0.507
+n = 12 k = 3 mode 0 lead 0.0571 W mean +0.0037  sum W / lead 0.781
+n = 12 k = 3 mode 1 lead 0.0571 W mean +0.0031  sum W / lead 0.656
+n = 12 k = 3 mode 2 lead 0.6196 W mean +0.0287  sum W / lead 0.556
+n = 12 k = 3 mode 3 lead 0.5446 W mean +0.0210  sum W / lead 0.462
+n = 15 k = 4 mode 0 lead 0.0306 W mean +0.0042  sum W / lead 2.038
+n = 15 k = 4 mode 1 lead 0.0491 W mean +0.0027  sum W / lead 0.830
+n = 15 k = 4 mode 2 lead 0.5345 W mean +0.0307  sum W / lead 0.861
+n = 15 k = 4 mode 3 lead 0.5507 W mean +0.0272  sum W / lead 0.740
+n = 18 k = 5 mode 0 lead 0.0613 W mean +0.0019  sum W / lead 0.563
+n = 18 k = 5 mode 1 lead 0.0399 W mean +0.0032  sum W / lead 1.452
+n = 18 k = 5 mode 2 lead 0.6920 W mean +0.0335  sum W / lead 0.871
+n = 18 k = 5 mode 3 lead 0.6366 W mean +0.0307  sum W / lead 0.868
