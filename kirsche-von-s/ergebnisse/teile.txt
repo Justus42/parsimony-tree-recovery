@@ -1,0 +1,4 @@
+n=6 shapes 10 pair-cherries 1920  with a violation: G 0, G_eq 1920, G_ne 0
+  first eq (2, 2, -4, ((((0, 3), 4), 5), (1, 2)), ((((0, 5), 3), 4), (1, 2)), (0, 5))
+n=7 shapes 30 pair-cherries 58170  with a violation: G 0, G_eq 50650, G_ne 0
+  first eq (2, 1, -6, (((((0, 3), 4), 5), 6), (1, 2)), (((((0, 6), 3), 4), 5), (1, 2)), (0, 6))

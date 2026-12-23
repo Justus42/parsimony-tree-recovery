@@ -1,0 +1,4 @@
+n=7 weight M: shapes 6, local NNI minima S != T in total: 66, of them with L(S) <= L(T): 0
+n=7 weight k=1: shapes 6, local NNI minima S != T in total: 1176, of them with L(S) <= L(T): 0
+n=8 weight M: shapes 11, local NNI minima S != T in total: 385, of them with L(S) <= L(T): 2
+n=8 weight k=1: shapes 11, local NNI minima S != T in total: 18064, of them with L(S) <= L(T): 0

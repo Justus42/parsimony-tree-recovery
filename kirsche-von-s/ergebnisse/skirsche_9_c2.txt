@@ -1,0 +1,1 @@
+n=9 pairs 810804 pair-cherries 2047815 violations 0 pairs-without-good-S-cherry 3324 (c=2, extra=3, onlyNotInT=1)

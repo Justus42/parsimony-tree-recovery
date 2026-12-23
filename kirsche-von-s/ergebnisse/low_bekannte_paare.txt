@@ -1,0 +1,10 @@
+n=15 mode 0 F: 18 54 196
+  cherry 1,6 gain: 6 20 82
+n=15 mode 1 F: 18 54 196
+n=22 mode 0 F: 43 125 1156
+  cherry 0,18 gain: 15 -1 496
+  cherry 10,15 gain: 6 18 358
+  cherry 11,17 gain: 15 34 519
+  cherry 14,19 gain: 15 34 519
+n=22 mode 1 F: 43 125 1156
+  cherry 0,1 gain: 15 -1 496
