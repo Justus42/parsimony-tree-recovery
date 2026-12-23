@@ -87,31 +87,40 @@ static vector<uint8_t> changes(const Tree& T) {
 }
 
 // ---------- maximum flow, re-checked arc by arc ----------
-struct Flow {
-    int N; vector<int> head, nxt, to, lev, it; vector<ll> cap, cap0;
-    Flow(int n) : N(n), head(n, -1) {}
-    void arc(int a, int b, ll c, ll r) {
-        to.push_back(b); cap.push_back(c); nxt.push_back(head[a]); head[a] = to.size() - 1;
-        to.push_back(a); cap.push_back(r); nxt.push_back(head[b]); head[b] = to.size() - 1;
-    }
-    bool bfs(int s, int t) {
-        lev.assign(N, -1); lev[s] = 0; vector<int> q{s};
-        for (size_t i = 0; i < q.size(); i++) for (int e = head[q[i]]; e >= 0; e = nxt[e]) if (cap[e] > 0 && lev[to[e]] < 0) { lev[to[e]] = lev[q[i]] + 1; q.push_back(to[e]); }
-        return lev[t] >= 0;
-    }
-    ll dfs(int u, int t, ll f) {
-        if (u == t) return f; ll r = 0;
-        for (int& e = it[u]; e >= 0; e = nxt[e]) if (cap[e] > 0 && lev[to[e]] == lev[u] + 1) {
-            ll d = dfs(to[e], t, min(f - r, cap[e])); cap[e] -= d; cap[e ^ 1] += d; r += d; if (r == f) return r;
-        }
-        lev[u] = -1; return r;
-    }
+struct Flow {                                   // Dinic; how the flow is found does not matter, run() checks it at the end
+    struct Arc { int a, b; ll c, r; };          // capacities c for a->b and r for b->a
+    struct Half { ll c; int to, back; };        // residual capacity, head, index of the opposite half
+    int N; vector<Arc> arcs;
+    Flow(int n) : N(n) {}
+    void arc(int a, int b, ll c, ll r) { if (c < 0 || r < 0) die("negative capacity"); arcs.push_back({a, b, c, r}); }
     ll run(int s, int t) {                      // value of a flow, re-checked: capacities, conservation, net amount into t
-        cap0 = cap; while (bfs(s, t)) { it = head; dfs(s, t, INT64_MAX / 4); }
+        vector<int> st(N + 1, 0), pos(arcs.size());
+        for (auto& e : arcs) { st[e.a + 1]++; st[e.b + 1]++; }
+        for (int i = 0; i < N; i++) st[i + 1] += st[i];
+        vector<Half> g(2 * arcs.size()); vector<int> p(st.begin(), st.end() - 1);
+        for (size_t e = 0; e < arcs.size(); e++) { int i = p[arcs[e].a]++, j = p[arcs[e].b]++; g[i] = {arcs[e].c, arcs[e].b, j}; g[j] = {arcs[e].r, arcs[e].a, i}; pos[e] = i; }
+        vector<int> lev(N), it(N), q(N), path;
+        while (true) {
+            fill(lev.begin(), lev.end(), -1); lev[t] = 0; int h = 0, m = 0; q[m++] = t;        // distances to t
+            while (h < m && lev[s] < 0) { int u = q[h++]; for (int i = st[u]; i < st[u + 1]; i++) { int v = g[i].to; if (lev[v] < 0 && g[g[i].back].c > 0) { lev[v] = lev[u] + 1; q[m++] = v; } } }
+            if (lev[s] < 0) break;
+            copy(st.begin(), st.end() - 1, it.begin()); path.clear(); int u = s;
+            while (true) {
+                if (u == t) {
+                    ll f = INT64_MAX; for (int i : path) f = min(f, g[i].c);
+                    int cut = -1; for (int k = 0; k < (int)path.size(); k++) { int i = path[k]; g[i].c -= f; g[g[i].back].c += f; if (cut < 0 && !g[i].c) cut = k; }
+                    u = g[g[path[cut]].back].to; path.resize(cut); continue;
+                }
+                int& i = it[u]; while (i < st[u + 1] && !(g[i].c > 0 && lev[u] > 0 && lev[g[i].to] == lev[u] - 1)) i++;
+                if (i < st[u + 1]) { path.push_back(i); u = g[i].to; }
+                else { lev[u] = -1; if (u == s) break; int e = path.back(); path.pop_back(); u = g[g[e].back].to; it[u]++; }
+            }
+        }
         vector<ll> bal(N, 0);
-        for (size_t e = 0; e < to.size(); e += 2) {
-            if (cap[e] < 0 || cap[e + 1] < 0) die("capacity"); if (cap[e] + cap[e + 1] != cap0[e] + cap0[e + 1]) die("pair");
-            ll f = cap0[e] - cap[e]; bal[to[e]] += f; bal[to[e + 1]] -= f;
+        for (size_t e = 0; e < arcs.size(); e++) {
+            const Arc& a = arcs[e]; const Half &x = g[pos[e]], &y = g[x.back];
+            if (x.to != a.b || y.to != a.a || y.back != pos[e]) die("arc"); if (x.c < 0 || y.c < 0) die("capacity"); if (x.c + y.c != a.c + a.r) die("pair");
+            ll f = a.c - x.c; bal[a.b] += f; bal[a.a] -= f;
         }
         for (int v = 0; v < N; v++) if (v != s && v != t && bal[v]) die("conservation");
         if (bal[t] < 0 || bal[s] != -bal[t]) die("value");
