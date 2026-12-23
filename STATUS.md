@@ -19,18 +19,23 @@ Die Vermutung: Ist n ≥ 3k + 3, dann gewinnt der richtige Baum T gegen jeden an
 - **Ganzer Bereich für besondere Baumpaare,** gegengelesen: höchstens neun gemeinsame Teilbäume, viele Nachbartausche, getrennte Gruppen von Umbauten. Weitere Klassen nur ab riesigem k oder n.
 - **Ein neuer Induktionsschritt (J∃):** Eine Kirsche sind zwei Nachbarblätter von T. Für **mindestens eine** passende Kirsche soll gelten: Entfernt man sie aus beiden Bäumen, wächst der Vorsprung von T, geeignet umgerechnet, nicht. Daraus würde die ganze Vermutung für alle k folgen. Nur dieses „daraus folgt“ ist behauptet und gegengelesen. Dasselbe gilt für J_Σ, wo man die Summe über alle passenden Kirschen nimmt.
 - **Die knappste Stufe von P⁺ (Ordnung 1):** gilt für alle Baumpaare ab 9 Blättern. Behauptet, gegengelesen, ohne Lean. Der Induktionsschritt wird damit nur noch ab Ordnung 2 gebraucht. Ein neuer Fall der Vermutung ist das nicht.
+- **Zugang über V und M, trägt die ganze Vermutung nicht mehr:** Gelten zwei Aussagen ohne k, V und M, für ein Baumpaar, dann gewinnt T dort für jedes k im Bereich (behauptet, gegengelesen). Für einzelne Paare bleibt das richtig, aber **V ist nicht für alle Paare wahr**, siehe unten.
+- **Bei m gemeinsamen Teilbäumen** gewinnt T für n ≥ 3k + 2m − 5, gegengelesen, unabhängig von V.
 - **Grenze der Methode für k = 4:** Eine Formel für alle k ließ sich aus den Rechentabellen nicht ablesen. Die einfache Fassung ohne Blattpaare kann nicht für alle Bäume reichen (kurzer Handbeweis, vom Schriftführer gelesen und nachgerechnet, kein Prüfurteil).
 
 ## Offen
 
 - Der Bereich ab k = 5 von n = 3k + 3 bis unter die geprüften Schranken. Bei k = 4 fehlt der Lean-Beweis, er ist derzeit zu rechenaufwendig.
 - Die Hilfsaussagen D, P\* und P⁺, aus denen die ganze Vermutung folgen würde (bei P⁺ ist auch das nur behauptet). Zur Vermutung ist im Bereich n ≥ 3k + 3 kein Gegenbeispiel bekannt, zu den Hilfsaussagen auch nicht, bis auf ein ausgenommenes Paar mit acht Blättern bei P\* und P⁺.
-- J∃ und J_Σ selbst: vermutet. Ein Gegenspieler fand kein Gegenbeispiel, bis 12 Blätter für alle Paare gerechnet, ab 15 Blättern nur in Stichproben. Dass es für **jede** Kirsche gilt, ist widerlegt. Offen ist auch die verwandte Ungleichung (E), die über bestimmte Kirschen von T mittelt. Aus ihr würde P⁺ folgen, wenn zwei noch fehlende Schritte gelingen.
+- M: vermutet. M sagt, dass der Schwerpunkt des Vorsprungs weit genug oben liegt. Hält M mit etwas Abstand, folgt die Vermutung für alle k ab einer riesigen, nicht bezifferten Zahl (nur behauptet). Kein Gegenbeispiel bis auf das ausgenommene Paar mit acht Blättern, bis 11 Blätter alle Paare gerechnet.
+- **V ist widerlegt:** Gegenbeispiel mit 20 Blättern, exakt gezählt, vom Schriftführer mit eigenem Programm bestätigt. Auch die schwächere Fassung mit Exponent 2n fällt, bei 28 Blättern. Für Fischers Vermutung ist das **kein** Gegenbeispiel.
+- J★: Im Bereich n ≥ 3k + 3 darf man **jede** Kirsche von T entfernen, ohne dass der Vorsprung zu klein wird. Daraus würde die ganze Vermutung für alle k folgen. Nur dieses „daraus folgt“ ist behauptet und gegengelesen, ohne Lean. Bis 10 Blätter kein Gegenbeispiel, darüber nur Suchen.
+- J∃ und J_Σ selbst: vermutet. Ein Gegenspieler fand kein Gegenbeispiel, bis 12 Blätter für alle Paare gerechnet, ab 15 Blättern nur in Stichproben. Dass diese Fassung für **jede** Kirsche gilt, ist widerlegt. Sie verlangt alle Stufen ohne Bereichsgrenze. J★ verlangt nur n ≥ 3k + 3 und ist davon nicht betroffen. Offen ist auch die verwandte Ungleichung (E), die über bestimmte Kirschen von T mittelt. Aus ihr würde P⁺ folgen, wenn zwei noch fehlende Schritte gelingen.
 - Ob die Methode für k = 4 für jedes k reicht. Dafür würde eine einzige Ungleichung genügen. Sie ist weder bewiesen noch widerlegt. Nutzt man zusätzlich eine Eigenschaft, die jeder Baum hat (Submodularität), genügen vielleicht schon direkte Nachbarn (Vermutung U, nur Gleitkomma).
 
 ## Nächster Schritt
 
-- Runde 8 läuft seit 23.12.2026, 13:45 Uhr, bisher mit drei Aufträgen: Literaturwache (fertig, keine neue fremde Lösung gefunden), ein Beweiser zur Ungleichung (E) oder zum Kirschenschritt ab Ordnung 2, und neue Ideen für P⁺ aus anderen Gebieten.
+- Runde 8 läuft seit 23.12.2026, 13:45 Uhr, bisher mit neun Aufträgen. Im Blick ist jetzt vor allem J★, dort läuft ein Gegenspieler. V ist widerlegt. Ein Beweis von M gelang nicht, und M allein führt nicht mehr zur ganzen Vermutung. Die Literaturwache fand keine neue fremde Lösung.
 - Runde 7 ist zu Ende (zehn Aufträge, kein geprüfter Baustein). Gescheitert sind die Induktion im neuen Zugang, das Umfärben einzelner Blätter für alle Ordnungen zugleich und eine feste Schranke für die Störung, die dabei entsteht. Der Angriff auf die Ungleichung zur Methode für k = 4 blieb ohne Gegenbeleg.
 - Vorgabe von Justus vom 23.12.2026: weiter an der ganzen Vermutung, auch auf unwahrscheinlichen Wegen, aber keine Sonderfälle mehr ohne erkennbaren Nutzen für alle k. Eine Runde hat höchstens 10 Aufträge oder 6 Stunden.
 - Runden ohne geprüften Fortschritt: 2 von höchstens 4.

@@ -1,0 +1,8 @@
+# python3 large_pairs.py seed 45
+seed 1: 432 pairs, n <= 69, K <= 60, violations {'P+': 0, 'V': 0, 'R': 0, 'log-concave': 0, 'control e=4': 389}
+seed 2: 511 pairs, n <= 70, K <= 60, violations {'P+': 0, 'V': 0, 'R': 0, 'log-concave': 0, 'control e=4': 467}
+seed 3: 341 pairs, n <= 70, K <= 60, violations {'P+': 0, 'V': 0, 'R': 0, 'log-concave': 0, 'control e=4': 319}
+seed 4: 481 pairs, n <= 70, K <= 60, violations {'P+': 0, 'V': 0, 'R': 0, 'log-concave': 0, 'control e=4': 435}
+# seconds = 50
+seed 11: 422 pairs, n <= 70, K <= 60, violations {'P+': 0, 'V': 0, 'R': 0, 'log-concave': 0, 'control e=4': 397}
+seed 12: 557 pairs, n <= 70, K <= 60, violations {'P+': 0, 'V': 0, 'R': 0, 'log-concave': 0, 'control e=4': 514}

@@ -1,0 +1,16 @@
+6 none ((((..).).).) resid 5.834 eqs 12 beta- 5.372
+6 none (((..)(..)).) resid 1.636 eqs 6 beta- 5.339
+6 dist ((((..).).).) resid 4.718 eqs 12 beta- 5.328
+6 dist (((..)(..)).) resid 1.636 eqs 6 beta- 5.339
+7 none (((((..).).).).) resid 10.895 eqs 21 beta- 4.547
+7 none ((((..)(..)).).) resid 8.891 eqs 18 beta- 4.353
+7 dist (((((..).).).).) resid 5.985 eqs 21 beta- 4.418
+7 dist ((((..)(..)).).) resid 6.562 eqs 18 beta- 4.353
+8 none ((((((..).).).).).) resid 31.56 eqs 41 beta- 4.169
+8 none (((((..)(..)).).).) resid 22.354 eqs 35 beta- 3.698
+8 none (((((..).)(..)).).) resid 23.127 eqs 31 beta- 3.394
+8 none ((((..)(..))(..)).) resid 9.26 eqs 13 beta- 4.997
+8 dist ((((((..).).).).).) resid 20.283 eqs 42 beta- 5.332
+8 dist (((((..)(..)).).).) resid 18.807 eqs 36 beta- 3.843
+8 dist (((((..).)(..)).).) resid 15.871 eqs 33 beta- 3.856
+8 dist ((((..)(..))(..)).) resid 8.859 eqs 13 beta- 4.997

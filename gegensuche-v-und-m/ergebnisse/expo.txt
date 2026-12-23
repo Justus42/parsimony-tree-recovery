@@ -1,0 +1,9 @@
+12 needed e 3 at K 1 e/n 0.25 e/n^2 0.021 by K: [2, 3, 2, 2, 2, 2, 2, 2] M 2 r1=(n-4)(n-6) True
+16 needed e 9 at K 1 e/n 0.56 e/n^2 0.035 by K: [2, 9, 1, 1, 1, 1, 2, 2] M 2 r1=(n-4)(n-6) True
+20 needed e 20 at K 1 e/n 1.00 e/n^2 0.050 by K: [2, 20, 1, 1, 1, 1, 1, 1] M 2 r1=(n-4)(n-6) True
+24 needed e 36 at K 1 e/n 1.50 e/n^2 0.062 by K: [2, 36, 1, 4, 1, 1, 1, 1] M 2 r1=(n-4)(n-6) True
+30 needed e 70 at K 1 e/n 2.33 e/n^2 0.078 by K: [2, 70, 1, 15, 1, 1, 1, 1] M 2 r1=(n-4)(n-6) True
+40 needed e 154 at K 1 e/n 3.85 e/n^2 0.096 by K: [2, 154, 1, 49, 1, 11, 1, 1] M 2 r1=(n-4)(n-6) True
+60 needed e 420 at K 1 e/n 7.00 e/n^2 0.117 by K: [2, 420, 1, 176, 1, 77, 1, 27] M 2 r1=(n-4)(n-6) True
+90 needed e 1070 at K 1 e/n 11.89 e/n^2 0.132 by K: [2, 1070, 1, 518, 1, 285, 1, 160] M 2 r1=(n-4)(n-6) True
+130 needed e 2404 at K 1 e/n 18.49 e/n^2 0.142 by K: [2, 2404, 1, 1253, 1, 765, 1, 497] M 2 r1=(n-4)(n-6) True
