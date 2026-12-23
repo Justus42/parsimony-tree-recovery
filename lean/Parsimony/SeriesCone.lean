@@ -272,6 +272,19 @@ theorem Lev.strict {M N : ℚ} (h : M < N) {p : ℚ⟦X⟧} (hp : Lev N p) (h0 :
   rw [zero_add, cf_pw_mul] at this
   convert this using 2; ring
 
+theorem Lev.congr {N : ℚ} {p q : ℚ⟦X⟧} (hp : Lev N p) (h : p = q) : Lev N q := h ▸ hp
+
+theorem SLev.congr {N : ℚ} {p q : ℚ⟦X⟧} (hp : SLev N p) (h : p = q) : SLev N q := h ▸ hp
+
+theorem SLev.congr_level {M N : ℚ} {p : ℚ⟦X⟧} (hp : SLev M p) (h : M = N) : SLev N p := h ▸ hp
+
+theorem SLev.lev {N : ℚ} {p : ℚ⟦X⟧} (hp : SLev N p) : Lev N p := fun k => (hp k).le
+
+theorem SLev.mono {M N : ℚ} (h : M ≤ N) {p : ℚ⟦X⟧} (hp : SLev N p) : SLev M p := by
+  rcases h.eq_or_lt with rfl | h
+  · exact hp
+  · exact hp.lev.strict h (by simpa [cf_zero] using hp 0)
+
 theorem lev_one : Lev 0 1 := by simpa using lev_pw le_rfl
 
 theorem lev_X : Lev 3 X := by simpa using lev_X_mul.2 lev_one
