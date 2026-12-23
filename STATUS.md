@@ -1,6 +1,6 @@
 # Status
 
-Eine Bildschirmseite, führt der Koordinator. Stand 23.12.2026, Stufe 3, Runde 6 von 15. Voraussetzungen, Belege und Urteile zu jedem Punkt: `STATUS-EINZELHEITEN.md`.
+Eine Bildschirmseite, führt der Koordinator. Stand 23.12.2026, Stufe 3, Runde 7 von 15 läuft. Voraussetzungen, Belege und Urteile zu jedem Punkt: `STATUS-EINZELHEITEN.md`.
 
 Die Vermutung: Ist n ≥ 3k + 3, dann gewinnt der richtige Baum T gegen jeden anderen Baum (n Blätter, Merkmale mit genau k Änderungen). **Sie ist im Ganzen offen.** Kein Mathematiker hat etwas hier geprüft.
 
@@ -17,14 +17,16 @@ Die Vermutung: Ist n ≥ 3k + 3, dann gewinnt der richtige Baum T gegen jeden an
 - **k = 4, alle Bäume, ganzer Bereich.** Neu sind n = 15 bis 20, per Computer. Gegengelesen und ganz nachgerechnet, n = 15 auch auf einem zweiten Weg. Für k = 2 und 3 ebenso, dort gibt es auch fremde Ergebnisse.
 - **Alle Bäume ab n ≥ 3k + √k,** aber erst ab einem riesigen, nicht bezifferten k. Gegengelesen.
 - **Ganzer Bereich für besondere Baumpaare,** gegengelesen: höchstens neun gemeinsame Teilbäume, viele Nachbartausche, getrennte Gruppen von Umbauten. Weitere Klassen nur ab riesigem k oder n.
+- **Grenze der Methode für k = 4:** Eine Formel für alle k ließ sich aus den Rechentabellen nicht ablesen. Die einfache Fassung ohne Blattpaare kann nicht für alle Bäume reichen (kurzer Handbeweis, vom Schriftführer gelesen und nachgerechnet, kein Prüfurteil).
 
 ## Offen
 
 - Der Bereich ab k = 5 von n = 3k + 3 bis unter die geprüften Schranken. Bei k = 4 fehlt der Lean-Beweis, er ist derzeit zu rechenaufwendig.
 - Die Hilfsaussagen D, P\* und P⁺, aus denen die ganze Vermutung folgen würde (bei P⁺ ist auch das nur behauptet). Zur Vermutung ist im Bereich n ≥ 3k + 3 kein Gegenbeispiel bekannt, zu den Hilfsaussagen auch nicht, bis auf ein ausgenommenes Paar mit acht Blättern bei P\* und P⁺.
+- Ob die Methode für k = 4 mit Blattpaaren für jedes k reicht. Dafür würde eine einzige Ungleichung genügen, bewiesen ist sie nicht.
 
 ## Nächster Schritt
 
-- Es läuft ein Auftrag: aus den Tabellen für k = 4 eine Regel für alle k ableiten. Liefert er, endet Runde 6. Danach folgen Logbuch und README.
+- Runde 7 läuft seit 23.12.2026, 10:35 Uhr, mit drei Aufträgen, alle mit dem Ziel alle k: diese Ungleichung zuerst angreifen, eine Induktion über die Baumgröße im neuen Zugang, ein gemeinsamer Beweisschritt für P⁺. Der erste ruht, weil ein Sicherheitsfilter ihn zweimal abgebrochen hat.
 - Vorgabe von Justus vom 23.12.2026: weiter an der ganzen Vermutung, auch auf unwahrscheinlichen Wegen, aber keine Sonderfälle mehr ohne erkennbaren Nutzen für alle k. Eine Runde hat höchstens 10 Aufträge oder 6 Stunden.
 - Runden ohne geprüften Fortschritt: 1 von höchstens 4.
