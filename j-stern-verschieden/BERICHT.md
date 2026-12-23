@@ -23,11 +23,11 @@ U_f ist S° mit der Kirsche (i,j) an der Kante f von S°. Dann haben T und U_f d
 | Lesart A | Teil mit gleichem Rest: S* = T° mit i, j an den Kanten, die den Stellen in S am nächsten sind. Rest G(T,S) − G(T,S*) ≥ 0? | **falsch**, schon n = 7 (2.180 von 3.920 Fällen) |
 | Lesart B | Wie A, aber S° und T° unterscheiden sich nur in einem hängenden Block, die Stellen übertragen sich genau | **falsch**, n = 9 (Beispiel in Abschnitt 3) |
 | Lesart C | Teil mit gleichem Rest als Vorsprung Δ(U_f,S) ≥ 0 (PR 167 auf das Paar U_f, S angewandt). Rest G(T,S) − Δ(U_f,S) ≥ 0 für ein f? | **falsch**, n = 7, schon bei k = 1 |
-| **X** | Es gibt ein f mit X_f ≥ 0 im Bereich. Dann folgt J★ für {i,j} aus J★ an der gemeinsamen Kirsche von (T,U_f), also aus M★ | **falsch**, n = 12, 13, 20. Kein Verstoß bis n = 9 (alle Paare). Jeder gefundene Verstoß hat Abstand 3 (i, j einen Nachbartausch von der Kirsche entfernt) und den Wert −2 oder −4 |
+| **X** | Es gibt ein f mit X_f ≥ 0 im Bereich. Dann folgt J★ für {i,j} aus J★ an der gemeinsamen Kirsche von (T,U_f), also aus M★ | **falsch**, n = 12, 13, 14, 16, 18, 20. Kein Verstoß bis n = 9 (alle Paare). Jeder gefundene Verstoß hat Abstand 3 (i, j einen Nachbartausch von der Kirsche entfernt) und den Wert −2, −4 oder −6 |
 | X, Abstand ≥ 4 | wie X, wenn i und j in S mindestens vier Kanten auseinander liegen | **kein Verstoß** |
 | (3) | Formel für X_f bei Abstand 3 | Handbeweis, 200 von 200 Fällen nachgerechnet |
 | X½ | Es gibt ein f mit G(T,S) ≥ ½·G(T,U_f). Zusammen mit M★ folgt J★ (Satz 1) | **kein Verstoß** in allen Rechnungen |
-| Pos ≥ 0 | Lageterm aus PR 162 an Kirschen, die S nicht hat | **kein Verstoß** (alle Paare bis n = 9, Zufall bis n = 12). Der Gegenteil W₁ fällt (264 Fälle bei n = 9) |
+| Pos ≥ 0 | Lageterm aus PR 162 an Kirschen, die S nicht hat | **kein Verstoß** (alle Paare bis n = 9, Zufall bis n = 14, Raupen bis n = 18). Der andere Teil W₁ fällt (264 Fälle bei n = 9) |
 | J★ | | weiter offen, kein Verstoß |
 
 **Ergebnis in einem Satz:** Jede Zerlegung, deren einer Teil der bewiesene Fall S° = T° ist, hat einen Rest, der schon bei 7 bis 9
@@ -99,7 +99,16 @@ k ≤ n, drei Werte von a; „Fälle“ zählt Paar und Kirsche, die S nicht hat
 
 | n | T | Paare | Fälle | X verletzt bei Abstand 3 | bei Abstand ≥ 4 | davon S nicht ein Umhängen von T | X½ verletzt | J★ verletzt |
 |---|---|---|---|---|---|---|---|---|
-ZUFALLSZEILEN
+| 12 | zufällig | 30.000 | 39.241 | 6 | 0 | nicht gezählt | 0 | 0 |
+| 12 | zufällig | 30.000 | 39.375 | 5 | 0 | 3 | 0 | 0 |
+| 13 | zufällig | 25.000 | 32.983 | 9 | 0 | 3 | 0 | 0 |
+| 14 | zufällig | 12.000 | 16.057 | 6 | 0 | 2 | 0 | 0 |
+| 16 | Raupe, bis 4 Umhängungen | 2.000 | 1.274 | 28 | 0 | 3 | 0 | 0 |
+| 16 | Raupe, bis 6 Umhängungen | 4.000 | 3.259 | 23 | 0 | 2 | 0 | 0 |
+| 18 | Raupe, bis 4 Umhängungen | 600 | 363 | 4 | 0 | 0 | 0 | 0 |
+
+Dateien in dieser Reihenfolge: `ergebnisse/xrand_pos_12.txt`, `xrand_12.txt`, `xrand_13.txt`, `xrand_14.txt`, `xrand_raupe_16.txt`,
+`xrand_raupe_16b.txt`, `xrand_raupe_18.txt`. Zusammen 81 Verstöße gegen X, alle bei Abstand 3; bei Abstand ≥ 4 rund 73.000 Fälle ohne Verstoß.
 
 Ältere Läufe derselben Programme ohne Zählung nach Abstand (`ergebnisse/xrand_11_12.txt`, `xrand_13_14.txt`): n = 11: 52.018 Fälle,
 0 Verstöße; n = 12: 52.573 Fälle, 7; n = 13: 19.934 Fälle, 8; n = 14: 19.958 Fälle, 3. X½ und J★ nirgends verletzt. Die ausgegebenen
@@ -122,9 +131,9 @@ Für die Paare aus `../dreierschritt-gegensuche/` stellt sich die Frage also nic
 Pos ≥ 0 (`allcherries.py`, `ergebnisse/allcherries_dreierschritt.txt`).
 
 **Bauart der Verstöße.** Alle gefundenen Verstöße gegen X haben dieselbe Form: In S liegen i und j im **Abstand 3**, das heißt
-S = (… (i,(j,W)) …), einen Nachbartausch von der Kirsche entfernt. Der Fehlbetrag ist winzig: −2 (einmal −4) bei Gewinnen von 70
-bis 22.762. Meist entsteht S aus T, indem man **einen** Teilbaum W zwischen i und j hängt (n = 13: W = (6,9); n = 20: W = (2,3)), solche
-Paare sind schon geprüft (Lean, „ein Umhängen“). Aber nicht immer: ERG_NICHT_SPR Bei Abstand ≥ 4 fand sich kein Verstoß.
+S = (… (i,(j,W)) …), einen Nachbartausch von der Kirsche entfernt. Der Fehlbetrag ist winzig: −2, selten −4 oder −6, bei Gewinnen von 48
+bis 823.270. Meist entsteht S aus T, indem man **einen** Teilbaum W zwischen i und j hängt (n = 13: W = (6,9); n = 20: W = (2,3)), solche
+Paare sind schon geprüft (Lean, „ein Umhängen“). Aber nicht immer: 13 der gezählten Verstöße (3 bei n = 12, 3 bei n = 13, 2 bei n = 14, 5 bei Raupen mit 16 Blättern) gehören zu Paaren, die sich nicht durch ein einziges Umhängen unterscheiden. Bei Abstand ≥ 4 fand sich kein Verstoß.
 
 **Formel (3), Abstand 3.** Liegen i und j in S an den zwei Enden einer inneren Kante, i neben dem Teilbaum W_A, j neben W_B,
 und ist f die Kante zwischen W_A und W_B in S°, dann ist
@@ -149,8 +158,8 @@ Formel (1) aus `../verstecktes-blatt/BERICHT.md` (PR 162) zerlegt G = W₁ + Pos
 ist W₁ = 0 und Pos = Δ(T,S). Bei S° ≠ T° rechnet Pos mit den Gewichten von T° und den Kosten von S°. W₁ ist der versteckte
 Vorsprung von T° gegen S°. Das ist die Zerlegung in einen S° = T°-Teil und einen koppelnden Rest, nach der der Auftrag fragt.
 
-An Kirschen, die S nicht hat (S° ≠ T°): Pos < 0 kam **nie** vor, alle Paare bis n = 9 und Zufall bis n = 12 (ERG_POS).
-W₁ < 0 kam vor: 264 Fälle bei n = 9, ERG_W1 im Zufall. Der Rest hat also kein Vorzeichen, und Pos muss ihn bezahlen.
+An Kirschen, die S nicht hat (S° ≠ T°): Pos < 0 kam **nie** vor, alle Paare bis n = 9 und Zufall bis n = 14 und Raupen bis n = 18 (alle Zeilen der Zufallstabelle, Spalte Pos < 0 in den Dateien).
+W₁ < 0 kam vor: 264 Fälle bei n = 9, im Zufall 14 (n = 12, `xrand_pos_12.txt`), 12 (n = 13), 4 (n = 14), bei Raupen keiner, verteilt über Abstände 3 bis 8. Der Rest hat also kein Vorzeichen, und Pos muss ihn bezahlen.
 (Pos < 0 in PR 162 betraf gemeinsame Kirschen.)
 
 **Blockpaare im Bild der drei Arme.** Unterscheiden sich T° und S° nur in hängenden Blöcken, die keine der Stellen e, q₁, q₂ enthalten,
@@ -178,8 +187,8 @@ und schwächer
 PR 167 erledigt genau den Fall S° = T° von X (mit f = e, dort ist G(T,U_e) = 0 und M★ entfällt). Für S° ≠ T° fehlen **zwei** Dinge:
 
 1. **M★** (oder J★ an gemeinsamen Kirschen), vermutet seit PR 140. In allen Rechnungen hier trägt G(T,U_f) fast den ganzen Gewinn.
-2. **Eine Kopplungsungleichung für die Lage von i, j.** Die wörtliche Fassung X ist falsch (n = 12, 13, 20), aber nur bei Abstand 3
-   und nur um −2 oder −4. Ohne jede Ausnahme blieben:
+2. **Eine Kopplungsungleichung für die Lage von i, j.** Die wörtliche Fassung X ist falsch (n = 12, 13, 14, 16, 18, 20), aber nur bei Abstand 3
+   und nur um −2, −4 oder −6. Ohne jede Ausnahme blieben:
    - **X für Abstand ≥ 4:** Liegen i und j in S mindestens vier Kanten auseinander, gibt es eine Kante f von S° mit
      Δ(T,S) ≥ Δ(T,U_f) im Bereich.
    - **X½:** Es gibt eine Kante f von S° mit A(T,S;k,a) − A(T°,S°;k,a+1) ≥ ½·(A(T,U_f;k,a) − A(T°,S°;k,a+1)) im Bereich.
@@ -218,6 +227,9 @@ cd j-stern-verschieden                       # Python 3 mit numpy; g++ mit C++17
 g++ -O3 -march=native -std=c++17 -o /tmp/xexh xexh.cpp && /tmp/xexh 8       # Abschnitte 2, 3; n = 9 etwa 20 min
 g++ -O3 -march=native -std=c++17 -o /tmp/xrand xrand.cpp
 /tmp/xrand 12 30000 4 212                    # Zufall, Verstöße nach Abstand; negatives R: Raupen
+/tmp/xrand 16 4000 -6 5                      # Raupen; die Startwerte der Läufe in ergebnisse/ sind nicht mitgeschrieben,
+                                             # ein anderer Startwert prüft dasselbe mit anderen Paaren
+/tmp/xrand climbtheta 12 20 400 1            # Bergsteigen auf G / min_f G(T,U_f)
 /tmp/xrand file < pairs_problem.txt          # Problempaare, zweite Rechnung
 python3 xcheck.py pairs_problem.txt 9        # Problempaare (numpy), etwa 30 s
 python3 rf_example.py 7 1; python3 blockrest.py 9 300 1; python3 dist3.py
