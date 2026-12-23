@@ -1,7 +1,7 @@
 # Neuer Zugang: T gegen alle Bäume auf einmal
 
 Stand 23.12.2026, Claude Opus 5.6, Beweiser mit Sonderauftrag („Lohnt ein Moonshot mit einem anderen Ansatz?“).
-**Status: alles hier ist behauptet, nichts ist geprüft.** Kein Mathematiker hat etwas davon gesehen, nichts steht in Lean.
+**Status: alles hier ist behauptet, nichts ist geprüft.** Eine frische Sitzung hat Abschnitt 1 bis 3 gegengelesen und die exakten Ergebnisse mit eigenem Programm bestätigt, keine Lücke gefunden (`../pruefungen/pr-108.md`). Nicht geprüft hat sie die Suchen und Vermutungen in Abschnitt 4 bis 6. Kein Mathematiker hat etwas davon gesehen, nichts steht in Lean.
 „Bewiesen“ im Auftrag heißt hier: Es steht ein Handbeweis da, den noch niemand gegengelesen hat.
 
 ## 0. Kurz
@@ -12,8 +12,8 @@ Stand 23.12.2026, Claude Opus 5.6, Beweiser mit Sonderauftrag („Lohnt ein Moon
    **jeden** Baum S hat. Über alle Funktionen mit diesen Eigenschaften wird der Überschuss mit einem linearen Programm nach unten abgeschätzt.
    Ist das Ergebnis positiv, schlägt T **alle** anderen Bäume zugleich. Man braucht eine Rechnung je Form von T statt eine je Baumpaar.
 3. **Gerechnet**, mit exakter Schlussrechnung in ganzen Zahlen: Das gelingt für alle Formen von T bei (n, k) = (6,1), (9,2), (10,2), (11,2), (12,3), (13,3), (14,3).
-   Bei (15,4), dem ersten Paar im Bereich, der im Repo noch offen ist, gelingt es für alle 265 Formen.
-   Damit ist **behauptet**: T gewinnt bei n = 15, k = 4 gegen jeden anderen Baum. Das ist rechnergestützt und ungeprüft.
+   Bei (15,4), dem ersten Paar in dem Bereich, der noch nicht geprüft ist, gelingt es für alle 265 Formen.
+   Damit ist **behauptet**: T gewinnt bei n = 15, k = 4 gegen jeden anderen Baum. Das ist rechnergestützt, gegengelesen und ohne Lean. Auf anderem Weg steht es auch in `../kleine-k/BEWEIS.md`.
 4. Bei (18,5) wurden nur zwei Formen gerechnet, beide aus neun Kirschen, also vom schwierigen Typ. Beide sind belegt, aber erst mit zusätzlichen Eigenschaften über das Weglassen von
    einem oder zwei Blättern. Die Methode bricht dort also nicht, sie braucht aber mehr Eigenschaften als bei kleinen n.
 5. **Für alle n ist nichts bewiesen.** Der Zugang liefert bisher Belege je Form, keine allgemeine Formel. Das einzige Paar mit k ≥ 4, das ganz durchgerechnet ist, ist (15,4).
@@ -24,8 +24,8 @@ Bezeichnungen: t(x) = l(x,T), s(x) = l(x,S), A_k(T) = {x : t(x) = k}, D_k = Σ_{
 Die Zahl N_k(n) = |A_k(T)| hängt nicht von T ab (Steel). t und s nehmen also jeden Wert gleich oft an.
 
 **„Höchstens k“ ist leicht (Handbeweis).** Die Mengen {t ≤ k} und {s ≤ k} sind gleich groß. Die zweite enthält die Merkmale mit den kleinsten Werten von s.
-Also ist Σ_{t ≤ k} s ≥ Σ_{s ≤ k} s = Σ_{t ≤ k} t, für jedes n und k. Dass T dabei sogar allein gewinnt, sobald n groß genug ist, steht schon in der Literatur
-(siehe `../literatur/2026-12-22-literaturwache.md`). Die Vermutung sagt, dass dieser Vorsprung mit jedem k bis ⌊(n − 3)/3⌋ echt wächst.
+Also ist Σ_{t ≤ k} s ≥ Σ_{s ≤ k} s = Σ_{t ≤ k} t, für jedes n und k. Dass T dabei sogar allein gewinnt, sobald n ≥ 2k + 5 ist, folgt mit einem Satz aus der Literatur: Gleichstand gibt es nur bei A_≤k(T) = A_≤k(S),
+und dann ist T = S nach Qian, Wu, Xie, Satz 1.2 (1) (Manuskript im Begutachtungsverfahren, siehe `../literatur/2026-12-22-literaturwache.md`). Die Vermutung sagt, dass dieser Vorsprung mit jedem k bis ⌊(n − 3)/3⌋ echt wächst.
 
 **Warum gerade n/3.** Der Mittelwert von t über alle 2^n Merkmale ist ungefähr n/3 − 2/9. Merkmale mit t(x) = k unter dem Mittelwert haben in einem anderen Baum im
 Schnitt einen Wert näher am Mittelwert, also einen größeren. Über dem Mittelwert kehrt sich das um. Das ist die bekannte Regression zur Mitte und nur eine Erklärung, kein Beweis.
@@ -38,6 +38,8 @@ x^i ist x mit umgefärbtem Blatt i. Für eine Blattmenge A steht s(A) für das M
 * **(a)** s(x) = s(x mit vertauschten Farben), s(konstant) = 0, sonst 1 ≤ s(x) ≤ min(#a, #b). Außerdem s(x) ≤ ⌊n/2⌋.
 * **(b) Submodularität.** Sind i ≠ j Blätter und die übrigen Farben fest, dann ist s(aa) + s(bb) ≤ s(ab) + s(ba).
   *Beweis.* Nimm beste Fortsetzungen f, g zu ab und ba. Das eckenweise Minimum und Maximum von f und g setzt aa und bb fort und hat zusammen höchstens so viele Wechsel wie f und g.
+* **(b2) Ein Blatt ändert höchstens 1.** |s(x) − s(x^i)| ≤ 1 (ergänzt nach dem Prüfurteil, die Stufe `levels` benutzt es).
+  *Beweis.* Für i ∉ A ist nach (b) und (a) s(A∪{i}) ≤ s(A) + s({i}) ≤ s(A) + 1. Die andere Richtung folgt durch Farbtausch.
 * **(c)** s nimmt den Wert j genau N_j(n)-mal an (Steel).
 * **(d) Weglassen eines Blatts.** min(s(x), s(x^i)) = j gilt für genau 2·N_j(n−1) Merkmale x.
   *Beweis.* Das Minimum ist die Länge von x ohne Blatt i auf dem Baum S ohne Blatt i. Darauf (c) anwenden, jedes verkürzte Merkmal kommt zweimal vor.
@@ -51,8 +53,8 @@ x^i ist x mit umgefärbtem Blatt i. Für eine Blattmenge A steht s(A) für das M
   an zwei Stellen, ihre Bilder auch. Ein gerades und ein ungerades Wort unterscheiden sich an mindestens einer Stelle, die Bilder an genau einer. Zwei gerade haben gleiche Bilder.
   Die Bilder unterscheiden sich also auf keiner Kante stärker als die Wörter. Ihre vier Stellen sind Fortsetzungen zu A, B, C, D. Summieren über alle Kanten gibt die Behauptung.
 
-(m) ist in der Physik als „monogamy of mutual information“ für kleinste Schnitte bekannt, auch der Beweis über solche Zuordnungen („proof by contraction“) stammt von dort, siehe die Einleitung von
-[arXiv:2506.18086](https://arxiv.org/abs/2506.18086). Die eine Suche dazu und eine zweite nach Submodularität bei Parsimonie waren kurz. Ob jemand (b) oder (m) schon für die Vermutung benutzt hat, ist damit nicht geklärt.
+(m) ist in der Physik als „monogamy of mutual information“ für kleinste Schnitte bekannt, auch der Beweis über solche Zuordnungen („proof by contraction“) stammt von dort, siehe Abschnitt 2 und 3 von
+[arXiv:2506.18086](https://arxiv.org/abs/2506.18086), wo er Bao u. a. 2015 zugeschrieben wird. Die eine Suche dazu und eine zweite nach Submodularität bei Parsimonie waren kurz. Ob jemand (b) oder (m) schon für die Vermutung benutzt hat, ist damit nicht geklärt.
 
 ## 3. Der Beleg
 
@@ -65,7 +67,7 @@ Dann sind alle Bedingungen und D_k linear. Die Bedingungen und D_k ändern sich 
 Danach wird die Schranke, die aus genau diesen Gewichten folgt, in ganzen Zahlen ausgerechnet. Ein Fehler des Gleitkommaprogramms kann die Schranke nur verschlechtern, nicht falsch machen.
 Vertrauen muss man dem Aufbau der Bedingungen in `certify.py`.
 
-Stufen: `mean` = (a), (b), (e) und nur der Mittelwert von s. `levels` = (a), (b), (c), (e). `edges` = (a) bis (e) mit gemeinsamen Verteilungen auf Kanten und Vierecken. `mmi` = `edges` und (m).
+Stufen: `mean` = (a), (b), (e) und nur der Mittelwert von s. `levels` = (a), (b), (b2), (c), (e). `edges` = (a) bis (e) mit gemeinsamen Verteilungen auf Kanten und Vierecken. `mmi` = `edges` und (m).
 (d2) benutzt nur das Zusatzprogramm `nebenrechnungen/cutting.py`. Für `mmi` darf eine Form höchstens etwa 500 Bahnen haben.
 
 ## 4. Ergebnisse (gerechnet)
@@ -86,7 +88,7 @@ Die Zahl „kleinste Schranke“ hängt vom Maßstab in (e) ab. Wichtig ist nur,
 **Kontrollen.** (1) Alle Eigenschaften (a) bis (e) und (m) wurden an 300 zufälligen Baumpaaren mit 9 Blättern ohne Verstoß nachgezählt. (2) Unterhalb der Grenze muss der Beleg scheitern:
 Bei n = 8, k = 2 und vier Kirschen gibt es einen echten Baum S mit D_2 = −2. Das Programm liefert mit `levels` und `edges` genau −2. Die Methode ist dort also scharf.
 (3) `check_certify.py` setzt 204 echte Baumpaare mit n = 9, 13, 15 in die Zeilen von `mean` und `levels` ein: Alle Zeilen sind erfüllt, die Zielgröße ist D_k (`ergebnisse/check.txt`).
-Alle Prüfungen stammen aus derselben Sitzung wie das Programm. Eine unabhängige Nachrechnung fehlt.
+Diese Prüfungen stammen aus derselben Sitzung wie das Programm. Eine unabhängige Nachrechnung gibt es inzwischen (`../pruefungen/pr-108.md`).
 
 **Woran die schwierigen Formen zu erkennen sind.** Raupen sind leicht, dort genügt (soweit gerechnet, n = 9 bis 15, Gleitkomma) schon der Mittelwert. Schwer sind Bäume aus vielen Kirschen (Paaren benachbarter Blätter).
 Die einzige Form bei n = 12, die alle Eigenschaften braucht, besteht aus sechs Kirschen. Ohne (m) ist ihr Minimum 0, mit (m) ist es rund 0,0238 (vermutlich 1/42).
@@ -144,4 +146,4 @@ Python mit numpy, scipy, highspy. Je Aufruf höchstens 30 Minuten.
     python3 nebenrechnungen/adversary.py 3 25 2,2,2,2,2,2
     g++ -O3 -march=native -fopenmp nebenrechnungen/recoding.cpp -o recoding && ./recoding 9 2 50 1 1
 
-Ausgaben in `ergebnisse/`. Die Läufe zu n = 10, 11, 13, 14 und ein Teil von n = 15 liefen mit einer gröberen Rundung (Nenner 2²²) als die jetzige Fassung, das macht die Schranken nur kleiner.
+Ausgaben in `ergebnisse/`. `n12.txt` ist am 23.12.2026 mit der jetzigen Fassung neu erzeugt. Die Läufe zu n = 10, 11, 13, 14 und ein Teil von n = 15 liefen mit einer gröberen Rundung (Nenner 2²²) als die jetzige Fassung, das macht die Schranken nur kleiner.

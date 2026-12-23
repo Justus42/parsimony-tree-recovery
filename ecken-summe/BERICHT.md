@@ -12,7 +12,7 @@ Auftrag: die Eckenformel direkt in die Vermutung einsetzen und an Paaren ohne ge
 | Vermutung A′ (`../ohne-gemeinsamen-schnitt/`) | falsch bei (21, 6), Nebenbefund in Abschnitt 5 | widerlegt durch Rechnung |
 | Regel 3 ohne gemeinsamen Schnitt | kein Gegenbeispiel, alle Paare bis n = 9, Suche bis n = 21 | vermutet |
 
-„Widerlegt durch Rechnung“ heißt: Die Beispiele sind mit zwei Programmen derselben Sitzung gezählt. Eine zweite Sitzung hat sie noch nicht nachgezählt.
+„Widerlegt durch Rechnung“ heißt: Die Beispiele sind mit zwei Programmen derselben Sitzung gezählt. Der Schriftführer hat danach die Beispiele zu (6, 1), (10, 2), (11, 1), (15, 4) und (21, 6) mit eigenem Programm nachgezählt, mit denselben Zahlen, und den Beweis in Abschnitt 1 nachvollzogen. Die Zählung aller Paare bis n = 9 und die Suche zu Vermutung K hat er nicht wiederholt.
 
 **Woher die Formel kommt.** Sie steht schon im Repo: `../versuche/m-stern.md`, Abschnitt 2, Formel (1), und wird in `../ohne-gemeinsamen-schnitt/BERICHT.md`, Abschnitt 4, benutzt. **Satz 1 in `../zusammenfuegen/BEWEIS.md` ist dieselbe Formel noch einmal, das hatte ich dort übersehen.**
 Außerhalb des Repos fand eine kurze Suche (drei Anfragen) keine Quelle. MathSciNet und Google Scholar wurden nicht durchsucht. Der Beweis ist eine Zeile, sie kann also gut irgendwo stehen.

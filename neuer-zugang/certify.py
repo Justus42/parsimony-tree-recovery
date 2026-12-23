@@ -8,6 +8,7 @@ For a fixed tree shape T and k we bound  D(s) = sum over x with t(x)=k of (s(x)-
   (d) [method "edges" only] for every leaf i and j: as many x with min(s(x), s(x with leaf i flipped)) = j as t has,
   (m) [method "mmi" only] s(AB)+s(AC)+s(AD) >= s(A)+s(B)+s(C)+s(D) for every split of the leaves into 4 parts,
   (e) sum_x t(x)(t(x)-s(x)) >= 2      (true for S != T: the sum is half of sum (s-t)^2, see BERICHT.md).
+The step |s(x) - s(x with one leaf flipped)| <= 1, used by "levels", follows from (a) and (b).
 Methods, weakest facts first:  mean  = (a),(b),(e) and only the MEAN of s;  levels = (a),(b),(c),(e);
 edges = (a)-(e);  mmi = all.
 The LP is solved in floating point, its dual is rounded to multiples of 2^-SCALE (as fine as 64-bit integers allow) and weak duality is then evaluated
