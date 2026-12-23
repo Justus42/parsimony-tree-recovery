@@ -1,0 +1,11 @@
+ok   theorem 1 on all 11465 rooted trees with up to 7 leaves, all colourings
+     different states per number of leaves: {1: 1, 2: 1, 3: 2, 4: 8, 5: 69, 6: 1005}
+ok   joining two states agrees with direct counting (200 random pairs)
+ok   theorem 2 (a): exact formula for K on 1085232 pairs with both halves changed
+ok   theorem 2 (b): lower bound for one changed half
+ok   theorem 2 (c): 4/9 <= ratio <= 1; extreme ratios found 0.6429 and 0.9989
+ok   theorem 2 (c): corner polynomials positive on [5/8, 3/4]^2, smallest coefficient 0.00174
+ok   control: constant 1/2 is not covered by the corner argument
+ok   theorem 5: signs for all 1069 trees with 2 to 6 large arms
+ok   E[u v] >= 0 for all states
+ALL OK
