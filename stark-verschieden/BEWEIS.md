@@ -1,6 +1,6 @@
 # Stark verschiedene Bäume: P\* und die Vermutung für große n
 
-**Status: behauptet, nicht geprüft.** Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 6. Handbeweis, nicht in Lean, von niemandem gegengelesen. Kein Mathematiker hat geprüft.
+**Status: behauptet.** Von einer frischen Sitzung gegengelesen, keine Lücke gefunden (`../pruefungen/pr-091.md`), nicht in Lean. Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 6. Handbeweis, der sich auf eine Rechnung in `../stichproben/` stützt (siehe „Benutzt“). Kein Mathematiker hat geprüft.
 **Die ganze Vermutung ist nicht bewiesen.** Die Sätze gelten erst ab einer Blattzahl N, die nicht beziffert und nach diesem Beweis riesig ist. Für ein festes k, etwa k = 4, folgt nichts.
 
 ## 1. Aussagen
@@ -29,7 +29,7 @@ Sie ist klein, wenn kaum zwei Blätter in *beiden* Bäumen nah beieinander liege
 **P⁺** (Pull Request 88) ist damit **nicht** ganz gezeigt. Nach Formel (1) dort liefert P\* die Koeffizienten von F bei w^{k−1} für alle k ≥ (n − 3)/3 mit k ≡ n + 1 (mod 2). Für die Vermutung wird der Rest nicht gebraucht.
 
 **Neu gegenüber `../grosse-k-aus-m/BEWEIS.md`:** Dort waren (S_δ) (das ist e ≥ δ) und die Glattheit (Λ) offen. Satz 1 kommt für b ≥ β₀n ohne (Λ) aus, Satz 2 bei kleinem q auch ohne (S_δ). Offen bleibt (Λ) für n^{1/7} < b < β₀n.
-**Benutzt aus dem Repo:** aus `../grosse-k-aus-m/BEWEIS.md` Lemma 1 (H(ρ)/P_n(ρ) ≥ c₀b auf [1/4, 1]) und Lemma 3 (Abfall von H auf Kreisen), beide behauptet und gegengelesen, sie stützen sich auf `../stichproben/BEWEIS.md`; Satz A und n ≥ 4,25k + 12 (geprüft in Lean).
+**Benutzt aus dem Repo:** aus `../grosse-k-aus-m/BEWEIS.md` Lemma 1 (H(ρ)/P_n(ρ) ≥ c₀b auf [1/4, 1]) und Lemma 3 (Abfall von H auf Kreisen), beide behauptet und gegengelesen, sie stützen sich auf `../stichproben/BEWEIS.md` und dort auf Lemma 5, eine vollständige Aufzählung von 1.415.075 Fällen (Satz 1 bis 3 hier sind also rechnergestützt); Satz A und n ≥ 4,25k + 12 (geprüft in Lean).
 Cauchy-Schwarz, Hölder, Azuma und die Burkholder-Ungleichung sind Standard. Ob die Sätze anderswo stehen, wurde nicht gesucht.
 
 **Idee.** Der Vorsprung von T am Rand ist nur eine feste Zahl je Merkmal. Man muss also E[W | t = k] bis auf o(1) kennen, obwohl W um √n schwankt. Ein Operator U (Abschnitt 3) zieht aus E[W z^t] exakt den Faktor 1 − z heraus. Zweimal angewandt bleibt ein Rest, für den es genügt, dass U²W um höchstens n^{1−c} schwankt.
@@ -207,7 +207,8 @@ Nach Markov ist q > q₀ höchstens mit Wahrscheinlichkeit Cn^{−0,045}/q₀. F
 
 ## 7. Rechenprobe
 
-Hinweis, kein Beleg. Programme von derselben Sitzung.
+Hinweis, kein Beleg. Programme von derselben Sitzung. Die Beispiele zeigen nur das Verhalten, sie sind **keine Fälle von Satz 2**: q₀ liegt nach grobem Überschlag des Prüfers unter 10⁻³⁰ und N hat über 100.000 Dezimalstellen. Eine unabhängige Rechnung steht in `../pruefungen/pr-091.py`.
+Die Kommentare in `check_steps.py` nennen zum Teil andere Formelnummern als dieser Text.
 
 - `check_steps.py`: Lemma 3 für W und X, A₁ = ½E W², (3), (7), E D_jm_i = I_ij, D_jm_i ≥ 0, die Schranke für die Kovarianz und die Zwischenformel vor (8), an 12 Zufallspaaren mit 6 bis 9 Blättern über alle Merkmale. (5) für n = 300 und 3000. M_1 ≤ L^{0,47} bis L = 160 über alle Formen.
 - `examples.py`, exakt ausgezählt, P\* für a < 40 und alle erlaubten k:
