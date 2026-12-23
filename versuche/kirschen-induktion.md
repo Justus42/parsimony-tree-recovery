@@ -27,7 +27,9 @@ Alle Beispiele liegen im Bereich n ≥ 3k + 3.
 
 > **W (gemeinsamer Schnitt, Mittel).** Sei n ≥ 3k + 3, T = T₁∘T₂, S = S₁∘S₂ mit demselben Schnitt, T₁ ≠ S₁, T₂ ≠ S₂. Dann ist 2·G(S₁∘S₂) ≥ G(T₁∘S₂) + G(S₁∘T₂).
 
-- *Was W brächte:* Mit W genügt die Vermutung für Paare **ohne gemeinsamen echten Schnitt**. Denn in T₁∘S₂ und S₁∘T₂ ist eine ganze Seite ein gemeinsamer Teilbaum, beide Paare haben also weniger Blöcke bei gleichem n und k. Das Problem mit n − 1 tritt nicht auf.
+- *Was W brächte (berichtigt am 22.12.2026):* Hier stand, mit W genüge die Vermutung für Paare ohne gemeinsamen echten Schnitt. **Das war falsch.** In T₁∘S₂ gegen T₁∘T₂ ist die Seite T₁ gleich, dort greift W nicht mehr, der Schnitt bleibt aber gemeinsam. Richtig ist: Fasst man gemeinsame Teilbäume
+  zu Blöcken zusammen und wendet W immer wieder an, bleiben genau die Paare übrig, deren **Blockbäume** keinen gemeinsamen echten Schnitt haben, mit Blöcken **beliebiger Größe**. Schon die Nachbarbäume (vier Blöcke) gehören dazu.
+- *Was für diese Paare noch fehlt:* Bis acht Blöcke deckt sie Satz D in `verschmelzen/BEWEIS.md` ab (Status behauptet). Ab neun Blöcken ohne gemeinsamen Schnitt der Blockbäume ist nichts bekannt, weder für große Blöcke noch für lauter einzelne Blätter.
 - *Exakte Formel für einen Spezialfall:* Unterscheiden sich T₁ = ((a,b),c) und S₁ = ((a,c),b) nur durch einen Nachbarschritt mit Teilbäumen der Größen a, b, c, dann ist Σ_x z^{l(x,T)}·(l(x, S₁∘S₂) − l(x, T₁∘S₂)) = 2z(1 − z)·X_aX_bX_c·P(z).
   P zählt die Färbungen der anderen Seite, bei denen T₂ und S₂ beide Farbe a senden, nach Änderungen in T₂. (Von Hand hergeleitet, an einem Beispiel nachgezählt.)
 
@@ -43,7 +45,7 @@ Suche mit zufälligem Abstieg, `candidates.cpp`, alle Läufe in `verschmelzen/er
 
 Bei n = 3k + 2 fällt W für k = 4 (n = 14, Wert −14), für k = 2 und 3 fand die kurze Suche dort nichts. V hielt bis n = 12 und fiel erst bei n = 15, dasselbe kann W bei größerem n passieren. Bei n = 18 ist die Suche dünn. Numerik ist ein Hinweis, kein Beleg.
 
-*Möglicher nächster Schritt:* W ist linear in S. Für eine feste Zahl gemeinsamer Blöcke ließe es sich mit der Methode aus `verschmelzen/BEWEIS.md` beweisen oder widerlegen, für alle k auf einmal. Das ist nicht ausgeführt.
+*Nachtrag:* Für höchstens neun gemeinsame Blöcke ist W inzwischen behauptet (`gemeinsamer-schnitt/BEWEIS.md`, nicht geprüft). Dort stehen auch eine exakte Zerlegung am gemeinsamen Schnitt und eine Suche bis 48 Blätter ohne Gegenbeispiel. Allgemein ist W offen.
 
 ## Ein eigener Fehler unterwegs
 

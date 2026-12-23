@@ -1,0 +1,11 @@
+40 random instances: decomposition and start values agree with counting all characters
+negative control: value -24 at n = 14 = 3k + 2, k = 4, and the program does not prove the range n >= 3k + 2
+
+m = 6 [0::1]: 1 of 1 instances proved exactly, 775 one-variable families
+m = 7 [0::2]: 4 of 4 instances proved exactly, 19221 one-variable families
+m = 7 [1::2]: 4 of 4 instances proved exactly, 20196 one-variable families
+m = 8 [5::37]: 3 of 3 instances proved exactly, 102335 one-variable families
+
+m = 6: 1 pairs with a common split, 1 instances of W, all in instances.py (1 entries, 0 listed twice)
+m = 7: 8 pairs with a common split, 8 instances of W, all in instances.py (8 entries, 0 listed twice)
+m = 8: 104 pairs with a common split, 104 instances of W, all in instances.py (111 entries, 7 listed twice)

@@ -1,0 +1,15 @@
+m=8: 111 instances, sha256 c9f9dc42256fa81e
+instances_8.txt [0::4]: 28 of 28 instances proved, 7000054 one-variable families, 2315510 mergers
+instances_8.txt [1::4]: 28 of 28 instances proved, 7000841 one-variable families, 2315680 mergers
+instances_8.txt [2::4]: 28 of 28 instances proved, 7000134 one-variable families, 2315526 mergers
+instances_8.txt [3::4]: 27 of 27 instances proved, 6749996 one-variable families, 2232802 mergers
+
+m=9: 1575 instances, sha256 cf5816e57e60bb55, split into 8 consecutive parts, 4 processes at a time, same program and tables
+w9p_00 [0::1]: 197 of 197 instances proved, 340391558 one-variable families, 112606261 mergers
+w9p_01 [0::1]: 197 of 197 instances proved, 340372033 one-variable families, 112602356 mergers
+w9p_02 [0::1]: 197 of 197 instances proved, 340357128 one-variable families, 112599375 mergers
+w9p_03 [0::1]: 197 of 197 instances proved, 340397983 one-variable families, 112607546 mergers
+w9p_04 [0::1]: 197 of 197 instances proved, 340417473 one-variable families, 112611726 mergers
+w9p_05 [0::1]: 197 of 197 instances proved, 340422455 one-variable families, 112612474 mergers
+w9p_06 [0::1]: 197 of 197 instances proved, 340372853 one-variable families, 112602549 mergers
+w9p_07 [0::1]: 196 of 196 instances proved, 338697507 one-variable families, 112041471 mergers

@@ -1,0 +1,12 @@
+Heuristic searches with moves.cpp, 23.12.2026, 4 cores. Lowest value found; seconds in brackets. "bad" = local minima with value <= 0.
+radius 0: m=7 k=3  n=12 (25)  -0.0214  bad 530     m=8 k=12 n=39 (55) -0.0139 bad 22    m=9 k=12 n=39 (55) -0.0152 bad 28
+radius 1: m=8 k=4  n=15 (25)   0.0000  bad 47      m=9 k=5  n=18 (25) -0.0130 bad 5
+radius 5: m=9 k=5  n=18 (25)  -0.0108  bad 1
+radius 1, k >= 6 (bad 0 everywhere):
+  m=8  k=6  n=21 (100) 0.0393    m=9  k=6  n=21 (100) 0.0256    m=10 k=6  n=21 (100) 0.0226    m=11 k=6 n=21 (100) 0.0403 (thin)
+  m=9  k=7  n=24 (100) 0.0319    m=10 k=7  n=24 (55)  0.0277    m=11 k=7  n=24 (100) 0.0426 (thin)
+  m=10 k=8  n=27 (100) 0.0291    m=9  k=9  n=30 (55)  0.0339    m=10 k=9  n=30 (55)  0.0387 (thin)
+  m=8  k=12 n=39 (55)  0.0442    m=9  k=12 n=39 (55)  0.0342    m=9  k=14 n=45 (100) 0.0341
+cherry, at most k changes: (m,n,k) = (8,12,3) 0.177  (8,15,4) 0.199  (9,18,5) 0.115  (10,18,5) 0.074  (10,21,6) 0.082
+cherry, weights z^changes: (m,n,z) = (8,16,0.4) 0.0249  (10,18,0.7) 0.0065  (9,15,0.9) 0.0086  (10,20,0.98) 0.0055  (11,18,0.999) 0.0022
+average, LP cutting planes: types of section 2a infeasible for blocks <= 8, k <= 4 and blocks <= 9, k <= 5; types of section 2b infeasible for blocks <= 9, k = 12.
