@@ -34,7 +34,7 @@ Theorie in Mathlib, wird das offen benannt und nicht als Annahme versteckt. Nach
 
 - **Koordinator:** vergibt Aufträge und wertet aus. Er beweist und prüft nicht.
 - **Schriftführer:** eigener Thread für Merges, `STATUS.md` und `LOG.md`, falls der Koordinator keinen Schreibzugriff hat. Zählt
-  nicht zur Grenze von 3 Threads.
+  nicht zur Grenze von 5 Threads.
 - **Beweiser:** arbeitet an genau einem Auftrag.
 - **Gegenspieler:** versucht zu widerlegen. In jeder Runde ab Stufe 1. Findet er dabei einen Beweis, gilt er als Beweiser.
 - **Prüfer:** frische Sitzung. Bekommt nur die Aussage, das Artefakt und Abschnitt 4, kein erwünschtes Ergebnis und keine
@@ -83,7 +83,7 @@ die Pull Requests der Runde und bittet Justus einmal darum.
 
 ## 6. Budget und Halt
 
-- Insgesamt 15 Runden, höchstens 3 Threads gleichzeitig. Kein Tageslimit: Die nächste Runde beginnt, sobald die vorige ausgewertet
+- Insgesamt 15 Runden, höchstens 5 Threads gleichzeitig. Kein Tageslimit: Die nächste Runde beginnt, sobald die vorige ausgewertet
   ist.
 - **Rundengrenze:** Eine Runde hat höchstens 10 Aufträge oder 6 Stunden, je nachdem, was zuerst erreicht ist.
 - Sparsam arbeiten: Ein Thread startet nur mit einer Frage, deren Antwort den nächsten Schritt ändert.
