@@ -9,7 +9,7 @@ nichts steht in Lean. **Fischers Vermutung ist dadurch weder bewiesen noch wider
 
 | Frage | Ergebnis |
 |---|---|
-| Gibt es ein endliches System von Ungleichungen zwischen Gesamtvorsprung, eingeschränktem Vorsprung, Kopplung und Vorsprung des kleinen Paares, das von n = 9 auf 10 stabil bleibt? | **Nein. Abbruchkriterium erreicht.** Bei n = 8, 9 und 10 fallen jedes Mal Ungleichungen, die bei den kleineren n noch scharf und gültig waren, bei n = 10 drei von fünf (Abschnitt 2) |
+| Gibt es ein endliches System von Ungleichungen zwischen Gesamtvorsprung, eingeschränktem Vorsprung, Kopplung und Vorsprung des kleinen Paares, das von n = 9 auf 10 stabil bleibt? | **Aus den schärfsten Ungleichungen bis n = 10 nicht abzulesen. Abbruchkriterium erreicht.** Bei n = 8, 9 und 10 fallen jedes Mal Ungleichungen, die bei den kleineren n noch scharf und gültig waren, bei n = 10 drei von fünf (Abschnitt 2). Dass es kein solches System gibt, ist damit nicht gezeigt (Abschnitt 5) |
 | Dasselbe mit Q und seinen Teilen | **Ebenso nicht stabil.** Mit (J★-Schritt, Q-Schritt, Vorsprung klein) fallen bei n = 10 drei von acht, mit vier Größen bei n = 8 neun von zehn |
 | Kandidat der Lageanalyse: eingeschränkter Vorsprung E = Σ_y z^{t°+dec}(s°−t°) ⪰ 0 | **widerlegt durch Rechnung**, exakt, kleinstes Beispiel n = 9, k = 2, a = 0 |
 | Kopplung L ⪰ 0 | **widerlegt durch Rechnung**, exakt, ab n = 8 (bestätigt die Stichprobe der Lageanalyse) |
@@ -19,9 +19,12 @@ nichts steht in Lean. **Fischers Vermutung ist dadurch weder bewiesen noch wider
 | JQ im Fall S° = T° | kein Verstoß, Reserve **≥ 0,889** (n ≤ 10). Die untere Schranke aus PR 167 allein reicht für einen Beweis **nicht** (Abschnitt 4) |
 | Problempaare aus PR 165 und 168 (n = 8 bis 22) | JQ und J★ halten. 0,2715 bei der Raupenfamilie n = 14 bestätigt |
 
-**Folgerung.** Eine Induktionsannahme, die man aus kleinen n per linearem Programm ablesen könnte, gibt es mit diesen Größen nicht: Bei jedem
-neuen n werden andere Paare scharf. Übrig bleibt JQ selbst: eine einzige Ungleichung, die nach allen Rechnungen mit festem γ = 1/4 hält,
-deren knappstes Paar aber mit n wandert (Raupenfamilie). Ein Beweis muss also strukturell sein, nicht aus endlich vielen Fällen.
+**Folgerung.** Aus den schärfsten Ungleichungen (Kegelseiten) bis n = 10 lässt sich mit diesen Größen kein stabiles System ablesen: Bei
+jedem neuen n werden andere Paare scharf. Ein Beweis, dass es keines gibt, ist das nicht. Ein schwächeres System, das nicht aus den
+Kegelseiten besteht, schließt die Rechnung nicht aus, und über n > 10 sagt sie nichts. Übrig bleibt JQ selbst: eine einzige Ungleichung,
+die nach allen Rechnungen mit festem γ = 1/4 hält. Ihr knappstes Paar über alle Paare ist bei n = 8 und 10 die Raupenfamilie. Ein
+lineares Programm über kleine n bringt hier nach diesen Rechnungen nicht weiter, ein Beweis von JQ müsste eher strukturell ansetzen.
+Das ist eine Einschätzung, kein Ergebnis.
 
 ## 1. Was gerechnet wurde
 
@@ -67,8 +70,8 @@ gelten als 0. Die Beispiele unten sind mit `exakt.py` in ganzen Zahlen nachgerec
 
 **Idee.** Jedes Paar mit Kirsche und jede geprüfte Stelle k ergibt einen Punkt v = (Werte der Größen). Eine Ungleichung Σ α_r·Größe_r ⪰ 0
 gilt für alle Paare der Größe n genau dann, wenn α·v ≥ 0 für alle diese Punkte. Die schärfsten gültigen Ungleichungen sind die Seiten
-des Kegels, den die Punkte aufspannen (`kegel.py`, `gross.py`, mit qhull). Ein endliches System, das von n = 9 auf 10 erhalten bleibt,
-müsste bei n = 10 dieselben Seiten haben.
+des Kegels, den die Punkte aufspannen (`kegel.py`, `gross.py`, mit qhull). Bestünde ein
+stabiles System aus diesen schärfsten Ungleichungen, müsste es bei n = 10 dieselben Seiten haben. Schwächere Systeme erfasst der Test nicht.
 
 **Größen E, L, PD** (Vorschlag der Lageanalyse, Abschnitt 4, Schritt 2). Scharfe gültige Ungleichungen, Koeffizienten von (E, L, PD):
 
@@ -125,8 +128,11 @@ Reserve = größtes γ, für das J − γ·JQ ⪰ 0 an allen geprüften Stellen 
 ## 4. JQ im Fall S° = T°
 
 Dort ist Δ(T°,S°) = 0 und P_Q(T°,S°) = 0, JQ_γ heißt also F − γ·Q ⪰ 0. Die Reserve ist groß (Tabelle oben, mindestens 0,889).
-**Abkürzung über PR 167, die nicht trägt.** PR 167 zeigt (behauptet, Lean läuft in PR 170) F ⪰ ¼·u^{6−N}·Lb mit
+**Abkürzung über PR 167, die nicht trägt.** PR 167 leitet aus seinem Zertifikat F ⪰ ¼·u^{6−N}·Lb ab, mit
 Lb = X_A X_B X_C + D_A X_B X_C + X_A D_B X_C + X_A X_B D_C über die drei Arme. Reichte P_Q ⪯ Lb, dann folgte JQ_{1/4} für S° = T° sofort.
+Zum Stand in Lean: Der Lean-Beweis zu PR 167 liegt seit PR 170 auf main und ist geprüft (Urteil in `../pruefungen/pr-170.md`, PR 171).
+Geprüft sind dort die Sätze zum gleichen Restbaum (Positivität von Δ, J★, Fischers Vermutung für diese Paare). Die Schranke mit Lb steht
+dort nicht als eigener Satz, sie ist hier aus dem Bericht zu PR 167 übernommen und nicht in Lean geprüft.
 `sgleich.py` vergleicht beide für alle Baumformen R mit N ≤ 5 Blättern und alle Lagen, exakt, Koeffizienten w⁰ bis w¹⁶: Der Quotient
 P_Q/Lb ist schon bei N = 3 gleich 2 und wächst mit der Ordnung (6,25 bei N = 4, 15,97 bei N = 5, jeweils bei w¹⁶). Ein Beweis braucht also
 das volle Zertifikat aus PR 167, erweitert um Q in Armen. Wie Q in Armen aussieht, habe ich nur angefangen: Die Vierergruppen mit i und j
@@ -135,14 +141,17 @@ zusammen geben X_{far}·X_{A₁+A₂}·Π H über die übrigen Blöcke des Arms 
 
 ## 5. Was bleibt
 
-1. **Dieser Weg ist zu Ende.** Endlich viele Ungleichungen in den Größen der Lageanalyse oder in Q und seinen Teilen, abgelesen bis n = 10,
-   tragen keine Induktion, denn jede Größe bringt neue scharfe Paare.
+1. **Dieser Weg ist nach dem Abbruchkriterium zu Ende.** Aus den Kegelseiten in den Größen der Lageanalyse oder in Q und seinen Teilen bis
+   n = 10 lässt sich kein stabiles System ablesen, denn jedes neue n bringt neue scharfe Paare. Ein Beweis, dass es kein endliches System
+   gibt, ist das nicht: Schwächere Systeme, die nicht aus den Kegelseiten bestehen, sind nicht ausgeschlossen, und über n > 10 sagt die
+   Rechnung nichts.
 2. **JQ hält weiter** und ist die einzige Fassung aus PR 165, an der nichts gefallen ist. Für n = 10 jetzt vollständig. Ihr knappstes Paar
-   ist bei jedem n die Raupenfamilie, im Grenzwert k → ∞.
+   über alle Paare (jede Kirsche) ist bei n = 8 und n = 10 die Raupenfamilie, im Grenzwert k → ∞. Für n = 7 und 9 ist das hier nicht
+   gezeigt, für n > 10 nur in der Suche aus PR 165 und 168.
 3. **Nächster sinnvoller Schritt, falls gewünscht:** JQ für S° = T° mit dem Werkzeug aus PR 167 beweisen. Reserve fast 0,9 gegen
    verlangte 0,25, aber dazu muss Q in den drei Armen ausgedrückt und das Zertifikat neu gesucht werden. Das ist ein eigener Auftrag.
-4. Der Fall der Raupenfamilie (T Raupe, S nimmt das Dreierende ((a,b),c), ordnet es um und hängt es ans andere Ende) ist der knappste für
-   JQ bei jeder Kirsche. Ein Beweis von JQ für die beste Kirsche muss ihn nicht treffen: Dort ist die Reserve doppelt so groß.
+4. Der Fall der Raupenfamilie (T Raupe, S nimmt das Dreierende ((a,b),c), ordnet es um und hängt es ans andere Ende) ist bei n = 8 und 10
+   der knappste für JQ bei jeder Kirsche, sonst der knappste gefundene. Ein Beweis von JQ für die beste Kirsche muss ihn nicht treffen: Dort ist die Reserve doppelt so groß.
 
 ## 6. Wiederholen
 
