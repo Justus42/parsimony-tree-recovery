@@ -1,0 +1,13 @@
+n=150 k=49 a=0 best K/lead=0.183588 evals=896876  d=2,2,2 u=140 path: 2 2
+n=150 k=49 a=0 best K/lead=0.250000 evals=468557  d=4,142,2 u=2 path:
+n=150 k=49 a=0 best K/lead=0.287861 evals=511832  d=2,2,2 u=1 path: 2 139 2
+n=24 k=7 a=0 best K/lead=0.121247 evals=1614196  d=2,2,2 u=12 path: 2 2 2
+n=30 k=9 a=0 best K/lead=0.141026 evals=2026048  d=2,2,2 u=18 path: 2 2 2
+n=45 k=14 a=0 best K/lead=0.160870 evals=1079370  d=2,2,2 u=33 path: 2 2 2
+n=60 k=12 a=0 best K/lead=0.250000 evals=1423226  d=37,1,20 u=2 path:
+n=60 k=19 a=0 best K/lead=0.168831 evals=1239236  d=2,2,2 u=48 path: 2 2 2
+n=60 k=19 a=0 best K/lead=0.244808 evals=1040612  d=2,2,2 u=3 path: 2 2 47
+n=60 k=19 a=0 best K/lead=0.250000 evals=833392  d=2,5,51 u=2 path:
+n=60 k=19 a=0 best K/lead=0.271753 evals=804002  d=2,2,2 u=1 path: 2 49 2
+n=60 k=3 a=0 best K/lead=0.250000 evals=1832521  d=12,23,23 u=2 path:
+n=600 k=199 a=0 best K/lead=0.186553 evals=171778  d=2,2,2 u=590 path: 2 2

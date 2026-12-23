@@ -1,0 +1,23 @@
+A: n=10, five cherries, U = one cherry
+  k=3 a=1, n+2a=12, 3k+3=12
+  T=(0, ((4, 3), (1, 2)))
+  S=(0, (2, (4, (1, 3))))
+  K value = -1, lead = 8 (both methods agree)
+B: n=15, seven cherries and a leaf, U = the leaf, one NNI
+  k=4 a=0, n+2a=15, 3k+3=15
+  T=(0, (1, (2, (3, (4, (5, (6, 7)))))))
+  S=(0, (1, (2, (3, (4, (6, (5, 7)))))))
+  K value = -7, lead = 40 (both methods agree)
+C: n=15, six cherries and a triple, U = the triple
+  k=4 a=0, n+2a=15, 3k+3=15
+  T=(0, ((((3, (1, 4)), 5), 6), 2))
+  S=(0, ((6, (((4, 3), 1), 5)), 2))
+  K value = -3/2, lead = 40 (both methods agree)
+pair A with the smallest a: K < 0 for k = [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39]
+  k in 3..40 with n+2a = 3k+3 exactly: [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39] ; all of them negative: True
+U = two blocks, n=10 k=3 a=1: 50 cases, smallest K/lead 0.2578 at sizes [1, 5, 2, 2]
+U = two blocks, n=12 k=3 a=0: 95 cases, smallest K/lead 0.2400 at sizes [1, 7, 2, 2]
+U = two blocks, n=13 k=4 a=1: 125 cases, smallest K/lead 0.2490 at sizes [1, 8, 2, 2]
+U = two blocks, n=15 k=4 a=0: 203 cases, smallest K/lead 0.2454 at sizes [1, 10, 2, 2]
+U = two blocks, n=18 k=5 a=0: 372 cases, smallest K/lead 0.2500 at sizes [1, 13, 2, 2]
+U = two blocks, n=21 k=6 a=0: 615 cases, smallest K/lead 0.2529 at sizes [1, 16, 2, 2]
