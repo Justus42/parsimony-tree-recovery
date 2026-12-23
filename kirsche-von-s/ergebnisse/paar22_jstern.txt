@@ -1,0 +1,6 @@
+cherry {0,1} of T: smallest gain/F over orders 0..14 = 0.2836 at order 2 (e = 10, gain 1536)
+cherry {0,18} of S: smallest gain/F over orders 0..14 = 0.2836 at order 2 (e = 10, gain 1536)
+cherry {2,3} of common: smallest gain/F over orders 0..14 = 0.3904 at order 1 (e = 13, gain 267)
+cherry {10,15} of S: smallest gain/F over orders 0..14 = 0.1395 at order 0 (e = 16, gain 6)
+cherry {11,17} of S: smallest gain/F over orders 0..14 = 0.3348 at order 1 (e = 13, gain 229)
+cherry {14,19} of S: smallest gain/F over orders 0..14 = 0.3348 at order 1 (e = 13, gain 229)

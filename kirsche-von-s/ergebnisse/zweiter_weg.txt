@@ -1,0 +1,3 @@
+F orders 0,1: ['43', '125']
+cherry {0,18} (of S): gain orders 0,1 = ['15', '-1']
+cherry {0,1} (of T): gain orders 0,1 = ['15', '-1']

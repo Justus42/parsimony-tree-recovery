@@ -1,0 +1,10 @@
+VIOL j=6 e=-1 T=(((1,((2,(3,5)),4)),6),7) S=((1,((((2,4),3),5),6)),7) blocks 2 81
+VIOL j=7 e=-1 T=(((1,((2,(3,5)),4)),6),7) S=((1,((((2,4),3),5),6)),7) blocks 2 81
+VIOL j=8 e=-1 T=(((1,((2,(3,5)),4)),6),7) S=((1,((((2,4),3),5),6)),7) blocks 2 81
+VIOL j=9 e=-1 T=(((1,((2,(3,5)),4)),6),7) S=((1,((((2,4),3),5),6)),7) blocks 2 81
+VIOL j=10 e=-1 T=(((1,((2,(3,5)),4)),6),7) S=((1,((((2,4),3),5),6)),7) blocks 2 81
+n=8 pairs 41576 block-cherries of S checked 102096 violations 224 pairs-without-usable-block-cherry 400  (JM=12)
+  removed 2 leaves: 94500, with a violation: 8
+  removed 3 leaves: 7035, with a violation: 24
+  removed 4 leaves: 480, with a violation: 4
+  removed 5 leaves: 81, with a violation: 0

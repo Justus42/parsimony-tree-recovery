@@ -1,0 +1,5 @@
+n=8 pairs 41576 block-cherries of S checked 102096 violations 0 pairs-without-usable-block-cherry 400  (JM=12)
+  removed 2 leaves: 94500, with a violation: 0
+  removed 3 leaves: 7035, with a violation: 0
+  removed 4 leaves: 480, with a violation: 0
+  removed 5 leaves: 81, with a violation: 0

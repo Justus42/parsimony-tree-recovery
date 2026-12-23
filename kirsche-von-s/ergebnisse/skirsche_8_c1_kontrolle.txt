@@ -1,0 +1,8 @@
+VIOL k=3 a=1 T=(((1,((2,(3,5)),4)),6),7) S=((((1,6),5),(3,7)),(2,4)) Scherry 3 7 val -2
+VIOL k=5 a=4 T=(((1,((2,(3,5)),4)),6),7) S=((((1,6),5),(3,7)),(2,4)) Scherry 3 7 val -80
+VIOL k=3 a=1 T=(((1,((2,(3,5)),4)),6),7) S=((((1,6),(5,7)),3),(2,4)) Scherry 5 7 val -2
+VIOL k=5 a=4 T=(((1,((2,(3,5)),4)),6),7) S=((((1,6),(5,7)),3),(2,4)) Scherry 5 7 val -80
+VIOL k=5 a=4 T=(((1,((2,(3,5)),4)),6),7) S=((((1,5),3),((2,4),7)),6) Scherry 1 5 val -16
+n=8 pairs 41576 pair-cherries 94500 violations 336 pairs-without-good-S-cherry 395 (c=1, extra=3, onlyNotInT=1)
+  k=3: 104
+  k=5: 232
