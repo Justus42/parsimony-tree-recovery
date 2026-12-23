@@ -48,3 +48,9 @@ public import Parsimony.GrowthTablesA
 public import Parsimony.GrowthTablesB
 public import Parsimony.Cells
 public import Parsimony.BelowFour
+public import Parsimony.RegraftCone
+public import Parsimony.EdgeScore
+public import Parsimony.RegraftSum
+public import Parsimony.Graft
+public import Parsimony.Regraft
+public import Parsimony.RegraftExamples
