@@ -1,0 +1,11 @@
+c5x3 n=15 k=4 orbits=181 rad 2 sub 0: Optimal, min E/c = 0.9917, (k-1)E/c = 2.9750  [1s]
+U3 n=18 k=5 orbits=579 rad 2 sub 0: Optimal, min E/c = 0.2489, (k-1)E/c = 0.9957  [32s]
+U3 n=18 k=5 orbits=579 rad 2 sub 0 tangent: Optimal, min E/c = 0.2500, (k-1)E/c = 1.0000  [2s]
+c7x3 n=21 k=6 orbits=4217 rad 2 sub 0: Time limit reached, min E/c = 0.0000, (k-1)E/c = 0.0000  [1701s]
+c7x3 n=21 k=6 orbits=4217 rad 2 sub 0 tangent: Optimal, min E/c = 0.1986, (k-1)E/c = 0.9928  [291s]
+c8x3 n=24 k=7 orbits=922 rad 2 sub 0 tangent: Optimal, min E/c = 0.2751, (k-1)E/c = 1.6503  [6s]
+U4 n=24 k=7 orbits=7425 rad 2 sub 0 tangent: Optimal, min E/c = 0.1581, (k-1)E/c = 0.9485  [628s]
+c9x3 n=27 k=8 orbits=6621 rad 2 sub 0 tangent: Solve error, min E/c = 0.0000, (k-1)E/c = 0.0000  [771s]
+c9x3 n=27 k=8 orbits=6621 rad 2 sub 0 tangent (crossover on): Solve error, min E/c = 0.0000, (k-1)E/c = 0.0000  [682s]
+c9x3 n=27 k=8 orbits=6621 rad 2 sub 0 tangent (dual simplex): Time limit reached, min E/c = -0.3878, (k-1)E/c = -2.7148  [1605s]
+# note: 'Time limit reached' with dual simplex: the printed objective is a dual bound (lower bound for the minimum), not a feasible value.

@@ -1,0 +1,7 @@
+n18 (pseudo/n18.txt) n=18 k=5 orbits=3077 rad 1 sub 0: Optimal, min E/c = -1.0000, (k-1)E/c = -4.0000  [290s]
+n18 (pseudo/n18.txt) n=18 k=5 orbits=3077 rad 1 sub 1: Time limit reached, min E/c = 0.0000, (k-1)E/c = 0.0000  [1706s]
+c7x3 n=21 k=6 orbits=4217 rad 1 sub 0: Time limit reached, min E/c = 0.0000, (k-1)E/c = 0.0000  [1767s]
+n18 (pseudo/n18.txt) n=18 k=5 orbits=3077 rad 1 sub 0 tangent: Optimal, min E/c = -1.0000, (k-1)E/c = -4.0000  [35s]
+n18 (pseudo/n18.txt) n=18 k=5 orbits=3077 rad 1 sub 1 tangent: Optimal, min E/c = 0.2500, (k-1)E/c = 1.0000  [402s]
+c7x3 n=21 k=6 orbits=4217 rad 1 sub 0 tangent: Optimal, min E/c = -0.1725, (k-1)E/c = -0.8624  [464s]
+c7x3 n=21 k=6 orbits=4217 rad 1 sub 1 tangent keymode=full: Optimal, min E/c = 0.1993, (k-1)E/c = 0.9964  [1295s]
