@@ -40,6 +40,8 @@ Ziehe aus jedem der vier Teilbäume an e zufällig ein Blatt: von e aus weglaufe
 
 **Warum gerade diese Gewichte.** Mit Münzwürfen gilt für eine Kirsche {i,j} von T und jede innere Kante e, die nicht direkt an der Kirsche liegt: p_e(T,S) = ½[p_e(T−i, S−i) + p_e(T−j, S−j)]. Gleichverteilte Blätter geben schlechtere Werte (0,49 statt 0,70 bei n = 9).
 
+**Quellenhinweis, Nachtrag vom 23.12.2026.** Die Münzwurf-Gewichte dieser Vierergruppen sind genau viermal die Gewichte w_ext aus Waddell, „BME-like Quartet Weights for Phylogenetic Trees“ (arXiv 2609.00614, September 2026): je Verzweigung auf den vier Wegen ein Faktor 1/2. Das ist eine Bemerkung des Schriftführers von Hand, kein Prüfurteil. Um Parsimonie geht es dort nach der Literaturwache nicht (`../literatur/2026-12-23-literaturwache-runde-11.md`).
+
 **Rechnung.** Angegeben ist der kleinste Quotient A(T,S; k,a) / Σ_e, also das größte β, das noch passt.
 
 | Umfang | Programm | kleinster Quotient |
