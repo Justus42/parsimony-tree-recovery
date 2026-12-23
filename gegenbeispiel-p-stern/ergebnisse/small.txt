@@ -1,0 +1,55 @@
+== all pairs with 8 leaves
+# 0,1 2,3 5,5 8,7 11,9 14,11 17,13 inf,inf
+job 0 T 0 2 4 4 8 10 | reps 6 evaluated 4158 covered 10395 equal 1 flagged 0 | min - 0.977778 0.814815 0.759439 0.731549 0.714750 0.703523 0.647059 | argmin(a=0) | argmin(e) 0 0 3 2 4 10 | 0s
+job 1 T 0 1 1 2 8 9 | reps 4 evaluated 2772 covered 10395 equal 1 flagged 0 | min - 1.037037 0.851852 0.790123 0.759259 0.740741 0.728395 0.666667 | argmin(a=0) | argmin(e) 0 0 1 2 7 10 | 0s
+job 2 T 0 2 3 4 3 8 | reps 4 evaluated 2772 covered 10395 equal 1 flagged 0 | min - 1.037037 0.851852 0.790123 0.759259 0.740741 0.728395 0.666667 | argmin(a=0) | argmin(e) 0 2 0 3 3 9 | 0s
+job 3 T 0 1 4 3 3 4 | reps 4 evaluated 2772 covered 10395 equal 1 flagged 2 | min - 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 | argmin(a=0) | argmin(e) 0 1 4 5 3 4 | 0s
+== all pairs with 9 leaves
+# 0,2 3,4 6,6 9,8 12,10 15,12 18,14 inf,inf
+job 0 T 0 2 4 6 5 7 9 | reps 23 evaluated 29601 covered 135135 equal 1 flagged 0 | min 1.222222 0.852459 0.792258 0.768473 0.755842 0.748037 0.742745 0.715447 | argmin(a=0) 0 2 2 5 6 2 9 | argmin(e) 0 0 2 4 2 10 9 | 0s
+job 1 T 0 2 4 2 6 10 12 | reps 15 evaluated 19305 covered 135135 equal 1 flagged 0 | min 1.333333 0.740741 0.618182 0.571429 0.546737 0.531469 0.521092 0.466667 | argmin(a=0) 0 2 2 2 5 5 12 | argmin(e) 0 2 4 2 5 7 12 | 0s
+job 2 T 0 2 4 2 5 7 12 | reps 23 evaluated 29601 covered 135135 equal 1 flagged 0 | min 1.333333 0.740741 0.618182 0.571429 0.546737 0.531469 0.521092 0.466667 | argmin(a=0) 0 2 4 2 6 9 12 | argmin(e) 0 2 4 2 6 10 12 | 0s
+job 3 T 0 1 1 2 8 5 5 | reps 15 evaluated 19305 covered 135135 equal 1 flagged 0 | min 0.666667 0.444444 0.400000 0.380952 0.370370 0.363636 0.358974 0.333333 | argmin(a=0) 0 1 1 2 6 5 5 | argmin(e) 0 1 1 2 6 5 5 | 0s
+job 4 T 0 1 1 2 2 9 4 | reps 15 evaluated 19305 covered 135135 equal 1 flagged 0 | min 1.333333 0.622222 0.533333 0.498168 0.479303 0.467532 0.459487 0.416667 | argmin(a=0) 0 0 1 6 2 8 4 | argmin(e) 0 1 1 5 2 4 4 | 0s
+job 5 T 0 2 4 2 5 7 10 | reps 8 evaluated 10296 covered 135135 equal 1 flagged 0 | min 2.000000 1.052632 0.944000 0.901587 0.877915 0.863382 0.853561 0.803030 | argmin(a=0) 0 0 3 2 5 5 6 | argmin(e) 0 0 3 2 5 10 11 | 1s
+== all pairs with 10 leaves
+# 0,2 1,3 4,5 7,7 10,9 13,11 16,13 inf,inf
+job 0 T 0 2 4 6 8 6 12 14 | reps 294 evaluated 630630 covered 2027025 equal 1 flagged 0 | min 2.129630 0.881356 0.755401 0.714031 0.693333 0.680899 0.672600 0.630952 | argmin(a=0) 0 2 2 4 6 8 9 10 | argmin(e) 0 0 2 6 5 2 6 14 | 0s
+job 1 T 0 2 4 6 2 7 12 14 | reps 90 evaluated 193050 covered 2027025 equal 1 flagged 0 | min 2.098765 0.949772 0.752137 0.698873 0.674207 0.659933 0.650614 0.606061 | argmin(a=0) 0 2 2 5 2 3 6 14 | argmin(e) 0 2 4 6 2 6 8 14 | 0s
+job 2 T 0 2 4 6 2 6 8 14 | reps 168 evaluated 360360 covered 2027025 equal 1 flagged 0 | min 2.345679 0.962963 0.752137 0.698873 0.674207 0.659933 0.650614 0.606061 | argmin(a=0) 0 2 2 5 2 7 11 14 | argmin(e) 0 2 4 6 2 7 12 14 | 0s
+job 3 T 0 2 4 6 2 6 12 9 | reps 168 evaluated 360360 covered 2027025 equal 1 flagged 0 | min 2.345679 0.962963 0.800351 0.750275 0.725705 0.711086 0.701385 0.653333 | argmin(a=0) 0 2 2 5 2 7 11 14 | argmin(e) 0 0 2 4 2 10 6 13 | 0s
+job 4 T 0 1 2 1 2 3 12 13 | reps 90 evaluated 193050 covered 2027025 equal 1 flagged 0 | min 2.222222 0.320988 0.203704 0.176638 0.164609 0.157810 0.153439 0.133333 | argmin(a=0) 0 1 1 1 2 3 11 10 | argmin(e) 0 1 1 1 2 3 12 13 | 0s
+job 5 T 0 1 2 1 2 3 9 13 | reps 90 evaluated 193050 covered 2027025 equal 1 flagged 0 | min 2.222222 0.962963 0.752137 0.698873 0.674207 0.659933 0.650614 0.606061 | argmin(a=0) 0 1 1 1 2 3 11 10 | argmin(e) 0 1 2 1 2 3 8 13 | 1s
+job 6 T 0 1 2 1 2 3 9 10 | reps 90 evaluated 193050 covered 2027025 equal 1 flagged 0 | min 2.222222 0.962963 0.752137 0.698873 0.674207 0.659933 0.650614 0.606061 | argmin(a=0) 0 1 1 1 2 3 0 7 | argmin(e) 0 1 2 1 2 3 8 10 | 1s
+job 7 T 0 2 4 6 2 6 8 12 | reps 90 evaluated 193050 covered 2027025 equal 1 flagged 0 | min 2.962963 1.097330 0.875787 0.811473 0.780525 0.762292 0.750267 0.691542 | argmin(a=0) 0 2 2 5 2 6 12 14 | argmin(e) 0 0 2 4 2 10 12 12 | 1s
+job 8 T 0 1 2 1 2 3 8 13 | reps 168 evaluated 360360 covered 2027025 equal 1 flagged 0 | min 2.037037 0.795491 0.692035 0.658628 0.641923 0.631879 0.625170 0.591398 | argmin(a=0) 0 1 1 1 2 3 9 10 | argmin(e) 0 1 1 1 2 3 9 10 | 1s
+job 9 T 0 1 1 2 8 10 6 6 | reps 90 evaluated 193050 covered 2027025 equal 1 flagged 0 | min 2.222222 0.962963 0.779388 0.728094 0.703580 0.689170 0.679675 0.633333 | argmin(a=0) 0 1 1 2 8 7 6 6 | argmin(e) 0 1 1 2 6 8 9 6 | 1s
+job 10 T 0 1 1 2 2 2 4 5 | reps 90 evaluated 193050 covered 2027025 equal 1 flagged 0 | min 2.037037 0.320988 0.203704 0.176638 0.164609 0.157810 0.153439 0.133333 | argmin(a=0) 0 1 1 0 6 2 4 5 | argmin(e) 0 1 1 2 4 2 4 5 | 1s
+== all pairs with 11 leaves
+# 0,2 2,4 5,6 8,8 11,10 14,12 17,14 inf,inf
+job 0 T 0 2 4 6 8 10 7 10 13 | reps 1606 evaluated 5323890 covered 34459425 equal 1 flagged 0 | min 3.177778 0.781492 0.721497 0.699668 0.688642 0.682066 0.677725 0.657303 | argmin(a=0) 0 2 2 3 4 7 9 12 9 | argmin(e) 0 0 2 6 8 6 2 10 13 | 0s
+job 1 T 0 2 4 6 8 2 8 14 16 | reps 880 evaluated 2917200 covered 34459425 equal 1 flagged 0 | min 3.157407 0.823504 0.693333 0.639731 0.611892 0.594837 0.583317 0.523810 | argmin(a=0) 0 2 2 3 6 2 3 7 16 | argmin(e) 0 2 4 6 8 2 7 9 16 | 1s
+job 2 T 0 2 4 6 8 2 7 9 16 | reps 1710 evaluated 5668650 covered 34459425 equal 1 flagged 0 | min 3.530864 0.823504 0.693333 0.639731 0.611892 0.594837 0.583317 0.523810 | argmin(a=0) 0 2 2 3 5 2 9 3 8 | argmin(e) 0 2 4 6 8 2 8 14 16 | 1s
+job 3 T 0 2 4 6 8 2 7 14 10 | reps 1710 evaluated 5668650 covered 34459425 equal 1 flagged 0 | min 3.564815 0.820375 0.740992 0.712251 0.697694 0.688977 0.680817 0.600000 | argmin(a=0) 0 2 2 6 6 2 8 13 16 | argmin(e) 0 2 4 6 8 2 7 14 14 | 2s
+job 4 T 0 2 4 6 2 3 9 14 16 | reps 509 evaluated 1687335 covered 34459425 equal 1 flagged 0 | min 3.395062 0.314815 0.299588 0.292398 0.288234 0.285522 0.283616 0.272727 | argmin(a=0) 0 2 2 5 2 3 12 14 16 | argmin(e) 0 2 2 5 2 3 8 14 16 | 2s
+job 5 T 0 2 4 6 2 3 8 10 16 | reps 509 evaluated 1687335 covered 34459425 equal 1 flagged 0 | min 3.395062 0.779541 0.651852 0.604288 0.579424 0.564136 0.553785 0.500000 | argmin(a=0) 0 2 2 5 2 3 12 14 16 | argmin(e) 0 2 2 5 2 3 7 9 16 | 2s
+job 6 T 0 2 4 6 2 3 8 14 11 | reps 509 evaluated 1687335 covered 34459425 equal 1 flagged 0 | min 3.395062 0.839506 0.693333 0.639731 0.611892 0.594837 0.583317 0.523810 | argmin(a=0) 0 2 2 5 2 3 12 7 15 | argmin(e) 0 2 4 6 2 3 7 9 11 | 2s
+job 7 T 0 2 4 6 2 3 8 14 16 | reps 158 evaluated 523770 covered 34459425 equal 1 flagged 0 | min 3.395062 0.839506 0.693333 0.639731 0.611892 0.594837 0.583317 0.523810 | argmin(a=0) 0 2 2 5 2 3 7 7 8 | argmin(e) 0 2 4 6 2 3 7 9 16 | 2s
+job 8 T 0 2 4 6 8 2 7 9 14 | reps 880 evaluated 2917200 covered 34459425 equal 1 flagged 0 | min 4.209877 0.890304 0.799116 0.766199 0.749504 0.739486 0.732833 0.700637 | argmin(a=0) 0 2 2 4 6 2 9 3 14 | argmin(e) 0 0 2 6 5 2 12 14 14 | 3s
+job 9 T 0 2 4 6 2 3 7 10 16 | reps 960 evaluated 3182400 covered 34459425 equal 1 flagged 0 | min 3.666667 0.699588 0.595286 0.555556 0.534587 0.521627 0.512821 0.466667 | argmin(a=0) 0 2 2 5 2 3 8 10 16 | argmin(e) 0 2 3 5 2 3 7 9 16 | 3s
+job 10 T 0 2 4 6 2 3 7 9 11 | reps 510 evaluated 1690650 covered 34459425 equal 1 flagged 0 | min 3.666667 0.839506 0.693333 0.639731 0.611892 0.594837 0.583317 0.523810 | argmin(a=0) 0 2 2 5 2 3 8 12 11 | argmin(e) 0 2 4 6 2 3 7 9 14 | 3s
+job 11 T 0 2 4 6 8 3 7 11 14 | reps 888 evaluated 2943720 covered 34459425 equal 1 flagged 0 | min 4.209877 0.890304 0.790294 0.753930 0.720694 0.696809 0.680817 0.600000 | argmin(a=0) 0 2 2 3 6 3 9 8 14 | argmin(e) 0 2 4 6 8 3 7 11 10 | 4s
+job 12 T 0 2 4 6 2 3 9 14 14 | reps 509 evaluated 1687335 covered 34459425 equal 1 flagged 0 | min 4.074074 0.699588 0.595286 0.555556 0.534587 0.521627 0.512821 0.466667 | argmin(a=0) 0 2 2 5 2 3 8 14 14 | argmin(e) 0 2 2 5 2 3 8 14 14 | 4s
+job 13 T 0 1 2 1 2 3 12 7 7 | reps 509 evaluated 1687335 covered 34459425 equal 1 flagged 0 | min 3.055556 0.314815 0.299588 0.292398 0.288234 0.285522 0.283616 0.272727 | argmin(a=0) 0 1 1 1 2 3 11 12 7 | argmin(e) 0 1 1 1 2 3 12 7 7 | 4s
+job 14 T 0 2 4 6 2 3 8 14 7 | reps 284 evaluated 941460 covered 34459425 equal 1 flagged 0 | min 3.259259 0.314815 0.299588 0.292398 0.288234 0.285522 0.283616 0.272727 | argmin(a=0) 0 2 2 5 2 3 7 7 7 | argmin(e) 0 2 4 6 2 3 7 9 7 | 4s
+job 15 T 0 2 4 6 2 3 8 10 14 | reps 284 evaluated 941460 covered 34459425 equal 1 flagged 0 | min 4.074074 0.839506 0.693333 0.639731 0.611892 0.594837 0.583317 0.523810 | argmin(a=0) 0 2 2 5 2 3 8 14 10 | argmin(e) 0 2 4 6 2 3 7 10 14 | 4s
+job 16 T 0 2 4 6 2 3 7 10 13 | reps 509 evaluated 1687335 covered 34459425 equal 1 flagged 0 | min 3.870370 0.839506 0.693333 0.639731 0.611892 0.594837 0.583317 0.523810 | argmin(a=0) 0 2 2 5 2 3 7 10 11 | argmin(e) 0 2 4 6 2 3 7 9 13 | 5s
+job 17 T 0 2 4 6 2 3 8 7 16 | reps 158 evaluated 523770 covered 34459425 equal 1 flagged 0 | min 3.870370 0.518519 0.462222 0.439276 0.426808 0.418972 0.413592 0.384615 | argmin(a=0) 0 2 2 5 2 3 0 7 16 | argmin(e) 0 2 2 5 2 3 7 7 16 | 5s
+== the only failures, recounted exactly
+flagged 2 different Delta 1
+2 pairs, Delta [0, 2, -2, 0, 0] violations [(2, 3, 0), (5, 5, 0), (8, 7, 0), (11, 9, 0), (14, 11, 0)] not proved beyond T (0, (1, ((2, 3), ((4, 6), (5, 7))))) S (0, (1, (((2, 3), (5, 7)), (4, 6))))
+== control: wrong range n + 2a >= 3k + 2
+n 9 flagged 2
+n 10 flagged 6
+n 11 flagged 11
+Delta by counting all characters = Delta by gluing: 60 random pairs

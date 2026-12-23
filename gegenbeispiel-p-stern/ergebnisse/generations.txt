@@ -1,0 +1,40 @@
+generation 0 jobs 2376 smallest e 0.222222 (glued part has 458756 leaves, type 2) 0s *
+generation 1 jobs 23482 smallest e 0.222222 (glued part has 20 leaves, type 1) 0s *
+generation 2 jobs 46687 smallest e 0.218575 (glued part has 10 leaves, type 1) 1s *
+generation 3 jobs 63135 smallest e 0.215609 (glued part has 20 leaves, type 1) 3s *
+generation 4 jobs 63135 smallest e 0.212499 (glued part has 64 leaves, type 1) 4s *
+generation 5 jobs 63135 smallest e 0.209237 (glued part has 128 leaves, type 1) 5s *
+generation 6 jobs 63135 smallest e 0.206640 (glued part has 256 leaves, type 1) 6s *
+generation 7 jobs 63135 smallest e 0.204717 (glued part has 512 leaves, type 1) 7s *
+generation 8 jobs 63135 smallest e 0.203385 (glued part has 1024 leaves, type 1) 8s *
+generation 9 jobs 63135 smallest e 0.202517 (glued part has 2048 leaves, type 1) 9s *
+generation 10 jobs 63135 smallest e 0.201955 (glued part has 6146 leaves, type 2) 11s *
+generation 11 jobs 63135 smallest e 0.201619 (glued part has 18414 leaves, type 2) 12s *
+generation 12 jobs 63135 smallest e 0.201486 (glued part has 55242 leaves, type 2) 13s *
+generation 13 jobs 51736 smallest e 0.201439 (glued part has 165726 leaves, type 2) 14s *
+generation 14 jobs 43119 smallest e 0.201423 (glued part has 497186 leaves, type 2) 15s *
+generation 15 jobs 29934 smallest e 0.201417 (glued part has 1491582 leaves, type 2) 16s *
+generation 16 jobs 22875 smallest e 0.201415 (glued part has 4474794 leaves, type 2) 17s *
+generation 17 jobs 22410 smallest e 0.201415 (glued part has 13424502 leaves, type 2) 17s *
+generation 18 jobs 21592 smallest e 0.201415 (glued part has 40273674 leaves, type 2) 18s *
+generation 19 jobs 20985 smallest e 0.201415 (glued part has 115847938 leaves, type 2) 18s *
+generation 20 jobs 20364 smallest e 0.201415 (glued part has 340582202 leaves, type 2) 18s *
+generation 21 jobs 20407 smallest e 0.201415 (glued part has 686634378 leaves, type 2) 19s *
+generation 22 jobs 20925 smallest e 0.201414 (glued part has 1834505406 leaves, type 2) 19s *
+generation 23 jobs 20647 smallest e 0.201414 (glued part has 4666892746 leaves, type 2) 20s *
+generation 24 jobs 20364 smallest e 0.201414 (glued part has 9881867030 leaves, type 2) 20s *
+generation 25 jobs 20281 smallest e 0.201414 (glued part has 19034009242 leaves, type 2) 21s *
+generation 26 jobs 20205 smallest e 0.201414 (glued part has 22978137966 leaves, type 2) 21s *
+generation 27 jobs 11598 smallest e 0.201414 (glued part has 19034009242 leaves, type 2) 21s
+generation 28 jobs 8401 smallest e 0.201414 (glued part has 22749259840 leaves, type 2) 22s
+generation 29 jobs 4788 smallest e 0.201414 (glued part has 9805463336 leaves, type 1) 22s
+generation 30 jobs 5847 smallest e 0.201414 (glued part has 9805463336 leaves, type 1) 22s
+generation 31 jobs 3862 smallest e 0.201414 (glued part has 9805463336 leaves, type 1) 22s
+generation 32 jobs 4788 smallest e 0.201414 (glued part has 14708195004 leaves, type 2) 22s
+generation 33 jobs 4788 smallest e 0.201414 (glued part has 9805463336 leaves, type 1) 22s
+generation 34 jobs 5847 smallest e 0.201414 (glued part has 14708195004 leaves, type 2) 22s
+generation 35 jobs 5847 smallest e 0.201414 (glued part has 14708195004 leaves, type 2) 22s
+generation 36 jobs 4788 smallest e 0.201414 (glued part has 859555299983 leaves, type 1) 22s
+generation 37 jobs 4788 smallest e 0.201414 (glued part has 859555299983 leaves, type 1) 23s
+generation 38 jobs 4788 smallest e 0.201414 (glued part has 859555299983 leaves, type 1) 23s
+generation 39 jobs 5847 smallest e 0.201414 (glued part has 859555299983 leaves, type 1) 23s
