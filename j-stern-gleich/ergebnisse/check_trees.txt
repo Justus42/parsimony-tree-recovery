@@ -1,0 +1,11 @@
+n=4: 1 shapes of R, 2 pairs (T,S), 98 inequalities, 0 violations; least value 1 (half count) at k=1 a=1
+n=5: 1 shapes of R, 36 pairs (T,S), 1764 inequalities, 0 violations; least value 1 (half count) at k=1 a=1
+n=6: 1 shapes of R, 150 pairs (T,S), 7350 inequalities, 0 violations; least value 1 (half count) at k=1 a=0
+n=7: 1 shapes of R, 392 pairs (T,S), 19208 inequalities, 0 violations; least value 1 (half count) at k=1 a=0
+n=8: 2 shapes of R, 1620 pairs (T,S), 77760 inequalities, 0 violations; least value 1 (half count) at k=1 a=0
+n=9: 2 shapes of R, 2904 pairs (T,S), 139392 inequalities, 0 violations; least value 1 (half count) at k=1 a=0
+n=10: 4 shapes of R, 9464 pairs (T,S), 444808 inequalities, 0 violations; least value 1 (half count) at k=1 a=0
+n=11: 6 shapes of R, 21600 pairs (T,S), 993600 inequalities, 0 violations; least value 1 (half count) at k=1 a=0
+n=12: 11 shapes of R, 57222 pairs (T,S), 2574990 inequalities, 0 violations; least value 1 (half count) at k=1 a=0
+n=13: 18 shapes of R, 129960 pairs (T,S), 5718240 inequalities, 0 violations; least value 13 (half count) at k=2 a=0
+n=14: 37 shapes of R, 358974 pairs (T,S), 15076908 inequalities, 0 violations; least value 15 (half count) at k=2 a=0

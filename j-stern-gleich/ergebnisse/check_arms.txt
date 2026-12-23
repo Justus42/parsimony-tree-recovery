@@ -1,0 +1,4 @@
+150 random cases, n = 4..10: Delta = 2(1-z)h and the substitution hold exactly, all values positive (39 with both leaves on one edge, 109 with an empty arm, 29 with a block of size > 2)
+150 random cases, n = 4..10: Delta = 2(1-z)h and the substitution hold exactly, all values positive (46 with both leaves on one edge, 109 with an empty arm, 33 with a block of size > 2)
+150 random cases, n = 4..10: Delta = 2(1-z)h and the substitution hold exactly, all values positive (38 with both leaves on one edge, 106 with an empty arm, 28 with a block of size > 2)
+150 random cases, n = 4..10: Delta = 2(1-z)h and the substitution hold exactly, all values positive (33 with both leaves on one edge, 99 with an empty arm, 33 with a block of size > 2)

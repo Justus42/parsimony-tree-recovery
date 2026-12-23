@@ -1,0 +1,3 @@
+n = 8: one regraft of T gives 91 trees, S among them: False; common cherries: 0; common inner edges: 0
+n = 11: one regraft of T gives 241 trees, S among them: False; common cherries: 0; common inner edges: 0
+n = 14: one regraft of T gives 463 trees, S among them: False; common cherries: 0; common inner edges: 0
