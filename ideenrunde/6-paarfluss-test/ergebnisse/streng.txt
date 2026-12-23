@@ -1,0 +1,18 @@
+n=8 k=2 random pairs   pairs 2000, with an isolated place 9, largest share of isolated places 0.03571, smallest lead D_k 2, pairs with D_k<=0: 0
+n=8 k=2 neighbours     pairs 1450, with an isolated place 199, largest share of isolated places 0.16667, smallest lead D_k -1, pairs with D_k<=0: 21
+n=8 k=2 3 exchanges    pairs 1855, with an isolated place 248, largest share of isolated places 0.18182, smallest lead D_k -1, pairs with D_k<=0: 8
+n=9 k=2 random pairs   pairs 2000, with an isolated place 289, largest share of isolated places 0.10526, smallest lead D_k 3, pairs with D_k<=0: 0
+n=9 k=2 neighbours     pairs 1513, with an isolated place 493, largest share of isolated places 0.25000, smallest lead D_k 1, pairs with D_k<=0: 0
+n=9 k=2 3 exchanges    pairs 1872, with an isolated place 618, largest share of isolated places 0.26667, smallest lead D_k 1, pairs with D_k<=0: 0
+n=12 k=2 random pairs   pairs 300, with an isolated place 269, largest share of isolated places 0.04598, smallest lead D_k 78, pairs with D_k<=0: 0
+n=12 k=2 neighbours     pairs 252, with an isolated place 204, largest share of isolated places 0.35714, smallest lead D_k 7, pairs with D_k<=0: 0
+n=12 k=2 3 exchanges    pairs 295, with an isolated place 260, largest share of isolated places 0.28571, smallest lead D_k 7, pairs with D_k<=0: 0
+n=12 k=3 random pairs   pairs 300, with an isolated place 0, largest share of isolated places 0.00000, smallest lead D_k 169, pairs with D_k<=0: 0
+n=12 k=3 neighbours     pairs 252, with an isolated place 8, largest share of isolated places 0.01667, smallest lead D_k 4, pairs with D_k<=0: 0
+n=12 k=3 3 exchanges    pairs 295, with an isolated place 15, largest share of isolated places 0.02273, smallest lead D_k 4, pairs with D_k<=0: 0
+n=15 k=4 random pairs   pairs 60, with an isolated place 0, largest share of isolated places 0.00000, smallest lead D_k 1950, pairs with D_k<=0: 0
+n=15 k=4 neighbours     pairs 50, with an isolated place 0, largest share of isolated places 0.00000, smallest lead D_k 48, pairs with D_k<=0: 0
+n=15 k=4 3 exchanges    pairs 60, with an isolated place 0, largest share of isolated places 0.00000, smallest lead D_k 76, pairs with D_k<=0: 0
+n=18 k=5 random pairs   pairs 12, with an isolated place 0, largest share of isolated places 0.00000, smallest lead D_k 17953, pairs with D_k<=0: 0
+n=18 k=5 neighbours     pairs 9, with an isolated place 0, largest share of isolated places 0.00000, smallest lead D_k 720, pairs with D_k<=0: 0
+n=18 k=5 3 exchanges    pairs 12, with an isolated place 0, largest share of isolated places 0.00000, smallest lead D_k 1344, pairs with D_k<=0: 0
