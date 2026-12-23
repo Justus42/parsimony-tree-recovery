@@ -1,0 +1,27 @@
+15 letters, 8 start states
+OUTER: 12 bounds; 12 hold on the start states, 12 in K/169
+  words of 1 letter(s): 100 certificates, 80 words go on; of these 80 hold on the start states, 80 in K/169
+  words of 2 letter(s): 1092 certificates, 108 words go on; of these 108 hold on the start states, 108 in K/169
+  words of 3 letter(s): 1597 certificates, 23 words go on; of these 23 hold on the start states, 23 in K/169
+  words of 4 letter(s): 344 certificates, 1 words go on; of these 1 hold on the start states, 1 in K/169
+  words of 5 letter(s): 15 certificates, 0 words go on; of these 0 hold on the start states, 0 in K/169
+OUTER PROVED
+MIDDLE: 12 bounds; 12 hold on the start states, 12 in K/169
+  words of 1 letter(s): 99 certificates, 81 words go on; of these 81 hold on the start states, 81 in K/169
+  words of 2 letter(s): 1098 certificates, 117 words go on; of these 117 hold on the start states, 117 in K/169
+  words of 3 letter(s): 1713 certificates, 42 words go on; of these 42 hold on the start states, 42 in K/169
+  words of 4 letter(s): 619 certificates, 11 words go on; of these 11 hold on the start states, 11 in K/169
+  words of 5 letter(s): 163 certificates, 2 words go on; of these 2 hold on the start states, 2 in K/169
+  words of 6 letter(s): 29 certificates, 1 words go on; of these 1 hold on the start states, 1 in K/169
+  words of 7 letter(s): 15 certificates, 0 words go on; of these 0 hold on the start states, 0 in K/169
+MIDDLE PROVED
+INNER: 12 bounds; 12 hold on the start states, 12 in K/169
+  words of 1 letter(s): 103 certificates, 77 words go on; of these 77 hold on the start states, 77 in K/169
+  words of 2 letter(s): 1011 certificates, 144 words go on; of these 144 hold on the start states, 144 in K/169
+  words of 3 letter(s): 2118 certificates, 42 words go on; of these 42 hold on the start states, 42 in K/169
+  words of 4 letter(s): 617 certificates, 13 words go on; of these 13 hold on the start states, 13 in K/169
+  words of 5 letter(s): 189 certificates, 6 words go on; of these 6 hold on the start states, 6 in K/169
+  words of 6 letter(s): 83 certificates, 7 words go on; of these 7 hold on the start states, 7 in K/169
+  words of 7 letter(s): 104 certificates, 1 words go on; of these 1 hold on the start states, 1 in K/169
+  words of 8 letter(s): 15 certificates, 0 words go on; of these 0 hold on the start states, 0 in K/169
+INNER PROVED

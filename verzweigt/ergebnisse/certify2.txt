@@ -1,0 +1,13 @@
+(a) 45990 inequalities with slack, 0 not proved
+(b) B has 102 facets, 1644 vertices, 286 rays; a >= 0.001845
+(c) built states with n < 9: {3: 1, 4: 2, 5: 8, 6: 22, 7: 70, 8: 201}
+(c) 8768 start states in B, 9180 inequalities, 0 not proved
+2 s
+(d) free vertex: 1948^3 triples, F >= 0.003644 - 0.000308 (parity box), 54 s
+(d) swap with a block of 1: 1948^3 triples, F >= 0.033549 - 0.000881 (parity box), 51 s
+(d) swap with a block of 2: 1948^3 triples, F >= 0.013641 - 0.000420 (parity box), 48 s
+(d) swap with a block of 3: 1948^3 triples, F >= 0.026164 - 0.000661 (parity box), 54 s
+DONE for W = 2, 212 s
+
+control: the same region with s shrunk by 3 percent must be rejected
+AssertionError
