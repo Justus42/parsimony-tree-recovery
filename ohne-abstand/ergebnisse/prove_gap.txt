@@ -1,0 +1,4 @@
+conditions at the beginning of a chain behind a gap: 69 of 69 []
+six blocks lead into K: 336 of 336 certificates []
+from a chain into K/169: 54 blocks (95 are assumed)
+ALL PROVED
