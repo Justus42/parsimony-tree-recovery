@@ -1,0 +1,10 @@
+8 Mengen 21
+  verletzt (1, 3, 5) ohne 1 3 -0.5
+  verletzt (1, 3, 5) ohne 1 5 -1.0
+  verletzt (1, 3, 6) ohne 1 3 -0.5
+  verletzt (1, 3, 6) ohne 1 6 -1.0
+  verletzt (1, 4, 6) ohne 1 4 -0.5
+  verletzt (1, 4, 6) ohne 1 6 -1.0
+  verletzt (2, 4, 6) ohne 2 4 -0.5
+  verletzt (2, 4, 6) ohne 2 6 -1.0
+verletzt 8 von 22

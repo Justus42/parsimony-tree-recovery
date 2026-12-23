@@ -1,0 +1,7 @@
+n=9 k=2 n-3k=3 leicht max 0.826873 ('can', 6)  k/mu 0.720113  schwer min 1.354497 (1,)  Luecke +0.527624
+n=12 k=3 n-3k=3 leicht max 0.900880 ('can', 9)  k/mu 0.794106  schwer min 1.247398 (3,)  Luecke +0.346518
+n=15 k=4 n-3k=3 leicht max 0.933219 ('can', 12)  k/mu 0.837210  schwer min 1.216002 (3,)  Luecke +0.282783
+n=18 k=5 n-3k=3 leicht max 0.952395 ('can', 15)  k/mu 0.865384  schwer min 1.185041 (3,)  Luecke +0.232645
+n=30 k=9 n-3k=3 leicht max 0.981818 ('can', 27)  k/mu 0.920455  schwer min 1.119505 (3,)  Luecke +0.137686
+n=60 k=19 n-3k=3 leicht max 0.995238 ('can', 57)  k/mu 0.960674  schwer min 1.063155 (3,)  Luecke +0.067917
+n=90 k=29 n-3k=3 leicht max 0.997849 ('can', 87)  k/mu 0.973881  schwer min 1.042878 (3,)  Luecke +0.045029

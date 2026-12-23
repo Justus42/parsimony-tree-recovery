@@ -1,0 +1,27 @@
+9 Mengen 34
+  verletzt (1, 3, 5) ohne 1 3 -0.5
+  verletzt (1, 3, 5) ohne 1 5 -0.75
+  verletzt (1, 3, 6) ohne 1 3 -0.5
+  verletzt (1, 3, 6) ohne 1 6 -1.0
+  verletzt (1, 3, 7) ohne 1 3 -0.5
+  verletzt (1, 3, 7) ohne 1 7 -1.0
+  verletzt (1, 4, 6) ohne 1 4 -0.5
+  verletzt (1, 4, 6) ohne 1 6 -1.0
+  verletzt (1, 4, 7) ohne 1 4 -0.5
+  verletzt (1, 4, 7) ohne 1 7 -1.0
+  verletzt (1, 5, 7) ohne 1 5 -0.5
+  verletzt (1, 5, 7) ohne 1 7 -1.0
+  verletzt (2, 4, 6) ohne 2 4 -0.5
+  verletzt (2, 4, 6) ohne 2 6 -1.0
+  verletzt (2, 4, 7) ohne 2 4 -0.5
+  verletzt (2, 4, 7) ohne 2 7 -1.25
+  verletzt (2, 5, 7) ohne 2 5 -0.5
+  verletzt (2, 5, 7) ohne 2 7 -1.0
+  verletzt (3, 5, 7) ohne 3 5 -0.5
+  verletzt (3, 5, 7) ohne 3 7 -1.0
+  verletzt (1, 3, 5, 7) ohne 1 3 -0.5
+  verletzt (1, 3, 5, 7) ohne 1 5 -0.875
+  verletzt (1, 3, 5, 7) ohne 1 7 -1.0
+  verletzt (1, 3, 5, 7) ohne 3 5 -0.5
+  verletzt (1, 3, 5, 7) ohne 3 7 -0.792
+verletzt 25 von 51
