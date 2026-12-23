@@ -1,0 +1,16 @@
+search.cpp, floating point, values as printed.  Runs by the author of BERICHT.md, 23.12.2026.
+mode 0 (every cherry):   ./search 12 420 11 0 | 15 420 12 0 | 17 420 13 0     (run with an earlier version, start trees random only)
+n=12 mode 0 evals 2586768 best 0.375000
+n=15 mode 0 evals 358691 best -0.125000
+   cherry 10,11 T=(0,(3,((5,13),(((6,(9,(((((11,10),7),12),8),4))),1),(14,2))))) S=(0,(3,(((2,14),(12,(8,((9,(6,1)),4)))),(7,((11,10),(5,13))))))
+n=17 mode 0 evals 69519 best 0.200000
+mode 1 (best end, Br):   n=11: -0.100000, n=12: -0.173913, n=13: -0.230769  (50 s each)
+mode 2 (best suitable cherry, orders >= 1):   11 60 1 2 | 13 170 2 2 | 15 170 3 2 | 17 170 4 2
+n=11 mode 2 evals 1760288 best 0.000000   (blocks of sizes 3,3,3,2, exactly 0)
+n=13 mode 2 evals 1408951 best 0.111111
+n=15 mode 2 evals 305355 best 0.090909
+n=17 mode 2 evals 57339 best 0.115385
+low_orders.cpp, best cherry, order 1 only:   16 2 50 1 0 | 20 2 50 2 0 | 26 2 50 3 0
+n=16 ev=208114 best 0.090909
+n=20 ev=89285 best 0.085714
+n=26 ev=31765 best 0.090909
