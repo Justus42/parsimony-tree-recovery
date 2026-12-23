@@ -422,7 +422,9 @@ theorem ss_closed_zero (q : ℕ) :
     (1 - X) * ss 0 0 q = 2 * xs q - xs (q + 1) + (dd 0 q).1 - (dd 0 q).2 ∧
     (1 - X) * ss 1 0 q = 2 * xs (q + 1) - xs (q + 2) - (dd 0 q).1 + X * (dd 0 q).2 := by
   induction q with
-  | zero => constructor <;> simp [ss, dd] <;> norm_num
+  | zero => constructor
+            · simp [ss, dd]
+            · simp [ss, dd]; norm_num
   | succ q ih =>
     obtain ⟨h0, h1⟩ := ih
     rw [ss_zero_succ, ss_zero_succ, ss_add_two, dd_zero_succ, xs_one, xs_zero]
@@ -627,7 +629,7 @@ theorem rr_has (p q : ℕ) (h : 3 ≤ p + q) :
       rcases this with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
       · have e : rr (0 + 1) 2 = 1 := by simp [rr, zs, ss, Finset.sum_range_succ, dd]
         rw [e]; exact ⟨hasU_one (by norm_num), .inl (hasD_one (by norm_num))⟩
-      · have e : rr (1 + 1) 1 = 1 := by simp [rr, ss, Finset.sum_range_succ, dd]
+      · have e : rr (1 + 1) 1 = 1 := by simp [rr, ss, dd]
         rw [e]; exact ⟨hasU_one (by norm_num), .inl (hasD_one (by norm_num))⟩
       · have e : rr (2 + 1) 0 = 1 := by simp [rr, ss, Finset.sum_range_succ, dd]
         rw [e]; exact ⟨hasU_one (by norm_num), .inr ⟨rfl, rfl⟩⟩
