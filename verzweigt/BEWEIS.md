@@ -1,6 +1,8 @@
 # Dichte Umbauten mit Verzweigungen, für große k
 
-**Status: behauptet, nicht geprüft.** Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 6. Rechnergestützt: Der größte Teil der Rechnung ist exakt (ganze Zahlen), ein Teil ist Gleitkomma mit großem Sicherheitsabstand (Abschnitt 6). Nicht in Lean. Kein Mathematiker hat geprüft.
+**Status: behauptet, gegengelesen, ohne Lean.** Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 6. Rechnergestützt: Der größte Teil der Rechnung ist exakt (ganze Zahlen), ein Teil ist hier Gleitkomma mit großem Sicherheitsabstand (Abschnitt 6), vom Prüfer mit ganzen Zahlen wiederholt. Kein Mathematiker hat geprüft.
+**Berichtigt am 23.12.2026: Satz 2 war in der ersten Fassung zu weit formuliert und so falsch.** Es fehlte „mindestens eine Verzweigung“. Gegenbeispiel ohne Verzweigung: ein einzelner Tausch zwischen vier Kirschen, Blöcke (2,2,2,2), n = 8, e = 0. Gefunden vom Prüfer, vom Schriftführer mit eigenem Programm über alle 256 Merkmale nachgerechnet. Der Beweis setzte eine Verzweigung schon voraus und bleibt unverändert, auch Satz 3.
+Eine frische, unbeteiligte Sitzung hat Text und Rechnung geprüft und sonst keine Lücke gefunden (`../pruefungen/pr-102.md`). Abschnitt 5 (viele Verzweigungen) hat sie nur von Hand geprüft. An den Programmen ist nichts geändert.
 **Die ganze Vermutung ist nicht bewiesen,** auch nicht für große k. Satz 1 und 2 zeigen die offene Voraussetzung e ≥ δ aus `../ohne-glattheit/BEWEIS.md` für weitere unendliche Klassen von Paaren.
 
 Baut auf `../dicht-am-weg/BEWEIS.md` auf (kurz **DW**). Bezeichnungen wie dort: t = l(x,T), s = l(x,S), W = s − t, θ = t − n/3, e = Überschuss, δ = 1/100 und
@@ -16,7 +18,7 @@ Ein Tausch, der seitlich mit drei Blöcken an einem Weg hängt, macht dort schon
 
 > **Satz 1 (eine Verzweigung).** Hat H genau eine Verzweigung, so ist **e(T,S) ≥ 1/100**. Abstände werden nicht verlangt.
 
-> **Satz 2 (beliebig viele Verzweigungen).** Es gibt eine feste Zahl D: Liegen zwischen je zwei Verzweigungen von H mindestens D Stücke, so ist **e(T,S) ≥ 1/100**. Diese Stücke dürfen beliebig gemischt sein, auch lauter Gruppen direkt nebeneinander.
+> **Satz 2 (beliebig viele Verzweigungen).** Es gibt eine feste Zahl D: Hat H **mindestens eine Verzweigung** und liegen zwischen je zwei Verzweigungen von H mindestens D Stücke, so ist **e(T,S) ≥ 1/100**. Diese Stücke dürfen beliebig gemischt sein, auch lauter Gruppen direkt nebeneinander.
 
 > **Satz 3 (Folgerung).** Es gibt K, so dass T gegen jedes S aus Satz 1 und 2 gewinnt, für alle k ≥ K und n ≥ 3k + 3.
 
@@ -24,7 +26,8 @@ Ein Tausch, der seitlich mit drei Blöcken an einem Weg hängt, macht dort schon
 
 **Was neu ist.** DW Satz 1 verlangt, dass alle Gruppen an einem Weg liegen. DW Satz 3 erlaubt Verzweigungen nur, wenn lange **gemeinsame Ketten** zwischen den Stellen liegen. Hier darf zwischen den Verzweigungen überall umgebaut sein, auch direkt an der Verzweigung.
 **Was fehlt:** Verzweigungen, die nahe beieinander liegen, und Gruppen mit mehr Armen (Abschnitt 7).
-D ist nicht beziffert. Mit den Zahlen aus der Rechnung wäre es sehr groß.
+D ist nicht genau beziffert. Nach grobem Überschlag des Prüfers verlangt dieser Beweis rund 10¹¹ (100 Milliarden) Stücke zwischen zwei Verzweigungen. Über Satz 1 hinaus sagt Satz 2 also erst etwas bei Bäumen mit mehr als 10¹¹ Blättern. Ein viel kleineres D ist plausibel, aber nicht gezeigt.
+Hat H keine Verzweigung, liegen alle Gruppen an einem Weg. Dann gilt DW Satz 1, also e ≥ 1/100 ab n = 9.
 
 **Benutzt:** DW Abschnitt 2 bis 4 mit der Rechnung für w ≤ 3, `../kleine-bloecke/BEWEIS.md` Satz 2. Für Satz 3 auch `../ohne-glattheit/BEWEIS.md` Satz A und `../kleine-bloecke/BEWEIS.md` Satz 3. Alles davon ist behauptet und gegengelesen. Ob die Aussagen anderswo stehen, wurde nicht gesucht.
 
@@ -146,13 +149,13 @@ Damit ist F(T,S) ≥ N·c₁ − 2N·η. Wähle erst R₀, dann D₀ so groß, d
 
 Mit einem um 3 % verkleinerten B lehnt das Programm ab. Eine frühere Fassung von B, bei der die Suche die Ecken mit großem a übersehen hatte, hat es ebenfalls abgelehnt.
 
-**Was Gleitkomma ist.** Teil (a), (b), (c) sind exakt: Gleitkomma schlägt nur vor, welche Ungleichungen zu kombinieren sind, geprüft wird mit ganzen Zahlen. Teil (d) rechnet mit doppelter Genauigkeit an den exakt bestimmten Ecken. Jeder Wert ist eine Summe von wenigen tausend Produkten, deren Beträge zusammen unter 100 bleiben. Der Rundungsfehler liegt damit weit unter 10⁻¹⁰, der kleinste Abstand zur Null ist 3,3·10⁻³. Ein Prüfer kann (d) leicht mit ganzen Zahlen wiederholen.
+**Was Gleitkomma ist.** Teil (a), (b), (c) sind exakt: Gleitkomma schlägt nur vor, welche Ungleichungen zu kombinieren sind, geprüft wird mit ganzen Zahlen. Teil (d) rechnet mit doppelter Genauigkeit an den exakt bestimmten Ecken. Jeder Wert ist eine Summe von wenigen tausend Produkten, deren Beträge zusammen unter 100 bleiben. Der Rundungsfehler liegt damit weit unter 10⁻¹⁰, der kleinste Abstand zur Null ist 3,3·10⁻³. Der Prüfer hat (d) mit eigenem Programm und ganzen Zahlen für alle Tripel wiederholt: dieselben kleinsten Werte, Rundungsfehler nachweislich höchstens 1,8·10⁻⁷ (`../pruefungen/pr-102.md`).
 
 **Gegenproben** (`selftest.py`, 8 Sekunden, alle 2^n Merkmale direkt ausgezählt):
 - Lemma 1 an 40 zufälligen Paaren mit 6 bis 10 Blättern, exakt.
 - Lemma 2 und `junction.py` an 48 zufälligen Verzweigungen (freie Ecke und Tausch mit Block 1, 2, 3), Abweichung unter 10⁻¹⁵.
 
-Alle Programme sind in derselben Sitzung entstanden. `states.py` benutzt `model.py`, `links.py` und `forms.py` aus DW.
+Alle Programme hier sind in derselben Sitzung entstanden, der Prüfer hat eigene geschrieben (`../pruefungen/pr-102/`). Von den 304 aufgezählten Ästen in (c) braucht man 15 nicht, weil ihr Anfangsblock mehr als drei Blätter hat. Sie schaden nicht. `states.py` benutzt `model.py`, `links.py` und `forms.py` aus DW.
 
 ## 7. Was fehlt
 
