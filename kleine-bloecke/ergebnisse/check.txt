@@ -1,0 +1,27 @@
+12 random pairs: Delta(d) = (1+2z) Delta(d-2) + 2z Delta(d-3), all three by counting characters
+200 random (a, k): the normalised linear forms are positive multiples of the coefficients
+control: sizes (2,2,2,2): P* violated at (a, k) = (2, 3) | proved: False
+sizes (2,2,2,4) and (2,2,2,5), all positions: P* proved
+control: 12 pairs violate the statement for n + 2a >= 3k + 2; none of them is 'proved'
+
+m = 4 [0::1]: 230 choices of sizes with 9 <= n <= 11 and a block of at least 4 leaves, smallest excess 2/15
+m = 5 [0::1]: 530 choices of sizes with 9 <= n <= 11 and a block of at least 4 leaves, smallest excess 1/2
+m = 6 [0::1]: 3024 choices of sizes with 9 <= n <= 11 and a block of at least 4 leaves, smallest excess 52/79
+m = 7 [0::1]: 8176 choices of sizes with 9 <= n <= 11 and a block of at least 4 leaves, smallest excess 77/111
+m = 8 [0::4]: 4480 choices of sizes with 9 <= n <= 11 and a block of at least 4 leaves, smallest excess 89/109
+m = 8 [1::4]: 4472 choices of sizes with 9 <= n <= 11 and a block of at least 4 leaves, smallest excess 84/103
+m = 8 [2::4]: 4472 choices of sizes with 9 <= n <= 11 and a block of at least 4 leaves, smallest excess 138/181
+m = 8 [3::4]: 4472 choices of sizes with 9 <= n <= 11 and a block of at least 4 leaves, smallest excess 84/103
+
+not proved: 0 1 -1 2 3 -1 -1 | 0 2 -1 1 3 -1 -1 (2, 2, 2, 2)
+m = 4 [0::1]: 1 pairs of trees, 81 choices of sizes, 1 not proved (exact integers)
+m = 5 [0::1]: 2 pairs of trees, 486 choices of sizes, 0 not proved (exact integers)
+m = 6 [0::1]: 18 pairs of trees, 13122 choices of sizes, 0 not proved (exact integers)
+m = 7 [0::1]: 146 pairs of trees, 319302 choices of sizes, 0 not proved (exact integers)
+m = 8 [0::4]: 560 pairs of trees, 3674160 choices of sizes, 0 not proved (exact integers)
+m = 8 [1::4]: 559 pairs of trees, 3667599 choices of sizes, 0 not proved (exact integers)
+m = 8 [2::4]: 559 pairs of trees, 3667599 choices of sizes, 0 not proved (exact integers)
+m = 8 [3::4]: 559 pairs of trees, 3667599 choices of sizes, 0 not proved (exact integers)
+m = 4: smallest value of e(3) - min(e(1), e(2)) over all pairs: 1/3
+m = 5: smallest value of e(3) - min(e(1), e(2)) over all pairs: 1/24
+m = 6: smallest value of e(3) - min(e(1), e(2)) over all pairs: 1/57
