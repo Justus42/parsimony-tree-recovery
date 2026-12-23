@@ -89,11 +89,11 @@ Br gibt es in Satz 2 des Berichts zu J∃ nur an *Enden* von T: Kirschen {i,j}, 
 
 | Ordnungen | Bereich | kleinster Mittelwert |
 |---|---|---|
-| 2 bis 36 | n = 9 und 10, **alle** Paare (23,1 Mio.) | −0,235 · −0,136 |
-| 2 bis 36 | n = 11, 13, 14, 15, 16, 17, 18, Suche | −0,246 · −0,231 · **−0,324** · −0,236 · −0,299 · −0,201 · −0,270 |
+| 2 bis 36 | n = 9, 10 und 11, **alle** Paare (643 Mio.) | −0,235 · −0,136 · −0,246 |
+| 2 bis 36 | n = 13, 14, 15, 16, 17, 18, Suche | −0,231 · **−0,324** · −0,236 · −0,299 · −0,201 · −0,270 |
 | 2 | n = 17, 18, 20, 22, Suche | −0,201 · −0,224 · −0,133 · −0,137 (dünn gesucht) |
 | 2 bis 36 | ohne gemeinsame Kante, n = 10, 12, 14, 16, Suche | 0 · +0,039 · 0 · −0,023 |
-| 1 | n = 10 alle Paare; Suche bei n = 14, 17 | −1/6 · −1/2 · −8/13 |
+| 1 | n = 9, 10, 11, alle Paare; Suche bei n = 14, 17 | 0 · −1/6 · −2/7; −1/2 · −8/13 |
 
 - **Der schlechteste Fall ab Ordnung 2** ist exakt −11/34 in Ordnung 2 (`check.py`, Sankoff und Brüche):
   T = (13,(4,(((8,5),((((0,9),(3,12)),(6,7)),(2,11))),(1,10)))), S = (13,(4,((((2,11),((5,8),(7,6))),((1,10),(3,12))),(0,9)))).
@@ -102,13 +102,13 @@ Br gibt es in Satz 2 des Berichts zu J∃ nur an *Enden* von T: Kirschen {i,j}, 
 - **Hohe Ordnungen:** Bei drei schlechten Paaren (n = 9, 11, 13) liegt der Mittelwert in Ordnung 400 bei −0,249, −0,256, −0,254 und ändert sich kaum noch.
 - **Ordnung 1:** T eine Raupe mit den Kirschen {0,1} und {2,3} an den Enden, in S hängt {2,3} am Blatt 0. Einziges passendes Ende ist {0,1}, dort ist Br₁ = −2(n − 9) und F₁ = 2(n − 4), exakt für n = 10, 12, 14, 16, mit Gleitkomma für n = 15, 20, 30, 40. Das Verhältnis −(n−9)/(n−4) geht gegen −1. Kleinere Werte fand die Suche nicht.
 - **Ein einzelnes Ende** kann schlechter sein: −0,53 bei n = 11.
-- **Jedes Paar hatte ein passendes Ende**, vollständig für n = 9 und 10 und in allen Suchläufen. Bewiesen ist das nicht.
+- **Jedes Paar hatte ein passendes Ende**, vollständig für n = 9, 10 und 11 und in allen Suchläufen. Bewiesen ist das nicht.
 
 ## 5. Empfehlung für Runde 8
 
 **Die Blattfassung aufgeben.** Weder „Σ_y W_y ≤ C·Vorsprung“ noch „Mittel ≤ ¼·Vorsprung“ ist zu retten.
 
-**Die Ungleichung, die übrig bleibt**, ohne jeden Hinweis auf ein Gegenbeispiel:
+**Die Ungleichung, die übrig bleibt**, ohne Gegenbeispiel in allen Paaren mit n = 9 bis 11 (Ordnungen 1 bis 36) und in der Suche darüber:
 
 > **(E)** Für jedes Paar T ≠ S mit mindestens neun gemeinsamen Blöcken ist, summiert über alle passenden Enden ((i,j),l) von T,
 >
@@ -134,7 +134,7 @@ Das heißt: Das Mittel von Br ist in jeder Ordnung mindestens −F. Ab Ordnung 2
 ```
 cd umfaerben-gegensuche            # Python 3 mit numpy; g++ und eine CPU mit AVX-512 (vpopcntdq)
 python3 check.py ; python3 brute.py ; python3 product.py ; python3 interchange.py ; python3 families.py    # je unter 1 min
-./run.sh                           # alle Suchläufe, 4 min auf 4 Kernen, benutzt ../kirsche-gegensuche/trees.h
+./run.sh                           # alle Suchläufe, 4 min auf 4 Kernen (n = 11 vollständig zusätzlich 21 min: all_rest 11 0 4 bis 11 3 4), benutzt ../kirsche-gegensuche/trees.h
 ```
 Die Suchläufe sind durch die Zeit begrenzt, eine Wiederholung kann etwas andere Paare finden. Ausgaben in `ergebnisse/`.
 
