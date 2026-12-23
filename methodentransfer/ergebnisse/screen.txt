@@ -1,0 +1,45 @@
+6 conj D_k>0 in range 0 of 210 
+6 joint law TP2 98 of 210 ((0, ((1, 2), (3, 4))), ((((0, 1), 4), 2), 3))
+6 s stoch. increasing in t 82 of 210 ((0, ((1, 2), (3, 4))), ((((0, 1), 4), 2), 3))
+6 E[s|t] increasing 36 of 210 ((0, ((1, 2), (3, 4))), ((((0, 1), 4), 2), 3))
+6 E[s|t]/t decreasing 12 of 210 ((0, ((1, 2), (3, 4))), ((0, (1, 2)), (3, 4)))
+6 single crossing 0 of 210 
+6 r ultra-log-concave order n-5 0 of 210 
+6 r log-concave 0 of 210 
+6 D_k>=0 for each number of a-leaves 0 of 210 
+7 conj D_k>0 in range 0 of 1890 
+7 joint law TP2 1062 of 1890 ((0, ((1, 2), (3, (4, 5)))), (((((0, 1), 5), 2), 3), 4))
+7 s stoch. increasing in t 520 of 1890 ((0, ((1, 2), (3, (4, 5)))), (((((0, 1), 5), 2), 3), 4))
+7 E[s|t] increasing 0 of 1890 
+7 E[s|t]/t decreasing 2 of 1890 ((0, ((1, 2), (3, (4, 5)))), (0, (((1, 2), 3), (4, 5))))
+7 single crossing 0 of 1890 
+7 r ultra-log-concave order n-5 0 of 1890 
+7 r log-concave 0 of 1890 
+7 D_k>=0 for each number of a-leaves 0 of 1890 
+8 conj D_k>0 in range 0 of 41580 
+8 joint law TP2 37176 of 41580 (((0, ((1, 2), (3, (4, 5)))), 6), ((((((0, 1), 2), 3), 4), 6), 5))
+8 s stoch. increasing in t 25876 of 41580 (((0, ((1, 2), (3, (4, 5)))), 6), ((((((0, 1), 2), 3), 4), 6), 5))
+8 E[s|t] increasing 6704 of 41580 (((0, ((1, 2), (3, (4, 5)))), 6), ((((((0, 1), 6), 2), 3), 4), 5))
+8 E[s|t]/t decreasing 392 of 41580 (((0, ((1, 2), (3, (4, 5)))), 6), ((((((0, 3), 1), 2), 4), 5), 6))
+8 single crossing 0 of 41580 
+8 r ultra-log-concave order n-5 0 of 41580 
+8 r log-concave 0 of 41580 
+8 D_k>=0 for each number of a-leaves 0 of 41580 
+9 conj D_k>0 in range 0 of 120000 
+9 joint law TP2 106960 of 120000 (((0, ((1, 2), ((3, (4, 5)), 7))), 6), (((((0, 1), 4), 7), 6), ((2, 3), 5)))
+9 s stoch. increasing in t 64452 of 120000 (((0, ((1, 2), ((3, (4, 5)), 7))), 6), (((((0, 1), 4), 7), 6), ((2, 3), 5)))
+9 E[s|t] increasing 940 of 120000 (((0, ((1, 2), ((3, (4, 5)), 7))), 6), (((0, ((3, 6), 5)), 2), ((1, 4), 7)))
+9 E[s|t]/t decreasing 15 of 120000 (((0, ((1, 2), ((3, (4, 5)), 7))), 6), ((((0, (3, 7)), (4, 5)), (1, 2)), 6))
+9 single crossing 0 of 120000 
+9 r ultra-log-concave order n-5 0 of 120000 
+9 r log-concave 0 of 120000 
+9 D_k>=0 for each number of a-leaves 119504 of 120000 (((0, ((1, 2), ((3, (4, 5)), 7))), 6), (((((0, 1), 4), 7), 6), ((2, 3), 5)))
+10 conj D_k>0 in range 0 of 88000 
+10 joint law TP2 86055 of 88000 (((0, ((1, 2), ((3, (4, (5, 8))), 7))), 6), (0, (((1, ((4, 6), 5)), 3), ((2, 8), 7))))
+10 s stoch. increasing in t 67329 of 88000 (((0, ((1, 2), ((3, (4, (5, 8))), 7))), 6), (0, (((1, ((4, 6), 5)), 3), ((2, 8), 7))))
+10 E[s|t] increasing 20250 of 88000 (((0, ((1, 2), ((3, (4, (5, 8))), 7))), 6), (0, (((1, ((4, 6), 5)), 3), ((2, 8), 7))))
+10 E[s|t]/t decreasing 235 of 88000 (((0, ((1, 2), ((3, (4, (5, 8))), 7))), 6), (((0, 7), 5), (((1, 2), ((3, 4), 8)), 6)))
+10 single crossing 0 of 88000 
+10 r ultra-log-concave order n-5 0 of 88000 
+10 r log-concave 0 of 88000 
+10 D_k>=0 for each number of a-leaves 87810 of 88000 (((0, ((1, 2), ((3, (4, (5, 8))), 7))), 6), (0, (((1, ((4, 6), 5)), 3), ((2, 8), 7))))

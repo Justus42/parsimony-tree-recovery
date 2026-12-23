@@ -1,0 +1,23 @@
+1. Newton with a binomial reference (ultra-log-concavity), one leaf moved along a caterpillar
+   n=14 r=[11, 99, 399, 735]... order n-5 violated: True, every order violated: False, plain log-concave: True
+   n=17 r=[14, 168, 1000, 3200]... order n-5 violated: True, every order violated: False, plain log-concave: True
+   n=18 r=[15, 195, 1287, 4719]... order n-5 violated: True, every order violated: True, plain log-concave: True
+   n=20 r=[17, 255, 2015, 9295]... order n-5 violated: True, every order violated: True, plain log-concave: True
+2. Negative type (squared distance) fails for four trees with six leaves, k = 1
+   E = [[0, 4, 7, 4], [4, 0, 2, 7], [7, 2, 0, 4], [4, 7, 4, 0]]  weights (-2, 3, -3, 2)  sum c_i c_j E_ij = 4 (negative type needs <= 0)
+3. Fourier signs on four leaves: a sum of cuts would need all of them <= 0
+   8 * coefficient of the full set {0,1,2,3} = 1
+4. Joint law of (t, s) is not TP2, smallest case found: six leaves
+   T = (((0, ((1, 2), 3)), 4), 5)  S = caterpillar (0, 1, 2, 4, 3, 5)  table t by s: [[1, 0, 0, 0], [0, 6, 2, 1], [0, 3, 13, 2], [0, 0, 3, 1]]
+5. Linear recoding of the characters (sieve A), n = 9, k = 2
+   same distribution: True  lead D_2 = -6
+6. Quartets on which two trees differ are not the bases of a matroid (six leaves)
+   T = (((0, ((1, 2), 3)), 4), 5)  S = caterpillar (0, 1, 2, 4, 3, 5) : from [0, 1, 2, 5] leaf 0 has no replacement in [2, 3, 4, 5]
+7. Controls: the known loser at n = 8, k = 2, and the caterpillar family inside the range
+   r = [1, 0, 0, 0]  D_2 = -2
+8. Local exchange by single leaves stops at n = 4v: blocks 0011 joined to a tree, no flip raises t
+   n=8 t=2 after one flip: [2]  k=3 inside n >= 3k+3: False
+   n=12 t=3 after one flip: [3]  k=4 inside n >= 3k+3: False
+   n=24 t=6 after one flip: [6]  k=7 inside n >= 3k+3: True
+   n=40 t=10 after one flip: [10]  k=11 inside n >= 3k+3: True
+ALL CHECKS PASSED
