@@ -1,0 +1,30 @@
+exact counts over all characters
+caterpillar, rows against columns          n= 9 k=2  q=0.639  e=1.009  margin/|A_k|=0.569  P* for a<40: True
+caterpillar, rows against columns          n=12 k=3  q=0.449  e=0.948  margin/|A_k|=0.680  P* for a<40: True
+caterpillar, rows against columns          n=16 k=4  q=0.353  e=0.901  margin/|A_k|=0.989  P* for a<40: True
+caterpillar, rows against columns          n=20 k=5  q=0.237  e=0.860  margin/|A_k|=1.311  P* for a<40: True
+caterpillar, rows against columns          n=24 k=7  q=0.176  e=0.827  margin/|A_k|=0.743  P* for a<40: True
+balanced against shuffled balanced         n=12 k=3  q=0.687  e=0.977  margin/|A_k|=0.613  P* for a<40: True
+random against random                      n=12 k=3  q=0.671  e=0.950  margin/|A_k|=0.588  P* for a<40: True
+balanced against shuffled balanced         n=16 k=4  q=1.224  e=0.948  margin/|A_k|=0.650  P* for a<40: True
+random against random                      n=16 k=4  q=0.559  e=0.948  margin/|A_k|=0.898  P* for a<40: True
+balanced against shuffled balanced         n=21 k=6  q=0.841  e=0.916  margin/|A_k|=0.605  P* for a<40: True
+random against random                      n=21 k=6  q=0.498  e=0.910  margin/|A_k|=0.707  P* for a<40: True
+balanced against shuffled balanced         n=24 k=7  q=0.754  e=0.890  margin/|A_k|=0.600  P* for a<40: True
+random against random                      n=24 k=7  q=0.558  e=0.869  margin/|A_k|=0.589  P* for a<40: True
+contrast: one neighbour swap               n=12 k=3  q=1.414  e=1.228  margin/|A_k|=0.082  P* for a<40: True
+contrast: one neighbour swap               n=18 k=5  q=1.535  e=1.222  margin/|A_k|=0.061  P* for a<40: True
+contrast: one neighbour swap               n=24 k=7  q=1.596  e=1.222  margin/|A_k|=0.049  P* for a<40: True
+
+overlap q for larger trees (floating point)
+n=  16  rows/columns 0.3525   caterpillar/random 0.4883   balanced/shuffled 1.1874   sum of I per leaf: 1.63 1.91 1.69
+n=  64  rows/columns 0.0256   caterpillar/random 0.2255   balanced/shuffled 1.0993   sum of I per leaf: 1.74 2.47 1.95
+n= 256  rows/columns 0.0001   caterpillar/random 0.0475   balanced/shuffled 0.8911   sum of I per leaf: 1.77 2.91 1.97
+n=1024  rows/columns 0.0000   caterpillar/random 0.0152   balanced/shuffled 0.7289   sum of I per leaf: 1.78 3.26 1.99
+
+spread of X = UW and Y = UX for random pairs, divided by sqrt(n)
+n= 8  X: largest 0.162   Y: largest 0.123
+n=10  X: largest 0.163   Y: largest 0.123
+n=12  X: largest 0.170   Y: largest 0.136
+n=14  X: largest 0.190   Y: largest 0.156
+n=16  X: largest 0.184   Y: largest 0.148
