@@ -1,6 +1,6 @@
 // Claim Z on long chains, exact (128 bit), up to about 60 leaves.  T: small rooted tree A_T hung into the chain b_0..b_{L-1}
 // at gap p, S: A_S (same blocks) hung in at gap q.  Merges: every ordered pair of blocks.
-// usage: chain kmin kmax Lmax        systematic part, then: chain anneal k seconds seed
+// usage: chain kmin kmax Lmax        systematic part, then: chain anneal|cherry k seconds seed
 #include <bits/stdc++.h>
 using namespace std;typedef __int128 I;typedef vector<I> P;typedef mt19937_64 G;
 static int K;
@@ -38,12 +38,18 @@ struct R{bool ok;double r;I D,B;};
 static R ev(const Pr&z,double stop=-1){int a=z.da.size(),m=a+z.dc.size();if(same(z))return{false,0,0,0};vector<Pr>rm(m);for(int j=0;j<m;j++){rm[j]=remove(z,j);if(rm[j].da.empty()||same(rm[j]))return{false,0,0,0};}
   I D=gap(z),b=-1;for(int j=0;j<m;j++)for(int i=0;i<m;i++)if(i!=j){Pr y=rm[j];int e=j<a?z.da[j]:z.dc[j-a];int t=i>j?i-1:i;int a2=y.da.size();if(t<a2)y.da[t]+=e;else y.dc[t-a2]+=e;I q=gap(y);if(b<0||q<b)b=q;if((double)b/(double)D<stop)return{true,(double)b/(double)D,D,b};}
   return{true,(double)b/(double)D,D,b};}
-int main(int c,char**v){
+// rule C: max over cherries {i,j} of T (blocks) of min(D(j to i), D(i to j)) / D
+static R evC(const Pr&z){int a=z.da.size(),m=a+z.dc.size();if(same(z))return{false,0,0,0};vector<Pr>rm(m);for(int j=0;j<m;j++){rm[j]=remove(z,j);if(rm[j].da.empty()||same(rm[j]))return{false,0,0,0};}
+  I D=gap(z);double worst=0;I wb=0;auto sp=spl(z,0);auto sS=spl(z,1);for(int i=0;i<m;i++)for(int j=i+1;j<m;j++){vector<char>u(m,0);u[i]=u[j]=1;if(u[m-1])for(auto&x:u)x^=1;if(!binary_search(sp.begin(),sp.end(),u)||binary_search(sS.begin(),sS.end(),u))continue;
+    I b=-1;for(int s=0;s<2;s++){int from=s?i:j,to=s?j:i;Pr y=rm[from];int e=from<a?z.da[from]:z.dc[from-a];int t=to>from?to-1:to,a2=y.da.size();if(t<a2)y.da[t]+=e;else y.dc[t-a2]+=e;I q=gap(y);if(b<0||q<b)b=q;}double r=(double)b/(double)D;if(r>worst){worst=r;wb=b;}}
+  return{worst>0,worst,D,wb};}
+static bool RULEC=false;static R EV(const Pr&z,double s=-1){return RULEC?evC(z):ev(z,s);}
+int main(int c,char**v){if(string(v[1])=="cherry"){RULEC=true;v[1]=(char*)"anneal";}
   if(string(v[1])!="anneal"){int k0=atoi(v[1]),k1=atoi(v[2]),Lm=atoi(v[3]);for(K=k0;K<=k1;K++){int n=3*K+3;w.init(n);printf("k=%d n=%d:",K,n);for(int L=4;L<=min(Lm,n-4);L++){Pr z;z.at={0,1,3,2,-1,-1,-1};z.as={2,3,0,1,-1,-1,-1};z.da={1,1,1,1};z.dc.assign(L,1);z.dc[0]+=n-4-L;z.p=0;z.q=L;R r=ev(z);printf(" L%d %s (%.5f%s)",L,S(r.D).c_str(),r.r,r.B==r.D?" =":r.B>r.D?" VIOLATION":"");}puts("");fflush(stdout);}return 0;}
   K=atoi(v[2]);double secs=atof(v[3]);G g(atoi(v[4]));int n=3*K+3;w.init(n);auto t0=chrono::steady_clock::now();auto el=[&]{return chrono::duration<double>(chrono::steady_clock::now()-t0).count();};double gb=0;string gs;long cnt=0;
   auto rt=[&](int a){vector<vector<int>>s;for(int i=0;i<a;i++)s.push_back({i});while(s.size()>1){int i=g()%s.size();auto x=s[i];s.erase(s.begin()+i);auto&y=s[g()%s.size()];y.insert(y.end(),x.begin(),x.end());y.push_back(-1);}return s[0];};
-  while(el()<secs){Pr z;R r;do{int a=1+g()%5,L=4+g()%(n-a-6);z.at=rt(a);z.as=rt(a);z.da.assign(a,1);z.dc.assign(L,1);for(int i=n-a-L;i>0;i--)if(g()%2)z.dc[g()%L]++;else z.da[g()%a]++;z.p=g()%(L+1);z.q=g()%(L+1);if(z.p>z.q)swap(z.p,z.q);r=ev(z);}while(!r.ok&&el()<secs);if(!r.ok)break;double cur=r.r,T=0.02;int stale=0;
+  while(el()<secs){Pr z;R r;do{int a=1+g()%5,L=4+g()%(n-a-6);z.at=rt(a);z.as=rt(a);z.da.assign(a,1);z.dc.assign(L,1);for(int i=n-a-L;i>0;i--)if(g()%2)z.dc[g()%L]++;else z.da[g()%a]++;z.p=g()%(L+1);z.q=g()%(L+1);if(z.p>z.q)swap(z.p,z.q);r=EV(z);}while(!r.ok&&el()<secs);if(!r.ok)break;double cur=r.r,T=0.02;int stale=0;
     while(stale<150&&el()<secs){Pr y=z;int a=y.da.size(),L=y.dc.size();int h=g()%7;if(h==0)y.at=rt(a);else if(h==1)y.as=rt(a);else if(h==2){y.p=g()%(L+1);}else if(h==3){y.q=g()%(L+1);}else if(h<6){vector<int*>u;for(auto&x:y.da)u.push_back(&x);for(auto&x:y.dc)u.push_back(&x);int*i=u[g()%u.size()],*j=u[g()%u.size()];if(*i>1){(*i)--;(*j)++;}}
       else{int i=g()%L;if(y.dc[i]>1){y.dc[i]--;int o=g()%(L+1);y.dc.insert(y.dc.begin()+o,1);if(o<y.p)y.p++;if(o<y.q)y.q++;}}
-      if(y.p>y.q){swap(y.p,y.q);swap(y.at,y.as);}R q=ev(y,cur-0.2);cnt++;if(!q.ok){stale++;continue;}if(q.r>cur||exp((q.r-cur)/T)>(g()>>11)*0x1p-53){if(q.r>cur+1e-9)stale=0;else stale++;z=y;cur=q.r;}else stale++;T*=0.98;if(q.r>gb){gb=q.r;gs=show(y)+" D/2="+S(q.D)+(q.B>q.D?" VIOLATION":"");}}}
+      if(y.p>y.q){swap(y.p,y.q);swap(y.at,y.as);}R q=EV(y,cur-0.2);cnt++;if(!q.ok){stale++;continue;}if(q.r>cur||exp((q.r-cur)/T)>(g()>>11)*0x1p-53){if(q.r>cur+1e-9)stale=0;else stale++;z=y;cur=q.r;}else stale++;T*=0.98;if(q.r>gb){gb=q.r;gs=show(y)+" D/2="+S(q.D)+(q.B>q.D?(RULEC?" (above 1)":" VIOLATION"):"");}}}
   printf("anneal k=%d n=%d evals=%ld worst=%.6f %s\n",K,n,cnt,gb,gs.c_str());}
