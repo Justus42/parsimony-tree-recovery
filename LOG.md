@@ -104,7 +104,10 @@ Repo angelegt. Protokoll, Ziel und Vorarbeit stammen aus einem Chat von Justus m
 
 ## 23.12.2026, Runde 9 (Stufe 3), seit 16:42 Uhr, läuft
 
-- **Aufträge (bisher 3, dazu der Schriftführer):** Ideenrunde nach Abschnitt 6. (1) Gegenspieler zu N im offenen Bereich. (2) Ideen aus anderen Gebieten für J★ oder die ganze Vermutung. (3) Satz 1 aus `jede-kirsche/` (aus J★ folgt die Vermutung) als Wenn-dann-Satz in Lean.
+- **Aufträge (bisher 6, dazu der Schriftführer):** Ideenrunde nach Abschnitt 6. (1) Gegenspieler zu N im offenen Bereich. (2) Ideen aus anderen Gebieten für J★ oder die ganze Vermutung. (3) Satz 1 aus `jede-kirsche/` (aus J★ folgt die Vermutung) als Wenn-dann-Satz in Lean. (4) Auftrag 2 unverändert mit Opus 5.5, nach einem Filterabbruch. (5) Prüfer zu 151. (6) Gegenspieler zu K aus 150.
 - **Offene Frage an Justus:** Ob (3) allein als geprüfter Fortschritt zählt. Der Koordinator entscheidet das nicht selbst.
 - **Grenze:** höchstens 10 Aufträge oder 6 Stunden, also spätestens bis 22:42 Uhr.
 - **Fremde Repos:** um 16:40 Uhr geprüft. vltanh unverändert (a657f5fb), sparklesviii23 auf de4728a7, zwei neue Commits zu Tarnkappen für Wellen, nichts zu unserem Thema.
+- **Auftrag 3, Lean (151, Prüfer 153):** „Aus J★ folgt die ganze Vermutung für alle k“ ist **geprüft, nur als Wenn-dann-Satz.** J★ bleibt offen, für kein neues Paar (n, k) ist etwas bewiesen. Der Prüfer fand keinen Fehler. Schriftführer: Ein Satz in `lean/README.md` klang, als gelte J★ nach Rechnung allgemein, klargestellt.
+- **Auftrag 1, Gegenspieler zu N (152):** **N ist auch im gebrauchten Bereich widerlegt durch Rechnung** (n = 33, k = 10, dazu der Rand für k = 10 bis 200). Das Paar mit 33 Blättern hat der Schriftführer mit eigenem Programm exakt nachgezählt, gleiche Werte. Der Rauschweg ist aufgegeben. Kein Gegenbeispiel zu Fischers Vermutung.
+- **Auftrag 2 (150), Sicherheitsfilter:** Gegen 16:55 Uhr stoppte ein Filter die Arbeit. Der Schritt wurde nicht wiederholt und nicht umformuliert. Nach der Grundregel von Justus übernahm Opus 5.5 mit unverändertem Auftrag. Übrig ist die Vermutung K (Teilbaum-Fassung), offen, ohne Gegenbeispiel bis 9 Blätter. Ein Beweis von J★ gelang nicht.
