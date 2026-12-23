@@ -1,6 +1,6 @@
 # Zusammenfügen zweier Paare: was für beliebig große Umbauten gilt und was nicht gelten kann
 
-**Status: behauptet, nicht geprüft.** Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 6. Satz 1 bis 5 sind Handbeweise, die Rechnungen sind Gegenproben. Nicht in Lean. Kein Mathematiker hat geprüft.
+**Status: behauptet, nicht geprüft.** Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 6. Satz 1 bis 5 sind Handbeweise, in Satz 2 (c) mit einer exakten Rechnung, die übrigen Rechnungen sind Gegenproben. Von einer frischen Sitzung gegengelesen, alle fünf Sätze halten (`../pruefungen/pr-107.md`). Satz 4 ist danach schärfer gefasst und in Schritt 1 ergänzt. Nicht in Lean. Kein Mathematiker hat geprüft.
 **Weder die Vermutung noch P⁺ ist damit für ein neues Paar bewiesen.** Der Auftrag war, eine Aussage über beliebige gewurzelte Paare zu suchen, die beim Zusammenfügen erhalten bleibt und aus der P⁺ folgt. Gefunden ist sie nicht. Es gibt sie für eine Vorstufe (Satz 2), und es ist jetzt klarer, wie sie aussehen müsste (Satz 3 und 4).
 
 Bezeichnungen wie in `../viele-tausche/BEWEIS.md`: t = l(x,T), s = l(x,S), W = s − t, Σ_x z^t W = Δ = (1 − z)H = 2z(1 − z)R, u² = 1 + 2z, z = wu³, F = R·u^{8−n}. E ist das Mittel über alle 2^n Merkmale.
@@ -79,21 +79,26 @@ Das ist einfach, beantwortet aber die Frage nach dem bilinearen Fall: **Dass zwe
 
 ## 5. Die Störung allein ist unbeschränkt
 
-> **Satz 4.** Schon für Paare, in denen S aus T durch Nachbartausche an getrennten Stellen entsteht, ist die Störung über alle gewurzelten Paare unbeschränkt. Gemeint ist der Vektor x aus fünf Zahlen, gleich im Beweis.
+> **Satz 4.** Die Störung eines gewurzelten Paars sei x = (P(1,−1), P(1,0), E[θ;(1,−1)], E[θ;(1,0)], E[θ;(0,1)]), Klassen (u,v). Schon für Paare, in denen S aus T durch Nachbartausche an getrennten Stellen entsteht, ist sie unbeschränkt: E[θ;(1,0)] wird beliebig groß, mit Vorzeichen +.
 
-*Beweis.* Beschreibe die Störung durch x = (P(1,−1), P(1,0), E[θ;(1,−1)], E[θ;(1,0)], E[θ;(0,1)]), Klassen (u,v). Weil u und v gleich verteilt sind, ist P(0,1) = P(1,0), und mit den nur von n abhängigen Verteilungen von (u,θ) ist damit alles bestimmt, was für x beim Zusammenfügen zählt. Unverändert heißt x = 0. Sei Ω die Menge aller Häufungspunkte von x für n → ∞.
-Angenommen, alle x sind beschränkt. Dann ist Ω kompakt und unter der Grenzabbildung von ∨ abgeschlossen. Diese hat die Form x∨y = Mx + My + B(x,y) mit B bilinear. Exakt gerechnet (`unbounded.py`): Für **e = (0,0,0,1,1)** ist Me = ⅔e und B(e,e) = 0. M hat die Eigenwerte ⅔, ⅔, ⅓, ⅓, 0, und für den Zustand z eines einzelnen Tauschs ist (M − ⅔)(M − ⅓)²M·z ein positives Vielfaches von e. Also gilt mit c > 0 und einem Vektor h
+*Beweis.* Weil u und v gleich verteilt sind, ist P(0,1) = P(1,0), und mit den nur von n abhängigen Verteilungen von (u,θ) ist damit alles bestimmt, was für x beim Zusammenfügen zählt. Unverändert heißt x = 0. Sei Ω die Menge aller endlichen Häufungspunkte von x für n → ∞.
+Ω ist abgeschlossen und unter der Grenzabbildung von ∨ abgeschlossen. Diese hat die Form x∨y = Mx + My + B(x,y) mit B bilinear. Exakt gerechnet (`unbounded.py`): Für **e = (0,0,0,1,1)** ist Me = ⅔e und B(e,e) = 0. M hat die Eigenwerte ⅔, ⅔, ⅓, ⅓, 0, und für den Zustand z eines einzelnen Tauschs ist (M − ⅔)(M − ⅓)²M·z ein positives Vielfaches von e. Also gilt mit c > 0 und einem Vektor h
 
     M^k z = (⅔)^k·(k·c·e + h) + O(k·3^{−k}).
 
 *Schritt 1.* Hänge an z erst m große Blöcke (Zustand M^m z ∈ Ω), dann verdopple j-mal: x ↦ x∨x = 2Mx + B(x,x). Solange x klein ist, zählt der lineare Teil, x_j ≈ 2^j·M^{m+j}z. Der Anteil an e ist α_j ≈ c(m + j)(4/3)^j(⅔)^m, der Rest ist um den Faktor 1/(m + j) kleiner.
-Genauer: Schreibe x_j = α_je + β_j. Wegen B(e,e) = 0 ist B(x_j,x_j) = O(|α_j||β_j| + |β_j|²). Wähle η klein und stoppe beim ersten j mit α_j ≥ η. Bis dahin wachsen die α_j geometrisch, ihre Summe ist O(η), also ändern die quadratischen Terme β_j nur um einen beschränkten Faktor und α_j um O(η)-kleine relative Fehler. Am Ende ist η ≤ α_j ≤ 2η und |β_j| = O(η/m).
+Genauer (Ergänzung aus dem Prüfurteil, `../pruefungen/pr-107.md`): Schreibe x_j = α_je + β_j. Auch β_j speist in α_{j+1} ein, und das summiert sich über die etwa 1,4·m Schritte zu einem Beitrag von der Größe des Hauptterms. Er ist deshalb eigens zu verfolgen:
+- Auf dem Quotienten nach e ist ⅔ ein einfacher Eigenwert von M, die übrigen sind ⅓, ⅓, 0. Es gibt dort also eine Norm mit ‖2M‖ ≤ 4/3. Mit B(e,e) = 0 ist ‖β_{j+1}‖ ≤ (4/3)‖β_j‖(1 + C(|α_j| + ‖β_j‖)).
+- Ohne quadratische Terme ist α_j = (4/3)^j(⅔)^m(c(m + j) + O(1)) und β_j = O((4/3)^j(⅔)^m). Die Einspeisung ist darin schon enthalten und positiv.
+- Wähle η klein und stoppe beim ersten j mit α_j ≥ η. Solange α_i ≥ (c/2)·m·(4/3)^i(⅔)^m für alle i ≤ j gilt, ist ‖β_i‖ ≤ C'α_i/m, die α_i wachsen je Schritt mindestens um den Faktor 4/3 − C''/m, und Σα_i = O(η). Die quadratischen Terme ändern β_j dann nur um relativ O(η), die Einspeisung in α_j also um O(η)·j·(4/3)^j(⅔)^m, dazu kommt direkt O(η)·(4/3)^j(⅔)^m.
+- Für kleines η und großes m bleibt also α_j ≥ (c/2)·m·(4/3)^j(⅔)^m, die Annahme erhält sich bis zum Stopp. Dort ist η ≤ α_j ≤ 2η und ‖β_j‖ = O(η/m).
+
 *Schritt 2.* Für m → ∞ gibt es eine Teilfolge, die gegen α·e mit α ∈ [η, 2η] geht. Also αe ∈ Ω.
-*Schritt 3.* Verdoppeln gibt αe ↦ (4/3)αe, beliebig oft. Widerspruch zur Beschränktheit. ∎
+*Schritt 3.* Verdoppeln gibt αe ↦ (4/3)αe, beliebig oft. Also liegt (4/3)^j·αe für jedes j in Ω, und die vierte Zahl, E[θ;(1,0)], wächst mit Vorzeichen + über jede Grenze. ∎
 
 **In Zahlen** (`unbounded.py`): Mit 240 Blöcken und 342 Verdopplungen ist P(1,0) = 0,055 und E[θ;(1,0)] = 2,17. Unter der Bedingung (u,v) = (1,0) liegt θ im Mittel bei 39. Das Wachstum ist sehr langsam, etwa wie der Logarithmus der Blattzahl. Gezielte Suchen mit einigen tausend Blättern sehen es kaum. Die Notiz in Pull Request 102, dass alle erreichten Zustände beschränkt blieben, trifft auf diese Bäume nicht zu. Dessen Sätze sind davon nicht berührt, denn sie verlangen Abstand zwischen den Verzweigungen.
 
-**Folgerung für die gesuchte Aussage.** Die Störung I(U,V) bei F₀ enthält den Term −2·E[θ;(1,0)]·(P'(1,−1) + P'(1,0)) (aus Satz 4 in Pull Request 102, nur behauptet). Er wird entlang der Familie beliebig negativ. Der Vorsprung wächst dort nach der Rechnung viel schneller, etwa mit der Zahl der Tausche. Darum gilt:
+**Folgerung für die gesuchte Aussage.** Die Störung I(U,V) bei F₀ enthält den Term −2·E[θ;(1,0)]·(P'(1,−1) + P'(1,0)) (aus Satz 4 in Pull Request 102, nur behauptet). Er wird entlang der Familie beliebig negativ. Der Vorsprung wächst dort viel schneller, etwa wie 0,0219 mal die Zahl der Tausche. Das ist nur gerechnet, und zwar vom Prüfer (`../pruefungen/pr-107/theorem4.py`), nicht bewiesen. Darum gilt:
 - Einen beschränkten Bereich, der die Störungen einfacher Tausche enthält und unter ∨ abgeschlossen ist, gibt es nicht. Das erklärt, warum die Kasten- und Puffersuchen für dichte Verzweigungen nicht aufgehen konnten, sobald sie den Zustand für sich beschränken.
 - Übrig bleiben Aussagen, die Störung und Vorsprung koppeln, etwa in der Form **Störung ≤ Konstante + Konstante · Vorsprung.**
 

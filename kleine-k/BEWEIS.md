@@ -1,6 +1,6 @@
 # Die Vermutung für k = 4
 
-**Status: behauptet.** Rechnergestützt, nicht in Lean, von keiner zweiten Sitzung und von keinem Mathematiker gelesen. Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 6.
+**Status: behauptet.** Rechnergestützt, nicht in Lean. Von einer frischen Sitzung gegengelesen und für n = 15 bis 20 mit eigenem Programm vollständig nachgerechnet, keine Lücke gefunden (`../pruefungen/pr-106.md`). Von keinem Mathematiker gelesen. Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 6.
 Alle Rechnungen, auf die sich der Beweis stützt, laufen mit ganzen Zahlen und über nachweislich alle Baumformen.
 
 ## 1. Aussage
@@ -139,7 +139,8 @@ k = 2 und k = 3 im ganzen Bereich. Dafür gibt es schon fremde Ergebnisse (`../l
 ## 8. Gegenproben
 
 - **Wo die Vermutung falsch ist, muss die Methode scheitern, und zwar genau dort.** Bei n = 8, k = 2 findet die Suche für 15 der 16 Paare von Formen eine Tabelle, nur für eine Form gegen sich selbst nicht. Bei n = 11, k = 3 (18 Formen, jede gegen sich selbst) scheitert sie an genau drei Formen. `counterexamples.py` zählt direkt nach: Genau bei diesen vier Formen findet ein einziges Umhängen einen Baum derselben Form, der T schlägt, bei allen
-  anderen Formen findet es keinen (`ergebnisse/gegenprobe.txt`).
+  anderen Formen findet es keinen (`ergebnisse/gegenprobe.txt`). **Ergänzung nach dem Prüfurteil:** Das gilt nur für jede Form gegen sich selbst. Bei n = 11, k = 3 gibt es außerdem einen Gleichstand (E = 0) zwischen den verschiedenen Formen 13 und 17
+  (Zeilennummern ab 0), in beiden Richtungen. Auch dort ist die Vermutung also falsch, und es kann keine Tabelle geben. Für den Satz spielt das keine Rolle.
 - `selftest.py` rechnet für zufällige echte Baumpaare die Gleichung E = εc + P + R, die Tatsachen (a) bis (c) und die Schranken A und B mit eigenem Code nach. Ausgabe in `ergebnisse/selftest.txt`, ohne Abweichung.
 - `check_cert -full` rechnet ohne Symmetrien. Bei n = 12 über alle Paare und bei n = 15 für die beiden Tabellen mit η kommen dieselben Ergebnisse heraus (`ergebnisse/check_cert_full.txt`; „NOT COMPLETE“ steht dort bei n = 15 nur, weil es zwei von 79 Tabellen sind).
 - Eine absichtlich verfälschte Tabelle wird abgelehnt (`ergebnisse/gegenprobe.txt`).
