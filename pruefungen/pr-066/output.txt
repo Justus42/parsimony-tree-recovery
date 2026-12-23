@@ -1,0 +1,74 @@
+== lists of pairs
+m=4: 3 trees, 1 shapes, 1 classes of pairs without a common cherry
+  compared with the list under review: 1 classes hit, 0 hit twice, 0 missing, 0 lines outside
+m=5: 15 trees, 1 shapes, 2 classes of pairs without a common cherry
+  compared with the list under review: 2 classes hit, 0 hit twice, 0 missing, 0 lines outside
+m=6: 105 trees, 2 shapes, 18 classes of pairs without a common cherry
+  compared with the list under review: 18 classes hit, 0 hit twice, 0 missing, 0 lines outside
+m=7: 945 trees, 2 shapes, 146 classes of pairs without a common cherry
+  compared with the list under review: 146 classes hit, 0 hit twice, 0 missing, 0 lines outside
+m=8: 10395 trees, 4 shapes, 2237 classes of pairs without a common cherry
+  compared with the list under review: 2237 classes hit, 0 hit twice, 0 missing, 0 lines outside
+== weights
+1056 tables, smallest nonzero weight 1.9e-33
+759 tables under review, 759 compared, 0 differ [], smallest nonzero weight under review 1.1e-30
+== the induction, n >= 3k+3
+m=4, n >= 3k+3: 1 of 1 pairs proved, 85 one-variable claims, smallest (value / sum of moduli) 2.4e-03, 0 unclear, N <= 16, 8 coefficients, |entries| <= 2^6, 0 s
+m=5, n >= 3k+3: 2 of 2 pairs proved, 1530 one-variable claims, smallest (value / sum of moduli) 9.4e-04, 0 unclear, N <= 29, 14 coefficients, |entries| <= 2^20, 0 s
+m=6, n >= 3k+3: 18 of 18 pairs proved, 103311 one-variable claims, smallest (value / sum of moduli) 2.6e-05, 0 unclear, N <= 38, 18 coefficients, |entries| <= 2^29, 0 s
+m=7, n >= 3k+3: 146 of 146 pairs proved, 5967476 one-variable claims, smallest (value / sum of moduli) 3.1e-07, 10 unclear, N <= 51, 24 coefficients, |entries| <= 2^42, 5 s
+m=8, n >= 3k+3: 2237 of 2237 pairs proved, 635936983 one-variable claims, smallest (value / sum of moduli) 2.4e-09, 64 unclear, N <= 64, 30 coefficients, |entries| <= 2^52, 220 s
+== sample of one-variable claims, integers only
+1137 sampled claims: 1137 confirmed, 0 refused by both, 682200 coefficients > 0, smallest ratio 6.3e-04
+== controls: S = T, and n >= 3k+2; the claim must fail where direct counting finds a violation
+m=6, n >= 3k+3: 0 of 3 pairs proved, 1488 one-variable claims, smallest (value / sum of moduli) 1.0e+00, 0 unclear, N <= 86, 1 coefficients, |entries| <= 2^-2147483648, 0 s
+  not proved, lines: 1 2 3
+m=4, n >= 3k+2: 0 of 1 pairs proved, 2273 one-variable claims, smallest (value / sum of moduli) 1.8e-04, 0 unclear, N <= 32, 15 coefficients, |entries| <= 2^21, 0 s
+  not proved, lines: 1
+m=5, n >= 3k+2: 1 of 2 pairs proved, 19325 one-variable claims, smallest (value / sum of moduli) 8.1e-06, 1148 unclear, N <= 38, 18 coefficients, |entries| <= 2^25, 0 s
+  not proved, lines: 1
+m=6, n >= 3k+2: 15 of 18 pairs proved, 348792 one-variable claims, smallest (value / sum of moduli) 2.7e-07, 11377 unclear, N <= 51, 24 coefficients, |entries| <= 2^37, 1 s
+  not proved, lines: 1 3 5
+m=7, n >= 3k+2: 137 of 146 pairs proved, 10487273 one-variable claims, smallest (value / sum of moduli) 1.3e-10, 3236 unclear, N <= 68, 32 coefficients, |entries| <= 2^46, 28 s
+  not proved, lines: 1 2 3 6 8 10 62 100 102
+k = 4, n = 14: least value 8
+k = 5, n = 17: least value 32
+k = 6, n = 20: least value 96
+k = 7, n = 23: least value 256
+k = 8, n = 26: least value 256
+k = 9, n = 29: least value -4608
+k = 10, n = 32: least value -61952
+k = 11, n = 35: least value -585728
+k = 12, n = 38: least value -4952064
+== direct counting of all characters
+m=4 k=2 n=8 (3k+2): 1 pairs x 35 size vectors, least difference -2, 1 cases <= 0 in 1 pairs, lines 1
+m=5 k=3 n=11 (3k+2): 2 pairs x 210 size vectors, least difference 0, 4 cases <= 0 in 1 pairs, lines 1
+m=5 k=4 n=14 (3k+2): 2 pairs x 715 size vectors, least difference -8, 4 cases <= 0 in 1 pairs, lines 1
+m=6 k=4 n=14 (3k+2): 18 pairs x 1287 size vectors, least difference 0, 10 cases <= 0 in 2 pairs, lines 1 3
+m=7 k=4 n=14 (3k+2): 146 pairs x 1716 size vectors, least difference -28, 9 cases <= 0 in 9 pairs, lines 1 2 3 6 8 10 62 100 102
+m=8 k=4 n=14 (3k+2): 2237 pairs x 1716 size vectors, least difference -30, 1 cases <= 0 in 1 pairs, lines 1
+m=4 k=2 n=9 (3k+3): 1 pairs x 56 size vectors, least difference 2, 0 cases <= 0 in 0 pairs
+m=5 k=2 n=9 (3k+3): 2 pairs x 70 size vectors, least difference 8, 0 cases <= 0 in 0 pairs
+m=6 k=2 n=9 (3k+3): 18 pairs x 56 size vectors, least difference 14, 0 cases <= 0 in 0 pairs
+m=7 k=2 n=9 (3k+3): 146 pairs x 28 size vectors, least difference 18, 0 cases <= 0 in 0 pairs
+m=8 k=1 n=8 (3k+5): 2237 pairs x 1 size vectors, least difference 4, 0 cases <= 0 in 0 pairs
+m=8 k=1 n=9 (3k+6): 2237 pairs x 8 size vectors, least difference 4, 0 cases <= 0 in 0 pairs
+m=8 k=2 n=9 (3k+3): 2237 pairs x 8 size vectors, least difference 20, 0 cases <= 0 in 0 pairs
+m=8 k=2 n=10 (3k+4): 2237 pairs x 36 size vectors, least difference 28, 0 cases <= 0 in 0 pairs
+m=8 k=3 n=12 (3k+3): 2237 pairs x 330 size vectors, least difference 54, 0 cases <= 0 in 0 pairs
+m=8 k=4 n=15 (3k+3): 2237 pairs x 3432 size vectors, least difference 86, 0 cases <= 0 in 0 pairs
+== spot checks for large k
+m=8: 25 random pairs, 40 random size vectors each, k = 5 to 60, n = 3k + 3: all coefficients > 0
+m=8: 25 random pairs, 40 random size vectors each, k = 5 to 60, n = 3k + 3: all coefficients > 0
+m=8: 25 random pairs, 40 random size vectors each, k = 5 to 60, n = 3k + 3: all coefficients > 0
+m=8: 25 random pairs, 40 random size vectors each, k = 5 to 60, n = 3k + 3: all coefficients > 0
+
+== margin.sh: the reviewed program with its margin (separate run, about 8 min on 4 cores)
+pairs_7.txt [0::4]: 37 of 37 pairs proved, 1316230 one-variable families, 434815 mergers, margin 1.09e-05, 3 unclear
+pairs_7.txt [1::4]: 37 of 37 pairs proved, 1316235 one-variable families, 434816 mergers, margin 1.09e-06, 0 unclear
+pairs_7.txt [2::4]: 36 of 36 pairs proved, 1280690 one-variable families, 423070 mergers, margin 3.46e-07, 0 unclear
+pairs_7.txt [3::4]: 36 of 36 pairs proved, 1280745 one-variable families, 423081 mergers, margin 2.52e-07, 5 unclear
+pairs_8.txt [0::4]: 560 of 560 pairs proved, 140000490 one-variable families, 46310082 mergers, margin 3.54e-09, 19 unclear
+pairs_8.txt [1::4]: 559 of 559 pairs proved, 139747932 one-variable families, 46226874 mergers, margin 1.18e-08, 50 unclear
+pairs_8.txt [2::4]: 559 of 559 pairs proved, 139749387 one-variable families, 46227165 mergers, margin 9.07e-09, 24 unclear
+pairs_8.txt [3::4]: 559 of 559 pairs proved, 139752187 one-variable families, 46227725 mergers, margin 1.90e-08, 28 unclear
