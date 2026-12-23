@@ -87,7 +87,15 @@ die Kosten mit der Größe der Klasse malnehmen. Verbunden sind zwei Klassen, we
 3. Für jede Tabelle und jede dort genannte Form das Netzwerk aus Lemma 2 und darin ein Fluss. Kapazitäten und Flusserhaltung werden danach Kante für Kante geprüft. Der Flusswert ist die Schranke für A oder B, dem Algorithmus muss man also nicht glauben.
 4. Ein Paar von Formen gilt als erledigt, wenn die beiden Schranken einer Tabelle zusammen > −ε sind. Am Ende müssen alle Paare erledigt sein.
 
-@@ERGEBNIS_SCHNITT@@
+**Ergebnis.** Ausgaben in `ergebnisse/check_cert_N_K.txt`, jeweils mit der Zeile `ALL PAIRS COVERED`:
+
+| n, k | Formen | Paare von Formen | Tabellen | davon mit η |
+|---|---|---|---|---|
+| 15, 4 | 265 | 70.225 | 79 | 2 |
+| 16, 4 | 552 | 304.704 | 10 | 0 |
+| 17, 4 | 1.132 | 1.281.424 | @@N17@@ | 0 |
+
+Am Rand n = 15 ist es am knappsten: Für die 47 gleichmäßigsten Formen mit 6 oder 7 Kirschen (Kirsche = zwei Blätter am selben inneren Knoten) braucht man viele kleine Gruppen, danach wird es leichter.
 
 ## 5. Flüsse je Form (n = 18, 19, 20 und n = 15, k = 3)
 
@@ -110,4 +118,58 @@ also ist die Summe der ersten Klammer über X höchstens 0 für jedes j. Die zwe
 `check_flows.cpp` rechnet die Ungleichung für alle (t, s) nach und für **jede Form und jede Option** eine Verteilung: Erst versucht es eine gewichtete Aufteilung, aufgerundet in ganzen Zahlen und danach gegen die Grenzen geprüft. Reicht sie nicht, sucht
 es einen Maximalfluss und prüft ihn Kante für Kante. Die Vollständigkeit der Formenliste prüft es wie oben.
 
-@@ERGEBNIS_FLUSS@@
+**Ergebnis.** Ausgaben in `ergebnisse/check_flows_N_K.txt`, jeweils mit der Zeile `TABLE HOLDS FOR ALL SHAPES`:
+
+| n, k | Formen | Optionen | Tabelle |
+|---|---|---|---|
+| 15, 3 | 265 | 4 | `tabellen/ft15_3` |
+| 18, 4 | 2.410 | 6 | `tabellen/ft18` |
+| 19, 4 | 5.098 | 5 | `tabellen/ft19` |
+| 20, 4 | 11.020 | 5 | `tabellen/ft20` |
+
+## 6. Zusammengesetzt
+
+n ≥ 21: `../schranke-4-25k/`. n = 18, 19, 20: Lemma 3 mit c ≥ 1. n = 15, 16, 17: Lemma 1 mit c ≥ 1. In allen Fällen kommt c ≥ 1 aus Abschnitt 2 (d). ∎
+
+## 7. Nebenbei: k = 2 und k = 3
+
+Mit denselben Programmen sind auch die Fälle (9, 2), (10, 2), (12, 3), (13, 3) und (14, 3) durchgerechnet (`tabellen/n9` bis `n14`), dazu (15, 3) oben. Zusammen mit den geprüften Schranken n_2 = 11 und n_3 = 16 wäre das die Vermutung für
+k = 2 und k = 3 im ganzen Bereich. Dafür gibt es schon fremde Ergebnisse (`../literatur/`), hier dient es als Probe der Methode. Für k = 2 kommt c ≥ 1 aus dem Fall k = 1 (`../pruefungen/pr-009.md`). Für den Satz in Abschnitt 1 wird davon nur (15, 3) gebraucht.
+
+## 8. Gegenproben
+
+- **Wo die Vermutung falsch ist, muss die Methode scheitern, und zwar genau dort.** Bei n = 8, k = 2 findet die Suche für 15 der 16 Paare von Formen eine Tabelle, nur für eine Form gegen sich selbst nicht. Bei n = 11, k = 3 (18 Formen, jede gegen sich selbst) scheitert sie an genau drei Formen. `counterexamples.py` zählt direkt nach: Genau bei diesen vier Formen findet ein einziges Umhängen einen Baum derselben Form, der T schlägt, bei allen
+  anderen Formen findet es keinen (`ergebnisse/gegenprobe.txt`).
+- `selftest.py` rechnet für zufällige echte Baumpaare die Gleichung E = εc + P + R, die Tatsachen (a) bis (c) und die Schranken A und B mit eigenem Code nach. Ausgabe in `ergebnisse/selftest.txt`, ohne Abweichung.
+- `check_cert -full` rechnet ohne Symmetrien. Bei n = 12 über alle Paare und bei n = 15 für die beiden Tabellen mit η kommen dieselben Ergebnisse heraus (`ergebnisse/check_cert_full.txt`; „NOT COMPLETE“ steht dort bei n = 15 nur, weil es zwei von 79 Tabellen sind).
+- Eine absichtlich verfälschte Tabelle wird abgelehnt (`ergebnisse/gegenprobe.txt`).
+- Die Prüfung hat unterwegs echte Fehler gefunden: Eine an 20 Stichproben gefundene Tabelle für n = 18 fiel bei 2 von 2.410 Formen durch und wurde ersetzt. Ein Zählfehler im Prüfprogramm bei η fiel auf, weil Suche und Prüfung nicht übereinstimmten.
+
+## 9. Nachrechnen
+
+    cd kleine-k
+    for p in check_cert check_flows; do g++ -O3 -march=native -std=c++17 -pthread -o $p $p.cpp; done
+    python3 ../nachrechnung/shapes.py 15 1 | sed 's/^1 //' > /tmp/shapes_15.txt       # ebenso für die anderen n
+    ./check_flows /tmp/shapes_15.txt 4 tabellen/ft15_3
+    ./check_cert  /tmp/shapes_15.txt 4 tabellen/n15/*.txt
+
+Der Liste der Formen muss man nicht glauben, die Vollständigkeit prüft das Programm. Dauer mit vier Kernen: n = 15 etwa 3 Minuten, n = 16 etwa 10, n = 17 @@T17@@, n = 18 bis 20 je 5 bis 20 Minuten. Mit mehreren Aufrufen lässt sich das aufteilen, dann muss
+man die Paare selbst zusammenzählen (bei n = 16 und 17 so geschehen, siehe die Ausgaben).
+
+Die Tabellen hat `suche/search_cert.py` oder ein Vorläufer davon gefunden, mit Gleitkommazahlen. Darauf kommt es für den Beweis nicht an. `make_flow_table.py` findet die Fluss-Tabellen.
+
+## 10. Was ein Prüfer ansehen sollte
+
+1. Lemma 1 und der Übergang „nur die Form zählt“, besonders dass auch T und S von **gleicher** Form erfasst sind (die Paare (i, i)).
+2. Das Zusammenfassen nach Symmetrien (Abschnitt 4).
+3. Ob `check_cert.cpp` und `check_flows.cpp` genau die Größen aus Abschnitt 3 und 5 rechnen. Am besten mit einem eigenen Programm für A(T) und B(S), wenigstens bei n = 15.
+4. Der Fall c ≥ 1 bei n = 15: Er hängt an der Tabelle für (15, 3) und am geprüften Fall (15, 2).
+
+**Für Lean** ist das noch zu groß: Bei n = 17 wären je Form 65.535 Merkmale durchzurechnen.
+
+## 11. Quellen und Einordnung
+
+- Vermutung: M. Fischer, arXiv 2403.01282. Umfärben einzelner Blätter und die gleiche Verteilung von t und s: siehe die Quellen in `../schranke-5k/BEWEIS.md` (Vu-Le, Pomirleanu, Steel).
+- Minimalschnitt für Funktionen mit Schrittweite höchstens 1 auf einem Graphen ist ein Standardverfahren (H. Ishikawa, Exact optimization for Markov random fields with convex priors, 2003), das hier aus dem Gedächtnis zitiert ist. Der Beweis oben braucht es nicht.
+- Eine eigene Suche nach Vorläufern für diesen Weg hat es nicht gegeben.
+- Alles hier hat eine KI (Claude Opus 5.6) geschrieben und gerechnet. **Kein Mathematiker hat es geprüft.**
