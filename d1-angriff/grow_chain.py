@@ -2,12 +2,12 @@
 
 Candidates: three more leaves, as new blocks of size 1..3 (put on an edge next to the same block in T and in S) and/or as
 growth of old blocks, sometimes with one extra random move in S or T. The candidate with the smallest value
-max gain * n / |A_k| is kept; the best three are lengthened further. Every line of OUT is a pair for frontier.py check."""
+max gain * n / |A_k| is kept (RADIUS 100: one block to any place, 101: any regrafting); the best three are lengthened further. Every line of OUT is a pair for frontier.py check."""
 import random
 import sys
 import time
 from multiprocessing import Pool
-from frontier import Tree, count, moves, order_of
+from frontier import Tree, all_moves, count, moves, order_of
 
 
 def value(a):
@@ -20,8 +20,13 @@ def value(a):
                 return 9e9, a
     size, base = count(T, S, sizes, k, order_of(T, S, m))
     top = -9e9
-    for i, x, y, d in moves(T, S, m, radius):
-        s2 = S.move(i, x, y)
+    if radius < 100:
+        mv = [(i, x, y) for i, x, y, d in moves(T, S, m, radius)]
+    else:
+        mv = list(all_moves(S, m, radius > 100))
+    random.Random(m).shuffle(mv)                          # a good move is usually met early
+    for q in mv:
+        s2 = S.move(*q)
         top = max(top, (base - count(T, s2, sizes, k, order_of(T, s2, m))[1]) * n / size)
         if top > 0.03:
             break

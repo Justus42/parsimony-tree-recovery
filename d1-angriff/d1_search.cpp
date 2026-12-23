@@ -185,20 +185,31 @@ int main(int argc, char** argv) {
     for (size_t jb = 0; jb < jobs.size(); jb++) {
         Job J = jobs[jb]; mt19937_64 g(seed * 1000003 + jb); int m = grow ? 0 : joint ? atoi(argv[2]) : J.size.size(), n = grow ? 3 * J.k + 3 : joint ? atoi(argv[4]) : 0; auto t0 = chrono::steady_clock::now(); auto el = [&]() { return chrono::duration<double>(chrono::steady_clock::now() - t0).count(); };
         auto unif = [&]() { return (g() >> 11) * 0x1p-53; }; Tree T = joint ? Tree() : parse(J.T, m); vector<int> size = J.size; Planes P; Places pl; if (!joint) P.build(T, m, J.k, size), pl = places(T, m, min(R, 99));
-        double low = 1e9, shown = 1e9; string lowText; long evals = 0, found = 0, runs = 0; vector<double> ends;
+        double low = 1e9, shown = 1e9; string lowText; long evals = 0, found = 0, runs = 0; double buildTime = 0; bool hot = false; vector<double> ends;
         while (el() < seconds) {
             Tree S;
-            if (grow) { Pair q = seeds[g() % seeds.size()]; if (!growTo(q, J.k, atoi(argv[3]), maxSize, g)) continue; T = q.T; S = q.S; size = q.size; m = size.size(); if (commonCherry(T, S, m)) continue; P.build(T, m, J.k, size); pl = places(T, m, min(R, 99)); }
+            if (grow) {                                // best of 12 lengthened pairs
+                double top = 1e9;
+                int now = 0; for (int x : seeds[0].size) now += x;
+                for (int h = 0; h < (now == n ? 1 : 12); h++) {     // without growth: just another run from a seed
+                    hot = now == n;
+                    Pair q = seeds[g() % seeds.size()]; if (!growTo(q, J.k, atoi(argv[3]), maxSize, g)) continue;
+                    int l = q.size.size(); if (commonCherry(q.T, q.S, l)) continue;
+                    static thread_local Planes Q; Q.build(q.T, l, J.k, q.size); Places z = places(q.T, l, min(R, 99)); double v = best(q.S, Q, z, R);
+                    if (v < top) { top = v; T = q.T; S = q.S; size = q.size; m = l; swap(P, Q); pl = z; }
+                }
+                if (top > 1e8) continue;
+            }
             else if (joint) { T = randomTree(m, g, g() % 2); size.assign(m, 1); int left = n - m; for (int i = 0; i < m && left > 0; i++) if (g() % 8) size[i]++, left--; for (int guard = 0; left > 0; guard++) { int i = g() % m; if (size[i] < maxSize) size[i]++, left--; } P.build(T, m, J.k, size); pl = places(T, m, min(R, 99)); }
             if (!grow) S = startS(T, m, g);
-            if (commonCherry(T, S, m)) continue; runs++; double v = best(S, P, pl, R), temp = grow ? 0.01 : 0.25; evals++; int idle = 0; double top = v;
+            if (commonCherry(T, S, m)) continue; runs++; double v = best(S, P, pl, R), temp = grow ? hot ? 0.08 : 0.01 : 0.25; evals++; int idle = 0; double top = v;
             while (idle < 60 * m && el() < seconds) {
-                Tree S2 = S, T2 = T; vector<int> z2 = size; int w = g() % 20; bool changed = false;
+                Tree S2 = S, T2 = T; vector<int> z2 = size; int w = g() % 20; if (w >= 18 && buildTime > 0.4 * el()) w = g() % 18; bool changed = false;   // rebuilding is expensive for many blocks
                 if (!joint || w < 18) { if (w < 13) randomMove(S2, m, g, g() % 2, g() % 2); else if (w < 15) swapLeaves(S2, g() % m, g() % m); else { randomMove(S2, m, g, true, false); randomMove(S2, m, g, true, false); } }
                 else if (w < 19) changed = randomMove(T2, m, g, g() % 2, g() % 2);
                 else { int i = g() % m, j = g() % m; if (i == j) continue; if (g() % 2) swap(z2[i], z2[j]); else if (z2[i] > 1 && z2[j] < maxSize) z2[i]--, z2[j]++; changed = z2 != size; if (!changed) continue; }
                 if (commonCherry(T2, S2, m)) { idle++; continue; }
-                static thread_local Planes Q; Places pq; double u; if (changed) { Q.build(T2, m, J.k, z2); pq = places(T2, m, min(R, 99)); u = best(S2, Q, pq, R); } else u = best(S2, P, pl, R);
+                static thread_local Planes Q; Places pq; double u; if (changed) { double b0 = el(); Q.build(T2, m, J.k, z2); buildTime += el() - b0; pq = places(T2, m, min(R, 99)); u = best(S2, Q, pq, R); } else u = best(S2, P, pl, R);
                 evals++; temp = max(1e-4, temp * 0.997); if (u <= v || unif() < exp((v - u) / temp)) { S = S2; v = u; if (changed) { T = T2; size = z2; swap(P, Q); pl = pq; } }
                 if (v < top - 1e-9) top = v, idle = 0; else idle++;
                 if (v < low - 1e-9) { low = v; lowText = ""; for (int s : size) lowText += (lowText.empty() ? "" : ",") + to_string(s); lowText = to_string(J.k) + " " + lowText + " " + text(T, m) + " " + text(S, m); }

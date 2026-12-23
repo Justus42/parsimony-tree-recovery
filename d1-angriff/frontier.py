@@ -5,6 +5,7 @@ from missing blocks (the frontier), and for each such state two polynomials in z
 characters so far, stored as one big integer each (Kronecker substitution z = 2^B). States are identified under
 swapping the two colours. Fast when T and S share long chains.
 
+frontier.py every < pairs             best gain over ALL places of one block and over ALL regraftings of S (claim D)
 frontier.py check [RADIUS] < pairs    "k sizes T S" per line: gains of all moves of one block to a split common to S - B
                                       and T - B at distance <= RADIUS (default 1) from its true place, exact"""
 import sys
@@ -46,10 +47,10 @@ class Tree:
             return v if v < m else tuple(go(w, v) for w in self.adj[v] if w != p)
         return (0, go(self.adj[0][0], 0))
 
-    def move(self, i, x, y):
-        """leaf i to the edge x-y"""
+    def move(self, i, x, y, p=None):
+        """leaf i (or the part behind i seen from p) to the edge x-y"""
         adj = {v: list(w) for v, w in self.adj.items()}
-        p = adj[i][0]
+        p = adj[i][0] if p is None else p
         a, b = [w for w in adj[p] if w != i]
         adj[a][adj[a].index(p)] = b
         adj[b][adj[b].index(p)] = a
@@ -213,6 +214,20 @@ def moves(T, S, m, radius):
                         yield i, v, w, dist[s]
 
 
+def all_moves(S, m, parts):
+    """(v, x, y, p): every regrafting of one block, or with parts=True of any subtree of S"""
+    for v in S.adj:
+        for p in S.adj[v]:
+            if p < m or (v >= m and not parts):
+                continue
+            todo = [(w, u) for u in S.adj[p] if u != v and u >= m for w in S.adj[u] if w != p]
+            while todo:
+                w, u = todo.pop()
+                yield v, u, w, p
+                if w >= m:
+                    todo += [(q, w) for q in S.adj[w] if q != u]
+
+
 def job(a):
     T, S, sizes, k, order = a
     return count(T, S, sizes, k, order)
@@ -241,8 +256,19 @@ if __name__ == "__main__":
             if len(w) < 4:
                 continue
             k, sizes = int(w[0]), [int(v) for v in w[1].split(",")]
-            size, E, by = check(k, sizes, eval(w[2]), eval(w[3]), radius, pool)
+            if sys.argv[1] != "every":
+                size, E, by = check(k, sizes, eval(w[2]), eval(w[3]), radius, pool)
             n = sum(sizes)
+            if sys.argv[1] == "every":
+                m = len(sizes)
+                T, S = Tree.parse(eval(w[2]), m), Tree.parse(eval(w[3]), m)
+                mv = list(all_moves(S, m, True))
+                res = pool.map(job, [(T, s, sizes, k, order_of(T, s, m)) for s in [S, T] + [S.move(*q) for q in mv]], chunksize=8)
+                g = [(res[0][1] - r[1], S.move(*q).nested(m), q[0] < m) for q, r in zip(mv, res[2:])]
+                one, top = max((x for x in g if x[2]), key=lambda x: x[0]), max(g, key=lambda x: x[0])
+                print(f"k={k} n={n} |A_k|={res[0][0]} E(S)={res[0][1] - res[1][1]} best gain: one block anywhere {one[0]} (normalised {one[0] * n / res[0][0]:.5f}), "
+                      f"any of {len(mv)} regraftings {top[0]} (normalised {top[0] * n / res[0][0]:.5f}) -> {str(top[1]).replace(' ', '')}  {w[1]} {w[2]} {w[3]}", flush=True)
+                continue
             print(f"k={k} n={n} |A_k|={size} E(S)={E} best gain by distance (block): "
                   + " ".join(f"{d}:{g}({i})" for d, (g, i) in sorted(by.items()))
                   + f" | normalised {max(g for g, i in by.values()) * n / size:.5f}  {w[1]} {w[2]} {w[3]}", flush=True)
