@@ -1,0 +1,13 @@
+leaf 0 good x: [] 
+leaf 1 good x: [] 
+leaf 2 good x: [] 
+leaf 3 good x: [] (x = 8: first negative k, a, value = (6, 4, -2))
+leaf 4 good x: [] 
+leaf 5 good x: [] 
+leaf 6 good x: [9] 
+leaf 7 good x: [] 
+leaf 8 good x: [] (x = 3: first negative k, a, value = (6, 4, -2))
+leaf 9 good x: [6] 
+leaf 10 good x: [] 
+leaf 11 good x: [] 
+leaf 12 good x: [] 

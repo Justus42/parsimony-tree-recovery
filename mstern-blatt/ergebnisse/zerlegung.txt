@@ -1,0 +1,36 @@
+n=6 leaf tests=65520
+  G (M*)       violations c=2:      0   c=3:      0
+  plus         violations c=2:      0   c=3:      0
+  (1-z)O       violations c=2:      0   c=3:      0
+  G - z D1     violations c=2:  24480   c=3:  23040
+  G - D1       violations c=2: 169200   c=3: 198000
+n=8 leaf tests=2400
+  G (M*)       violations c=2:      0   c=3:      0
+  plus         violations c=2:      0   c=3:      0
+  (1-z)O       violations c=2:    288   c=3:      0
+  G - z D1     violations c=2:   1239   c=3:   1028
+  G - D1       violations c=2:  13960   c=3:  17843
+n=9 leaf tests=2700
+  G (M*)       violations c=2:      0   c=3:      0
+  plus         violations c=2:      0   c=3:      0
+  (1-z)O       violations c=2:    126   c=3:     54
+  G - z D1     violations c=2:   1755   c=3:   1169
+  G - D1       violations c=2:  20257   c=3:  24876
+n=10 leaf tests=3000
+  G (M*)       violations c=2:      0   c=3:      0
+  plus         violations c=2:      0   c=3:      0
+  (1-z)O       violations c=2:    154   c=3:     13
+  G - z D1     violations c=2:   2557   c=3:   1635
+  G - D1       violations c=2:  27698   c=3:  32637
+n=11 leaf tests=3300
+  G (M*)       violations c=2:      0   c=3:      0
+  plus         violations c=2:      0   c=3:      0
+  (1-z)O       violations c=2:     90   c=3:     18
+  G - z D1     violations c=2:   3307   c=3:   1416
+  G - D1       violations c=2:  32510   c=3:  40883
+n=12 leaf tests=3600
+  G (M*)       violations c=2:      0   c=3:      0
+  plus         violations c=2:      0   c=3:      0
+  (1-z)O       violations c=2:     71   c=3:      3
+  G - z D1     violations c=2:   4880   c=3:   1565
+  G - D1       violations c=2:  38513   c=3:  47261
