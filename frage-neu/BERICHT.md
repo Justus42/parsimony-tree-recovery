@@ -9,8 +9,8 @@ Alles hier stammt von einer KI. Kein Mathematiker und keine zweite Sitzung hat e
 |---|---|---|
 | **Abstands-Fassung** | Der Vorsprung von T ist mindestens ein Viertel eines gewichteten Quartett-Abstands Q(T,S) | vermutet, kein Gegenbeispiel |
 | **Kirschenschritt mit Bezahlung** (JQ) | Entfernt man eine beliebige Kirsche aus beiden Bäumen, sinkt der Vorsprung mindestens um ein Viertel dessen, was Q verliert | vermutet. Alle Paare mit 5 bis 9 Blättern, Suche bis n = 22 |
-| Q > 0 im Bereich | reine Aussage über Quartette, ohne Merkmale | vermutet, dieselben Paare |
-| Satz A | JQ und Q > 0 ergeben die ganze Vermutung für alle k | behauptet (Handbeweis, Abschnitt 2) |
+| **Q-Aussage** | A_Q(T,S; k,0) > 0 für n ≥ 3k + 3 und T ≠ S. Reine Aussage über Quartette, ohne Merkmale | vermutet. Alle Paare mit 6 bis 9 Blättern, Suche bis n = 18 |
+| Satz A | JQ und die Q-Aussage ergeben die ganze Vermutung für alle k | behauptet (Handbeweis, Abschnitt 2) |
 | **Dreierschritt** | Es gibt eine Kirsche {i,j} von T und ein drittes Blatt l mit D_k(T,S) ≥ D_k(ohne ij) + 2·D_{k−1}(ohne ij) + 2·D_{k−1}(ohne ijl), im Bereich | vermutet. Alle Paare mit 7 und 8 Blättern, Suche bis n = 17 |
 | Satz B | Der Dreierschritt ergibt: Kein Baum ist besser als T. Dass T der **einzige** beste ist, folgt so noch nicht | behauptet (Handbeweis, Abschnitt 3) |
 | Dreierschritt, l nur aus der direkten Nachbarschaft der Kirsche | falsch, wenn man bei zwei benachbarten Kirschen l aus der anderen nimmt | widerlegt durch Rechnung, n = 17, exakt |
@@ -48,12 +48,14 @@ Q zählt also, an wie vielen Stellen S den Baum T falsch gruppiert, mit Gewichte
 >
 >     A_G(T,S; k,a) ≥ A_G(T−ij, S−ij; k, a+1).
 
-> **Satz A** (behauptet). Gilt JQ_γ für ein γ > 0 und jeweils mindestens eine Kirsche, und ist A_Q > 0 im Bereich für T ≠ S, dann gilt die ganze Vermutung.
+> **Satz A** (behauptet). Gilt JQ_γ für ein γ > 0 und jeweils mindestens eine Kirsche, und ist A_Q(T,S; k,0) > 0 für alle T ≠ S und n ≥ 3k + 3, dann gilt die ganze Vermutung.
 
-*Beweis.* (n − 2) + 2(a + 1) = n + 2a, der Bereich bleibt erhalten. Bei höchstens drei Blättern und bei gleichen Bäumen ist G = 0. Induktion nach n gibt A_G ≥ 0, also A_F ≥ γ·A_Q > 0. Für a = 0 ist das D_k > 0 für n ≥ 3k + 3. ∎
+*Beweis.* (n − 2) + 2(a + 1) = n + 2a, der Bereich bleibt erhalten. Bei höchstens drei Blättern und bei gleichen Bäumen ist G = 0. Induktion nach n gibt A_G ≥ 0 im ganzen Bereich. Für a = 0 heißt das D_k ≥ γ·A_Q(T,S; k,0) > 0 für n ≥ 3k + 3. ∎
 
-**Warum das leichter sein könnte.** (1) Der Schritt hat jetzt etwas zum Bezahlen, und zwar genau dort, wo S von T abweicht. (2) Der Beweis braucht keinen Startwert mit acht Blöcken und keine Sonderrolle von (2,2,2,2). (3) Q ist eine Summe über Vierergruppen, man kann also Stelle für Stelle vergleichen. (4) Q > 0 ist eine Frage ganz ohne Merkmale.
-**Was dagegen spricht.** JQ ist stärker als J★ plus Induktion. Fällt JQ, sagt das nichts gegen die Vermutung. Einzelne Gewichte in Q haben negative Koeffizienten, Q > 0 ist also nicht offensichtlich.
+**Berichtigt am 23.12.2026** nach dem Gegenlesen: Zuerst stand hier A_Q > 0 im **ganzen** Bereich. Das ist falsch. Beim Paar (2,2,2,2), n = 8, ist F = Q = 1, und A_Q ist genau 0 zum Beispiel für k = 3, a = 2 und für k = 5, a = 5. Der Beweis braucht A_Q > 0 nur für a = 0. Dort liegt bei n = 8 nur k = 1 im Bereich, und da ist A_Q = 2.
+
+**Warum das leichter sein könnte.** (1) Der Schritt hat jetzt etwas zum Bezahlen, und zwar genau dort, wo S von T abweicht. (2) Der Beweis braucht keinen Startwert mit acht Blöcken und keine Sonderrolle von (2,2,2,2): In der Induktion wird nur ≥ 0 gebraucht, und das stimmt dort auch, wo A_Q = 0 ist. (3) Q ist eine Summe über Vierergruppen, man kann also Stelle für Stelle vergleichen. (4) Die Q-Aussage ist eine Frage ganz ohne Merkmale.
+**Was dagegen spricht.** JQ ist stärker als J★ plus Induktion. Fällt JQ, sagt das nichts gegen die Vermutung. Einzelne Gewichte in Q haben negative Koeffizienten, die Q-Aussage ist also nicht offensichtlich.
 
 **Rechnung zu JQ** (`jqb.cpp`, γ = 1/4). „Reserve“ ist der kleinste Quotient (Gewinn von F)/(Gewinn von Q), er muss mindestens 1/4 sein.
 
@@ -69,7 +71,8 @@ Q zählt also, an wie vielen Stellen S den Baum T falsch gruppiert, mit Gewichte
 
 - **Knappster Fall:** T ist eine Raupe, S nimmt ihr letztes Dreierende ((a,b),c), ordnet es um und hängt es ans andere Ende. Die Reserve pendelt sich bei etwa 0,28 ein und fällt bis Ordnung 60 nur noch langsam. **1/4 ist also knapp gewählt.** Jedes feste γ > 0 würde genügen.
 - Das Paar n = 33 aus der Widerlegung von N ist ein Nachbarpaar, dort ist F = Q.
-- Q selbst war nie negativ (`qneg.cpp`, `jqb.cpp`), kleinster Quotient Q/F 0,048.
+- Kein Koeffizient von Q war negativ (`qneg.cpp`, `jqb.cpp`), kleinster Quotient Q/F 0,032 (n = 18).
+- **Q-Aussage:** Bei allen Paaren n = 6 bis 9 und in der Suche n = 12, 13, 15, 18 ist A_Q für a = 0 mindestens 2. Im ganzen Bereich war A_Q nie negativ und bis n = 9 nur bei (2,2,2,2) genau 0 (Ausgabe `ergebnisse/q_vorzeichen.txt`).
 - F/Q war nie kleiner als 0,67 (n ≤ 15) und 0,61 (zusammengesetzt, n ≤ 50).
 - **Zweites Programm** (`check.py`, Python, Brüche, eigene Formel für Q): alle Paare n = 6, 24 Zufallspaare n = 7 bis 9 und ein Paar der Raupenfamilie. Kein Verstoß, die Vergleichswerte stimmen überein.
 
@@ -100,7 +103,7 @@ Für „T ist der einzige beste Baum“ muss zusätzlich an einer Stelle echt > 
 | gezielte Suche n = 10 bis 17, T mit zwei bis vier Enden (n = 17: nur 30.000 Paare, dünn) | 0 |
 | Bäume mit 16 bis 32 gleichen Umbaustellen, n = 113 bis 257, Grenzwert hoher Ordnung | 0 |
 
-**Man muss wählen dürfen.** Für jede Kirsche stimmt der Dreierschritt nicht (n = 7). Und bei zwei benachbarten Kirschen reicht ein l aus der Nachbarkirsche nicht: Exaktes Gegenbeispiel mit n = 17 in `pairs_double.txt`. Alle vier Kirschen von T scheitern dann ab k = 6 (kleinster Wert −768 bis Ordnung 8). Mit dem nächsten Blatt hinter den beiden Kirschen klappt es an allen vieren. Gefunden bei n = 129 (`rest_big.py`), exakt nachgezählt bei n = 9 und 17 (`check.py`).
+**Man muss wählen dürfen.** Für jede Kirsche stimmt der Dreierschritt nicht (n = 7). Und bei zwei benachbarten Kirschen reicht ein l aus der Nachbarkirsche nicht: Exaktes Gegenbeispiel mit n = 17 in `pairs_double.txt`. Alle vier Kirschen von T scheitern dann ab k = 6 (kleinster Wert −1536 bis Ordnung 8, gemessen in A_F, also mit dem Faktor 2 aus der Definition; ohne ihn −768). Mit dem nächsten Blatt hinter den beiden Kirschen klappt es an allen vieren. Gefunden bei n = 129 (`rest_big.py`), exakt nachgezählt bei n = 9 und 17 (`check.py`).
 **Folge.** An solchen Doppelenden hebt sich der Vorsprung im Rest nicht mehr ganz weg. Ein Beweis muss sie gesondert behandeln.
 
 ## 4. Was gefallen ist oder nichts bringt
@@ -120,7 +123,7 @@ Für „T ist der einzige beste Baum“ muss zusätzlich an einer Stelle echt > 
 
 1. **Gegenspieler auf beide Fassungen**, vor jedem Beweisversuch. Für JQ: hohe Ordnung, T Raupe, lange Umzüge. Für den Dreierschritt: T, dessen Enden alle Doppelkirschen sind, n = 17 bis 25. Dort ist die Suche dünn.
 2. Halten sie, zuerst der **Dreierschritt an einem Dreierende** ((i,j),l). Das ist die einzige Fassung, in der der unbekannte Vorsprung gar nicht mehr vorkommt.
-3. Getrennt davon Q > 0. Das ist eine abgeschlossene Aufgabe ohne Merkmale. Sie lohnt aber erst, wenn JQ Bestand hat.
+3. Getrennt davon die Q-Aussage (a = 0). Das ist eine abgeschlossene Aufgabe ohne Merkmale. Sie lohnt aber erst, wenn JQ Bestand hat.
 
 ## 6. Wiederholen
 

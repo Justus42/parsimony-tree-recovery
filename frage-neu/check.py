@@ -101,11 +101,12 @@ def step(T,S,n,g=Q_(1,4)):
                 if b>0 and (mn is None or a/b<mn): mn=a/b
     return f,q,bad,mn
 def triple(T,S,n,c,l):
+    """A_F(T,S) - A_F(-ij) - 2*A_F(-ijl) for k=1,2,.. with the smallest a of the range, including the factor 2 of A_F"""
     f=F(T,S,n); r=[]
     a,m=remove(T,n,c); b,_=remove(S,n,c); f2=F(a,b,m); a,m=remove(T,n,c+(l,)); b,_=remove(S,n,c+(l,)); f3=F(a,b,m) if m>=4 else [Q_(0)]*(K+1)
     for j in range(K+1):
         for e in [n-3*j-6 if n-3*j-6>=0 else (n-3*j)%2]:      # smallest exponent of the range n+2a >= 3k+3, k=j+1
-            U=upow(e); r.append(sum(U[j-i]*(f[i]-f2[i]-(2*f3[i-1] if i else 0)) for i in range(j+1)))
+            U=upow(e); r.append(2*sum(U[j-i]*(f[i]-f2[i]-(2*f3[i-1] if i else 0)) for i in range(j+1)))
     return r
 def reroot(t,n):
     """nested tuple with leaf 0 anywhere -> tree below leaf 0"""
@@ -149,3 +150,7 @@ if __name__=='__main__':
             if l in c: continue
             r=triple(T,S,17,c,l); near=l in [x+8*(c[0]>8) for x in (1,2,3,4,5)]
             if near: print('n=17 cherry',c,'third leaf',l,'min',float(min(r)),'first negative at k =',next((j+1 for j,x in enumerate(r) if x<0),None))
+    # Q statement: the pair (2,2,2,2) has F = Q = 1, so A_Q = 2[w^(k-1)] u^(n+2a-3k-3) is 0 at some places with a > 0
+    T=reroot(eval('((0,1),((2,3),((4,5),(6,7))))'),8); S=reroot(eval('((0,1),((4,5),((2,3),(6,7))))'),8); f,q=pair(T,S,8)
+    AQ=lambda k,a: 2*sum(q[i]*upow(8+2*a-3*k-3)[k-1-i] for i in range(k))
+    print('(2,2,2,2): F==Q==1:',f==q==[1]+[0]*K,' A_Q(k,a):',{ka:int(AQ(*ka)) for ka in ((1,0),(2,1),(3,2),(4,4),(5,5))})
