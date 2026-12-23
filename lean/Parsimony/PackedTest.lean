@@ -1,15 +1,15 @@
 module
 
-public import Parsimony.Rows
+public import Parsimony.FixedPair
 public import Parsimony.Packing
 public import Mathlib.Data.ZMod.Basic
 
 /-!
-# Testing the case of one size for many pairs of trees at once
+# Testing P* for many pairs of trees at once
 
-`J` is a list of pairs of trees, and `f0 j`, `f1 j` are polynomials. The kernel only knows two natural numbers `x0`,
-`x1` which hold all coefficients of all these polynomials (`Rep₀`). `leafOk` tests all conditions of `claim_one` for all
-`j` with one bitwise operation, and `claim_of_leafOk` says that the test is right.
+`J` is a list of pairs of trees, and `g j` is a polynomial for each of them. The kernel only knows one natural number `x`
+which holds all coefficients of all these polynomials (`Rep₀`). `testOk` tests all conditions of `pStar_of_rows` for all
+`j` with one bitwise operation, and `pStar_of_testOk` says that the test is right.
 -/
 
 @[expose] public section
@@ -84,6 +84,14 @@ theorem dot_spec {Z : ℕ} : ∀ (cs : List ℕ) (m : ℕ) (u : ℕ → ℕ) (X 
       Finset.sum_range_succ']
     simp only [List.getD_cons_succ, List.getD_cons_zero]
     ring
+
+theorem packInt_sum {ι κ : Type*} (B : ℤ) (J : List ι) (S : Finset κ) (c : κ → ℤ) (g : κ → ι → ℤ) :
+    packInt B (J.map fun j => ∑ i ∈ S, g i j * c i) = ∑ i ∈ S, packInt B (J.map (g i)) * c i := by
+  induction J with
+  | nil => simp [packInt]
+  | cons j J ih =>
+    simp only [List.map_cons, packInt, ih, Finset.mul_sum, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun i _ => by ring
 
 /-! ## Numbers that hold many polynomials -/
 
@@ -189,20 +197,19 @@ theorem addList_spec {l l' : List ℕ} {n : ℕ} (h : l.length = n) (h' : l'.len
       List.getD_eq_default _ _ (by omega)]
 
 /-- The sums of the weights in each row, over the first `i` columns. -/
-def rowSums (N I : ℕ) : ℕ → List ℕ
-  | 0 => List.replicate (numRows N I) 0
-  | i + 1 => addList (addList (colY N I i) (colX N I i)) (rowSums N I i)
+def rowSums (L K n : ℕ) : ℕ → List ℕ
+  | 0 => List.replicate (numRows L K) 0
+  | i + 1 => addList (col L K n i) (rowSums L K n i)
 
-theorem rowSums_spec {N I : ℕ} (hI : I ≤ N) : ∀ i ≤ I, (rowSums N I i).length = numRows N I ∧
-    ∀ q, (rowSums N I i).getD q 0 = ∑ i ∈ range i, ((colY N I i).getD q 0 + (colX N I i).getD q 0)
+theorem rowSums_spec {L K : ℕ} (n : ℕ) (hLK : L ≤ K) : ∀ i ≤ L, (rowSums L K n i).length = numRows L K ∧
+    ∀ q, (rowSums L K n i).getD q 0 = ∑ i ∈ range i, (col L K n i).getD q 0
   | 0, _ => by
     refine ⟨by simp [rowSums], fun q => ?_⟩
     rw [rowSums, List.getD_eq_getElem?_getD, List.getElem?_replicate]; split_ifs <;> rfl
   | i + 1, hi => by
-    obtain ⟨h1, h2⟩ := rowSums_spec hI i (by omega)
-    obtain ⟨h3, h4⟩ := addList_spec (length_colY (N := N) (I := I) (i := i) (by omega) hI) (length_colX (i := i) (by omega) hI)
-    obtain ⟨h5, h6⟩ := addList_spec h3 h1
-    exact ⟨h5, fun q => by rw [rowSums, h6, h4, h2, Finset.sum_range_succ, add_comm]⟩
+    obtain ⟨h1, h2⟩ := rowSums_spec n hLK i (by omega)
+    obtain ⟨h5, h6⟩ := addList_spec (length_col (L := L) (K := K) (i := i) n (by omega)) h1
+    exact ⟨h5, fun q => by rw [rowSums, h6, h2, Finset.sum_range_succ, add_comm]⟩
 
 /-- The largest entry. -/
 def maxList (l : List ℕ) : ℕ := l.foldr Nat.max 0
@@ -212,86 +219,76 @@ theorem getD_le_maxList : ∀ (l : List ℕ) (q : ℕ), l.getD q 0 ≤ maxList l
   | a :: l, 0 => le_max_left _ _
   | a :: l, q + 1 => by rw [List.getD_cons_succ]; exact (getD_le_maxList l q).trans (le_max_right _ _)
 
-theorem strict_le_one (N I : ℕ) : ∀ x ∈ strict N I, x ≤ 1 := by
+theorem strict_le_one (L K : ℕ) : ∀ x ∈ strict L K, x ≤ 1 := by
   intro x hx
-  simp only [strict, List.mem_append, List.mem_map, List.mem_cons, List.mem_replicate] at hx
-  rcases hx with ⟨p, -, h⟩ | h | h
-  · rw [← h]; split_ifs <;> omega
-  · rw [h]
-  · rw [h.2]; omega
+  simp only [strict, List.mem_append, List.mem_cons, List.mem_replicate] at hx
+  omega
 
 /-- What is subtracted from the fields: the part that comes from making the coefficients nonnegative, and 1 in the
 strict rows. -/
-def corr (w n N I : ℕ) : ℕ :=
-  packN (base w n) ((List.zipWith (fun r s => Nat.mul (ones (w + 1) n) (Nat.add (Nat.mul (2 ^ w) r) s)) (rowSums N I I)
-    (strict N I)))
+def corr (w m L K n : ℕ) : ℕ :=
+  packN (base w m) ((List.zipWith (fun r s => Nat.mul (ones (w + 1) m) (Nat.add (Nat.mul (2 ^ w) r) s)) (rowSums L K n L)
+    (strict L K)))
 
-def packedY (w n N I : ℕ) : List ℕ := (List.range I).map fun i => packN (base w n) (colY N I i)
-def packedX (w n N I : ℕ) : List ℕ := (List.range I).map fun i => packN (base w n) (colX N I i)
+def packedCol (w m L K n : ℕ) : List ℕ := (List.range L).map fun i => packN (base w m) (col L K n i)
 
 /-- The highest bit of each field. -/
-def high (w n R : ℕ) : ℕ := 2 ^ w * ones (w + 1) (n * R)
+def high (w m R : ℕ) : ℕ := 2 ^ w * ones (w + 1) (m * R)
 
-/-- The test for all conditions of `claim_one` and all pairs of trees at once. -/
-def leafOk (w n D I N x0 x1 d b : ℕ) : Bool :=
-  Nat.ble 2 N && Nat.ble I N && Nat.ble I D && Nat.blt d I && Nat.blt b (2 ^ w) &&
-    Nat.blt (b * maxList (rowSums N I I) + 1) (2 ^ w) &&
+/-- The test for all conditions of `pStar_of_rows` and all `m` pairs of trees at once, for trees with `n` leaves and
+polynomials of degree `d < L`. -/
+def testOk (w m D L K n x d b : ℕ) : Bool :=
+  Nat.ble 1 K && Nat.ble L K && Nat.ble n (K + 3) && Nat.ble L D && Nat.blt d L && Nat.blt b (2 ^ w) &&
+    Nat.blt (b * maxList (rowSums L K n L) + 1) (2 ^ w) &&
       Nat.beq (Nat.land (Nat.sub
-        (dot (base w n) (packedY w n N I) (Nat.mod (Nat.add x0 (high w n D)) (base w n ^ D))
-          (dot (base w n) (packedX w n N I) (Nat.mod (Nat.add x1 (high w n D)) (base w n ^ D))
-            (high w n (numRows N I)))) (corr w n N I)) (high w n (numRows N I))) (high w n (numRows N I))
+        (dot (base w m) (packedCol w m L K n) (Nat.mod (Nat.add x (high w m D)) (base w m ^ D))
+          (high w m (numRows L K))) (corr w m L K n)) (high w m (numRows L K))) (high w m (numRows L K))
 
-theorem claim_of_leafOk {ι : Type*} {J : List ι} {w D I N x0 x1 d b : ℕ} {f0 f1 : ι → ℤ[X]}
-    (h : leafOk w J.length D I N x0 x1 d b = true) (h0 : Rep₀ J w D f0 x0 d b) (h1 : Rep₀ J w D f1 x1 d b) :
-    ∀ j ∈ J, Claim 1 (f0 j, f1 j) N := by
-  simp only [leafOk, Bool.and_eq_true, Nat.ble_eq, Nat.blt_eq] at h
-  obtain ⟨⟨⟨⟨⟨⟨hN, hI⟩, hID⟩, hd⟩, hb⟩, hS⟩, ht⟩ := h
+theorem pStar_of_testOk {ι : Type*} {J : List ι} {w D L K n x d b : ℕ} {g : ι → ℤ[X]}
+    (h : testOk w J.length D L K n x d b = true) (hg : Rep₀ J w D g x d b) :
+    ∀ j ∈ J, (g j).coeff 0 = 0 → PStar (g j) n := by
+  simp only [testOk, Bool.and_eq_true, Nat.ble_eq, Nat.blt_eq] at h
+  obtain ⟨⟨⟨⟨⟨⟨⟨hK, hLK⟩, hKn⟩, hLD⟩, hd⟩, hb⟩, hS⟩, ht⟩ := h
   have ht := Nat.eq_of_beq_eq_true ht
-  have e0 : Nat.mod (Nat.add x0 (high w J.length D)) (base w J.length ^ D) = _ := h0.digits (by omega) hb
-  have e1 : Nat.mod (Nat.add x1 (high w J.length D)) (base w J.length ^ D) = _ := h1.digits (by omega) hb
-  obtain ⟨d0, c0, -⟩ := h0
-  obtain ⟨d1, c1, -⟩ := h1
+  have e0 : Nat.mod (Nat.add x (high w J.length D)) (base w J.length ^ D) = _ := hg.digits (by omega) hb
+  obtain ⟨d0, c0, -⟩ := hg
   set Z := base w J.length with hZ
-  set R := numRows N I with hR
-  set S := maxList (rowSums N I I) with hS'
-  obtain ⟨r1, r2⟩ := rowSums_spec hI I le_rfl
-  have lt : ∀ {g : ι → ℤ[X]}, (∀ j ∈ J, ∀ i, |(g j).coeff i| ≤ b) → ∀ i, (field J w g i).toNat < Z := fun hg i => by
-    have := field_mem hb hg i; zify; rw [Int.toNat_of_nonneg this.1]; exact this.2
+  set R := numRows L K with hR
+  set S := maxList (rowSums L K n L) with hS'
+  obtain ⟨r1, r2⟩ := rowSums_spec n hLK L le_rfl
+  have lt : ∀ i, (field J w g i).toNat < Z := fun i => by
+    have := field_mem hb c0 i; zify; rw [Int.toNat_of_nonneg this.1]; exact this.2
   -- the value of a row for the pair `j`, minus 1 if it has to be positive
-  set v : ℕ → ι → ℤ := fun q j => rowVal N I (f0 j).coeff (f1 j).coeff q - (strict N I).getD q 0 with hv
+  set v : ℕ → ι → ℤ := fun q j => rowVal L K n (g j).coeff q - (strict L K).getD q 0 with hv
   have hvb : ∀ q, ∀ j ∈ J, |v q j| < 2 ^ w := by
     intro q j hj
-    have k1 : |rowVal N I (f0 j).coeff (f1 j).coeff q| ≤ b * (rowSums N I I).getD q 0 := by
+    have k1 : |rowVal L K n (g j).coeff q| ≤ b * (rowSums L K n L).getD q 0 := by
       rw [r2, rowVal]
       push_cast
       rw [Finset.mul_sum]
       refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun i _ => ?_)
-      refine (abs_add_le _ _).trans ?_
-      rw [abs_mul, abs_mul, Nat.abs_cast, Nat.abs_cast, mul_add]
-      exact add_le_add (mul_le_mul_of_nonneg_right (c0 j hj i) (by positivity))
-        (mul_le_mul_of_nonneg_right (c1 j hj i) (by positivity))
-    have k2 : (b * (rowSums N I I).getD q 0 : ℤ) ≤ b * S := by
+      rw [abs_mul, Nat.abs_cast]
+      exact mul_le_mul_of_nonneg_right (c0 j hj i) (by positivity)
+    have k2 : (b * (rowSums L K n L).getD q 0 : ℤ) ≤ b * S := by
       exact_mod_cast Nat.mul_le_mul_left b (getD_le_maxList _ q)
-    have k3 : (strict N I).getD q 0 ≤ 1 := by
-      by_cases hq : q < (strict N I).length
+    have k3 : (strict L K).getD q 0 ≤ 1 := by
+      by_cases hq : q < (strict L K).length
       · rw [List.getD_eq_getElem _ _ hq]
-        exact strict_le_one N I _ (List.getElem_mem hq)
+        exact strict_le_one L K _ (List.getElem_mem hq)
       · rw [List.getD_eq_default _ _ (by omega)]; omega
     have k4 : (b * S + 1 : ℤ) < 2 ^ w := by exact_mod_cast hS
-    have k5 : ((strict N I).getD q 0 : ℤ) ≤ 1 := by exact_mod_cast k3
-    have k6 : (0 : ℤ) ≤ (strict N I).getD q 0 := by positivity
+    have k5 : ((strict L K).getD q 0 : ℤ) ≤ 1 := by exact_mod_cast k3
+    have k6 : (0 : ℤ) ≤ (strict L K).getD q 0 := by positivity
     rw [hv]
     have := abs_le.1 k1
     exact abs_lt.2 ⟨by linarith, by linarith⟩
   -- the number in the test
-  have hy : ∀ i < I, (packedY w J.length N I).getD i 0 = ∑ q ∈ range R, (colY N I i).getD q 0 * Z ^ q := fun i hi => by
-    rw [packedY, getD_map_range _ hi, packN_eq, length_colY hi hI]
-  have hx : ∀ i < I, (packedX w J.length N I).getD i 0 = ∑ q ∈ range R, (colX N I i).getD q 0 * Z ^ q := fun i hi => by
-    rw [packedX, getD_map_range _ hi, packN_eq, length_colX hi hI]
-  have hc : (corr w J.length N I : ℤ) = ∑ q ∈ range R, packInt (2 ^ (w + 1)) (J.map fun _ => 1) *
-      (2 ^ w * (rowSums N I I).getD q 0 + (strict N I).getD q 0) * (Z : ℤ) ^ q := by
-    have hl : (List.zipWith (fun r s => Nat.mul (ones (w + 1) J.length) (Nat.add (Nat.mul (2 ^ w) r) s)) (rowSums N I I)
-        (strict N I)).length = R := by simp [r1, length_strict, hR]
+  have hy : ∀ i < L, (packedCol w J.length L K n).getD i 0 = ∑ q ∈ range R, (col L K n i).getD q 0 * Z ^ q := fun i hi => by
+    rw [packedCol, getD_map_range _ hi, packN_eq, length_col n (by omega)]
+  have hc : (corr w J.length L K n : ℤ) = ∑ q ∈ range R, packInt (2 ^ (w + 1)) (J.map fun _ => 1) *
+      (2 ^ w * (rowSums L K n L).getD q 0 + (strict L K).getD q 0) * (Z : ℤ) ^ q := by
+    have hl : (List.zipWith (fun r s => Nat.mul (ones (w + 1) J.length) (Nat.add (Nat.mul (2 ^ w) r) s)) (rowSums L K n L)
+        (strict L K)).length = R := by simp [r1, length_strict, hR]
     rw [corr, packN_eq, hl]
     push_cast
     refine Finset.sum_congr rfl fun q hq => ?_
@@ -306,24 +303,20 @@ theorem claim_of_leafOk {ι : Type*} {J : List ι} {w D I N x0 x1 d b : ℕ} {f0
     push_cast
     rw [ones_eq_packInt (by omega), List.map_flatMap, packInt_flatMap, Finset.mul_sum]
     exact Finset.sum_congr rfl fun q _ => by rw [hZ, base_cast]; ring
-  set V := dot Z (packedY w J.length N I) (Nat.mod (Nat.add x0 (high w J.length D)) (Z ^ D))
-    (dot Z (packedX w J.length N I) (Nat.mod (Nat.add x1 (high w J.length D)) (Z ^ D)) (high w J.length R)) with hV
+  set V := dot Z (packedCol w J.length L K n) (Nat.mod (Nat.add x (high w J.length D)) (Z ^ D)) (high w J.length R) with hV
   have hV1 : (V : ℤ) = high w J.length R + ∑ q ∈ range R, packInt (2 ^ (w + 1)) (J.map fun j =>
-      ∑ i ∈ range I, (((f0 j).coeff i + 2 ^ w) * (colY N I i).getD q 0 + ((f1 j).coeff i + 2 ^ w) * (colX N I i).getD q 0)) *
-        (Z : ℤ) ^ q := by
-    rw [hV, dot_spec _ D _ _ _ (by simp [packedY, hID]) (lt c0) e0, dot_spec _ D _ _ _ (by simp [packedX, hID]) (lt c1) e1,
-      show (packedY w J.length N I).length = I by simp [packedY], show (packedX w J.length N I).length = I by simp [packedX],
-      add_assoc, ← Finset.sum_add_distrib]
+      ∑ i ∈ range L, ((g j).coeff i + 2 ^ w) * (col L K n i).getD q 0) * (Z : ℤ) ^ q := by
+    rw [hV, dot_spec _ D _ _ _ (by simp [packedCol, hLD]) lt e0,
+      show (packedCol w J.length L K n).length = L by simp [packedCol]]
     push_cast
     congr 1
-    have k1 : ∀ i ∈ range I, ((field J w f1 i).toNat : ℤ) * ((packedX w J.length N I).getD i 0 : ℤ) +
-        ((field J w f0 i).toNat : ℤ) * ((packedY w J.length N I).getD i 0 : ℤ) =
-        ∑ q ∈ range R, (field J w f0 i * (colY N I i).getD q 0 + field J w f1 i * (colX N I i).getD q 0) * (Z : ℤ) ^ q := by
+    have k1 : ∀ i ∈ range L, ((field J w g i).toNat : ℤ) * ((packedCol w J.length L K n).getD i 0 : ℤ) =
+        ∑ q ∈ range R, (field J w g i * (col L K n i).getD q 0) * (Z : ℤ) ^ q := by
       intro i hi
       have hi := Finset.mem_range.1 hi
-      rw [Int.toNat_of_nonneg (field_mem hb c0 i).1, Int.toNat_of_nonneg (field_mem hb c1 i).1, hy i hi, hx i hi]
+      rw [Int.toNat_of_nonneg (field_mem hb c0 i).1, hy i hi]
       push_cast
-      rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+      rw [Finset.mul_sum]
       exact Finset.sum_congr rfl fun q _ => by ring
     rw [Finset.sum_congr rfl k1, Finset.sum_comm]
     refine Finset.sum_congr rfl fun q _ => ?_
@@ -331,20 +324,20 @@ theorem claim_of_leafOk {ι : Type*} {J : List ι} {w D I N x0 x1 d b : ℕ} {f0
     rfl
   set l := (List.range R).flatMap fun q => J.map (v q) with hl
   have hlen : l.length = J.length * R := by simp [hl, List.length_flatMap, mul_comm]
-  have hV2 : (V : ℤ) = packInt (2 ^ (w + 1)) l + high w J.length R + corr w J.length N I := by
+  have hV2 : (V : ℤ) = packInt (2 ^ (w + 1)) l + high w J.length R + corr w J.length L K n := by
     rw [hV1, hl, packInt_flatMap, hc, add_right_comm, add_comm, ← Finset.sum_add_distrib]
     congr 1
     refine Finset.sum_congr rfl fun q _ => ?_
     rw [hZ, base_cast, ← add_mul]
     congr 1
-    have := packInt_add_mul (2 ^ (w + 1)) J (2 ^ w * (rowSums N I I).getD q 0 + (strict N I).getD q 0) (v q) fun _ => 1
+    have := packInt_add_mul (2 ^ (w + 1)) J (2 ^ w * (rowSums L K n L).getD q 0 + (strict L K).getD q 0) (v q) fun _ => 1
     rw [mul_comm (packInt _ _), ← this]
     congr 1
     refine List.map_congr_left fun j _ => ?_
     simp only [hv]
     rw [r2, rowVal]
     push_cast
-    rw [Finset.mul_sum, mul_one, add_comm (∑ i ∈ range I, _ : ℤ) (((strict N I).getD q 0 : ℕ) : ℤ), ← add_assoc,
+    rw [Finset.mul_sum, mul_one, add_comm (∑ i ∈ range L, _ : ℤ) (((strict L K).getD q 0 : ℕ) : ℤ), ← add_assoc,
       sub_add_cancel, ← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun i _ => by ring
   have hfield : ∀ x ∈ l, 2 * |x| < 2 ^ (w + 1) := by
@@ -354,13 +347,13 @@ theorem claim_of_leafOk {ι : Type*} {J : List ι} {w D I N x0 x1 d b : ℕ} {f0
     rw [pow_succ]; linarith [hvb q j hj]
   obtain ⟨p1, p2⟩ := nonneg_of_land l hfield
   rw [hlen] at p1 p2
-  have hV3 : V - corr w J.length N I =
+  have hV3 : V - corr w J.length L K n =
       (packInt (2 ^ (w + 1)) l + (2 ^ w * ones (w + 1) (J.length * R) : ℕ)).toNat := by
-    have : (V : ℤ) = (packInt (2 ^ (w + 1)) l + (2 ^ w * ones (w + 1) (J.length * R) : ℕ)) + corr w J.length N I := hV2
+    have : (V : ℤ) = (packInt (2 ^ (w + 1)) l + (2 ^ w * ones (w + 1) (J.length * R) : ℕ)) + corr w J.length L K n := hV2
     omega
   have hall := p2 (by rw [← hV3]; exact ht)
-  intro j hj
-  refine claim_one_of_rows (f0 j) (f1 j) hN hI ((d0 j hj).trans_lt hd) ((d1 j hj).trans_lt hd) fun q hq => ?_
+  intro j hj hg0
+  refine pStar_of_rows (g j) hg0 hK hLK hKn ((d0 j hj).trans_lt hd) fun q hq => ?_
   exact hall _ (List.mem_flatMap.2 ⟨q, List.mem_range.2 hq, List.mem_map.2 ⟨j, hj, rfl⟩⟩)
 
 end Parsimony

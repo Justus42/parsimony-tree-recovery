@@ -1,7 +1,7 @@
 module
 
 public import Parsimony.Blocks
-public import Parsimony.Merging
+public import Parsimony.Sequences
 public import Parsimony.Distribution
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 
@@ -100,6 +100,17 @@ theorem prod_split {M : Type*} [CommMonoid M] {x y : X₀} (hne : x ≠ y) (g : 
     exact (hz' (Subtype.ext (by simpa using hz))).elim
   rw [this]
   exact mul_right_comm _ _ _
+
+theorem sum_addSize {x y : X₀} (hne : x ≠ y) (t : X₀ → ℕ) : ∑ z, (addSize t x y z + 1) = ∑ z, (t z + 1) := by
+  have e1 : ∑ x, (t x + 1) = (t x + 1) + (t y + 1) +
+      ∑ z ∈ (univ : Finset {z : X₀ // z ≠ y}).erase ⟨x, hne⟩, (t z.1 + 1) :=
+    prod_split (M := Multiplicative ℕ) hne fun z => t z + 1
+  rw [e1, ← add_sum_erase _ _ (mem_univ (⟨x, hne⟩ : {z : X₀ // z ≠ y}))]
+  congr 1
+  · simp [addSize]; ring
+  · refine sum_congr rfl fun z hz => ?_
+    have : z.1 ≠ x := fun e => (mem_erase.1 hz).1 (Subtype.ext e)
+    simp [addSize, this]
 
 /-- **Contracting a common cherry** adds the two sizes and does not change the excess. -/
 theorem excess_contract {T S : PhyloTree X₀} {x y : X₀} {p : T.V} {p' : S.V} (h : T.IsCherry x y p)
@@ -208,16 +219,7 @@ theorem ComposedOf.exists_small {m : ℕ} : ∀ (n : ℕ) {X₀ : Type u} [Finty
     obtain ⟨σ, hσ⟩ := hne
     obtain ⟨Y, i1, i2, T', S', t', h1, h2, h3, h4⟩ := ComposedOf.exists_small n (contract h) (contract h') (addSize t x y)
       (by omega) hc' ⟨joinAt σ x y, fun e => hσ (by rw [partialScore_contract h, partialScore_contract h', e])⟩
-    refine ⟨Y, i1, i2, T', S', t', h1, h2, h3.trans ?_, (excess_contract h h' t).trans h4⟩
-    have e1 : ∑ x, (t x + 1) = (t x + 1) + (t y + 1) +
-        ∑ z ∈ (univ : Finset {z : X₀ // z ≠ y}).erase ⟨x, h.ne⟩, (t z.1 + 1) :=
-      prod_split (M := Multiplicative ℕ) h.ne fun z => t z + 1
-    rw [e1, ← add_sum_erase _ _ (mem_univ (⟨x, h.ne⟩ : {z : X₀ // z ≠ y}))]
-    congr 1
-    · simp [addSize]; ring
-    · refine sum_congr rfl fun z hz => ?_
-      have : z.1 ≠ x := fun e => (mem_erase.1 hz).1 (Subtype.ext e)
-      simp [addSize, this]
+    refine ⟨Y, i1, i2, T', S', t', h1, h2, h3.trans (sum_addSize h.ne t), (excess_contract h h' t).trans h4⟩
 
 end PhyloTree
 

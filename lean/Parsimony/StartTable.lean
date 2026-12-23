@@ -1,14 +1,15 @@
 module
 
-public import Parsimony.Checker
+public import Parsimony.SizeTable
 public import Parsimony.SmallTrees
 
 /-!
 # The start of the computation
 
 For two trees with `m` leaves the polynomial `excess` is a function of the `m` sizes `t`. `total` computes its values at
-sizes 0 and 1 (`pos_of_claim_total`), and `startTable` does the same for all pairs of trees in a list with packed numbers
-(`rep_startTable`). `pos_of_check` puts everything together: one evaluation of `check` proves the claim for all pairs.
+sizes 0 and 1 (`pStar_of_allSizes_total`), and `startTable` does the same for all pairs of trees in a list with packed
+numbers (`rep_startTable`). `allSizes_of_check` puts everything together: one evaluation of `check` proves P* for all
+pairs in the list and all sizes up to `M + 1`.
 -/
 
 @[expose] public section
@@ -68,23 +69,28 @@ theorem seq_total (f : ℕ) (h : List (Option Bool) → ℤ[X]) (t : ℕ) :
       exact Finset.sum_congr rfl fun s _ => by rw [msgWeight_add_two]; ring
     rw [this, total_add, total_mul, ← h1, ← h2, seq_add_two]
 
-theorem pos_of_claim_total : ∀ (f : ℕ) (h : List (Option Bool) → ℤ[X]) (N : ℕ), Claim f (total f h) N →
-    ∀ (t : Fin f → ℕ) (k : ℕ), 3 * k + 3 ≤ N + ∑ i, t i →
-      Pos (∑ σ : Fin f → Option Bool, h (List.ofFn σ) * ∏ i, msgWeight (t i) (σ i)) k
-  | 0, h, N, hc, t, k, hk => by
-    have := hc k (by simpa using hk)
+theorem pStar_of_allSizes_total {M : ℕ} : ∀ (f : ℕ) (E : List ℕ → Bool) (h : List (Option Bool) → ℤ[X]) (n : ℕ),
+    AllSizes M f E (total f h) n → ∀ t : Fin f → ℕ, (∀ i, t i ≤ M) → E (List.ofFn t) = false →
+      (∑ σ : Fin f → Option Bool, h (List.ofFn σ) * ∏ i, msgWeight (t i) (σ i)).coeff 0 = 0 →
+        PStar (∑ σ : Fin f → Option Bool, h (List.ofFn σ) * ∏ i, msgWeight (t i) (σ i)) (n + ∑ i, t i)
+  | 0, E, h, n, hc, t, _, hE, h0 => by
+    have := hc (by simpa [total] using h0) (by simpa using hE)
     simpa [total] using this
-  | f + 1, h, N, hc, t, k, hk => by
-    have h1 := hc (t 0)
+  | f + 1, E, h, n, hc, t, ht, hE, h0 => by
+    have h1 := hc (t 0) (ht 0)
     rw [seq_total] at h1
-    have h2 := pos_of_claim_total f _ _ h1 (fun i => t i.succ) k (by rw [Fin.sum_univ_succ] at hk; omega)
-    convert h2 using 1
-    rw [← (Fin.consEquiv fun _ => Option Bool).sum_comp, Fintype.sum_prod_type, Finset.sum_comm]
-    refine Finset.sum_congr rfl fun σ _ => ?_
-    rw [Finset.sum_mul]
-    refine Finset.sum_congr rfl fun s _ => ?_
-    simp only [Fin.consEquiv_apply, List.ofFn_succ, Fin.cons_zero, Fin.cons_succ, Fin.prod_univ_succ]
-    ring
+    have e : ∑ σ : Fin (f + 1) → Option Bool, h (List.ofFn σ) * ∏ i, msgWeight (t i) (σ i) =
+        ∑ σ : Fin f → Option Bool, (∑ s : Option Bool, msgWeight (t 0) s * h (s :: List.ofFn σ)) *
+          ∏ i, msgWeight (t (Fin.succ i)) (σ i) := by
+      rw [← (Fin.consEquiv fun _ => Option Bool).sum_comp, Fintype.sum_prod_type, Finset.sum_comm]
+      refine Finset.sum_congr rfl fun σ _ => ?_
+      rw [Finset.sum_mul]
+      refine Finset.sum_congr rfl fun s _ => ?_
+      simp only [Fin.consEquiv_apply, List.ofFn_succ, Fin.cons_zero, Fin.cons_succ, Fin.prod_univ_succ]
+      ring
+    rw [e] at h0 ⊢
+    rw [Fin.sum_univ_succ, ← add_assoc]
+    exact pStar_of_allSizes_total f _ _ _ h1 (fun i => t i.succ) (fun i => ht _) (by rwa [List.ofFn_succ] at hE) h0
 
 /-! ## Two trees -/
 
@@ -98,22 +104,27 @@ def treeCost (e : RTree ℕ) (l : List (Option Bool)) : ℕ := e.cost (stateOf l
 noncomputable def pairTerm (p : RTree ℕ × RTree ℕ) (l : List (Option Bool)) : ℤ[X] :=
   X ^ treeCost p.1 l * ((treeCost p.2 l : ℤ[X]) - (treeCost p.1 l : ℤ[X]))
 
-/-- If the claim holds for a pair of coded trees, it holds for the trees. -/
-theorem PhyloTree.pos_excess {m : ℕ} {Y : Type u} [Fintype Y] [DecidableEq Y] {T S : PhyloTree Y} (ν : Fin m ≃ Y)
-    {p : RTree ℕ × RTree ℕ} (hp : ∀ σ : ℕ → Option Bool, ∀ τ : Y → Option Bool, (∀ i : Fin m, τ (ν i) = σ i) →
+/-- If P* holds for a pair of coded trees, it holds for the trees. -/
+theorem PhyloTree.pStar_excess {m M : ℕ} {E : List ℕ → Bool} {Y : Type u} [Fintype Y] [DecidableEq Y] {T S : PhyloTree Y}
+    (ν : Fin m ≃ Y) {p : RTree ℕ × RTree ℕ}
+    (hp : ∀ σ : ℕ → Option Bool, ∀ τ : Y → Option Bool, (∀ i : Fin m, τ (ν i) = σ i) →
       T.partialScore τ = p.1.cost (σ 0) σ ∧ S.partialScore τ = p.2.cost (σ 0) σ)
-    (hc : Claim m (total m (pairTerm p)) m) (t : Y → ℕ) {k : ℕ} (hk : 3 * k + 3 ≤ ∑ y, (t y + 1)) :
-    Pos (T.excess S t) k := by
+    (hc : AllSizes M m E (total m (pairTerm p)) m) (t : Y → ℕ) (ht : ∀ y, t y ≤ M)
+    (hE : E (List.ofFn fun i => t (ν i)) = false) : PStar (T.excess S t) (∑ y, (t y + 1)) := by
   have hm : ∑ y, (t y + 1) = m + ∑ i, t (ν i) := by
     rw [← ν.sum_comp, Finset.sum_add_distrib]; simp [add_comm]
-  convert pos_of_claim_total m _ m hc (fun i => t (ν i)) k (by rw [← hm]; exact hk) using 1
-  rw [PhyloTree.excess, ← (ν.arrowCongr (Equiv.refl (Option Bool))).sum_comp]
-  refine Finset.sum_congr rfl fun σ _ => ?_
-  obtain ⟨h1, h2⟩ := hp (stateOf (List.ofFn σ)) (ν.arrowCongr (Equiv.refl _) σ) fun i => by
-    simp [stateOf, List.getD_eq_getElem?_getD]
-  rw [h1, h2, ← ν.prod_comp, pairTerm, treeCost, treeCost]
-  congr 1
-  exact Finset.prod_congr rfl fun i _ => by simp
+  have e : T.excess S t = ∑ σ : Fin m → Option Bool, pairTerm p (List.ofFn σ) * ∏ i, msgWeight (t (ν i)) (σ i) := by
+    rw [PhyloTree.excess, ← (ν.arrowCongr (Equiv.refl (Option Bool))).sum_comp]
+    refine Finset.sum_congr rfl fun σ _ => ?_
+    obtain ⟨h1, h2⟩ := hp (stateOf (List.ofFn σ)) (ν.arrowCongr (Equiv.refl _) σ) fun i => by
+      simp [stateOf, List.getD_eq_getElem?_getD]
+    rw [h1, h2, ← ν.prod_comp, pairTerm, treeCost, treeCost]
+    congr 1
+    exact Finset.prod_congr rfl fun i _ => by simp
+  have h0 := coeff_zero_excess T S t
+  rw [e] at h0 ⊢
+  rw [hm]
+  exact pStar_of_allSizes_total m E _ m hc (fun i => t (ν i)) (fun i => ht _) hE h0
 
 /-! ## The packed table -/
 
@@ -296,19 +307,20 @@ theorem rep_packedTerm {J : List (RTree ℕ × RTree ℕ)} {w D m : ℕ}
 /-! ## The whole computation -/
 
 /-- The whole computation for the pairs in `J`: `n` is their number, `m` the number of leaves, `d` the degree of the start
-polynomials; fields have `w + 1` bits, and there is room for `D` coefficients. -/
-noncomputable def check (w n D m d : ℕ) (J : List (RTree ℕ × RTree ℕ)) (c : Cert) : Bool :=
+polynomials, `L` the number of coefficients for the largest sizes; the sizes up to `M + 1` are tested, except those in
+`E`. Fields have `w + 1` bits, and there is room for `D` coefficients. -/
+def check (w n D L M m d : ℕ) (E : List ℕ → Bool) (J : List (RTree ℕ × RTree ℕ)) (ns : List ℕ) : Bool :=
   Nat.beq J.length n && J.all (fun p => Nat.ble p.1.size m && Nat.ble p.2.size m) && Nat.blt (m + m) D &&
     Nat.blt (m * 4 ^ m) (2 ^ w) && Nat.ble m (base w n ^ D) &&
       (let F := startTable (base w n ^ D) (2 * base w n) m (packedTerm (2 ^ (w + 1)) (base w n) (base w n ^ D) J)
-       trimOk w n D (d + 1) m F && (chk w n D c).1 m F m d (m * 4 ^ m))
+       trimOk w n D (d + 1) m F && sizesOk w n D L M ns m E F m d (m * 4 ^ m))
 
-theorem claim_of_check {w n D m d : ℕ} {J : List (RTree ℕ × RTree ℕ)} {c : Cert} (h : check w n D m d J c = true) :
-    ∀ p ∈ J, Claim m (total m (pairTerm p)) m := by
+theorem allSizes_of_check {w n D L M m d : ℕ} {E : List ℕ → Bool} {J : List (RTree ℕ × RTree ℕ)} {ns : List ℕ}
+    (h : check w n D L M m d E J ns = true) : ∀ p ∈ J, AllSizes M m E (total m (pairTerm p)) m := by
   simp only [check, Bool.and_eq_true, List.all_eq_true, Nat.ble_eq, Nat.blt_eq] at h
   obtain ⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6, h7⟩ := h
   obtain rfl := Nat.eq_of_beq_eq_true h1
   have r := rep_startTable m fun l => rep_packedTerm (D := D) h2 l h5
-  exact (claim_of_chk c).1 m _ m d _ h7 _ (r.trim m h3 h4 h6)
+  exact allSizes_of_sizesOk m E _ m d _ _ h7 (r.trim m h3 h4 h6)
 
 end Parsimony
