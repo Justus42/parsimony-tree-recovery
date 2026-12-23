@@ -1,0 +1,79 @@
+m 8 h 4 blocks 7071 partial no good end: 11 worst (np.float64(-0.000389646142791087), (6, ((5, (((2, 3), (1, 0)), 4)), 7)), (((5, (4, (7, 6))), (1, 0)), (3, 2)), [(np.float64(-0.000389646142791087), (2, 3)), (np.float64(-0.000389646142791087), (1, 0))])
+n = 9  N = 0.367905  Q/N = 0.7505
+  end (2, 3) 0 rest -0.000622 step 0.290158   Q-rest -0.000664 Q-step 0.264775
+  end (2, 3) 1 rest -0.000622 step 0.290158   Q-rest -0.000664 Q-step 0.264775
+  end (2, 3) 4 rest 0.087968 step 0.290158   Q-rest 0.126747 Q-step 0.264775
+  end (2, 3) 5 rest 0.087968 step 0.290158   Q-rest 0.126747 Q-step 0.264775
+  end (2, 3) 6 rest 0.067314 step 0.290158   Q-rest 0.116130 Q-step 0.264775
+  end (2, 3) 7 rest 0.067314 step 0.290158   Q-rest 0.116130 Q-step 0.264775
+  end (1, 0) 2 rest -0.000622 step 0.290158   Q-rest -0.000664 Q-step 0.264775
+  end (1, 0) 3 rest -0.000622 step 0.290158   Q-rest -0.000664 Q-step 0.264775
+  end (1, 0) 4 rest 0.087968 step 0.290158   Q-rest 0.126747 Q-step 0.264775
+  end (1, 0) 5 rest 0.087968 step 0.290158   Q-rest 0.126747 Q-step 0.264775
+  end (1, 0) 6 rest 0.067314 step 0.290158   Q-rest 0.116130 Q-step 0.264775
+  end (1, 0) 7 rest 0.067314 step 0.290158   Q-rest 0.116130 Q-step 0.264775
+n = 17  N = 0.367905  Q/N = 1.0164
+  end (2, 3) 0 rest -0.000622 step 0.290158   Q-rest -0.000583 Q-step 0.310074
+  end (2, 3) 1 rest -0.000622 step 0.290158   Q-rest -0.000583 Q-step 0.310074
+  end (2, 3) 4 rest 0.087968 step 0.290158   Q-rest 0.103436 Q-step 0.310074
+  end (2, 3) 5 rest 0.087968 step 0.290158   Q-rest 0.103436 Q-step 0.310074
+  end (2, 3) 6 rest 0.067314 step 0.290158   Q-rest 0.071832 Q-step 0.310074
+  end (2, 3) 7 rest 0.067314 step 0.290158   Q-rest 0.071832 Q-step 0.310074
+  end (1, 0) 2 rest -0.000622 step 0.290158   Q-rest -0.000583 Q-step 0.310074
+  end (1, 0) 3 rest -0.000622 step 0.290158   Q-rest -0.000583 Q-step 0.310074
+  end (1, 0) 4 rest 0.087968 step 0.290158   Q-rest 0.103436 Q-step 0.310074
+  end (1, 0) 5 rest 0.087968 step 0.290158   Q-rest 0.103436 Q-step 0.310074
+  end (1, 0) 6 rest 0.067314 step 0.290158   Q-rest 0.071832 Q-step 0.310074
+  end (1, 0) 7 rest 0.067314 step 0.290158   Q-rest 0.071832 Q-step 0.310074
+n = 33  N = 0.616723  Q/N = 1.2063
+  end (2, 3) 0 rest -0.001402 step 0.273769   Q-rest -0.000352 Q-step 0.337719
+  end (2, 3) 1 rest -0.001402 step 0.273769   Q-rest -0.000352 Q-step 0.337719
+  end (2, 3) 4 rest 0.042897 step 0.273769   Q-rest 0.061579 Q-step 0.337719
+  end (2, 3) 5 rest 0.042897 step 0.273769   Q-rest 0.061579 Q-step 0.337719
+  end (2, 3) 6 rest 0.028624 step 0.273769   Q-rest 0.042578 Q-step 0.337719
+  end (2, 3) 7 rest 0.028624 step 0.273769   Q-rest 0.042578 Q-step 0.337719
+  end (1, 0) 2 rest -0.001402 step 0.273769   Q-rest -0.000352 Q-step 0.337719
+  end (1, 0) 3 rest -0.001402 step 0.273769   Q-rest -0.000352 Q-step 0.337719
+  end (1, 0) 4 rest 0.042897 step 0.273769   Q-rest 0.061579 Q-step 0.337719
+  end (1, 0) 5 rest 0.042897 step 0.273769   Q-rest 0.061579 Q-step 0.337719
+  end (1, 0) 6 rest 0.028624 step 0.273769   Q-rest 0.042578 Q-step 0.337719
+  end (1, 0) 7 rest 0.028624 step 0.273769   Q-rest 0.042578 Q-step 0.337719
+n = 65  N = 1.11665  Q/N = 1.3324
+  end (2, 3) 0 rest -0.000777 step 0.262647   Q-rest -0.000194 Q-step 0.353073
+  end (2, 3) 1 rest -0.000777 step 0.262647   Q-rest -0.000194 Q-step 0.353073
+  end (2, 3) 4 rest 0.021526 step 0.262647   Q-rest 0.034010 Q-step 0.353073
+  end (2, 3) 5 rest 0.021526 step 0.262647   Q-rest 0.034010 Q-step 0.353073
+  end (2, 3) 6 rest 0.013383 step 0.262647   Q-rest 0.023516 Q-step 0.353073
+  end (2, 3) 7 rest 0.013383 step 0.262647   Q-rest 0.023516 Q-step 0.353073
+  end (1, 0) 2 rest -0.000777 step 0.262647   Q-rest -0.000194 Q-step 0.353073
+  end (1, 0) 3 rest -0.000777 step 0.262647   Q-rest -0.000194 Q-step 0.353073
+  end (1, 0) 4 rest 0.021526 step 0.262647   Q-rest 0.034010 Q-step 0.353073
+  end (1, 0) 5 rest 0.021526 step 0.262647   Q-rest 0.034010 Q-step 0.353073
+  end (1, 0) 6 rest 0.013383 step 0.262647   Q-rest 0.023516 Q-step 0.353073
+  end (1, 0) 7 rest 0.013383 step 0.262647   Q-rest 0.023516 Q-step 0.353073
+n = 129  N = 2.10832  Q/N = 1.4114
+  end (2, 3) 0 rest -0.000390 step 0.256604   Q-rest -0.000103 Q-step 0.363427
+  end (2, 3) 1 rest -0.000390 step 0.256604   Q-rest -0.000103 Q-step 0.363427
+  end (2, 3) 4 rest 0.010930 step 0.256604   Q-rest 0.018013 Q-step 0.363427
+  end (2, 3) 5 rest 0.010930 step 0.256604   Q-rest 0.018013 Q-step 0.363427
+  end (2, 3) 6 rest 0.006562 step 0.256604   Q-rest 0.012455 Q-step 0.363427
+  end (2, 3) 7 rest 0.006562 step 0.256604   Q-rest 0.012455 Q-step 0.363427
+  end (1, 0) 2 rest -0.000390 step 0.256604   Q-rest -0.000103 Q-step 0.363427
+  end (1, 0) 3 rest -0.000390 step 0.256604   Q-rest -0.000103 Q-step 0.363427
+  end (1, 0) 4 rest 0.010930 step 0.256604   Q-rest 0.018013 Q-step 0.363427
+  end (1, 0) 5 rest 0.010930 step 0.256604   Q-rest 0.018013 Q-step 0.363427
+  end (1, 0) 6 rest 0.006562 step 0.256604   Q-rest 0.012455 Q-step 0.363427
+  end (1, 0) 7 rest 0.006562 step 0.256604   Q-rest 0.012455 Q-step 0.363427
+n = 513  N = 8.03122  Q/N = 1.4821
+  end (2, 3) 0 rest -0.000093 step 0.251723   Q-rest -0.000027 Q-step 0.373292
+  end (2, 3) 1 rest -0.000093 step 0.251723   Q-rest -0.000027 Q-step 0.373292
+  end (2, 3) 4 rest 0.002801 step 0.251723   Q-rest 0.004729 Q-step 0.373292
+  end (2, 3) 5 rest 0.002801 step 0.251723   Q-rest 0.004729 Q-step 0.373292
+  end (2, 3) 6 rest 0.001647 step 0.251723   Q-rest 0.003270 Q-step 0.373292
+  end (2, 3) 7 rest 0.001647 step 0.251723   Q-rest 0.003270 Q-step 0.373292
+  end (1, 0) 2 rest -0.000093 step 0.251723   Q-rest -0.000027 Q-step 0.373292
+  end (1, 0) 3 rest -0.000093 step 0.251723   Q-rest -0.000027 Q-step 0.373292
+  end (1, 0) 4 rest 0.002801 step 0.251723   Q-rest 0.004729 Q-step 0.373292
+  end (1, 0) 5 rest 0.002801 step 0.251723   Q-rest 0.004729 Q-step 0.373292
+  end (1, 0) 6 rest 0.001647 step 0.251723   Q-rest 0.003270 Q-step 0.373292
+  end (1, 0) 7 rest 0.001647 step 0.251723   Q-rest 0.003270 Q-step 0.373292

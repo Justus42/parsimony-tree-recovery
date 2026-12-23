@@ -26,3 +26,10 @@ n=8 pairs 41576 complete 1 ends 218274 worst best-end value 0
   gamma 0.20: failing ends 32, pairs without good end 0 
   gamma 0.30: failing ends 32, pairs without good end 0 
   gamma 0.50: failing ends 192, pairs without good end 4 ((1,(((2,(3,4)),5),6)),7) ((1,5),((((2,6),4),3),7))
+n=9 pairs 810804 complete 1 ends 4594556 worst best-end value 0
+  gamma 0.00: failing ends 3760, pairs without good end 0 
+  gamma 0.05: failing ends 4384, pairs without good end 0 
+  gamma 0.10: failing ends 4236, pairs without good end 0 
+  gamma 0.20: failing ends 4212, pairs without good end 0 
+  gamma 0.30: failing ends 4442, pairs without good end 0 
+  gamma 0.50: failing ends 14534, pairs without good end 12 ((1,((((2,(3,4)),5),8),6)),7) ((1,6),((((2,(5,8)),4),3),7))

@@ -1,0 +1,5 @@
+n=7 c=3 k<=7 pairs 1890 complete 1
+  |B|=3 tests 19824 violations 0 smallest gain/value 0.00000  k=1 a=0 0.000000/4.000000 T=(1,(((2,(3,4)),5),6)) S=(1,((((2,5),4),3),6))
+  |B|=4 tests 19824 violations 96 smallest gain/value -3.00000  k=6 a=7 -672.000000/224.000000 T=((((1,6),5),(2,3)),4) S=((((1,6),(2,3)),5),4)
+  |B|=5 tests 33040 violations 156 smallest gain/value -1.40000  k=6 a=7 -313.600000/224.000000 T=((((1,6),5),(2,3)),4) S=((((1,6),(2,3)),5),4)
+  |B|=7 (all) tests 13216 violations 56 smallest gain/value -3.57143  k=6 a=7 -800.000000/224.000000 T=((((1,6),5),(2,3)),4) S=((((1,6),(2,3)),5),4)

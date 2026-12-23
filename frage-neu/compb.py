@@ -47,8 +47,11 @@ def glueB(g,bl):
     N=[x[2] for x in bl]; own=tuple((tuple((sum(N[i] for i in S),c) for S,c in X),tuple((sum(N[i] for i in S),c) for S,c in H),m) for X,H,m in g.qb)
     return a,b,n,sum((x[3] for x in bl),())+own
 # X_d, H_d=X_d/2+Y_d at z=1: value scaled by 2^-d, and logarithmic derivative
-def xl(d): return x1(d),(cc(d)+d-2)/3
+def xl(d):
+    if d==0: return 0.,0.
+    return x1(d),(cc(d)+d-2)/3
 def hl(d):
+    if d==0: return 1.,0.
     y=0. if d==1 else 2*x1(d-1)/2; yl=1+(xl(d-1)[1] if d>1 else 0); x,l=xl(d); v=x/2+y; return v,(x/2*l+y*yl)/v
 def ratiosB(b):
     a,B,n,q=glueB(J,[b,leaf()]); d=B.sum(0); R=-d[1]/2; R1=(-d[2]-4*R)/4; num=3*R1-(n-8)*R; e0=e1=0
