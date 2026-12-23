@@ -1,0 +1,21 @@
+1  n=5: 1 shapes, 14 pairs, 28 cherries, 70 leaves, no violation
+1  n=6: 2 shapes, 208 pairs, 520 cherries, 1248 leaves, no violation
+1  n=7: 2 shapes, 1888 pairs, 4720 cherries, 13216 leaves, no violation
+2  recursion with H+ and O: 150 pairs, block recursion: 40 pairs, all exact
+3  n=15: J* holds for every cherry, k <= 40; smallest gain/value per cherry {(5, 13): 0.403, (10, 11): 0.2116, (0, 3): 0.3333, (2, 14): 0.3333}
+3  n=18: J* holds for every cherry, k <= 40; smallest gain/value per cherry {(1, 17): 0.4254, (0, 16): 0.2401}
+3  n=22: J* holds for every cherry, k <= 40; smallest gain/value per cherry {(2, 3): 0.3904, (0, 1): 0.2836}
+4  n=26 cherry (0, 24): gain for k=1..4 [36, 594, 5776, 35860], value [108, 2150, 22184, 140572]
+4  n=26 cherry (1, 25): gain for k=1..4 [42, 830, 9104, 61296], value [108, 2150, 22184, 140572]
+4  n=38 cherry (0, 24): gain for k=1..4 [60, 1698, 29184, 340356], value [180, 5750, 104048, 1262692]
+4  n=38 cherry (1, 25): gain for k=1..4 [66, 2102, 39688, 502864], value [180, 5750, 104048, 1262692]
+4  n=50 cherry (0, 24): gain for k=1..4 [84, 3378, 84272, 1466612], value [252, 11078, 287864, 5191660]
+4  n=50 cherry (1, 25): gain for k=1..4 [90, 3950, 105984, 1974704], value [252, 11078, 287864, 5191660]
+5  n=10: F_1=12, Br_1=-2, F_3=126, Br_3=3, Br_3/F_3 = 0.0238
+5  n=60: F_1=112, Br_1=-102, F_3=47976, Br_3=-34545, Br_3/F_3 = -0.7200
+5  n=100: F_1=192, Br_1=-182, F_3=261456, Br_3=-219385, Br_3/F_3 = -0.8391
+6  n=9 k=2: D_k = 62, integral = 62.0000
+6  n=12 k=3: D_k = 708, integral = 708.0000
+6  n=13 k=3: D_k = 1146, integral = 1146.0000
+6  n=14 k=3: D_k = 2064, integral = 2064.0000
+6  n=11 k=2: D_k = 210, integral = 210.0000
