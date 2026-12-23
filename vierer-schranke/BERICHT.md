@@ -3,11 +3,14 @@
 Stand 23.12.2026, Claude Opus 5.6, vierter Auftrag der Runde 10. **Die Vermutung ist nicht bewiesen, auch für kein neues Paar.** Kein Mathematiker hat geprüft, niemand hat gegengelesen, nichts steht in Lean.
 Satz 1 und 2 sind kurze Handbeweise von Wenn-dann-Aussagen (behauptet). Alles andere ist Rechnung. Nichts aus fremden Repos übernommen.
 
+> **Nachtrag vom 23.12.2026:** **QS_β mit β = 1/2 ist widerlegt durch Rechnung** (`../dreierschritt-gegensuche/BERICHT.md`, Abschnitt 4, Pull Request 168), bei n = 18, k = 169, a = 246 und mit a = 0 bei n = 144, k = 47. Mit einem kleineren festen β bleibt sie offen. Der kleinste Wert dort ist 0,414 (Gleitkomma).
+> **Die Werte unten gelten nur für die angegebenen kleinen k.** Bei großen k ist der Quotient schon bei n = 8 kleiner: 0,611 bei k = 7, 0,503 bei k = 301, im Grenzwert genau 1/2 (Rechnung des Schriftführers über alle Paare, Grenzwert auch in 168). Das knappste Paar ist T = Raupe 0 bis 7, S = ((((0,(((4,5),6),7)),1),2),3).
+
 ## 0. Kurz
 
 | | Aussage | Status |
 |---|---|---|
-| **Vierer-Schranke QS_β** | Der Vorsprung von T ist mindestens β mal eine gewichtete Zahl der Vierergruppen von Blättern, die S anders verzweigt als T (Abschnitt 2) | **vermutet für ein festes β > 0, offen.** Kleinster gefundener Wert 0,586 |
+| **Vierer-Schranke QS_β** | Der Vorsprung von T ist mindestens β mal eine gewichtete Zahl der Vierergruppen von Blättern, die S anders verzweigt als T (Abschnitt 2) | **vermutet für ein festes β > 0, offen,** für β = 1/2 widerlegt (Nachtrag oben). Kleinster hier gefundener Wert 0,586, nur kleine k |
 | Satz 1 | Aus QS_β mit irgendeinem β > 0 folgt die ganze Vermutung für alle k | behauptet |
 | Dieselbe Schranke mit β = 1 und Gewichten aus der Kirschen-Rekursion | | **widerlegt durch Rechnung**, n = 9 |
 | **(I)** „Zwei Nachbarblätter von T darf man auch in S zusammensetzen, im Mittel gewinnt T dadurch nichts dazu“ | | **widerlegt durch Rechnung**, n = 12, k = 3. Bis n = 8 stimmt sie für alle Paare |
@@ -42,7 +45,7 @@ Ziehe aus jedem der vier Teilbäume an e zufällig ein Blatt: von e aus weglaufe
 | Umfang | Programm | kleinster Quotient |
 |---|---|---|
 | n = 7, 8, 9: alle Formen von T, alle S, k ≤ 6, je kleinstes a | `qs_exhaustive.cpp` | 0,778, 0,647, 0,701 |
-| k = 1 in denselben Läufen | ebenso | genau 1 |
+| k = 1 in denselben Läufen | ebenso | genau 1 (als Minimum) |
 | n = 12, k = 3 (Suche) | `qs_climb.cpp` | 0,688 |
 | n = 12, k = 5, a = 3 | ebenso | 0,637 |
 | n = 13, k = 4, a = 1 | ebenso | 0,620 |
