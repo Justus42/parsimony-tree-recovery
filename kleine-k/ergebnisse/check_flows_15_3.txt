@@ -1,0 +1,4 @@
+n = 15: 265 shapes, complete (sum n!/|Aut| = (2n-5)!!)
+inequality (2): smallest value 0
+n = 15, k = 3: 265 shapes, 4 options, 304 maximum flows needed, 0 failures
+TABLE HOLDS FOR ALL SHAPES
