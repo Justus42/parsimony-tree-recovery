@@ -1,0 +1,11 @@
+n=4 shapes 1 violations: (a) 0  one-leaf step 0  (c) 0  (d) 0  (b) 0  (d2) 0  (m) 0
+n=5 shapes 1 violations: (a) 0  one-leaf step 0  (c) 0  (d) 0  (b) 0  (d2) 0  (m) 0
+n=6 shapes 2 violations: (a) 0  one-leaf step 0  (c) 0  (d) 0  (b) 0  (d2) 0  (m) 0
+n=7 shapes 2 violations: (a) 0  one-leaf step 0  (c) 0  (d) 0  (b) 0  (d2) 0  (m) 0
+n=8 shapes 4 violations: (a) 0  one-leaf step 0  (c) 0  (d) 0  (b) 0  (d2) 0  (m) 0
+n=9 shapes 6 violations: (a) 0  one-leaf step 0  (c) 0  (d) 0  (b) 0  (d2) 0  (m) 0
+n=10 shapes 11 violations: (a) 0  one-leaf step 0  (c) 0  (d) 0  (b) 0  (d2) 0  (m) 0
+n=11 shapes 18 violations: (a) 0  one-leaf step 0  (c) 0  (d) 0  (b) 0  (d2) 0  (m) 0
+n=12 shapes 37 violations: (a) 0  one-leaf step 0  (c) 0  (d) 0  (b) 0  (d2) 0  (m) 0
+n=15 shapes 265 violations: (a) 0  one-leaf step 0  (c) 0  (d) 0  (b) 0  (d2) 0  (m) not run
+n=18 shapes 2410 violations: (a) 0  one-leaf step 0  (c) 0  (d) 0  (b) 0  (d2) 0  (m) not run   (copied from the first run of the same program, 54 s)

@@ -1,0 +1,32 @@
+6 T0 k=1 mean 0.600000 BEATS all S; k=1 levels 0.604651 BEATS all S; k=2 mean -6.695652 no; k=2 levels -6.000000 no; k=3 mean -9.428571 no; k=3 levels -9.428571 no
+6 T1 k=1 mean 0.500000 BEATS all S; k=1 levels 0.500000 BEATS all S; k=2 mean -3.724138 no; k=2 levels -3.724138 no; k=3 mean -9.428571 no; k=3 levels -9.428571 no
+7 T0 k=1 mean 0.387097 BEATS all S; k=1 levels 0.387097 BEATS all S; k=2 mean -3.000000 no; k=2 levels -2.857143 no; k=3 mean -30.000000 no; k=3 levels -29.968750 no
+7 T1 k=1 mean 0.333333 BEATS all S; k=1 levels 0.347826 BEATS all S; k=2 mean -2.750000 no; k=2 levels -2.000000 no; k=3 mean -29.600000 no; k=3 levels -29.600000 no
+8 T0 k=1 mean 0.162162 BEATS all S; k=1 levels 0.163934 BEATS all S; k=2 mean 0.271605 BEATS all S; k=2 levels 0.293477 BEATS all S; k=3 mean -49.424000 no; k=3 levels -49.424000 no; k=4 mean -24.875000 no; k=4 levels -24.875000 no
+8 T1 k=1 mean 0.128342 BEATS all S; k=1 levels 0.134078 BEATS all S; k=2 mean 0.139535 BEATS all S; k=2 levels 0.139535 BEATS all S; k=3 mean -46.090909 no; k=3 levels -46.090909 no; k=4 mean -24.875000 no; k=4 levels -24.875000 no
+8 T2 k=1 mean 0.162162 BEATS all S; k=1 levels 0.167331 BEATS all S; k=2 mean 0.181818 BEATS all S; k=2 levels 0.255443 BEATS all S; k=3 mean -50.285714 no; k=3 levels -50.285714 no; k=4 mean -24.875000 no; k=4 levels -24.875000 no
+8 T3 k=1 mean 0.105263 BEATS all S; k=1 levels 0.111111 BEATS all S; k=2 mean -2.893617 no; k=2 levels -2.000000 no; k=3 mean -43.282051 no; k=3 levels -43.282051 no; k=4 mean -24.875000 no; k=4 levels -24.875000 no
+9 T0 k=1 mean 0.092807 BEATS all S; k=1 levels 0.092807 BEATS all S; k=2 mean 0.530043 BEATS all S; k=2 levels 0.530132 BEATS all S; k=3 mean -47.162791 no; k=3 levels -47.110272 no; k=4 mean -111.172414 no; k=4 levels -111.172414 no
+9 T1 k=1 mean 0.074627 BEATS all S; k=1 levels 0.078557 BEATS all S; k=2 mean 0.494253 BEATS all S; k=2 levels 0.495902 BEATS all S; k=3 mean -41.975965 no; k=3 levels -41.975965 no; k=4 mean -110.750000 no; k=4 levels -110.750000 no
+9 T2 k=1 mean 0.082192 BEATS all S; k=1 levels 0.084333 BEATS all S; k=2 mean 0.547406 BEATS all S; k=2 levels 0.549923 BEATS all S; k=3 mean -46.739414 no; k=3 levels -46.739414 no; k=4 mean -110.750000 no; k=4 levels -110.750000 no
+9 T3 k=1 mean 0.064516 BEATS all S; k=1 levels 0.076033 BEATS all S; k=2 mean -0.432432 no; k=2 levels 0.451253 BEATS all S; k=3 mean -35.114577 no; k=3 levels -35.114577 no; k=4 mean -107.724138 no; k=4 levels -107.724138 no
+9 T4 k=1 mean 0.076923 BEATS all S; k=1 levels 0.076923 BEATS all S; k=2 mean 0.285714 BEATS all S; k=2 levels 0.466667 BEATS all S; k=3 mean -36.224719 no; k=3 levels -36.224719 no; k=4 mean -107.724138 no; k=4 levels -107.724138 no
+9 T5 k=1 mean 0.090000 BEATS all S; k=1 levels 0.090718 BEATS all S; k=2 mean 0.600707 BEATS all S; k=2 levels 0.605251 BEATS all S; k=3 mean -48.000000 no; k=3 levels -47.956044 no; k=4 mean -110.943396 no; k=4 levels -110.943396 no
+11 T0 k=3 mean 0.186691 BEATS all S; k=3 levels 0.187412 BEATS all S
+11 T1 k=3 mean 0.106522 BEATS all S; k=3 levels 0.143680 BEATS all S
+11 T2 k=3 mean 0.103962 BEATS all S; k=3 levels 0.135429 BEATS all S
+11 T3 k=3 mean 0.176585 BEATS all S; k=3 levels 0.177680 BEATS all S
+11 T4 k=3 mean -7.798077 no; k=3 levels -4.450857 no
+11 T5 k=3 mean -2.634516 no; k=3 levels 0.035857 BEATS all S
+11 T6 k=3 mean 0.015117 BEATS all S; k=3 levels 0.084826 BEATS all S
+11 T7 k=3 mean -1.324090 no; k=3 levels 0.080000 BEATS all S
+11 T8 k=3 mean 0.191768 BEATS all S; k=3 levels 0.195604 BEATS all S
+11 T9 k=3 mean -1.659226 no; k=3 levels 0.043195 BEATS all S
+11 T10 k=3 mean 0.043887 BEATS all S; k=3 levels 0.107963 BEATS all S
+11 T11 k=3 mean 0.184656 BEATS all S; k=3 levels 0.184656 BEATS all S
+11 T12 k=3 mean -2.060350 no; k=3 levels 0.034031 BEATS all S
+11 T13 k=3 mean -16.757895 no; k=3 levels -8.000000 no
+11 T14 k=3 mean -17.900000 no; k=3 levels -7.215686 no
+11 T15 k=3 mean 0.054697 BEATS all S; k=3 levels 0.136341 BEATS all S
+11 T16 k=3 mean 0.100168 BEATS all S; k=3 levels 0.165927 BEATS all S
+11 T17 k=3 mean -17.357198 no; k=3 levels -8.727273 no

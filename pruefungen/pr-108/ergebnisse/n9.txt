@@ -1,0 +1,7 @@
+0 mean orbits 78 squares 510 LP 0.53004 | exact bound 0.530043 BEATS all S | 0s
+1 mean orbits 72 squares 378 LP 0.49425 | exact bound 0.494253 BEATS all S | 0s
+2 mean orbits 108 squares 657 LP 0.54741 | exact bound 0.547406 BEATS all S | 0s
+3 mean orbits 54 squares 249 LP -0.43243 | exact bound -0.432432 no | 0s
+3 levels orbits 54 squares 249 LP 0.45125 | exact bound 0.451253 BEATS all S | 0s
+4 mean orbits 21 squares 75 LP 0.28571 | exact bound 0.285714 BEATS all S | 0s
+5 mean orbits 28 squares 126 LP 0.60071 | exact bound 0.600707 BEATS all S | 0s

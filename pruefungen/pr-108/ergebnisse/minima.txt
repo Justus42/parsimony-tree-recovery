@@ -1,0 +1,20 @@
+n=6 trees S 105, S=T met 2 times, violations of (e): 0
+ T0 min D_k: 2 -4 -8   min over 'at most k': 2 0 0
+ T1 min D_k: 2 -2 -8   min over 'at most k': 2 0 0
+n=7 trees S 945, S=T met 2 times, violations of (e): 0
+ T0 min D_k: 2 0 -26   min over 'at most k': 2 4 0
+ T1 min D_k: 2 -2 -26   min over 'at most k': 2 0 0
+n=8 trees S 10395, S=T met 4 times, violations of (e): 0
+ T0 min D_k: 2 6 -46 -22   min over 'at most k': 2 8 0 0
+ T1 min D_k: 2 2 -38 -22   min over 'at most k': 2 4 0 0
+ T2 min D_k: 2 2 -42 -22   min over 'at most k': 2 4 0 0
+ T3 min D_k: 2 -2 -34 -22   min over 'at most k': 2 0 0 0
+n=9 trees S 135135, S=T met 6 times, violations of (e): 0
+ T0 min D_k: 2 10 -40 -102   min over 'at most k': 2 12 8 0
+ T1 min D_k: 2 6 -32 -104   min over 'at most k': 2 8 0 0
+ T2 min D_k: 2 6 -36 -104   min over 'at most k': 2 8 0 0
+ T3 min D_k: 2 2 -26 -98   min over 'at most k': 2 4 0 0
+ T4 min D_k: 2 6 -24 -98   min over 'at most k': 2 8 0 0
+ T5 min D_k: 2 6 -34 -104   min over 'at most k': 2 8 8 0
+nni 11 3:
+0:28 1:8 2:8 3:16 4:-4 5:8 6:8 7:8 8:16 9:4 10:8 11:16 12:4 13:-4 14:-4 15:8 16:8 17:4 
