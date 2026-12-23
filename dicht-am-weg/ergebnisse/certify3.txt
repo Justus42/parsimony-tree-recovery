@@ -1,0 +1,14 @@
+W = 3: 657 maps, 169 forms per right block, region with 70 facets, N0 = 9
+all states with n < 9: {1: 1, 2: 1, 3: 2, 4: 5, 5: 13, 6: 54, 7: 222, 8: 901}
+(a) 740534 start states with n >= 9 lie in R
+(a) R is mapped into R: 45990 inequalities, 0 not proved, 1 s
+(b) right block with 1 leaves: f >= -3.184 e-4
+(b) right block with 2 leaves: f >= -3.184 e-4
+(b) right block with 3 leaves: f >= 5.527 e-4
+(b) right block with 4 leaves: f >= 2.274 e-4
+(b) right block with 5 leaves: f >= 4.474 e-4
+(c) first link: f >= 12.044 e-4
+PROVED for W = 3: sum of f >= FIRST + LAST = 8.860 e-4 > 0 for two or more rebuilt links (1 s)
+
+control: the same region with s shrunk by 3 percent must be rejected
+AssertionError
