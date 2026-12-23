@@ -1,2 +1,3 @@
 T11x3 []
 vars 234491 rows 309461 words 2102 edges 10269 faces 7404 build 4s
+n 33 k 10 a 0 min 19.579261302947998 exact lower bound -0.3886617198586464 scale 6881280 1327s

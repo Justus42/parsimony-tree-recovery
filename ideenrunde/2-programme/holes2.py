@@ -16,6 +16,7 @@ def propagate(n,maps):
         lab=lab[lab]
         if (lab==old).all(): break
     return np.unique(lab,return_inverse=True)[1]
+TIGHT=False   # True: interior point runs to 1e-10 and is followed by crossover (slower, for large coefficients)
 PAT=[]
 for c in itertools.product(range(3),repeat=4):
     c00,c01,c10,c11=c
@@ -30,6 +31,9 @@ def solve_lp(A,lb,ub,cost,sc,const,tl):
     bound they imply is computed in integers (every variable is a probability, so it lies in [0,1])."""
     h=highspy.Highs(); h.setOptionValue('output_flag',False)
     for o,v in (('solver','ipm'),('run_crossover','off'),('threads',1),('time_limit',float(tl))): h.setOptionValue(o,v)
+    if TIGHT:
+        for o in ('ipm_optimality_tolerance','primal_feasibility_tolerance','dual_feasibility_tolerance'): h.setOptionValue(o,1e-10)
+        h.setOptionValue('run_crossover','on')
     A=A.tocsc(); A.sum_duplicates(); lp=highspy.HighsLp(); m,n=A.shape; lp.num_col_=n; lp.num_row_=m
     lp.col_cost_=cost; lp.col_lower_=np.zeros(n); lp.col_upper_=np.full(n,highspy.kHighsInf)
     lp.row_lower_=np.array(lb,float); lp.row_upper_=np.where(np.isinf(ub),highspy.kHighsInf,ub)
