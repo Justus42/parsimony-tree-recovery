@@ -89,7 +89,7 @@ Bei n = 8, k = 2 und vier Kirschen gibt es einen echten Baum S mit D_2 = −2. D
 Alle Prüfungen stammen aus derselben Sitzung wie das Programm. Eine unabhängige Nachrechnung fehlt.
 
 **Woran die schwierigen Formen zu erkennen sind.** Raupen sind leicht, dort genügt (soweit gerechnet, n = 9 bis 15, Gleitkomma) schon der Mittelwert. Schwer sind Bäume aus vielen Kirschen (Paaren benachbarter Blätter).
-Die einzige Form bei n = 12, die alle Eigenschaften braucht, besteht aus sechs Kirschen. Ohne (m) ist ihr Minimum 0, mit (m) ist es 1/42.
+Die einzige Form bei n = 12, die alle Eigenschaften braucht, besteht aus sechs Kirschen. Ohne (m) ist ihr Minimum 0, mit (m) ist es rund 0,0238 (vermutlich 1/42).
 
 **n = 18, k = 5.** Gerechnet sind nur zwei Formen aus neun Kirschen, mit `nebenrechnungen/cutting.py`. Dieses Programm ersetzt `edges` durch eine schlankere Fassung von (d) und kennt zusätzlich (d2) und (m).
 
