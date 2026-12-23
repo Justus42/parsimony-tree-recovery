@@ -127,6 +127,13 @@ struct Eng{
     for(int j=1;j<k;j++)neg+=ng[j]*(k-j); // padding has l=0
     E=2*(E-cnt*k);neg*=2;
   }
+  // E and sum of (l(x,S)-k)^2, full sums
+  void eval2(const Tree&S,i64&E,i64&sq)const{
+    std::vector<std::array<int,3>>o;order(S,o);Z L[MAXN];int mx=n/2;i64 h[MAXN]={0},s=0;
+    for(int w=0;w<W;w++){for(int i=0;i<n;i++)L[i]=leaf[i][w];Z P[5];planes(S,o,L,P);
+      for(int j=1;j<=mx;j++)if(j!=k)h[j]+=_mm512_reduce_add_epi64(_mm512_popcnt_epi64(eq(P,j)));}
+    E=sq=0;for(int j=1;j<=mx;j++){E+=h[j]*(j-k);sq+=h[j]*(j-k)*(j-k);s+=h[j];}E*=2;sq*=2; // every character has 1<=l<=n/2
+  }
   // lengths of all SPR neighbours: out[i] = E(applyMove(S, moves(S)[i])) (full sums)
   struct Scan{const Eng&e;const Tree&S;std::vector<i64>&out;size_t pos;const Z*lf[MAXN];int len;St*msg;St pr[BL];St stk[2*MAXN][BL];
     std::vector<i64>here;
