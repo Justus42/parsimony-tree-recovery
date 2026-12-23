@@ -1,0 +1,76 @@
+neighbour at k/n=0.020: 0.93873 sizes 2,2,2,400
+neighbour at k/n=0.060: 0.80925 sizes 2,2,2,400
+neighbour at k/n=0.100: 0.67254 sizes 2,2,2,400
+neighbour at k/n=0.140: 0.53212 sizes 2,2,2,400
+neighbour at k/n=0.180: 0.39289 sizes 2,2,2,400
+neighbour at k/n=0.220: 0.26127 sizes 2,2,2,400
+neighbour at k/n=0.260: 0.14508 sizes 2,2,2,400
+neighbour at k/n=0.300: 0.05286 sizes 2,2,2,400
+neighbour at k/n=0.333: 0.18087 sizes 2,2,2,400
+levels 0: 1.0004 1.0041 1.0122 1.0257 1.0457 1.0725 1.1058 1.1426 1.4037   (last = edge) omega 0.2666
+levels 3: 0.9731 0.9260 0.8876 0.8606 0.8485 0.8560 0.8894 0.9601 2.0872   (last = edge) omega 0.4366
+levels 6: 0.9731 0.9275 0.8916 0.8659 0.8529 0.8568 0.8838 0.9441 1.8956   (last = edge) omega 0.4081
+levels 20: 0.9731 0.9275 0.8916 0.8661 0.8533 0.8570 0.8831 0.9415 1.8508   (last = edge) omega 0.4006
+neighbour at k/n=0.020: 0.93873 sizes 2,2,2,400
+neighbour at k/n=0.060: 0.80925 sizes 2,2,2,400
+neighbour at k/n=0.100: 0.67254 sizes 2,2,2,400
+neighbour at k/n=0.140: 0.53212 sizes 2,2,2,400
+neighbour at k/n=0.180: 0.39289 sizes 2,2,2,400
+neighbour at k/n=0.220: 0.26127 sizes 2,2,2,400
+neighbour at k/n=0.260: 0.14508 sizes 2,2,2,400
+neighbour at k/n=0.300: 0.05286 sizes 2,2,2,400
+neighbour at k/n=0.333: 0.18087 sizes 2,2,2,400
+levels 0: 0.9904 0.9745 0.9642 0.9618 0.9700 0.9920 1.0312 1.0906 1.7122   (last = edge) omega 0.3294
+levels 3: 0.9668 0.9089 0.8616 0.8275 0.8098 0.8123 0.8413 0.9083 1.9834   (last = edge) omega 0.4365
+levels 6: 0.9669 0.9106 0.8659 0.8329 0.8140 0.8131 0.8362 0.8940 1.8127   (last = edge) omega 0.4099
+levels 20: 0.9669 0.9106 0.8660 0.8332 0.8144 0.8132 0.8357 0.8920 1.7775   (last = edge) omega 0.4037
+neighbour at k/n=0.020: 0.93873 sizes 2,2,2,400
+neighbour at k/n=0.060: 0.80925 sizes 2,2,2,400
+neighbour at k/n=0.100: 0.67254 sizes 2,2,2,400
+neighbour at k/n=0.140: 0.53212 sizes 2,2,2,400
+neighbour at k/n=0.180: 0.39289 sizes 2,2,2,400
+neighbour at k/n=0.220: 0.26127 sizes 2,2,2,400
+neighbour at k/n=0.260: 0.14508 sizes 2,2,2,400
+neighbour at k/n=0.300: 0.05286 sizes 2,2,2,400
+neighbour at k/n=0.333: 0.18087 sizes 2,2,2,400
+levels 0: 0.9856 0.9607 0.9427 0.9341 0.9379 0.9585 1.0015 1.0742 1.9614   (last = edge) omega 0.3749
+levels 3: 0.9615 0.8953 0.8425 0.8053 0.7862 0.7883 0.8174 0.8856 1.9698   (last = edge) omega 0.4421
+levels 6: 0.9616 0.8975 0.8473 0.8109 0.7902 0.7888 0.8125 0.8721 1.8118   (last = edge) omega 0.4173
+levels 20: 0.9616 0.8975 0.8474 0.8112 0.7906 0.7890 0.8120 0.8703 1.7824   (last = edge) omega 0.4121
+neighbour at k/n=0.020: 0.93873 sizes 2,2,2,400
+neighbour at k/n=0.060: 0.80925 sizes 2,2,2,400
+neighbour at k/n=0.100: 0.67254 sizes 2,2,2,400
+neighbour at k/n=0.140: 0.53212 sizes 2,2,2,400
+neighbour at k/n=0.180: 0.39289 sizes 2,2,2,400
+neighbour at k/n=0.220: 0.26127 sizes 2,2,2,400
+neighbour at k/n=0.260: 0.14508 sizes 2,2,2,400
+neighbour at k/n=0.300: 0.05286 sizes 2,2,2,400
+neighbour at k/n=0.333: 0.18087 sizes 2,2,2,400
+levels 5: 0.9999 0.9994 0.9979 0.9951 0.9908 0.9848 0.9777 0.9708 0.9410   (last = edge) omega 0.2163
+levels 10: 0.9999 0.9994 0.9979 0.9952 0.9909 0.9848 0.9769 0.9675 0.8779   (last = edge) omega 0.2034
+levels 20: 0.9999 0.9994 0.9979 0.9952 0.9909 0.9848 0.9769 0.9671 0.8680   (last = edge) omega 0.2013
+neighbour at k/n=0.020: 0.93873 sizes 2,2,2,400
+neighbour at k/n=0.060: 0.80925 sizes 2,2,2,400
+neighbour at k/n=0.100: 0.67254 sizes 2,2,2,400
+neighbour at k/n=0.140: 0.53212 sizes 2,2,2,400
+neighbour at k/n=0.180: 0.39289 sizes 2,2,2,400
+neighbour at k/n=0.220: 0.26127 sizes 2,2,2,400
+neighbour at k/n=0.260: 0.14508 sizes 2,2,2,400
+neighbour at k/n=0.300: 0.05286 sizes 2,2,2,400
+neighbour at k/n=0.333: 0.18087 sizes 2,2,2,400
+levels 3: 1.0360 1.1225 1.2349 1.3849 1.5932 1.8979 2.3754 3.1947 19.9364   (last = edge) omega 0.9985
+levels 6: 1.0360 1.1227 1.2355 1.3864 1.5952 1.8988 2.3718 3.1808 19.6797   (last = edge) omega 0.9926
+levels 20: 1.0360 1.1227 1.2355 1.3864 1.5953 1.8989 2.3712 3.1787 19.6418   (last = edge) omega 0.9918
+bridge limit climb b=4 levels=20 evals=164380 smallest 0.86796  (3,(2,(1,0))) (((1,2),0),3) 2,2,2,2 | 0.9999 0.9994 0.9979 0.9952 0.9909 0.9848 0.9769 0.9671 0.8680 omega 0.2013
+bridge limit climb b=5 levels=20 evals=142841 smallest 0.88530  ((3,2),(4,(1,0))) ((1,(4,0)),(3,2)) 2,2,2,2,2 | 0.9999 0.9994 0.9980 0.9955 0.9918 0.9866 0.9800 0.9719 0.8853 omega 0.2040
+bridge limit climb b=6 levels=20 evals=80982 smallest 0.85328  ((0,((5,(4,2)),1)),3) ((4,(((1,5),0),3)),2) 2,2,2,2,2,2 | 0.9731 0.9275 0.8916 0.8661 0.8533 0.8570 0.8831 0.9415 1.8508 omega 0.4006
+bridge limit climb b=7 levels=20 evals=29720 smallest 0.81323  (3,(((1,(0,(2,5))),4),6)) (((3,(6,((4,1),0))),2),5) 2,2,2,2,2,2,2 | 0.9669 0.9106 0.8660 0.8332 0.8144 0.8132 0.8357 0.8920 1.7775 omega 0.4037
+bridge limit climb b=8 levels=20 evals=30152 smallest 0.78898  (3,(7,(5,(2,((0,(4,1)),6))))) ((((7,(((5,2),6),0)),3),1),4) 2,2,2,2,2,2,2,2 | 0.9616 0.8975 0.8474 0.8112 0.7906 0.7890 0.8120 0.8703 1.7824 omega 0.4121
+bridge limit climb b=9 levels=20 evals=18571 smallest 0.77312  (0,(2,(6,(4,(1,(((5,8),3),7)))))) ((8,((((((4,1),6),7),3),2),0)),5) 2,2,2,4,2,2,2,2,2 | 0.7733 0.7731 1.8888 omega 0.4346
+r=1 n=12 | FV D/h 0.50000 (k=3) | BV 2.00000 (j=2) edge/NNI 2.0000 | BV+ -1.00000 rel -1.0000 | omega 0.26667 | C1/2 rho 1.00000 (k=1 cherry 0,4 copy 0) | J* 0.00000 (k=1 a=0 removed 0 copy 0) k>=K 0.53543 | bridge 1.0000 (k=1) at K 2.0000 | (5,((3,((0,4),2)),1)) | (4,(0,(5,((3,2),1)))) sizes 2,2,2,2,2,2 bal
+r=2 n=24 | FV D/h 0.26116 (k=7) | BV 1.35348 (j=6) edge/NNI 2.1209 | BV+ -1.00000 rel -1.0000 | omega 0.45984 | C1/2 rho 0.93208 (k=7 cherry 0,4 copy 0) | J* 0.16667 (k=1 a=0 removed 1 copy 0) k>=K 0.36546 | bridge 0.8488 (k=4) at K 2.1977 | (5,((3,((0,4),2)),1)) | (4,(0,(5,((3,2),1)))) sizes 2,2,2,2,2,2 bal
+r=4 n=48 | FV D/h 0.12827 (k=15) | BV 1.14715 (j=14) edge/NNI 2.0601 | BV+ -1.00000 rel -1.0000 | omega 0.45421 | C1/2 rho 0.95945 (k=15 cherry 0,4 copy 0) | J* 0.08333 (k=1 a=0 removed 1 copy 0) k>=K 0.30627 | bridge 0.8182 (k=8) at K 2.0778 | (5,((3,((0,4),2)),1)) | (4,(0,(5,((3,2),1)))) sizes 2,2,2,2,2,2 bal
+r=8 n=96 | FV D/h 0.06154 (k=31) | BV 1.06557 (j=30) edge/NNI 1.9671 | BV+ -1.00000 rel -1.0000 | omega 0.43661 | C1/2 rho 0.98052 (k=31 cherry 0,4 copy 0) | J* 0.04167 (k=1 a=0 removed 1 copy 0) k>=K 0.27819 | bridge 0.8346 (k=18) at K 2.0030 | (5,((3,((0,4),2)),1)) | (4,(0,(5,((3,2),1)))) sizes 2,2,2,2,2,2 bal
+r=16 n=192 | FV D/h 0.02980 (k=63) | BV 1.03071 (j=62) edge/NNI 1.9043 | BV+ -1.00000 rel -1.0000 | omega 0.42306 | C1/2 rho 0.99044 (k=63 cherry 0,4 copy 0) | J* 0.02083 (k=1 a=0 removed 1 copy 0) k>=K 0.26418 | bridge 0.8441 (k=37) at K 1.9518 | (5,((3,((0,4),2)),1)) | (4,(0,(5,((3,2),1)))) sizes 2,2,2,2,2,2 bal
+r=32 n=384 | FV D/h 0.01457 (k=127) | BV 1.01478 (j=126) edge/NNI 1.8628 | BV+ -1.00000 rel -1.0000 | omega 0.41386 | C1/2 rho 0.99524 (k=127 cherry 0,4 copy 0) | J* 0.01042 (k=1 a=0 removed 1 copy 0) k>=K 0.25714 | bridge 0.8485 (k=74) at K 1.9134 | (5,((3,((0,4),2)),1)) | (4,(0,(5,((3,2),1)))) sizes 2,2,2,2,2,2 bal
+r=64 n=768 | FV D/h 0.00718 (k=255) | BV 1.00723 (j=254) edge/NNI 1.8369 | BV+ -1.00000 rel -1.0000 | omega 0.40810 | C1/2 rho 0.99762 (k=255 cherry 0,4 copy 0) | J* 0.00521 (k=1 a=0 removed 1 copy 0) k>=K 0.25359 | bridge 0.8505 (k=148) at K 1.8873 | (5,((3,((0,4),2)),1)) | (4,(0,(5,((3,2),1)))) sizes 2,2,2,2,2,2 bal

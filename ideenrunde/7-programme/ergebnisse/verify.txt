@@ -18,3 +18,6 @@ r=12 n=72: all in range positive True; BV min 1.048755 at j=22, BV+ None; rho -1
 r=32 n=192: all in range positive True; BV min 1.016653 at j=62, BV+ None; rho -1.000000; J* 0.031250 at k,a=(1, 0); agrees with repeat.cpp True
 r=64 n=384: all in range positive True; BV min 1.008015 at j=126, BV+ None; rho -1.000000; J* 0.015625 at k,a=(1, 0); agrees with repeat.cpp True
 r=12 n=72: all in range positive True; BV min 1.049003 at j=22, BV+ None; rho -1.000000; J* 0.083333 at k,a=(1, 0); agrees with repeat.cpp True
+r=12 n=84: all in range positive True; BV min 1.038433 at j=26, BV+ None; rho -1.000000; J* 0.083333 at k,a=(1, 0); agrees with repeat.cpp True
+r=9 n=72: all in range positive True; BV min 1.045561 at j=22, BV+ None; rho -1.000000; J* 0.000000 at k,a=(1, 0); agrees with repeat.cpp True
+r=64 n=512: all in range positive True; BV min 1.011625 at j=168, BV+ 1.002667; rho -1.000000; J* 0.000000 at k,a=(1, 0); agrees with repeat.cpp True

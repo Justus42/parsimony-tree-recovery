@@ -8,7 +8,7 @@ P6="(5,((3,((0,4),2)),1)) (4,(0,(5,((3,2),1)))) 2,2,2,2,2,2"
 P7="(3,(((1,(0,(2,5))),4),6)) (((3,(6,((4,1),0))),2),5) 2,2,2,2,2,2,2"; P8="((1,((((2,(5,3)),7),0),6)),4) (3,(5,(4,((2,(7,(6,0))),1)))) 2,2,2,2,2,2,2,2"
 E=ergebnisse
 python3 verify.py brute > $E/verify.txt
-(python3 verify.py big $DOT 0 24 32 54; python3 verify.py big $SW 0 12 32 64; python3 verify.py big $SW 1 12) >> $E/verify.txt
+(python3 verify.py big $DOT 0 24 32 54; python3 verify.py big $SW 0 12 32 64; python3 verify.py big $SW 1 12; python3 verify.py big "((((0,1),(2,3)),(4,5)),6)" "((((0,1),(4,5)),(2,3)),6)" 0 12; python3 verify.py big "((((0,1),(2,3)),(4,5)),(6,7))" "(((0,1),((2,3),(4,5))),(6,7))" 0 9 64) >> $E/verify.txt
 /tmp/repeat rand 75 101 3 8 3 12 84 0 > $E/random.txt; /tmp/repeat rand 75 102 3 6 3 12 100 1 >> $E/random.txt; /tmp/repeat rand 40 103 3 4 12 32 100 0 >> $E/random.txt
 (/tmp/repeat one x $DOT 1 0 1 2 4 8 12; /tmp/repeat one $DOT 1 0 24 32 54 96 192; /tmp/repeat one $DOT 1 1 24 54 96) > $E/dot.txt
 (/tmp/repeat one $SW 1 0 4 12 32 64 128 256; /tmp/repeat one $SW 1 1 12 32 64 128; /tmp/repeat one $Q 0 3 6 12 24 48 96 192 384) > $E/tight.txt
@@ -18,4 +18,6 @@ python3 verify.py brute > $E/verify.txt
 (for a in "6 3 0 jstarK 60 1" "7 6 0 jstarK 120 1" "5 24 0 jstarK 200 1"; do /tmp/repeat climb 15 9 $a; done) > $E/climb_jstar.txt
 (/tmp/blim one $P6 0 3 6 20; /tmp/blim one $P7 0 3 6 20; /tmp/blim one $P8 0 3 6 20; /tmp/blim one $Q 5 10 20; /tmp/blim one $DOT 1 3 6 20; for b in 4 5 6 7; do /tmp/blim climb 14 1 $b 20 1; done; /tmp/blim climb 40 4 8 20 1; /tmp/blimf climb 45 4 9 20 1; /tmp/repeat one $P6 0 1 2 4 8 16 32 64) > $E/bridge_blocks.txt
 (/tmp/bnest "(5,((3,((0,4),2)),1))" "(4,(0,(5,((3,2),1))))" 2 3; /tmp/bnest "(((0,3),2),1)" "((0,(3,2)),1)" 2 5) > $E/bridge_nested.txt
-(/tmp/bsam 60 2 6000 2; /tmp/bsam 240 2 4000 2; /tmp/bsam 960 2 2000 2; /tmp/bsam 3000 2 500 2; /tmp/bsam 12000 2 60 3; /tmp/bsam 480 1 4000 2; /tmp/bsam 120 4 4000 2) > $E/bridge_large.txt
+(/tmp/bsam 60 2 6000 2; /tmp/bsam 240 2 4000 2; /tmp/bsam 960 2 2000 2; /tmp/bsam 3000 2 500 2; /tmp/bsam 12000 2 60 3; /tmp/bsam 60000 2 8 3; /tmp/bsam 480 1 4000 2; /tmp/bsam 120 4 4000 2) > $E/bridge_large.txt
+/tmp/repeat one $Q 0 4 16 64 256 > $E/bvplus.txt
+# faces: python3 faces_sizes.py ../2-programme m   for m = 1, 2, 3, 4, 6 (two minutes each) > ergebnisse/faces.txt
