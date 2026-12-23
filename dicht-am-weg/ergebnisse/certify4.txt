@@ -1,0 +1,11 @@
+W = 4: 23702 maps, 11470 forms per right block, region with 80 facets, N0 = 9
+all states with n < 9: {1: 1, 2: 1, 3: 2, 4: 5, 5: 34, 6: 126, 7: 703, 8: 3821}
+(a) 106467504 start states with n >= 9 lie in R
+(a) R is mapped into R: 1896160 inequalities, 0 not proved, 182 s
+(b) right block with 1 leaves: f >= -5.988 e-4
+(b) right block with 2 leaves: f >= -5.988 e-4
+(b) right block with 3 leaves: f >= 0.898 e-4
+(b) right block with 4 leaves: f >= 0.898 e-4
+(b) right block with 5 leaves: f >= 2.119 e-4
+(c) first link: f >= 12.044 e-4
+PROVED for W = 4: sum of f >= FIRST + LAST = 6.056 e-4 > 0 for two or more rebuilt links (184 s)

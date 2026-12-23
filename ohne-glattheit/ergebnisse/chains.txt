@@ -1,0 +1,41 @@
+selftest: 12 pairs against direct counting: ok
+
+Theorem C: six equal sites at distance gap, blocks of one leaf
+columns: gap, e(T,S), weighted mean of e(T,T_j) over the sites j, E W^2 / sum_j E V_j^2
+neighbour swap   0  1.0317  1.1199  0.7915
+neighbour swap   1  1.1055  1.1162  0.8958
+neighbour swap   2  1.0811  1.1178  0.9479
+neighbour swap   4  1.1041  1.1174  0.9870
+neighbour swap   8  1.1158  1.1172  0.9992
+neighbour swap  12  1.1171  1.1172  0.9999
+reverse 3        0  1.0172  1.1122  0.7399
+reverse 3        1  1.0610  1.1126  0.8768
+reverse 3        2  1.0757  1.1123  0.9399
+reverse 3        4  1.0990  1.1124  0.9853
+reverse 3        8  1.1110  1.1124  0.9991
+reverse 3       12  1.1123  1.1124  0.9999
+mixed 5          0  0.9875  1.0400  0.7876
+mixed 5          1  1.0117  1.0401  0.9043
+mixed 5          2  1.0138  1.0401  0.9522
+mixed 5          4  1.0297  1.0401  0.9880
+mixed 5          8  1.0389  1.0401  0.9993
+mixed 5         12  1.0400  1.0401  1.0000
+mixed 6          0  0.9377  0.9629  0.8745
+mixed 6          1  0.9426  0.9629  0.9385
+mixed 6          2  0.9459  0.9629  0.9693
+mixed 6          4  0.9562  0.9629  0.9923
+mixed 6          8  0.9622  0.9629  0.9995
+mixed 6         12  0.9629  0.9629  1.0000
+
+swaps mixed with dense sites, sizes 1 to 3, all k with n >= 3k+3
+T wins everywhere in 40 of 40 pairs, smallest excess 0.716
+
+R = H/P_n: growth off the real axis for |theta| <= 1/sqrt(b), and R(rho)/b for rho in [0.4, 1]; b = number of moved blocks
+sites  2 of size 2, n= 21: growth 1.044, R/b from 0.0275 to 0.0330
+sites  2 of size 5, n= 27: growth 1.018, R/b from 0.0507 to 0.0657
+sites  5 of size 2, n= 36: growth 1.018, R/b from 0.0272 to 0.0328
+sites  5 of size 5, n= 51: growth 1.007, R/b from 0.0502 to 0.0654
+sites 10 of size 2, n= 61: growth 1.009, R/b from 0.0270 to 0.0327
+sites 10 of size 5, n= 91: growth 1.004, R/b from 0.0501 to 0.0653
+sites 20 of size 2, n=111: growth 1.004, R/b from 0.0270 to 0.0327
+sites 20 of size 5, n=171: growth 1.002, R/b from 0.0500 to 0.0652

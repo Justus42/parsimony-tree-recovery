@@ -1,0 +1,6 @@
+60 pairs with up to 12 leaves: sum over links = direct count, formula (2) ok
+200 links: f(d) = 3 f(d-2) + 2 f(d-3) for the right block, d = 4..7: ok
+links.py = model.py, w = 1: 3 random links ok
+links.py = model.py, w = 2: 54 random links ok
+links.py = model.py, w = 3: 324 random links ok
+links.py = model.py, w = 4: 204 random links ok
