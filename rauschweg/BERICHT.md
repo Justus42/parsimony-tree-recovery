@@ -27,7 +27,7 @@ F(1) ist der Vorsprung aus der Vermutung. F(0) = 0, denn alle Bäume mit n Blät
 
 > **N.** Für T ≠ S wächst F auf [0, 1], also F′(r) ≥ 0.
 
-**N ⇒ Vermutung.** Das Integral von F′ über [0, 1] ist der Vorsprung. Er ist also ≥ 0, und er ist > 0, sobald das Polynom F nicht konstant ist, also schon wenn F′ an einer Stelle positiv ist.
+**N ⇒ Vermutung.** Das Integral von F′ über [0, 1] ist der Vorsprung. Er ist also ≥ 0, und er ist > 0, sobald das Polynom F nicht konstant ist, also schon wenn F′ an einer Stelle positiv ist. *Nachtrag des Schriftführers:* Dass F für T ≠ S nie konstant ist, ist hier nicht gezeigt. Aus N mit F′ ≥ 0 allein folgt nur „mindestens gleich gut“, für die Vermutung braucht man zusätzlich F′ > 0 an einer Stelle.
 
 **Vorteile gegenüber J★.** S und T behalten alle Blätter, der Kopplungsterm aus `../jede-kirsche/BERICHT.md`, Abschnitt 5, tritt nicht auf. Man muss nichts auswählen. Die Aussage hat nahe am Rand spürbar Abstand.
 

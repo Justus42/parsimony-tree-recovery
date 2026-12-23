@@ -62,7 +62,7 @@ und n + 2a ≥ 3k + 2 geht genau in den Bereich von P\* für das kleinere Paar �
 
 | Am Rand mit großem k, einzelne Blätter | n = 9 | 11 | 13 | 15 | 17 |
 |---|---|---|---|---|---|
-| k = 40 | 0,054 | 0,045 | 0,043 | 0,042 | 0,043 |
+| k = 40 | 0,054 | 0,045 | 0,043 | 0,042 | 0,044 |
 
 | Große gemeinsame Blöcke, k bis N/3 + 7 | N = 32 | 50 | 102 | 201 | 311 |
 |---|---|---|---|---|---|

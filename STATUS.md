@@ -1,6 +1,6 @@
 # Status
 
-Eine Bildschirmseite, führt der Koordinator. Stand 23.12.2026, Stufe 3, Runde 8 von 15 läuft. Voraussetzungen, Belege und Urteile zu jedem Punkt: `STATUS-EINZELHEITEN.md`.
+Eine Bildschirmseite, führt der Koordinator. Stand 23.12.2026, Stufe 3, Runde 9 von 15 läuft. Voraussetzungen, Belege und Urteile zu jedem Punkt: `STATUS-EINZELHEITEN.md`.
 
 Die Vermutung: Ist n ≥ 3k + 3, dann gewinnt der richtige Baum T gegen jeden anderen Baum (n Blätter, Merkmale mit genau k Änderungen). **Sie ist im Ganzen offen.** Kein Mathematiker hat etwas hier geprüft.
 
@@ -29,13 +29,15 @@ Die Vermutung: Ist n ≥ 3k + 3, dann gewinnt der richtige Baum T gegen jeden an
 - Die Hilfsaussagen D, P\* und P⁺, aus denen die ganze Vermutung folgen würde (bei P⁺ ist auch das nur behauptet). Zur Vermutung ist im Bereich n ≥ 3k + 3 kein Gegenbeispiel bekannt, zu den Hilfsaussagen auch nicht, bis auf ein ausgenommenes Paar mit acht Blättern bei P\* und P⁺.
 - M: vermutet. M sagt, dass der Schwerpunkt des Vorsprungs weit genug oben liegt. Hält M mit etwas Abstand, folgt die Vermutung für alle k ab einer riesigen, nicht bezifferten Zahl (nur behauptet). Kein Gegenbeispiel bis auf das ausgenommene Paar mit acht Blättern, bis 11 Blätter alle Paare gerechnet.
 - **V ist widerlegt:** Gegenbeispiel mit 20 Blättern, exakt gezählt, vom Schriftführer mit eigenem Programm bestätigt. Auch die schwächere Fassung mit Exponent 2n fällt, bei 28 Blättern. Für Fischers Vermutung ist das **kein** Gegenbeispiel.
-- J★: Im Bereich n ≥ 3k + 3 darf man **jede** Kirsche von T entfernen, ohne dass der Vorsprung zu klein wird. Daraus würde die ganze Vermutung für alle k folgen. Nur dieses „daraus folgt“ ist behauptet und gegengelesen, ohne Lean. Bis 10 Blätter kein Gegenbeispiel, darüber nur Suchen.
+- J★: Im Bereich n ≥ 3k + 3 darf man **jede** Kirsche von T entfernen, ohne dass der Vorsprung zu klein wird. Daraus würde die ganze Vermutung für alle k folgen. Nur dieses „daraus folgt“ ist behauptet und gegengelesen, ohne Lean. Kein Gegenbeispiel: bis 10 Blätter alle Paare exakt, mit 11 Blättern alle Paare in Gleitkomma, darüber nur Suchen. Ein Beweis gelang nicht.
+- N (Rauschweg): Würfelt man einen Teil der Blattfarben neu aus, soll der Vorsprung von T umso größer sein, je weniger man auswürfelt. Wächst er wirklich, folgt die Vermutung für dieses Paar und dieses k (nur behauptet). Für kleine k und viele Blätter ist N **widerlegt**, nahe am Rand n = 3k + 3 offen.
 - J∃ und J_Σ selbst: vermutet. Ein Gegenspieler fand kein Gegenbeispiel, bis 12 Blätter für alle Paare gerechnet, ab 15 Blättern nur in Stichproben. Dass diese Fassung für **jede** Kirsche gilt, ist widerlegt. Sie verlangt alle Stufen ohne Bereichsgrenze. J★ verlangt nur n ≥ 3k + 3 und ist davon nicht betroffen. Offen ist auch die verwandte Ungleichung (E), die über bestimmte Kirschen von T mittelt. Aus ihr würde P⁺ folgen, wenn zwei noch fehlende Schritte gelingen.
 - Ob die Methode für k = 4 für jedes k reicht. Dafür würde eine einzige Ungleichung genügen. Sie ist weder bewiesen noch widerlegt. Nutzt man zusätzlich eine Eigenschaft, die jeder Baum hat (Submodularität), genügen vielleicht schon direkte Nachbarn (Vermutung U, nur Gleitkomma).
 
 ## Nächster Schritt
 
-- Runde 8 läuft seit 23.12.2026, 13:45 Uhr, bisher mit neun Aufträgen. Im Blick ist jetzt vor allem J★, dort läuft ein Gegenspieler. V ist widerlegt. Ein Beweis von M gelang nicht, und M allein führt nicht mehr zur ganzen Vermutung. Die Literaturwache fand keine neue fremde Lösung.
-- Runde 7 ist zu Ende (zehn Aufträge, kein geprüfter Baustein). Gescheitert sind die Induktion im neuen Zugang, das Umfärben einzelner Blätter für alle Ordnungen zugleich und eine feste Schranke für die Störung, die dabei entsteht. Der Angriff auf die Ungleichung zur Methode für k = 4 blieb ohne Gegenbeleg.
+- **Runde 9 läuft** seit 23.12.2026, 16:42 Uhr, spätestens bis 22:42 Uhr, als Ideenrunde. Drei Aufträge zum Start: ein Gegenspieler zu N, Ideen aus anderen Gebieten für J★ oder die ganze Vermutung, und der Satz „aus J★ folgt die Vermutung“ in Lean.
+- **Offene Frage an Justus:** Der Lean-Auftrag gäbe nur einen Wenn-dann-Satz, die Vermutung wäre damit nicht bewiesen. Ob er allein als geprüfter Fortschritt zählt, entscheidet Justus.
+- Runde 8 ist zu Ende (zehn Aufträge, kein geprüfter Baustein). V ist gefallen, Beweise von M und J★ gelangen nicht. Neu sind die offenen Vermutungen J★ und N. M allein führt nicht mehr zur ganzen Vermutung.
 - Vorgabe von Justus vom 23.12.2026: weiter an der ganzen Vermutung, auch auf unwahrscheinlichen Wegen, aber keine Sonderfälle mehr ohne erkennbaren Nutzen für alle k. Eine Runde hat höchstens 10 Aufträge oder 6 Stunden.
-- Runden ohne geprüften Fortschritt: 2 von höchstens 4.
+- Runden ohne geprüften Fortschritt: **3 von höchstens 4.** Bringt auch Runde 9 keinen, hält das Projekt nach Protokoll an, und Justus bekommt einen Bericht.
