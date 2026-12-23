@@ -63,7 +63,7 @@ Beweis muss nutzen, dass das Gewicht zᵗ gerade zu T gehört.
 
 ```
  J∃ ──► P⁺ ──► P* ──► FV          D ──► FV        U ──► FV
- J★, J_S★ ───► P* ──► M (mit ≥)   J★ ──► J∞ ──► M
+ J★, J_S★ ───► P* ──► M (mit ≥)   J★ ──► J∞ ──► M (mit ≥)
  J★, J_S★ ───► M★                 J★, J_S★ ───► J_schwach ──► FV
 ```
 

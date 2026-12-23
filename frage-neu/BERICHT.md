@@ -1,7 +1,9 @@
 # Stellen wir die richtige Frage?
 
 Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 10 (Moonshot). **Kein Beweis der Vermutung.** Herausgekommen sind zwei neue, schärfere Fassungen, aus denen sie folgen würde, und eine Erklärung der Zahl 3k + 3.
-Alles hier stammt von einer KI. Kein Mathematiker und keine zweite Sitzung hat es geprüft, nichts steht in Lean. Beide Fassungen sind **vermutet**, die kurzen Handbeweise **behauptet**.
+Alles hier stammt von einer KI. Kein Mathematiker hat es geprüft, nichts steht in Lean. Beide Fassungen waren beim Schreiben **vermutet**, die kurzen Handbeweise sind **behauptet**.
+
+> **Nachtrag vom 23.12.2026** (`../dreierschritt-gegensuche/BERICHT.md`, Pull Request 168): **Der Dreierschritt ist widerlegt durch Rechnung**, n = 15, k = 4, a = 0, auch wenn die Wahl von (k, a) abhängen darf. Satz B trägt damit nichts mehr, und die Empfehlung 2 in Abschnitt 5 entfällt. JQ mit γ = 1/4 und die Q-Aussage halten bisher, die Reserve von JQ ist aber nur 0,2715. Der Text unten ist der Stand davor, geänderte Stellen sind markiert.
 
 ## 0. Kurz
 
@@ -11,8 +13,8 @@ Alles hier stammt von einer KI. Kein Mathematiker und keine zweite Sitzung hat e
 | **Kirschenschritt mit Bezahlung** (JQ) | Entfernt man eine beliebige Kirsche aus beiden Bäumen, sinkt der Vorsprung mindestens um ein Viertel dessen, was Q verliert | vermutet. Alle Paare mit 5 bis 9 Blättern, Suche bis n = 22 |
 | **Q-Aussage** | A_Q(T,S; k,0) > 0 für n ≥ 3k + 3 und T ≠ S. Reine Aussage über Quartette, ohne Merkmale | vermutet. Alle Paare mit 6 bis 9 Blättern, Suche bis n = 18 |
 | Satz A | JQ und die Q-Aussage ergeben die ganze Vermutung für alle k | behauptet (Handbeweis, Abschnitt 2) |
-| **Dreierschritt** | Es gibt eine Kirsche {i,j} von T und ein drittes Blatt l mit D_k(T,S) ≥ D_k(ohne ij) + 2·D_{k−1}(ohne ij) + 2·D_{k−1}(ohne ijl), im Bereich | vermutet. Alle Paare mit 7 und 8 Blättern, Suche bis n = 17 |
-| Satz B | Der Dreierschritt ergibt: Kein Baum ist besser als T. Dass T der **einzige** beste ist, folgt so noch nicht | behauptet (Handbeweis, Abschnitt 3) |
+| **Dreierschritt** | Es gibt eine Kirsche {i,j} von T und ein drittes Blatt l mit D_k(T,S) ≥ D_k(ohne ij) + 2·D_{k−1}(ohne ij) + 2·D_{k−1}(ohne ijl), im Bereich | **widerlegt durch Rechnung** (168), n = 15, exakt. Zuvor kein Verstoß bei allen Paaren mit 7 bis 9 Blättern |
+| Satz B | Der Dreierschritt ergibt: Kein Baum ist besser als T. Dass T der **einzige** beste ist, folgt so noch nicht | behauptet (Handbeweis, Abschnitt 3), aber die Voraussetzung ist falsch |
 | Dreierschritt, l nur aus der direkten Nachbarschaft der Kirsche | falsch, wenn man bei zwei benachbarten Kirschen l aus der anderen nimmt | widerlegt durch Rechnung, n = 17, exakt |
 | Sechs weitere Umformulierungen | Abschnitt 4 | widerlegt durch Rechnung oder ohne Gewinn |
 
@@ -69,7 +71,7 @@ Q zählt also, an wie vielen Stellen S den Baum T falsch gruppiert, mit Gewichte
 | zusammengesetzte Bäume bis n = 80, nur Grenzwert hoher Ordnung (Gleitkomma) | 0 | 0,52. Die knappere Raupenfamilie fand diese Suche nicht, sie ist also schwach |
 | Ordnung 0 allein, n = 11 bis 51 | 0 | 0,571 bis 0,5002, vermutlich Grenzwert 1/2 |
 
-- **Knappster Fall:** T ist eine Raupe, S nimmt ihr letztes Dreierende ((a,b),c), ordnet es um und hängt es ans andere Ende. Die Reserve pendelt sich bei etwa 0,28 ein und fällt bis Ordnung 60 nur noch langsam. **1/4 ist also knapp gewählt.** Jedes feste γ > 0 würde genügen.
+- **Knappster Fall:** T ist eine Raupe, S nimmt ihr letztes Dreierende ((a,b),c), ordnet es um und hängt es ans andere Ende. Die Reserve pendelt sich bei etwa 0,28 ein und fällt bis Ordnung 60 nur noch langsam. (Nachtrag: Für k gegen unendlich ist sie 0,2715 bei n = 14 und steigt danach wieder leicht, siehe 168.) **1/4 ist also knapp gewählt.** Jedes feste γ > 0 würde genügen.
 - Das Paar n = 33 aus der Widerlegung von N ist ein Nachbarpaar, dort ist F = Q.
 - Kein Koeffizient von Q war negativ (`qneg.cpp`, `jqb.cpp`), kleinster Quotient Q/F 0,032 (n = 18).
 - **Q-Aussage:** Bei allen Paaren n = 6 bis 9 und in der Suche n = 12, 13, 15, 18 ist A_Q für a = 0 mindestens 2. Im ganzen Bereich war A_Q nie negativ und bis n = 9 nur bei (2,2,2,2) genau 0 (Ausgabe `ergebnisse/q_vorzeichen.txt`).
@@ -78,7 +80,7 @@ Q zählt also, an wie vielen Stellen S den Baum T falsch gruppiert, mit Gewichte
 
 **Vorläufer, der nicht trägt.** Lost man die vier Vertreter mit fairen Münzwürfen aus, gilt F ⪰ γQ in allen Rechnungen auch (`quart.cpp`), aber der Kirschenschritt scheitert schon bei n = 7, weil dieses Q nicht zur Rekursion passt.
 
-## 3. Der Dreierschritt
+## 3. Der Dreierschritt (widerlegt, siehe Nachtrag oben)
 
 > **Dreierschritt.** Zu T ≠ S gibt es eine Kirsche {i,j} von T und ein weiteres Blatt l, so dass im ganzen Bereich
 >
