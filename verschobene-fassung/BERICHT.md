@@ -96,11 +96,13 @@ Kleinster Überschuss, wenn man über S nur die genannten Eigenschaften benutzt.
 |---|---|---|---|
 | n = 12, k = 3, drei Viererblöcke | −1,35 | −0,10 | 0,00 |
 | n = 18, k = 5, `bal18` | −80,1 (früherer Bericht) | −6,06 | **+0,0026** |
-| n = 24, k = 7, drei Achterblöcke | −8082 | −483 | @@PAIRS@@ |
+| n = 24, k = 7, drei Achterblöcke | −8082 | −483 | kein Ergebnis (nach 27 Minuten abgebrochen) |
 
 Die Werte für n = 18 stimmen mit dem früheren, geprüften Bericht überein, das ist die Kontrolle des neuen Programms. Es arbeitet nur mit Vertretern der Symmetrieklassen und kommt deshalb bis n = 24.
 Negative Zahlen heißen nur: Diese Eigenschaften reichen nicht. Es ist kein Gegenbeispiel zur Vermutung.
-@@FAZIT@@
+Belegt ist damit: „Ein Blatt weglassen“ genügt bei n = 24 nicht. **Ob „zwei Blätter weglassen“ dort genügt, ist offen**, die Rechnung wurde nicht fertig.
+Eine Induktion innerhalb der Klasse müsste die Liste der Eigenschaften also mindestens so weit mitführen, wie es n verlangt. Ob die Liste mit n wirklich immer weiter wächst (Hauptsorge aus dem früheren Bericht), ist weder gezeigt noch widerlegt.
+Die Kirscheninduktion selbst habe ich in der S-freien Klasse nicht zu Ende gebracht: Für die obere Schranke bei zweifarbigen Kirschen fand sich kein Ansatz, der ohne eine gemeinsame Kirsche auskommt.
 
 ## 6. Empfehlung
 
@@ -115,6 +117,6 @@ Für alle k bleibt nach meinem Eindruck die Ungleichung ohne k der aussichtsreic
     python3 limit_pairs.py 5 60               # Grenzfall großer Bäume
     python3 fourier_signs.py                  # Abschnitt 4, Punkt 3
     python3 shift.py 30 60 ; python3 mean.py 30 60 1
-    python3 sfree_orbits.py n24 7 pairs 1700  # Abschnitt 5
+    python3 sfree_orbits.py n24 7 deck 900    # Abschnitt 5 (10 Minuten)
 
 Alle Suchen sind Stichproben, Gleitkomma sind nur `mean.py`, `limit_pairs.py` und die LP-Werte. Nicht gesucht wurde, ob Satz 1 oder 2 schon in der Literatur steht.

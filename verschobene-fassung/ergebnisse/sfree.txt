@@ -1,0 +1,22 @@
+n12 n 12 orbits 32
+squares 134 edges 63 faces 134 0s
+n12 3 levels LP -1.3483146047301489 exact bound -1.3483146068674614 LP/N_k -0.0012038523256519187 0s
+n12 n 12 orbits 32
+squares 134 edges 63 faces 134 0s
+n12 3 deck LP -0.10379145490242081 exact bound -0.10379148939318839 LP/N_k -9.267094187716143e-05 0s
+n12 n 12 orbits 32
+squares 134 edges 63 faces 134 0s
+n12 3 pairs LP 1.1571955838007852e-08 exact bound -8.347342372871935e-09 LP/N_k 1.0332103426792725e-11 0s
+n24 n 24 orbits 923
+squares 13702 edges 4158 faces 13702 3s
+n24 7 levels LP -8082.173607736826 exact bound -8082.173721164858 LP/N_k -0.0020442236891493122 35s
+bal18 n 18 orbits 358
+squares 3704 edges 1365 faces 3704 1s
+bal18 5 pairs LP 0.0027875384548678994 exact bound 0.0025791195148485713 LP/N_k 4.190022929996241e-08 301s
+n24 n 24 orbits 923
+squares 13702 edges 4158 faces 13702 2s
+n24 7 deck LP -483.10002851486206 exact bound -483.2366580478847 LP/N_k -0.00012219046143396658 556s
+n24 n 24 orbits 923
+squares 13702 edges 4158 faces 13702 2s
+n24 7 pairs LP -27675648.0 exact bound -32638145946957.555 LP/N_k -7.0 1654s
+# last run (n24 pairs) hit the time limit inside the LP solver: no result, the printed numbers are trivial
