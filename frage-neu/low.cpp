@@ -1,0 +1,35 @@
+// Orders K = 0,1,2 of F/Q for large n: all colourings with t <= 3 by cutting at most 3 edges of T.
+// usage: low n secs seed K [start]   start: 0 random, 1 caterpillar, 2 balanced, 3 caterpillar + far move of a small block;  or: low 0 < pairs
+#define MAXN 60
+#include <bits/stdc++.h>
+using namespace std; typedef unsigned long long U;
+struct T3{ int n; vector<vector<int>> a; }; // 0..n-1 leaves, inner n..2n-3
+static T3 rnd(int n,int kind,mt19937&g){ T3 t; t.n=n; t.a.assign(2*n-2,{}); int c=n; auto con=[&](int x,int y){t.a[x].push_back(y);t.a[y].push_back(x);}; con(0,c);con(1,c);con(2,c);c++; for(int l=3;l<n;l++){ int v; if(kind==1||kind==3) v=l-1; else if(kind==2){ v=(l)-(1<<(31-__builtin_clz(l))); } else v=g()%c; if(v>=l&&v<n) {l--;continue;} int w=t.a[v][g()%t.a[v].size()]; for(int&x:t.a[v]) if(x==w) x=c; for(int&x:t.a[w]) if(x==v) x=c; t.a[c]={v,w}; con(c,l); c++; } return t; }
+static bool mv(T3&t,mt19937&g){ // SPR
+  int n=t.n; int s=g()%(2*n-2); int v=t.a[s][g()%t.a[s].size()]; if(v<n) return false; int x=-1,y=-1; for(int q:t.a[v]) if(q!=s){ if(x<0) x=q; else y=q; }
+  vector<int> st={v},nd,par(2*n-2,-1); par[v]=s; T3 o=t; for(int&q:t.a[x]) if(q==v) q=y; for(int&q:t.a[y]) if(q==v) q=x; // collect edges
+  vector<pair<int,int>> e; vector<pair<int,int>> q={{x,-1}}; while(!q.empty()){ auto[p,pp]=q.back(); q.pop_back(); for(int w:t.a[p]) if(w!=pp){ e.push_back({p,w}); q.push_back({w,p}); } }
+  auto[p,r]=e[g()%e.size()]; for(int&z:t.a[p]) if(z==r){z=v;break;} for(int&z:t.a[r]) if(z==p){z=v;break;} t.a[v]={s,p,r}; return true; }
+static string nw(const T3&t,int v,int p){ if(v<t.n&&p>=0) return to_string(v); string s="("; bool f=true; for(int w:t.a[v]) if(w!=p){ if(!f) s+=","; f=false; s+=nw(t,w,v);} return s+")"; }
+static string nw(const T3&t){ return "(0,"+nw(t,t.a[0][0],0)+")"; }
+struct Ord{ vector<array<int,3>> o; }; // inner v, children (leaf 0 is the root)
+static void ord(const T3&t,int v,int p,vector<array<int,3>>&o){ if(v<t.n) return; int c[2],k=0; for(int w:t.a[v]) if(w!=p){ord(t,w,v,o);c[k++]=w;} o.push_back({v,c[0],c[1]}); }
+static int len(const vector<array<int,3>>&o,int n,U x){ static thread_local unsigned char m[2*MAXN]; for(int i=0;i<n;i++) m[i]=1<<((x>>i)&1); int c=0; for(auto&e:o){ int a=m[e[1]]&m[e[2]]; if(a) m[e[0]]=a; else {m[e[0]]=3;c++;} } if(!(m[o.back()[0]]&m[0])) c++; return c; }
+static U clu(const T3&t,int v,int p,vector<U>&e){ U r=0; if(v<t.n) r=1ull<<v; else for(int w:t.a[v]) if(w!=p) r|=clu(t,w,v,e); e.push_back(r); return r; }
+typedef double ld;
+static ld uc(int e,int k){ if(!k) return 1; ld r=e; for(int i=1;i<k;i++) r*=3*k+e-2*i; for(int i=1;i<=k;i++) r/=i; return r; }
+static vector<array<ld,3>> XH; static void initX(int n){ XH.assign(n+2,{0,0,0}); for(int k=0;k<3;k++) XH[1][k]=uc(1,k); XH[2]={1,0,0}; XH[3]=XH[1]; for(int d=3;d<=n;d++) for(int k=0;k<3;k++) XH[d+1][k]=XH[d-1][k]+(k?2*XH[d-2][k-1]:0); }
+static array<ld,3> mul(const array<ld,3>&a,const array<ld,3>&b){ return {a[0]*b[0],a[0]*b[1]+a[1]*b[0],a[0]*b[2]+a[1]*b[1]+a[2]*b[0]}; }
+static void prob(const T3&t,int v,int p,double w,vector<pair<int,double>>&o){ if(v<t.n){o.push_back({v,w});return;} for(int x:t.a[v]) if(x!=p) prob(t,x,v,w/2,o); }
+static vector<vector<int>> dist(const T3&t){ int n=t.n; vector<vector<int>> d(n,vector<int>(n)); vector<int> dd(2*n); for(int s=0;s<n;s++){ vector<pair<int,int>> st={{s,-1}}; dd[s]=0; while(!st.empty()){ auto[v,p]=st.back(); st.pop_back(); if(v<n) d[s][v]=dd[v]; for(int x:t.a[v]) if(x!=p){dd[x]=dd[v]+1;st.push_back({x,v});} } } return d; }
+static array<ld,3> Qs(const T3&T,const T3&S){ int n=T.n; auto d=dist(S); array<ld,3> r={0,0,0}; for(int v=n;v<2*n-2;v++) for(int w:T.a[v]) if(w>v){ vector<pair<int,double>> b[4]; int q=0; for(int x:T.a[v]) if(x!=w) prob(T,x,v,1,b[q++]); for(int x:T.a[w]) if(x!=v) prob(T,x,w,1,b[q++]); for(auto&z:b){ sort(z.begin(),z.end(),[](auto&a,auto&c){return a.second>c.second;}); }
+    double s=0; for(auto&A:b[0]) for(auto&B:b[1]){ if(A.second*B.second<1e-7) break; for(auto&C:b[2]){ double abc=A.second*B.second*C.second; if(abc<1e-7) break; for(auto&D:b[3]){ if(abc*D.second<1e-7) break; int x=d[A.first][B.first]+d[C.first][D.first]; if(!(x<d[A.first][C.first]+d[B.first][D.first])) s+=abc*D.second; } } } if(s==0) continue; auto x=XH[b[0].size()]; for(int i=1;i<4;i++) x=mul(x,XH[b[i].size()]); for(int k=0;k<3;k++) r[k]+=s*x[k]; } return r; }
+static array<ld,3> Fs(const T3&T,const T3&S,int Kmax,vector<long>*cnt=nullptr){ int n=T.n; vector<U> e; clu(T,T.a[0][0],0,e); vector<array<int,3>> oT,oS; ord(T,T.a[0][0],0,oT); ord(S,S.a[0][0],0,oS); int m=e.size(); ld W[4]={0,0,0,0}; long c[4]={0,0,0,0}; 
+  for(U x:e){ W[1]+=len(oS,n,x)-1; c[1]++; } if(Kmax>=1){ vector<U> v; for(int i=0;i<m;i++) for(int j=0;j<i;j++){ U x=e[i]^e[j]; if(len(oT,n,x)==2) v.push_back(x);} sort(v.begin(),v.end()); v.erase(unique(v.begin(),v.end()),v.end()); for(U x:v) W[2]+=len(oS,n,x)-2; c[2]=v.size(); }
+  if(Kmax>=2){ vector<U> v; for(int i=0;i<m;i++) for(int j=0;j<i;j++) for(int l=0;l<j;l++){ U x=e[i]^e[j]^e[l]; if(len(oT,n,x)==3) v.push_back(x);} sort(v.begin(),v.end()); v.erase(unique(v.begin(),v.end()),v.end()); for(U x:v) W[3]+=len(oS,n,x)-3; c[3]=v.size(); }
+  if(cnt) *cnt={c[1],c[2],c[3]}; ld r[3]={W[1],W[1]+W[2],W[1]+W[2]+W[3]}; array<ld,3> F={0,0,0}; for(int K=0;K<=Kmax;K++) for(int j=0;j<=K;j++) F[K]+=r[j]*uc(3*j+8-n,K-j); return F; }
+static T3 parse(const string&s){ int n=count(s.begin(),s.end(),',')+1; T3 t; t.n=n; t.a.assign(2*n-1,{}); int c=n; size_t p=0; function<int()> rd=[&]()->int{ if(s[p]=='('){ p++; int l=rd(); p++; int r=rd(); p++; int v=c++; t.a[v]={l,r}; t.a[l].push_back(v); t.a[r].push_back(v); return v; } int x=0; while(isdigit(s[p])) x=10*x+s[p++]-'0'; return x; }; int r=rd(); int x=t.a[r][0],y=t.a[r][1]; for(int&q:t.a[x]) if(q==r) q=y; for(int&q:t.a[y]) if(q==r) q=x; t.a.pop_back(); return t; }
+int main(int ac,char**av){ int n=atoi(av[1]); if(n==0){ string a,b; while(cin>>a>>b){ T3 T=parse(a),S=parse(b); initX(T.n); vector<long> c; auto F=Fs(T,S,2,&c); auto Q=Qs(T,S); printf("n=%d counts %ld %ld %ld F %g %g %g F/Q %.4f %.4f %.4f\n",T.n,c[0],c[1],c[2],F[0],F[1],F[2],F[0]/Q[0],F[1]/Q[1],F[2]/Q[2]); } return 0; }
+  double secs=atof(av[2]); mt19937 g(atoi(av[3])); int K=atoi(av[4]),kind=ac>5?atoi(av[5]):0; initX(n); auto t0=chrono::steady_clock::now(); auto el=[&]{return chrono::duration<double>(chrono::steady_clock::now()-t0).count();}; auto val=[&](const T3&T,const T3&S){ auto Q=Qs(T,S); if(Q[0]<1e-6) return 1e9; auto F=Fs(T,S,K); return F[K]/Q[K]; };
+  double best=1e9; string ex; long np=0; int rs=max(1.0,secs/(K==2?30:12)); for(int r=0;r<rs;r++){ double t1=el(),t2=secs*(r+1)/rs; T3 T=rnd(n,kind,g),S=T; int c=1+g()%3; while(c--) mv(S,g); double v=val(T,S); while(el()<t2){ double fr=(el()-t1)/(t2-t1),te=0.1*(1-fr)*(1-fr)+1e-4; T3 T2=T,S2=S; int q=g()%4; if(q!=0) mv(S2,g); if(q==0) mv(T2,g); if(q==3){ unsigned sd=g(); mt19937 g1(sd),g2(sd); mv(T2,g1); } double w=val(T2,S2); np++; if(w<1e8&&(w<v||exp((v-w)/te)>(g()%1000000)/1e6)){v=w;T=T2;S=S2;} if(v<best){best=v;ex=nw(T)+" "+nw(S);} } }
+  printf("n=%d K=%d start %d evals %ld min F_K/Q_K %.4f %s\n",n,K,kind,np,best,ex.c_str()); }
