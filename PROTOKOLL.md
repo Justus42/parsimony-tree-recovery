@@ -1,6 +1,6 @@
 # Protokoll: Findet Sparsamkeit den richtigen Stammbaum?
 
-Version 1.3 vom 23.12.2026. Gilt, sobald Justus diese Datei nach `main` gemergt hat. Änderungen nur durch Justus.
+Version 1.4 vom 23.12.2026. Gilt, sobald Justus diese Datei nach `main` gemergt hat. Änderungen nur durch Justus.
 Der mathematische Stand steht in `ZIEL.md`. Vorlage ist das Protokoll von `Justus42/sirs-global-stability`, angepasst
 nach dessen `AUSWERTUNG.md`.
 
@@ -43,7 +43,10 @@ Theorie in Mathlib, wird das offen benannt und nicht als Annahme versteckt. Nach
 Niemand prüft die eigene Arbeit.
 
 **Modell:** Koordinator und Threads laufen mit Claude Opus 5.6. Denkstufe mittel als Standard, high für Beweiser, Gegenspieler und
-Prüfer, wenn der Auftrag es braucht. Greift ein Sicherheitsfilter und ein anderes Modell übernimmt, läuft die Arbeit damit weiter.
+Prüfer, wenn der Auftrag es braucht.
+
+**Sicherheitsfilter werden nicht umgangen.** Greift einer, übernimmt ein anderes Modell mit unverändertem Auftrag, in der Regel
+Claude Opus 5.5. Gibt es auch dort Probleme, wird es Justus gemeldet. Er entscheidet, ob er die Frage nach außen gibt, etwa an Dot.
 Der Vorfall kommt mit Auftrag und Zeitpunkt ins Logbuch. Niemand formuliert einen Auftrag um, um einen Filter zu umgehen.
 
 ## 4. Was als geprüft gilt
