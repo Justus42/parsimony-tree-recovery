@@ -17,7 +17,7 @@ Auftrag: V aus `../ideen-andere-gebiete/BERICHT.md` für alle n und alle K bewei
 - Die Abschwächung, die für Satz 1 genügt, ist bei gegebenem M nichts anderes als P⁺.
 - Die scharfe Fassung ist mehr als P⁺ und enthält schon fast M. Wer V für alle K beweist, hat nebenbei gezeigt, dass der Schwerpunkt höchstens um einen winzigen Betrag unter (n−8)/3 liegt. Genau das ist im Repo offen.
 
-V bleibt als Beobachtung richtig und ohne Gegenbeispiel. Als Beweisweg empfehle ich ihn nicht mehr.
+Als Beweisweg empfehle ich V nicht mehr. *Nachtrag:* **V ist inzwischen widerlegt**, Gegenbeispiel mit n = 20, mit Exponent 2n ab n = 28 (`../gegensuche-v-und-m/BERICHT.md`, vom Schriftführer mit eigenem Programm nachgezählt). Satz A, B, C und Lemma D unten sind davon nicht betroffen.
 
 **Bezeichnungen** wie in `../ideen-andere-gebiete/BERICHT.md`: R = Σ r_j z^j, F = R·u^{8−n} = Σ F_K w^K, u² = 1 + 2wu³. Für e ≥ n − 2 sei b_K(e) = [w^K]u^e > 0 und G_K = F_K/b_K(e). **V(e)** heißt G_0 ≥ G_1 ≥ G_2 ≥ …, V ist V(n − 2). n ≥ 8, T ≠ S.
 y = j − (n−8)/3 ist die Stelle von r_j, gemessen ab dem Sollwert. E_r[·] ist das Mittel mit Gewichten r_j/R(1). **M** heißt E_r[y] > 0.
@@ -92,7 +92,7 @@ F_1 = r_1 + (8 − n)r_0, also ist das V(e) bei K = 0 für e ≥ n + 1. Für die
 
 - M ist der Engpass. Jeder Weg über die Form der Folge F_K, der alle K erfasst, muss M mitliefern.
 - Ist M mit „>“ da, bleibt P⁺ für mittlere K. Dafür ist V nur eine andere Schreibweise.
-- Ein Gegenbeispiel zu V wäre weiter lehrreich, aber kein Gegenbeispiel zu P⁺.
+- Das inzwischen gefundene Gegenbeispiel zu V ist kein Gegenbeispiel zu P⁺.
 
 ## 7. Nachrechnen
 

@@ -114,7 +114,7 @@ Br gibt es in Satz 2 des Berichts zu J∃ nur an *Enden* von T: Kirschen {i,j}, 
 >
 >     Σ [ 2·F(T,S) − F(T−ij, S−ij) − 2w·F(T−ijl, S−ijl) ] ⪰ 0.
 
-Das heißt: Das Mittel von Br ist in jeder Ordnung mindestens −F. Ab Ordnung 2 ist viel Luft (gefunden −0,32), in Ordnung 1 ist der Faktor 2 der kleinstmögliche, denn dort kommt eine Familie der Grenze beliebig nahe. Will man Ordnung 1 getrennt erledigen (Pull Request 130, dort behauptet), darf man ab Ordnung 2 statt 2 auch 3/2 versuchen.
+Das heißt: Das Mittel von Br ist in jeder Ordnung mindestens −F. Ab Ordnung 2 ist viel Luft (gefunden −0,32), in Ordnung 1 ist der Faktor 2 der kleinstmögliche, denn dort kommt eine Familie der Grenze beliebig nahe. Will man Ordnung 1 getrennt erledigen (Pull Request 130, dort behauptet), darf man ab Ordnung 2 statt 2 auch 3/2 versuchen. *Nachtrag:* 3/2 ist inzwischen widerlegt, in derselben Familie ist das Verhältnis in Ordnung 3 bei n = 100 gleich −0,84 (`../jede-kirsche/BERICHT.md`, Abschnitt 7).
 
 **Aus (E) folgt P⁺**, wenn jedes solche Paar ein passendes Ende hat: Induktion nach n, auf der rechten Seite stehen nur Vorsprünge kleinerer Paare, und F(T−ij, S−ij) hat nach Annahme positive Koeffizienten. Der Fall, dass das kleinere Paar (2,2,2,2) ist, und die Existenz des passenden Endes fehlen noch (Satz 1a im Bericht zu J∃ liefert nur eine passende Kirsche).
 

@@ -2,6 +2,7 @@
 
 Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 8 (freier Auftrag). **P⁺ und die Vermutung sind damit nicht bewiesen.** Nichts steht in Lean, kein Mathematiker hat geprüft.
 Satz 1, Satz 2, das Lemma und die symmetrische Form von M hat eine frische Sitzung gegengelesen und nachgerechnet, sie halten (`../pruefungen/pr-138.md`). Ihre Berichtigungen sind eingearbeitet. **Nachtrag:** Der Weg über V ist inzwischen aufgegeben, Gründe in `../ordnungsprinzip/BERICHT.md`.
+**Zweiter Nachtrag: V ist falsch.** Gegenbeispiel mit n = 20, auch mit Exponent 2n ab n = 28 (`../gegensuche-v-und-m/BERICHT.md`, vom Schriftführer mit eigenem Programm nachgezählt). Satz 1 bleibt für jedes einzelne Paar richtig, für das V und M gelten. **Die ganze Vermutung trägt er nicht mehr**, weil V nicht für alle Paare gilt. Alles Weitere zu V unten ist in diesem Licht zu lesen. Satz 2 und M sind davon nicht betroffen.
 Frage: Welche Methode aus einem anderen Gebiet kann erklären, warum T für alle k ab n = 3k + 3 gewinnt?
 
 ## 0. Kurz
@@ -10,8 +11,8 @@ Frage: Welche Methode aus einem anderen Gebiet kann erklären, warum T für alle
 
 | | Aussage | Status |
 |---|---|---|
-| Satz 1 | Aus V und M folgen P⁺ und die ganze Vermutung **für alle k**, ohne unbezifferte Schranke | behauptet, gegengelesen (kurzer Handbeweis) |
-| V | F_K/[w^K]u^{n−2} wächst nie mit K | **vermutet**, kein Gegenbeispiel (Abschnitt 3) |
+| Satz 1 | Gelten V und M für ein Paar, dann auch P⁺ und die Vermutung für dieses Paar, **für alle k**, ohne unbezifferte Schranke | behauptet, gegengelesen (kurzer Handbeweis). Trägt die ganze Vermutung nicht, weil V falsch ist |
+| V | F_K/[w^K]u^{n−2} wächst nie mit K | **widerlegt** ab n = 20 (`../gegensuche-v-und-m/`). Bis n = 10 gilt es für alle Paare |
 | M | 3R'(1) > (n − 8)R(1) für alle T ≠ S **außer (2,2,2,2)** | **vermutet**. Schon vorher im Repo war nur die Fassung mit „≥“, die strenge ist etwas stärker |
 | Satz 2 | Mit m gemeinsamen Blöcken gewinnt T für alle k mit n ≥ 3k + 2m − 5 | behauptet, gegengelesen (Handbeweis, ohne Rechner) |
 | (R) | (j+1)·r_{j+1} ≤ 2(n − 5 − j)·r_j | vermutet, kein Gegenbeispiel |
@@ -45,7 +46,7 @@ Lesbar: Gewichtet man Merkmale danach, wie uneinig sich die Bäume sind (W²), d
 
 b_0 = 1, b_K = [w^K]u^{n−2} = (n−2)/K!·Π_{i=1}^{K−1}(3K + n − 2 − 2i) > 0 für K ≥ 1, und G_K = F_K/b_K.
 
-> **V (vermutet).** Für alle T ≠ S mit n ≥ 6 Blättern ist G_0 ≥ G_1 ≥ G_2 ≥ …
+> **V (war vermutet, ist widerlegt ab n = 20).** Für alle T ≠ S mit n ≥ 6 Blättern ist G_0 ≥ G_1 ≥ G_2 ≥ …
 
 > **Satz 1.** Gelten V und M für ein Paar T ≠ S, dann gilt P⁺ für dieses Paar, und T gewinnt für alle k ≥ 1 mit n ≥ 3k + 3.
 
@@ -61,7 +62,7 @@ Nach V fällt G_K gegen diesen Grenzwert, ist also immer größer oder gleich. D
 
 **Bemerkungen.**
 1. *K = 0.* G_0 ≥ G_1 heißt r_1 ≤ 2(n − 5)r_0, das ist (R) für j = 0. Für Nachbarbäume mit Blöcken (1,1,1,n−3) gilt Gleichheit. Darum ist n − 2 der kleinste mögliche Exponent. Bei n − 3 gibt es Verletzungen.
-2. *Größerer Exponent.* Satz 1 gilt wörtlich mit jedem festen Exponenten e ≥ n − 2 statt n − 2. Das ist die schwächere Forderung, denn das Verhältnis b_{K+1}/b_K wächst mit dem Exponenten (Lemma 2 in `../ordnungsprinzip/BERICHT.md`), solange F_K ≥ 0 ist. Bei negativem F_K dreht sich die Richtung um. Es würde also eine Fassung mit etwa 2n genügen. Umgekehrt folgt aus P⁺ und M, dass V für einen genügend großen, vom Paar abhängigen Exponenten gilt (Satz A dort).
+2. *Größerer Exponent.* Satz 1 gilt wörtlich mit jedem festen Exponenten e ≥ n − 2 statt n − 2. Das ist die schwächere Forderung, denn das Verhältnis b_{K+1}/b_K wächst mit dem Exponenten (Lemma 2 in `../ordnungsprinzip/BERICHT.md`), solange F_K ≥ 0 ist. Bei negativem F_K dreht sich die Richtung um. Eine Fassung mit etwa 2n würde also genügen, ist aber ab n = 28 ebenfalls falsch. Umgekehrt folgt aus P⁺ und M, dass V für einen genügend großen, vom Paar abhängigen Exponenten gilt (Satz A dort).
 3. *V ist nicht rein formal.* Für die abgeschnittene Binomialverteilung r_j = C(n−5, j)·2^j, j ≤ J, gilt (R) mit Gleichheit, V aber nur für J ≥ (n−6)/3 (exakt gerechnet für n = 9, 12, 15, 20, K < 80). Die Grenze ist genau die der Vermutung. Ausnahme ist n = 8: Dort gilt V auch für J = 0, das ist gerade R = 1 vom Paar (2,2,2,2).
 4. *Schärfer geht es nicht beliebig.* „G ist vollständig monoton“ (alle höheren Differenzen haben wechselndes Vorzeichen, dann wäre G eine Momentenfolge) ist falsch, schon die zweite Differenz bei K = 0, etwa r = (1, 4) bei n = 7.
 
@@ -95,7 +96,7 @@ X_d und Y_d zählen die Färbungen eines Blocks mit d Blättern nach Änderungsz
 und der letzte Exponent ist ≥ 0, weil |K| ≤ m. Also F·u^E ⪰ 0. Nun ist [z^k]Δ = 2[w^{k−1}]F·u^{n−3k−3}, mit E = n − 3k − 3 ≥ 2m − 8.
 *Echt positiv:* K = alle Blöcke, j = 0 hat r_0 > 0, denn die Baupläne sind verschieden. Der Beitrag enthält Π X̂_{d_i}·u^{8+E−2m}. Ist der Exponent > 0 oder ein d_i ≠ 2, sind alle Koeffizienten positiv. Sonst wäre n = 2m und E = 2m − 8, also 3k = n − 3 − E = 5, unmöglich. ∎
 
-**Einordnung.** Für m = 4 ist das der ganze Bereich n ≥ 3k + 3 (bekannt, im Kern Vu-Le). Für m ≤ 9 gibt es im Repo mehr. Neu ist nur die einfache Schranke für jedes m: Sie braucht keinen Rechner. Besser als die geprüften allgemeinen Schranken ist sie, solange 2m − 5 < 1,25k + 12 (für k ≤ 251, Schranke 4,25k + 12) oder 2m − 5 < k/2 + 200 ist (ab k = 252, Schranke 3,5k + 200). Gesucht nach „2m − 5“ im Repo: kein Treffer. Mit `check.py` an 150 Zufallspaaren exakt gegengerechnet. Sie wächst mit m und kann allein nie den ganzen Bereich geben.
+**Einordnung.** Für m = 4 ist das der ganze Bereich n ≥ 3k + 3 (bekannt, im Kern Vu-Le). Für m ≤ 9 gibt es im Repo mehr. Neu ist nur die einfache Schranke für jedes m: Sie braucht keinen Rechner. Besser als die geprüften allgemeinen Schranken ist sie, solange 2m − 5 unter dem Überschuss der besten dieser Schranken über 3k liegt: 1,25k + 12 für k ≤ 236, ab k = 237 der kleinste Wert aus 0,75k + 130, k/2 + 200 und k/4 + 520. Gesucht nach „2m − 5“ im Repo: kein Treffer. Mit `check.py` an 150 Zufallspaaren exakt gegengerechnet. Sie wächst mit m und kann allein nie den ganzen Bereich geben.
 
 ## 5. Was gefallen ist
 
@@ -109,7 +110,7 @@ Alles exakt nachrechenbar mit `check.py` und `cluster_cone.py`, kurz auch in `..
 
 ## 6. Empfehlung
 
-- V nicht weiter als Beweisweg verfolgen: V enthält M fast ganz, und die abgeschwächte Fassung ist bei gegebenem M gleichwertig zu P⁺ (`../ordnungsprinzip/BERICHT.md`).
+- V nicht weiter verfolgen: V ist falsch (`../gegensuche-v-und-m/BERICHT.md`). Schon vorher war klar: V enthält M fast ganz, und die abgeschwächte Fassung ist bei gegebenem M gleichwertig zu P⁺ (`../ordnungsprinzip/BERICHT.md`).
 - M bleibt der Kern. Die symmetrische Form in Abschnitt 1 ist die handlichste, die ich gefunden habe, einen Beweis habe ich nicht.
 
 **Quellen.** X_d, Y_d: Vu-Le (`vltanh/phylogenetics-open-questions`), wie in `../viele-tausche/`. P⁺, F, w: `../viele-tausche/BEWEIS.md`. Darroch, Han und Shearer aus dem Gedächtnis genannt und hier nirgends im Beweis benutzt. Ob V, (R) oder Satz 2 anderswo stehen, wurde nicht gesucht.
