@@ -21,7 +21,7 @@ U_f ist S° mit der Kirsche (i,j) an der Kante f von S°. Dann haben T und U_f d
 | (1) | G(T,S) = G(T,U_f) + X_f mit X_f = Δ(T,S) − Δ(T,U_f), für jede Kante f | Identität, Handbeweis |
 | (2) | Der Satz aus PR 167 ist genau „X_e ⪰ 0, wenn S° = T°“ | Handbeweis, eine Zeile |
 | Lesart A | Teil mit gleichem Rest: S* = T° mit i, j an den Kanten, die den Stellen in S am nächsten sind. Rest G(T,S) − G(T,S*) ≥ 0? | **falsch**, schon n = 7 (2.180 von 3.920 Fällen) |
-| Lesart B | Wie A, aber S° und T° unterscheiden sich nur in einem hängenden Block, die Stellen übertragen sich genau | **falsch**, n = 9 (Beispiel in Abschnitt 3) |
+| Lesart B | Wie A, aber S° und T° unterscheiden sich nur in einem hängenden Block, die Stellen übertragen sich genau | **falsch**, schon n = 7 (Beispiele in Abschnitt 2) |
 | Lesart C | Teil mit gleichem Rest als Vorsprung Δ(U_f,S) ≥ 0 (PR 167 auf das Paar U_f, S angewandt). Rest G(T,S) − Δ(U_f,S) ≥ 0 für ein f? | **falsch**, n = 7, schon bei k = 1 |
 | **X** | Es gibt ein f mit X_f ≥ 0 im Bereich. Dann folgt J★ für {i,j} aus J★ an der gemeinsamen Kirsche von (T,U_f), also aus M★ | **falsch**, n = 12, 13, 14, 16, 18, 20. Kein Verstoß bis n = 9 (alle Paare). Jeder gefundene Verstoß hat Abstand 3 (i, j einen Nachbartausch von der Kirsche entfernt) und den Wert −2, −4 oder −6 |
 | X, Abstand ≥ 4 | wie X, wenn i und j in S mindestens vier Kanten auseinander liegen | **kein Verstoß** |
@@ -61,7 +61,14 @@ Gewinn zu erzeugen, als S hat.
 
 **Lesart B.** Die sauberste Fassung: T° und S° unterscheiden sich nur in einem hängenden Block B, der keine der drei Stellen
 enthält, und S' ist S mit dem Block aus T. Dann ist S'° = T° und die Stellen sind dieselben. `blockrest.py`, Zufall:
-Rest_B = G(T,S) − G(T,S') < 0 in 79 von 300 Fällen (n = 9) und 53 von 200 (n = 11). Kleinstes Beispiel (n = 9, k = 2, a = 0):
+Rest_B = G(T,S) − G(T,S') < 0 in 79 von 300 Fällen (n = 9) und 53 von 200 (n = 11). Ein Beispiel mit 7 Blättern (k = 2, a = 1,
+gefunden beim Gegenlesen durch den Schriftführer, hier nachgerechnet mit `blockrest.gain`), Block {2,3,4,5}:
+
+    T  = ((((3,2),(5,4)),(0,1)),6)                  Kirsche {0,1}
+    S' = (((3,2),(5,4)),((6,0),1))                  G(T,S') = 10
+    S  = ((((4,5),3),2),((6,0),1))                  G(T,S)  = 8
+
+Das Beispiel aus dem Zufallslauf (n = 9, k = 2, a = 0):
 
     T  = (7,((3,(((2,6),(8,4)),5)),(0,1)))          Kirsche {0,1}
     S' = (7,(((3,(((2,6),(8,4)),5)),0),1))          G(T,S') = 14
@@ -131,8 +138,8 @@ Für die Paare aus `../dreierschritt-gegensuche/` stellt sich die Frage also nic
 Pos ≥ 0 (`allcherries.py`, `ergebnisse/allcherries_dreierschritt.txt`).
 
 **Bauart der Verstöße.** Alle gefundenen Verstöße gegen X haben dieselbe Form: In S liegen i und j im **Abstand 3**, das heißt
-S = (… (i,(j,W)) …), einen Nachbartausch von der Kirsche entfernt. Der Fehlbetrag ist winzig: −2, selten −4 oder −6, bei Gewinnen von 48
-bis 823.270. Meist entsteht S aus T, indem man **einen** Teilbaum W zwischen i und j hängt (n = 13: W = (6,9); n = 20: W = (2,3)), solche
+S = (… (i,(j,W)) …), einen Nachbartausch von der Kirsche entfernt. Der Fehlbetrag ist winzig: −2, selten −4 oder −6, in den Zufallsläufen bei Gewinnen von 48
+bis 823.270, beim Paar mit 20 Blättern bei Gewinnen von 449.536 bis 5.081.088. Meist entsteht S aus T, indem man **einen** Teilbaum W zwischen i und j hängt (n = 13: W = (6,9); n = 20: W = (2,3)), solche
 Paare sind schon geprüft (Lean, „ein Umhängen“). Aber nicht immer: 13 der gezählten Verstöße (3 bei n = 12, 3 bei n = 13, 2 bei n = 14, 5 bei Raupen mit 16 Blättern) gehören zu Paaren, die sich nicht durch ein einziges Umhängen unterscheiden. Bei Abstand ≥ 4 fand sich kein Verstoß.
 
 **Formel (3), Abstand 3.** Liegen i und j in S an den zwei Enden einer inneren Kante, i neben dem Teilbaum W_A, j neben W_B,
