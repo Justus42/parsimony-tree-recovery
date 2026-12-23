@@ -1,0 +1,9 @@
+[  0.2s] multipliers ok
+[  0.2s] arm automaton reduced to 5 functionals; h is trilinear with 120 coefficient polynomials
+[  0.2s] formulas for merged arms ok
+[  0.5s] family of 21 functionals closed under blocks of size 2; bases b0 = [16, 13, 11, 10, 9, 8, 7, 6, 5, 4]
+[  0.7s] 23 chain functionals hold for a = 8, 9 and all b
+[  2.7s] 42 target functionals hold for all a, b; 4233 exact base checks (each for all orders k)
+[  3.0s] h = (1/4) z (main term) + 142 nonnegative terms, exact identity
+[  3.0s] strictness ok
+ALL CHECKS PASSED
