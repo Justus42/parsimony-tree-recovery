@@ -1,0 +1,76 @@
+== check table; check lemmas 15
+table: 0 of 27 cases fail
+Lemmas 1, 2: 11639144 cases hold; equality 4316265 times in 1, 984605 times in 2
+== check all 5 .. 9
+n=5 shape 1: 14 trees S, min F_1 = 3 (0 times 0), min sum Q - r = 3, ends with M+K=4: 8, of type B: 0
+n=6 shape 1: 104 trees S, min F_1 = 2 (0 times 0), min sum Q - r = 2, ends with M+K=4: 60, of type B: 0
+n=6 shape 2: 104 trees S, min F_1 = 2 (0 times 0), min sum Q - r = 2, ends with M+K=4: 90, of type B: 72
+n=7 shape 1: 944 trees S, min F_1 = 3 (0 times 0), min sum Q - r = 3, ends with M+K=4: 432, of type B: 0
+n=7 shape 2: 944 trees S, min F_1 = 1 (0 times 0), min sum Q - r = 1, ends with M+K=4: 444, of type B: 228
+n=8 shape 1: 10394 trees S, min F_1 = 4 (0 times 0), min sum Q - r = 3, ends with M+K=4: 3900, of type B: 0
+n=8 shape 2: 10394 trees S, min F_1 = 2 (0 times 0), min sum Q - r = 2, ends with M+K=4: 4164, of type B: 1944
+n=8 shape 3: 10394 trees S, min F_1 = 2 (0 times 0), min sum Q - r = 2, ends with M+K=4: 3864, of type B: 504
+n=8 shape 4: 10394 trees S, min F_1 = 0 (2 times 0), min sum Q - r = 0, ends with M+K=4: 4428, of type B: 3888
+n=9 shape 1: 135134 trees S, min F_1 = 5 (0 times 0), min sum Q - r = 3, ends with M+K=4: 42840, of type B: 0
+n=9 shape 2: 135134 trees S, min F_1 = 3 (0 times 0), min sum Q - r = 2, ends with M+K=4: 44220, of type B: 20280
+n=9 shape 3: 135134 trees S, min F_1 = 3 (0 times 0), min sum Q - r = 2, ends with M+K=4: 44802, of type B: 4482
+n=9 shape 4: 135134 trees S, min F_1 = 1 (0 times 0), min sum Q - r = 1, ends with M+K=4: 46182, of type B: 24762
+n=9 shape 5: 135134 trees S, min F_1 = 3 (0 times 0), min sum Q - r = 3, ends with M+K=4: 45600, of type B: 40560
+n=9 shape 6: 135134 trees S, min F_1 = 3 (0 times 0), min sum Q - r = 3, ends with M+K=4: 56700, of type B: 0
+== check all 10 i 4, i = 0..3
+n=10 shape 1: 506756 trees S, min F_1 = 6 (0 times 0), min sum Q - r = 3, ends with M+K=4: 138921, of type B: 0
+n=10 shape 2: 506757 trees S, min F_1 = 4 (0 times 0), min sum Q - r = 2, ends with M+K=4: 139517, of type B: 62987
+n=10 shape 3: 506757 trees S, min F_1 = 8 (0 times 0), min sum Q - r = 5, ends with M+K=4: 143884, of type B: 12060
+n=10 shape 4: 506756 trees S, min F_1 = 4 (0 times 0), min sum Q - r = 3, ends with M+K=4: 148628, of type B: 9708
+n=10 shape 5: 506757 trees S, min F_1 = 4 (0 times 0), min sum Q - r = 4, ends with M+K=4: 149330, of type B: 72774
+n=10 shape 6: 506757 trees S, min F_1 = 4 (0 times 0), min sum Q - r = 3, ends with M+K=4: 144527, of type B: 75057
+n=10 shape 7: 506757 trees S, min F_1 = 6 (0 times 0), min sum Q - r = 3, ends with M+K=4: 140172, of type B: 125985
+n=10 shape 8: 506756 trees S, min F_1 = 4 (0 times 0), min sum Q - r = 3, ends with M+K=4: 194190, of type B: 0
+n=10 shape 9: 506757 trees S, min F_1 = 2 (0 times 0), min sum Q - r = 2, ends with M+K=4: 148755, of type B: 24020
+n=10 shape 10: 506757 trees S, min F_1 = 2 (0 times 0), min sum Q - r = 2, ends with M+K=4: 194787, of type B: 62955
+n=10 shape 11: 506757 trees S, min F_1 = 4 (0 times 0), min sum Q - r = 4, ends with M+K=4: 149933, of type B: 135751
+n=10 shape 1: 506756 trees S, min F_1 = 10 (0 times 0), min sum Q - r = 5, ends with M+K=4: 138918, of type B: 0
+n=10 shape 2: 506756 trees S, min F_1 = 6 (0 times 0), min sum Q - r = 3, ends with M+K=4: 139577, of type B: 63062
+n=10 shape 3: 506756 trees S, min F_1 = 4 (0 times 0), min sum Q - r = 2, ends with M+K=4: 143881, of type B: 12052
+n=10 shape 4: 506756 trees S, min F_1 = 8 (0 times 0), min sum Q - r = 5, ends with M+K=4: 148644, of type B: 9725
+n=10 shape 5: 506755 trees S, min F_1 = 2 (0 times 0), min sum Q - r = 1, ends with M+K=4: 149337, of type B: 72771
+n=10 shape 6: 506756 trees S, min F_1 = 4 (0 times 0), min sum Q - r = 3, ends with M+K=4: 144580, of type B: 75102
+n=10 shape 7: 506756 trees S, min F_1 = 4 (0 times 0), min sum Q - r = 2, ends with M+K=4: 140314, of type B: 126118
+n=10 shape 8: 506756 trees S, min F_1 = 4 (0 times 0), min sum Q - r = 3, ends with M+K=4: 194201, of type B: 0
+n=10 shape 9: 506755 trees S, min F_1 = 4 (0 times 0), min sum Q - r = 3, ends with M+K=4: 148826, of type B: 24086
+n=10 shape 10: 506756 trees S, min F_1 = 4 (0 times 0), min sum Q - r = 4, ends with M+K=4: 194887, of type B: 63026
+n=10 shape 11: 506756 trees S, min F_1 = 2 (0 times 0), min sum Q - r = 2, ends with M+K=4: 149885, of type B: 135678
+n=10 shape 1: 506756 trees S, min F_1 = 6 (0 times 0), min sum Q - r = 3, ends with M+K=4: 138900, of type B: 0
+n=10 shape 2: 506755 trees S, min F_1 = 4 (0 times 0), min sum Q - r = 2, ends with M+K=4: 139569, of type B: 62993
+n=10 shape 3: 506756 trees S, min F_1 = 4 (0 times 0), min sum Q - r = 3, ends with M+K=4: 143892, of type B: 12060
+n=10 shape 4: 506756 trees S, min F_1 = 4 (0 times 0), min sum Q - r = 3, ends with M+K=4: 148625, of type B: 9723
+n=10 shape 5: 506756 trees S, min F_1 = 6 (0 times 0), min sum Q - r = 4, ends with M+K=4: 149216, of type B: 72681
+n=10 shape 6: 506755 trees S, min F_1 = 4 (0 times 0), min sum Q - r = 2, ends with M+K=4: 144540, of type B: 75093
+n=10 shape 7: 506756 trees S, min F_1 = 6 (0 times 0), min sum Q - r = 3, ends with M+K=4: 140122, of type B: 125958
+n=10 shape 8: 506756 trees S, min F_1 = 4 (0 times 0), min sum Q - r = 3, ends with M+K=4: 194201, of type B: 0
+n=10 shape 9: 506756 trees S, min F_1 = 6 (0 times 0), min sum Q - r = 5, ends with M+K=4: 148996, of type B: 24252
+n=10 shape 10: 506755 trees S, min F_1 = 2 (0 times 0), min sum Q - r = 2, ends with M+K=4: 194872, of type B: 63054
+n=10 shape 11: 506756 trees S, min F_1 = 2 (0 times 0), min sum Q - r = 2, ends with M+K=4: 149902, of type B: 135736
+n=10 shape 1: 506756 trees S, min F_1 = 6 (0 times 0), min sum Q - r = 4, ends with M+K=4: 138921, of type B: 0
+n=10 shape 2: 506756 trees S, min F_1 = 8 (0 times 0), min sum Q - r = 5, ends with M+K=4: 139517, of type B: 62958
+n=10 shape 3: 506755 trees S, min F_1 = 4 (0 times 0), min sum Q - r = 2, ends with M+K=4: 143893, of type B: 12068
+n=10 shape 4: 506756 trees S, min F_1 = 4 (0 times 0), min sum Q - r = 3, ends with M+K=4: 148643, of type B: 9724
+n=10 shape 5: 506756 trees S, min F_1 = 2 (0 times 0), min sum Q - r = 1, ends with M+K=4: 149177, of type B: 72654
+n=10 shape 6: 506756 trees S, min F_1 = 6 (0 times 0), min sum Q - r = 3, ends with M+K=4: 144423, of type B: 74988
+n=10 shape 7: 506755 trees S, min F_1 = 4 (0 times 0), min sum Q - r = 2, ends with M+K=4: 140092, of type B: 125939
+n=10 shape 8: 506756 trees S, min F_1 = 4 (0 times 0), min sum Q - r = 4, ends with M+K=4: 194198, of type B: 0
+n=10 shape 9: 506756 trees S, min F_1 = 2 (0 times 0), min sum Q - r = 2, ends with M+K=4: 148863, of type B: 24122
+n=10 shape 10: 506756 trees S, min F_1 = 4 (0 times 0), min sum Q - r = 4, ends with M+K=4: 194764, of type B: 62965
+n=10 shape 11: 506755 trees S, min F_1 = 2 (0 times 0), min sum Q - r = 2, ends with M+K=4: 149860, of type B: 135715
+== check random 45 11 / random 45 12 / climb 45 13
+random: 15268 independent, 15164 by exchanges, 15115 by regrafting, 14125 with common subtrees; formula (1) by full count 3000 times
+  tight ends 12843, of type B 2094; min F_1 by n: 9:1 10:2 11:3 12:4 13:5 14:6 15:7 16:8 17:9 18:10 19:11 20:12 21:13 22:14 23:15 24:16 25:17 26:18 27:19 28:20 29:21 30:22 31:23 32:24 33:25 34:26 35:27 36:28 37:29 38:30 39:31 40:32 60:52
+random: 16297 independent, 16087 by exchanges, 16073 by regrafting, 15034 with common subtrees; formula (1) by full count 3000 times
+  tight ends 13448, of type B 2109; min F_1 by n: 9:1 10:2 11:3 12:4 13:5 14:6 15:7 16:8 17:9 18:10 19:11 20:12 21:13 22:14 23:15 24:16 25:17 26:18 27:19 28:20 29:21 30:22 31:23 32:24 33:25 34:26 35:27 36:28 37:29 38:30 39:31 40:32 60:52
+climb: 298615 pairs; n: min F_1 / min slack of (4) with r >= 3: 9: 1/6 10: 2/6 11: 3/6 12: 4/6 14: 6/7 16: 8/8 20: 16/10
+== table.py 26 32 38 44 50
+n = 26: F = ['54', '157', '2090', '11663/2']  gain {0,24}: ['18', '-9', '746', '1925/2']  gain {1,25}: ['21', '58', '1094', '2741']
+n = 32: F = ['72', '211', '4982', '28013/2']  gain {0,24}: ['24', '-15', '1732', '2383/2']  gain {1,25}: ['27', '76', '2398', '6116']
+n = 38: F = ['90', '265', '10034', '56963/2']  gain {0,24}: ['30', '-21', '3438', '2049/2']  gain {1,25}: ['33', '94', '4530', '11795']
+n = 44: F = ['108', '319', '17894', '102401/2']  gain {0,24}: ['36', '-27', '6080', '491/2']  gain {1,25}: ['39', '112', '7706', '20426']
+n = 50: F = ['126', '373', '29210', '168215/2']  gain {0,24}: ['42', '-33', '9874', '-2723/2']  gain {1,25}: ['45', '130', '12142', '32657']
