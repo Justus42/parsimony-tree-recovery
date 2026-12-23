@@ -57,7 +57,7 @@ Der Quotient (j+1)h_{j+1} / ((n−5−2j)h_j) geht für **jedes** Paar mit wachs
 | 96 | 768 | 0,948 | | 64 | 512 | 0,909 |
 | 384 | 3.072 | 0,927 | | 256 | 2.048 | 0,859 |
 
-**Grenzfall.** Sei ω der Schwerpunkt des Profils h minus (n−5)/3. Dann gilt exakt ω = 17/18 + E[(s−t)²·(t + (s−t)/3 − E t)] / E[(s−t)²] (kurze Umrechnung aus U1 in `../freie-ideensuche/BERICHT.md`, numerisch an mehreren Paaren bestätigt). M heißt ω ≥ 0.
+**Grenzfall.** Sei ω der Schwerpunkt des Profils h minus (n−5)/3. Dann gilt exakt ω = 17/18 − (−1/2)ⁿ⁻¹/9 + E[(s−t)²·(t + (s−t)/3 − E t)] / E[(s−t)²] (kurze Umrechnung aus U1 in `../freie-ideensuche/BERICHT.md`, numerisch an mehreren Paaren bestätigt). M heißt ω ≥ 0.
 Für große n verlangen BV und Fischer am Rand ω ≥ 0 und BV⁺ verlangt ω ≥ 1/9, der Nachbarbaum hat 2/9 (Überschlag mit Glockenkurve, kein Beweis).
 Bei unendlich vielen Kopien ist der kleinste gefundene Wert **ω = 0,2009** (Suche mit 4 bis 8 Plätzen), also 90 % des Nachbarbaums. Die Suche mit 7 und 8 Plätzen war dünner und fand nichts Kleineres.
 
