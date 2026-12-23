@@ -1,0 +1,7 @@
+zwoelf orbits 32 edge orbits 63 0s
+zwoelf minor squares 339 0s
+zwoelf face orbits 134 pair classes 3 0s
+zwoelf cuts 0 LP 9.432369552087039e-09 bound -8.993993105832487e-09 0s
+  minor viol 3.1597835459251655e-11 0
+  max viol 0.14933831901509453 1
+zwoelf cuts 1 LP 0.02380952670955594 bound 0.02380950615315669 1s

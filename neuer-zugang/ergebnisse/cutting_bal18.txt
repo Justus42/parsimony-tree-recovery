@@ -1,0 +1,4 @@
+bal18 orbits 358 edge orbits 1365 1s
+bal18 minor squares 16056 1s
+bal18 face orbits 3704 pair classes 6 5s
+bal18 cuts 0 LP 0.002796215412672609 bound 0.0025916886515915394 186s

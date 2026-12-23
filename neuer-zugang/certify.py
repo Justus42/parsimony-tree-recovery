@@ -10,7 +10,7 @@ For a fixed tree shape T and k we bound  D(s) = sum over x with t(x)=k of (s(x)-
   (e) sum_x t(x)(t(x)-s(x)) >= 2      (true for S != T: the sum is half of sum (s-t)^2, see BERICHT.md).
 Methods, weakest facts first:  mean  = (a),(b),(e) and only the MEAN of s;  levels = (a),(b),(c),(e);
 edges = (a)-(e);  mmi = all.
-The LP is solved in floating point, its dual is rounded to multiples of 2^-SCALE and weak duality is then evaluated
+The LP is solved in floating point, its dual is rounded to multiples of 2^-SCALE (as fine as 64-bit integers allow) and weak duality is then evaluated
 with integers only.  A printed bound > 0 therefore proves D > 0 (D is an even integer), up to the correctness of this code.
 
 usage: certify.py N K [part of]     all shapes of T with N leaves
@@ -18,10 +18,10 @@ usage: certify.py N K [part of]     all shapes of T with N leaves
 """
 import sys, time, random
 from math import comb
+from fractions import Fraction
 import numpy as np, highspy
 from scipy.sparse import coo_matrix
 
-SCALE = 22
 U64 = np.uint64
 def mix(h):
     h = (h ^ (h >> U64(30))) * U64(0xBF58476D1CE4E5B9); h = (h ^ (h >> U64(27))) * U64(0x94D049BB133111EB)
@@ -119,19 +119,20 @@ class LP:
     def solve(s, limit):
         A = coo_matrix((np.concatenate(s.V), (np.concatenate(s.R), np.concatenate(s.C))), shape=(s.r, s.nv)).tocsc(); A.sum_duplicates()
         b = np.array(s.b, np.int64); eq = np.array(s.eq); h = highspy.Highs()
-        for a, v in (('output_flag', False), ('time_limit', float(limit)), ('solver', 'ipm'), ('run_crossover', 'off'), ('threads', 1)): h.setOptionValue(a, v)
+        for a, v in (('output_flag', False), ('time_limit', float(limit)), ('solver', 'ipm'), ('run_crossover', 'off'), ('threads', 1), ('ipm_optimality_tolerance', 1e-11), ('primal_feasibility_tolerance', 1e-9), ('dual_feasibility_tolerance', 1e-9)): h.setOptionValue(a, v)
         lp = highspy.HighsLp(); lp.num_col_, lp.num_row_ = s.nv, s.r; lp.col_cost_ = s.c.astype(float); lp.col_lower_ = np.zeros(s.nv); lp.col_upper_ = s.u.astype(float)
         lp.row_upper_ = b.astype(float); lp.row_lower_ = np.where(eq, b, -highspy.kHighsInf).astype(float)
         lp.a_matrix_.format_ = highspy.MatrixFormat.kColwise; lp.a_matrix_.start_ = A.indptr; lp.a_matrix_.index_ = A.indices; lp.a_matrix_.value_ = A.data.astype(float)
-        h.passModel(lp); h.run(); val = h.getInfo().objective_function_value + s.c0; y = np.array(h.getSolution().row_dual)
+        h.passModel(lp); h.run(); val = h.getInfo().objective_function_value + s.c0; s.sol = np.array(h.getSolution().col_value); y = np.array(h.getSolution().row_dual)
         if len(y) != s.r or not np.isfinite(y).all(): return val, None
         # exact part: any integer vector Y with Y <= 0 on the <= rows gives  c.x >= Y.b/2^S + sum min(0, c - Y A/2^S) u
+        top = float(np.abs(A).T.astype(float).dot(np.abs(y) + 1).max()) * float(s.u.max()) * 4 + 4.0 * float(np.abs(s.c).max())
+        SCALE = min(40, int(np.floor(61 - np.log2(top))))                                                       # no overflow below
         Y = np.round(y * 2.0**SCALE).astype(np.int64); Y[~eq & (Y > 0)] = 0
-        big = float(np.abs(A).T.astype(float).dot(np.abs(Y).astype(float)).max()) * float(s.u.max()) * 4 + 4.0 * float(np.abs(s.c).max()) * 2.0**SCALE
-        assert big < 2.0**62 and np.abs(Y).max() < 2**62
+        assert float(np.abs(A).T.astype(float).dot(np.abs(Y).astype(float)).max()) * float(s.u.max()) * 4 + 4.0 * float(np.abs(s.c).max()) * 2.0**SCALE < 2.0**62
         red = (s.c << SCALE) - A.T.dot(Y); assert red.dtype == np.int64
         bound = sum(int(a) * int(q) for a, q in zip(Y, b) if a and q) + sum(int(a) * int(q) for a, q in zip(red[red < 0], s.u[red < 0])) + (s.c0 << SCALE)
-        return val, bound / 2**SCALE if abs(bound) < 2**52 else float(bound >> SCALE)
+        return val, float(Fraction(bound, 2**SCALE))
 
 def lp_mean(S, k, q=None, strict=True):
     q = S.squares() if q is None else q; z = len(q); w, t = S.w, S.t; P = LP(S.m)          # x = s - low
