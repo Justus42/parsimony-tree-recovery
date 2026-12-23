@@ -69,6 +69,10 @@ The acceptance check is taken from
 | `Parsimony/Graft.lean` | hanging a subtree onto an edge: the new tree and its score |
 | `Parsimony/Regraft.lean` | `T` beats every tree that arises by moving one subtree, for `n ≥ 3k + 3`; what would be enough for the conjecture |
 | `Parsimony/RegraftExamples.lean` | the definition on two trees with 4 leaves, and trees with 6 leaves that meet the hypotheses |
+| `Parsimony/Without.lean` | a tree without two of its leaves: it exists, and there is only one |
+| `Parsimony/SuitableCherry.lean` | Theorem 1a of `gemeinsame-kirsche/BERICHT.md` from seven common subtrees on, said with splits |
+| `Parsimony/CherryStep.lean` | the inequality J\*, and the conjecture as a consequence of it; J\* is a hypothesis and **open** |
+| `Parsimony/CherryStepExample.lean` | two trees with 4 leaves that meet the definitions behind J\* |
 | `controls/Controls/` | deliberately inadmissible proofs that the check must reject after building them |
 | `controls/scan/` | texts that must be rejected before anything is built |
 | `scripts/check.sh` | the acceptance check run by GitHub Actions |
@@ -297,6 +301,38 @@ hypothesis. They do not need `IsRegraft.totalScore_lt`.
 
 Going along the path with Fitch's sets and the polynomials `xs` go back to The-Anh Vu-Le, as above, who treats neighbouring trees; no Lean
 code is taken from there.
+
+## If removing a cherry never costs too much: J\* implies the conjecture
+
+`conjecture_of_stepForEveryCherry` in `Parsimony/CherryStep.lean`: if J\* holds, then Fischer's Conjecture 2 holds for every `k`. This is
+Theorem 1 (Satz 1) of `jede-kirsche/BERICHT.md`. **It is a reduction, not a proof of the conjecture.** J\* is a visible
+hypothesis, not an axiom, and it is open. So nothing follows for any new pair of `n` and `k`.
+
+| Paper, `jede-kirsche/BERICHT.md` | Lean |
+|---|---|
+| `Δ(T, S)`, the sum of `z^t (s − t)` over all `2^n` characters | `lead T S`; its coefficients are differences of total scores: `coeff_lead` |
+| `T − ij` | `T.IsWithout i j T'`: `T'` is a binary tree with the other leaves, and its scores are those of `T` if the states of `i`, `j` are free |
+| `T − ij` exists and is unique | `exists_isWithout`, `IsWithout.same` |
+| J\* for one cherry, all `k ≥ 1`, `a ≥ 0` with `n + 2a ≥ 3k + 3` | `CherryStep T S T' S'`; for `a = 0` see `CherryStep.le` |
+| J\*, for all pairs `T ≠ S` and every cherry of `T` | `StepForEveryCherry` |
+| the smallest `a` suffices, if one has it for all `k` | `cherryStep_of_smallest` |
+| the pair (2,2,2,2) | `FourPairs`: 8 leaves, and every leaf is in a cherry that both trees have |
+| P\* for few blocks, except (2,2,2,2) | `pStar_of_composedOf_six` (six blocks; the paper has eight) |
+| Theorem 1a: a suitable cherry exists | `exists_suitable_cherry` (from seven blocks on; the paper has nine) |
+| Theorem 1 | `conjecture_of_stepForEveryCherry` |
+
+**Less is enough.** `conjecture_of_stepForSomeCherry` needs J\* only for trees with at least 7 leaves that are not composed of at most six
+common subtrees, and there only for **one** cherry, chosen so that the two smaller trees are neither the same nor the pair (2,2,2,2)
+(`StepForSomeCherry`). This hypothesis is open, too. It follows from J\* (`stepForSomeCherry_of_every`).
+
+Differences from the paper proof: P\* is proved in Lean for at most six blocks only. So the induction starts there, and Theorem 1a is needed
+from seven blocks on instead of nine. Its proof is a new one. It does not look at the places where the leaves hang, but combines splits of `S`:
+if every cherry of `T` fails, then there are at most 8 leaves and two disjoint common cherries (`composedOf_of_survive`). If some cherries lead to
+the pair (2,2,2,2), then there are 10 leaves and four disjoint common cherries (`composedOf_of_survive_or`). In both cases at most six
+blocks are left. The pair (2,2,2,2) itself is settled with the known case `k = 1`.
+
+Positive control: J\* holds for all trees with 4 or 5 leaves (`cherryStep_of_card_le_five`), and `Examples.quartet_cherryStep` is a concrete instance.
+That J\* holds for larger trees is only known from computations (`jede-kirsche/`, `jede-kirsche-gegensuche/`), not from Lean.
 
 ## What a green check means
 

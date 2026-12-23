@@ -68,3 +68,7 @@ public import Parsimony.RegraftSum
 public import Parsimony.Graft
 public import Parsimony.Regraft
 public import Parsimony.RegraftExamples
+public import Parsimony.Without
+public import Parsimony.SuitableCherry
+public import Parsimony.CherryStep
+public import Parsimony.CherryStepExample
