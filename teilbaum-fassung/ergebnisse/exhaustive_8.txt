@@ -1,0 +1,36 @@
+(0, ((((((1, 2), 3), 4), 5), 6), 7))
+   E neg clusters: none min ratio node 0.2857
+   M neg clusters: none min ratio node 0.2778
+   k1 neg clusters: none min ratio node 0.2222
+   k2! neg clusters: none min ratio node 0.3077
+   k2a1 neg clusters: none min ratio node 0.3529
+   k3a2 neg clusters: none min ratio node 0.3896
+   k4a4 neg clusters: none min ratio node 0.3478
+   k5a5 neg clusters: none min ratio node 0.3534
+(0, (((((1, 2), (3, 7)), 4), 5), 6))
+   E neg clusters: none min ratio node 0.3077
+   M neg clusters: none min ratio node 0.2581
+   k1 neg clusters: none min ratio node 0.2222
+   k2! neg clusters: {4: -0.625} min ratio node 0.3902
+   k2a1 neg clusters: none min ratio node 0.3704
+   k3a2 neg clusters: none min ratio node 0.4167
+   k4a4 neg clusters: none min ratio node 0.3697
+   k5a5 neg clusters: none min ratio node 0.3846
+(0, (((((1, 2), 3), (4, 7)), 5), 6))
+   E neg clusters: none min ratio node 0.2941
+   M neg clusters: none min ratio node 0.2963
+   k1 neg clusters: none min ratio node 0.2222
+   k2! neg clusters: none min ratio node 0.2222
+   k2a1 neg clusters: none min ratio node 0.3704
+   k3a2 neg clusters: none min ratio node 0.4
+   k4a4 neg clusters: none min ratio node 0.3564
+   k5a5 neg clusters: none min ratio node 0.367
+(0, ((((1, 2), (3, 6)), (4, 7)), 5))
+   E neg clusters: none min ratio node 0.3636
+   M neg clusters: none min ratio node 0.0
+   k1 neg clusters: none min ratio node 0.2222
+   k2! neg clusters: {7: -0.5, 6: -0.25, 4: -0.625} min ratio node 0.4211
+   k2a1 neg clusters: none min ratio node 0.5
+   k3a2 neg clusters: none min ratio node 0.0
+   k4a4 neg clusters: none min ratio node 0.3333
+   k5a5 neg clusters: none min ratio node 0.0
