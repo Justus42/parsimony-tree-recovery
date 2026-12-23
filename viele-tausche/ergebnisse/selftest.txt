@@ -1,0 +1,6 @@
+model: ok
+nonneg: ok (767 proved, 2232 have a negative coefficient, 1 undecided)
+sum formula and [z^k] Delta = 2 [w^(k-1)] R u^(5-3k): ok for 60 pairs; coefficients < 0 (all outside n >= 3k+3): 103
+sum formula for exchanges at arbitrary places: ok for 40 pairs, 11 of them with 3 or more exchanges
+long paths: [z^k] Delta > 0 for all k with n >= 3k+3 in 300 random cases
+controls: wrong claims are rejected

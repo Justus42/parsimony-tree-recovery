@@ -142,7 +142,7 @@ Abbildungen, die nur Blöcke anhängen, sind linear ohne konstanten Teil. Führt
 
 Nach einer Lücke von g ≥ 17 Blöcken liegt der Zustand also in K/5: Nach Verzweigung oder großem Tausch 17 = 9 + 8, 18 = 9 + 9, sonst 9 + 8 + (g − 17). Nach einem einfachen Tausch führen 2 Blöcke in K, dann 15 = 8 + 7, 16 = 8 + 8, sonst 8 + 7 + Rest.
 
-Wähle ein Blatt als Wurzel. In U_j sind nur einige der Kanten aus K schon getauscht. Fällt ein Tausch weg, wird aus einer Verzweigung oder einem großen Tausch höchstens etwas Einfacheres, und die Lücken werden nur länger. Jeder Zustand auf dem Weg nach e_j liegt also in K oder K/5, vor Verzweigungen und nicht einfachen Tauschen in K/5. Damit ist P̂(U_j) ≥ 0. ∎
+Wähle ein Blatt als Wurzel. In U_j sind nur einige der Kanten aus K schon getauscht. Fällt ein Tausch weg, wird aus einer Verzweigung oder einem großen Tausch höchstens etwas Einfacheres, und die Lücken werden nur länger. (Liegt eine Verzweigung für U_j auf einer noch nicht getauschten Kante aus K, so ist diese Kante in K nicht einfach, der Abstand 17 gilt also auch dort.) Jeder Zustand auf dem Weg nach e_j liegt also in K oder K/5, vor Verzweigungen und nicht einfachen Tauschen in K/5. Damit ist P̂(U_j) ≥ 0: nach einer Lücke ≥ 17 und nach dem ersten einfachen Tausch danach wegen 4, sonst wie in Abschnitt 5, Schritt 3. ∎
 
 ## 7. Gegenproben (`selftest.py`, 11 Sekunden)
 
@@ -151,24 +151,26 @@ Wähle ein Blatt als Wurzel. In U_j sind nur einige der Kanten aus K schon getau
 - `nonneg.py`: 3.000 Zufallspolynome gegen die ersten 250 Koeffizienten.
 - Satz A in Zahlen: 300 längere Zufallspaare, alle k im Bereich.
 - Kontrollen: halbierte Konstanten, eine zu scharfe Schranke und eine falsche Aussage über P werden abgelehnt. Außerhalb von n ≥ 3k + 3 treten negative Koeffizienten auf.
+- P̂ bei dichten Tauschen und bei beliebigen Paaren: `rooted_pairs.py`, Ausgabe in `ergebnisse/`.
 - P⁺ bei vielen Blöcken: Zufallssuche `search.sh`, 691.187 Paare bis 30 Blätter, keine Verletzung. Mit dem falschen Bereich n ≥ 3k + 2 findet sie 879 Verletzungen bei 250.602 Paaren. Gleitkomma, nur ein Hinweis.
 
-Alle Programme stammen von mir. Eine unabhängige Fassung gibt es noch nicht.
+Alle Programme sind in dieser Sitzung entstanden. Eine unabhängige Fassung gibt es noch nicht.
 
 ## 8. Was fehlt
 
 - **P⁺ für alle Paare aus Blöcken der Größen 1 und 2** ist offen und wäre die ganze Vermutung.
-- **Tausche mit nur einer oder keiner freien Ecke dazwischen.** Die Kugel (K) schließt sich dort nicht (auch nicht mit mehr Gewichten und Linearformen). P̂(U_j) ≥ 0 selbst ist dort in keinem Beispiel verletzt.
+- **Tausche mit nur einer oder keiner freien Ecke dazwischen.** Die Kugel (K) schließt sich dort nicht. Bei genau **einer** freien Ecke fand sich kein negatives P̂(U_j) (Stichprobe). Bei **keiner** freien Ecke ist P̂(U_j) ≥ 0 falsch, schon mit 5 Blättern: U = zwei direkt aufeinanderfolgende Tausche zwischen lauter Blättern. Dort sind einzelne Summanden in (5) negativ, und man müsste sie gegen die übrigen aufrechnen (`rooted_pairs.py`).
 - **Paare, die nicht durch getrennte Nachbartausche entstehen.** Für beliebige gewurzelte Paare ist P̂ oft negativ, siehe `../versuche/viele-tausche.md`. Dort braucht man eine andere Zerlegung als (5).
 
 ## 9. Nachrechnen
 
-Python 3 mit numpy und scipy (gerechnet mit scipy 1.18.1), 4 Kerne.
+Python 3 mit numpy und scipy (gerechnet mit numpy 2.5.3, scipy 1.18.1), 4 Kerne.
 ```
 cd viele-tausche
 python3 selftest.py
 python3 prove_path.py ; python3 prove_tree.py        # Satz A und B, letzte Zeile ALL PROVED
 for m in 4 5 6 7 8; do python3 p_plus.py $m; done    # m = 8: gut eine Minute
+python3 rooted_pairs.py 60                           # Stichproben zu Abschnitt 8
 ./search.sh 30 0 1 ; ./search.sh 20 1 1              # Suche und Kontrolle, braucht g++
 ```
 `constants.py` ist die Gleitkommasuche nach den Konstanten und gehört nicht zum Beweis (danach leicht von Hand nachgestellt). Ausgaben in `ergebnisse/`.
