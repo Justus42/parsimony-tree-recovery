@@ -1,0 +1,13 @@
+n=11 shapes 18 range J>=3k+3 M>=3k+2 sym=1 part 1/4 pairs 38056083 cherry tests 130575356 violations J 0 M 0 zero J (k>1) 104 violating (cherry,k<=30) 0
+  k=2 smallest positive gain/value J 0.05128 M 0.045455
+  k=3 smallest positive gain/value J 0.02439 M 0.086957
+  k=4 smallest positive gain/value J 0.04461 M 0.075949
+  k=5 smallest positive gain/value J 0.01130 M 0.070175
+  k=6 smallest positive gain/value J 0.03653 M 0.068729
+  k=7 smallest positive gain/value J 0.00826 M 0.063636
+  k=8 smallest positive gain/value J 0.03298 M 0.065116
+  k=9 smallest positive gain/value J 0.00694 M 0.060241
+  k=20 smallest positive gain/value J 0.02723 M 0.058535
+  k=39 smallest positive gain/value J 0.00429 M 0.051887
+  k=40 smallest positive gain/value J 0.02541 M 0.056306
+  J worst k=39 0,7 (10,(((((((0,7),6),5),4),(3,9)),(2,8)),1)) | (10,(((0,7),6),(1,(((2,8),(3,9)),(4,5)))))

@@ -1,0 +1,26 @@
+n=9 shapes 6 range J>=3k+3 M>=3k+2 sym=1 part 0/1 pairs 281676 cherry tests 822113 violations J 0 M 0 zero J (k>1) 61 violating (cherry,k<=30) 0
+  k=2 smallest positive gain/value J 0.09091 M 0.111111
+  k=3 smallest positive gain/value J 0.07407 M 0.133333
+  k=4 smallest positive gain/value J 0.06122 M 0.103448
+  k=5 smallest positive gain/value J 0.05797 M 0.095238
+  k=6 smallest positive gain/value J 0.04938 M 0.090498
+  k=7 smallest positive gain/value J 0.05128 M 0.083333
+  k=8 smallest positive gain/value J 0.04430 M 0.084337
+  k=9 smallest positive gain/value J 0.04762 M 0.077519
+  k=20 smallest positive gain/value J 0.03624 M 0.073617
+  k=39 smallest positive gain/value J 0.03794 M 0.064103
+  k=40 smallest positive gain/value J 0.03381 M 0.070126
+  J worst k=40 0,7 (8,(((((((0,7),6),5),4),3),2),1)) | (8,((((0,7),6),1),((2,(4,5)),3)))
+n=10 shapes 11 range J>=3k+3 M>=3k+2 sym=1 part 0/1 pairs 6321715 cherry tests 20341671 violations J 0 M 0 zero J (k>1) 135 violating (cherry,k<=30) 0
+  k=2 smallest positive gain/value J 0.06667 M 0.066667
+  k=3 smallest positive gain/value J 0.03774 M 0.057143
+  k=4 smallest positive gain/value J 0.03593 M 0.176471
+  k=5 smallest positive gain/value J 0.02010 M 0.036364
+  k=6 smallest positive gain/value J 0.02625 M 0.172414
+  k=7 smallest positive gain/value J 0.01562 M 0.030769
+  k=8 smallest positive gain/value J 0.02219 M 0.170732
+  k=9 smallest positive gain/value J 0.01359 M 0.028169
+  k=20 smallest positive gain/value J 0.01590 M 0.168142
+  k=39 smallest positive gain/value J 0.00923 M 0.022472
+  k=40 smallest positive gain/value J 0.01405 M 0.167382
+  J worst k=39 0,7 (9,(((((((0,7),6),5),4),3),(2,8)),1)) | (9,((((0,7),6),1),(((2,8),(4,5)),3)))

@@ -1,0 +1,28 @@
+control, n = 8, k = 2, range 3k+2 (outside J*): gain must be negative for some pair
+  cherry (4, 0): gain -2, value -2, a = 0
+  cherry (5, 2): gain -2, value -2, a = 0
+  cherry (6, 3): gain -2, value -2, a = 0
+  cherry (7, 1): gain -2, value -2, a = 0
+tightest pairs found (J*, cherry {0,1} or as named)
+  search: n=12 k=3 a=0 gain 12 gain/value 0.07317
+  search: n=15 k=4 a=0 gain 72 gain/value 0.06767
+  search: n=18 k=5 a=0 gain 448 gain/value 0.06335
+  search: n=21 k=6 a=0 gain 2896 gain/value 0.06104
+  search: n=13 k=40 a=55 gain 8.139e+25 gain/value 0.04302
+  search: n=14 k=9 a=8 gain 61632 gain/value 0.05225
+  search: n=16 k=9 a=7 gain 83808 gain/value 0.05147
+large pairs of many.cpp, exact
+  N=9 k=3 a=2 gain/value 0.35616 (search said 0.35616)  recursion and Sankoff agree
+  N=18 k=2 a=0 gain/value 0.16667 (search said 0.16667)  recursion and Sankoff agree
+  N=20 k=2 a=0 gain/value 0.14833 (search said 0.14833)  recursion and Sankoff agree
+  N=32 k=6 a=0 gain/value 0.21356 (search said 0.21356)
+  N=41 k=9 a=0 gain/value 0.23674 (search said 0.23674)
+  N=50 k=12 a=0 gain/value 0.24420 (search said 0.24420)
+  N=65 k=17 a=0 gain/value 0.25147 (search said 0.25147)
+  N=71 k=19 a=0 gain/value 0.25345 (search said 0.25345)
+  N=80 k=22 a=0 gain/value 0.25473 (search said 0.25473)
+  N=95 k=27 a=0 gain/value 0.25517 (search said 0.25517)
+  N=100 k=29 a=0 gain/value 0.25709 (search said 0.25709)
+large common blocks of blk.cpp, exact
+  N=32 blocks [7, 7, 7] k=17 a=11 gain/value 0.04926 (search said 0.04926)
+  N=50 blocks [14, 13, 13] k=23 a=11 gain/value 0.05068 (search said 0.05068)

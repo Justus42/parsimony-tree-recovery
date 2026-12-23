@@ -1,0 +1,8 @@
+n=7 shapes 2 range J>=3k+3 M>=3k+2 sym=0 part 0/1 pairs 1888 cherry tests 4720 violations J 0 M 0 zero J (k>1) 12 violating (cherry,k<=30) 0
+n=7 shapes 2 range J>=3k+2 M>=3k+2 sym=0 part 0/1 pairs 1888 cherry tests 4720 violations J 0 M 0 zero J (k>1) 30 violating (cherry,k<=30) 0
+n=7 shapes 2 range J>=3k+1 M>=3k+2 sym=0 part 0/1 pairs 1888 cherry tests 4720 violations J 26 M 0 zero J (k>1) 150 violating (cherry,k<=30) 334
+n=7 shapes 2 range J>=3k+0 M>=3k+2 sym=0 part 0/1 pairs 1888 cherry tests 4720 violations J 1198 M 0 zero J (k>1) 2088 violating (cherry,k<=30) 17106
+n=8 shapes 4 range J>=3k+3 M>=3k+2 sym=0 part 0/1 pairs 41576 cherry tests 124728 violations J 0 M 0 zero J (k>1) 38 violating (cherry,k<=30) 0
+n=8 shapes 4 range J>=3k+2 M>=3k+2 sym=0 part 0/1 pairs 41576 cherry tests 124728 violations J 8 M 0 zero J (k>1) 42 violating (cherry,k<=30) 120
+n=8 shapes 4 range J>=3k+1 M>=3k+2 sym=0 part 0/1 pairs 41576 cherry tests 124728 violations J 192 M 0 zero J (k>1) 668 violating (cherry,k<=30) 2808
+n=8 shapes 4 range J>=3k+0 M>=3k+2 sym=0 part 0/1 pairs 41576 cherry tests 124728 violations J 96732 M 0 zero J (k>1) 110684 violating (cherry,k<=30) 1316952
