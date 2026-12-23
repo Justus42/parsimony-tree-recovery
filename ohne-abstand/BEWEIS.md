@@ -1,6 +1,7 @@
 # Beliebig viele direkt benachbarte Nachbartausche
 
-**Status: behauptet.** Nicht gegengelesen, nicht in Lean. Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 6. Rechnergestützt (exakt, mit ganzen Zahlen). Kein Mathematiker hat geprüft.
+**Status: behauptet, gegengelesen, ohne Lean.** Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 6. Rechnergestützt (exakt, mit ganzen Zahlen). Kein Mathematiker hat geprüft.
+Eine frische, unbeteiligte Sitzung hat den Text geprüft, alle 13.368 Rechenbelege mit eigenem Programm bestätigt und keine Lücke gefunden (`../pruefungen/pr-103.md`). Satz G stützt sich auf Satz C aus `../gruppen/`, den sie nicht neu geprüft hat. Ihre Hinweise sind unten eingearbeitet, an den Programmen ist nichts geändert.
 **Die ganze Vermutung ist nicht bewiesen.** Satz F und G gelten nur für Bäume S, die aus T auf bestimmte Weise entstehen.
 
 Baut auf `../viele-tausche/BEWEIS.md` auf (kurz **VT**, Prüfung in `../pruefungen/pr-088.md`), Satz G auch auf `../gruppen/BEWEIS.md` (kurz **GR**, Prüfung in `../pruefungen/pr-094.md`). Bezeichnungen wie dort: Block, X_d, Y_d, z = wu³, u² = 1 + 2z, Δ = 2z(1 − z)R, F = R·u^{8−n}, Zustand (x, y, q, a, b), Größe 0 heißt „Block fehlt“. **„Nichtnegativ“ heißt: als Reihe in w sind alle Koeffizienten ≥ 0**, kurz „≥ 0“.
@@ -12,7 +13,7 @@ Baut auf `../viele-tausche/BEWEIS.md` auf (kurz **VT**, Prüfung in `../pruefung
 - (ii) Kante mit genau einem Ende auf W, oder
 - (iii) Kante, die W nicht berührt, von der aber ein Ende Nachbar einer Ecke von W ist.
 
-Eine Kante aus K *belegt* ihre Ecken auf W, bei (iii) die benachbarte Ecke von W. Einzige Bedingung: **Keine Ecke wird doppelt belegt.** S entsteht aus T durch je einen Nachbartausch an allen Kanten aus K. Dann gilt [z^k]Δ > 0 für alle k ≥ 1 mit n ≥ 3k + 3.
+Eine Kante aus K *belegt* ihre Ecken auf W, bei (iii) die benachbarte Ecke von W. Einzige Bedingung: **Keine Ecke wird doppelt belegt.** Das ist mehr als „keine Ecke gehört zu zwei Tauschen“, denn bei (iii) liegt die belegte Ecke nicht auf der Tauschkante. Ein Tausch an einer Kante von W und einer vom Typ (iii) neben einer Ecke dieser Kante sind also nicht zusammen erlaubt. S entsteht aus T durch je einen Nachbartausch an allen Kanten aus K. Dann gilt [z^k]Δ > 0 für alle k ≥ 1 mit n ≥ 3k + 3.
 
 Die Voraussetzungen sind die von Satz A aus VT, nur ohne den Mindestabstand (dort zwei freie Ecken, in GR, Satz D, eine). Auf W darf zum Beispiel jede zweite Kante getauscht werden, für beliebig lange Wege. Die Bäume, die an W hängen, sind beliebig groß und beliebig geformt.
 
@@ -133,7 +134,7 @@ K/22 wie in GR genügt hier nicht: Vier der zwölf Schranken in OUTER verlangen 
 
 Die erste Gruppe trägt etwas echt Positives bei (P⁺ bis acht Blöcke oder Satz F), alle anderen ≥ 0. Ist die erste (2,2,2,2), gibt es keine weitere. ∎
 
-*Größen.* F_j ist linear in jedem Block, Rückführung wie in GR, Abschnitt 5. Fallen Tausche weg, zerfällt eine Kette höchstens in eine kürzere mit mehr gemeinsamen Blöcken davor oder danach.
+*Größen.* F_j ist linear in jedem Block, Rückführung wie in GR, Abschnitt 5. Die Blöcke einer *Lücke* werden dabei nur auf die Größen 1, 2 und 3 zurückgeführt, nie auf 0, sonst würde die Lücke kürzer. So rechnet auch das Programm. Fallen Tausche weg, zerfällt eine Kette höchstens in eine kürzere mit mehr gemeinsamen Blöcken davor oder danach.
 
 ## 7. Gegenproben (`selftest.py`, knapp eine halbe Minute)
 
@@ -141,11 +142,12 @@ Die erste Gruppe trägt etwas echt Positives bei (P⁺ bis acht Blöcke oder Sat
 - 150 lange Wörter aus vier bis neun direkt benachbarten Tauschen: die ersten 40 Koeffizienten von F(e) sind alle positiv.
 - Kontrollen: Mit einem Drittel der Schranken OUTER fallen 107 von 180 Schritten, und 5 der 12 sind schon am Anfang falsch. „P ≥ 0 nach einem Buchstaben“ (falsch) wird nicht bewiesen.
 
-Alle Programme sind in derselben Sitzung entstanden und benutzen `nonneg.py`, `model.py` und `tasks.py` aus VT. Eine unabhängige Fassung gibt es nicht.
+Alle Programme sind in derselben Sitzung entstanden und benutzen `nonneg.py`, `model.py` und `tasks.py` aus VT. Die Belege liegen nicht im Repo, sie werden bei jedem Lauf neu gesucht und dann exakt geprüft. Der Prüfer hat sie mit eigenem Zustandsmodell und eigenem Positivitätstest bestätigt (`../pruefungen/pr-103/`). Die Vorschläge dafür stammen aus dem Programm hier.
 
 ## 8. Was fehlt
 
 - **Tausche an Kanten mit gemeinsamer Ecke.** Dort entstehen Gruppen mit fünf und mehr Armen. Bis acht Arme sind sie mit großem Abstand erlaubt (Satz G), dicht gepackt nicht. Ein nächster Schritt wäre, sie als weitere Buchstaben aufzunehmen. Ob sich die Liste dann noch schließt, ist nicht probiert.
+- **Ein Tausch auf W und einer vom Typ (iii) neben derselben Ecke.** Sie haben keine gemeinsame Ecke, belegen aber dieselbe Ecke von W. Der Prüfer hat 7.597 Paare mit solchen Stellen und bis zu 13 Blättern gerechnet, die Vermutung und P⁺ hielten dort. Das ist nur ein Hinweis.
 - **Verzweigungen ohne Abstand.** Treffen sich zwei veränderte Arme, ist der neue Zustand nicht mehr linear in jedem allein.
 - **Paare ohne gemeinsame innere Kante** und allgemein große Gruppen, die keine Ketten sind. P⁺ ist dafür offen, ebenso die ganze Vermutung.
 
