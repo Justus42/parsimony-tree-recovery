@@ -1,0 +1,3 @@
+sechs n 12 orbits 32 edge 63 face 0 squares 134 0s
+ LP 0.020873 1s
+  exact bound 0.020873 BEATS all S 2s

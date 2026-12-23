@@ -1,0 +1,351 @@
+0 mean orbits 4656 squares 102424 LP 0.29821 | exact bound 0.298212 BEATS all S | 34s
+1 mean orbits 4608 squares 85248 LP 0.28303 | exact bound 0.283030 BEATS all S | 21s
+2 mean orbits 6912 squares 140544 LP 0.28682 | exact bound 0.286822 BEATS all S | 49s
+3 mean orbits 6912 squares 140544 LP 0.29151 | exact bound 0.291509 BEATS all S | 51s
+4 mean orbits 6912 squares 140544 LP 0.29586 | exact bound 0.295861 BEATS all S | 50s
+5 mean orbits 6912 squares 140544 LP 0.29765 | exact bound 0.297650 BEATS all S | 71s
+6 mean orbits 3456 squares 58272 LP -36.60577 | exact bound -36.605773 no | 12s
+6 levels orbits 3456 squares 58272 LP 0.20197 | exact bound 0.201969 BEATS all S | 342s
+7 mean orbits 3456 squares 58272 LP 0.24126 | exact bound 0.241255 BEATS all S | 13s
+8 mean orbits 3456 squares 58272 LP 0.28182 | exact bound 0.281815 BEATS all S | 12s
+9 mean orbits 3456 squares 58272 LP 0.28612 | exact bound 0.286111 BEATS all S | 14s
+10 mean orbits 3456 squares 58272 LP 0.28464 | exact bound 0.284640 BEATS all S | 28s
+11 mean orbits 3456 squares 58272 LP 0.28035 | exact bound 0.280347 BEATS all S | 14s
+12 mean orbits 3456 squares 58272 LP 0.27142 | exact bound 0.271418 BEATS all S | 10s
+13 mean orbits 1176 squares 17628 LP 0.25818 | exact bound 0.258177 BEATS all S | 2s
+14 mean orbits 4032 squares 75504 LP 0.29640 | exact bound 0.296396 BEATS all S | 37s
+15 mean orbits 5184 squares 96336 LP 0.24247 | exact bound 0.242470 BEATS all S | 29s
+16 mean orbits 5184 squares 96336 LP 0.28974 | exact bound 0.289740 BEATS all S | 21s
+17 mean orbits 5184 squares 96336 LP 0.29013 | exact bound 0.290127 BEATS all S | 23s
+18 mean orbits 5184 squares 96336 LP 0.29353 | exact bound 0.293532 BEATS all S | 46s
+19 mean orbits 5184 squares 96336 LP 0.28844 | exact bound 0.288436 BEATS all S | 27s
+20 mean orbits 2628 squares 48270 LP 0.28508 | exact bound 0.285080 BEATS all S | 8s
+21 mean orbits 6912 squares 140544 LP 0.30104 | exact bound 0.301039 BEATS all S | 103s
+22 mean orbits 5184 squares 96336 LP -3.42791 | exact bound -3.427919 no | 24s
+22 levels orbits 5184 squares 96336 LP 0.25871 | exact bound 0.258705 BEATS all S | 959s
+23 mean orbits 5184 squares 96336 LP 0.29473 | exact bound 0.294729 BEATS all S | 36s
+24 mean orbits 5184 squares 96336 LP 0.29141 | exact bound 0.291407 BEATS all S | 38s
+25 mean orbits 2628 squares 48270 LP 0.29330 | exact bound 0.293300 BEATS all S | 10s
+26 mean orbits 6912 squares 140544 LP 0.30165 | exact bound 0.301652 BEATS all S | 48s
+27 mean orbits 5184 squares 96336 LP 0.21727 | exact bound 0.217266 BEATS all S | 43s
+28 mean orbits 2628 squares 48270 LP 0.29485 | exact bound 0.294848 BEATS all S | 16s
+29 mean orbits 3528 squares 70512 LP 0.30330 | exact bound 0.303299 BEATS all S | 26s
+30 mean orbits 3456 squares 58272 LP 0.24244 | exact bound 0.242433 BEATS all S | 10s
+31 mean orbits 2592 squares 39744 LP -135.15069 | exact bound -135.150691 no | 10s
+31 levels orbits 2592 squares 39744 LP 0.19477 | exact bound 0.194770 BEATS all S | 171s
+32 mean orbits 2592 squares 39744 LP -38.11730 | exact bound -38.117301 no | 11s
+32 levels orbits 2592 squares 39744 LP 0.20631 | exact bound 0.206312 BEATS all S | 163s
+33 mean orbits 2592 squares 39744 LP -38.11410 | exact bound -38.114099 no | 8s
+33 levels orbits 2592 squares 39744 LP 0.20843 | exact bound 0.208429 BEATS all S | 204s
+34 mean orbits 2592 squares 39744 LP -37.47965 | exact bound -37.479651 no | 5s
+34 levels orbits 2592 squares 39744 LP 0.20685 | exact bound 0.206844 BEATS all S | 77s
+35 mean orbits 2592 squares 39744 LP -36.60368 | exact bound -36.603685 no | 15s
+35 levels orbits 2592 squares 39744 LP 0.20454 | exact bound 0.204541 BEATS all S | 134s
+36 mean orbits 1728 squares 23904 LP -39.01429 | exact bound -39.014289 no | 6s
+36 levels orbits 1728 squares 23904 LP 0.20357 | exact bound 0.203564 BEATS all S | 73s
+37 mean orbits 3456 squares 58272 LP 0.28805 | exact bound 0.288048 BEATS all S | 21s
+38 mean orbits 2592 squares 39744 LP 0.14021 | exact bound 0.140202 BEATS all S | 4s
+39 mean orbits 2592 squares 39744 LP 0.24621 | exact bound 0.246207 BEATS all S | 6s
+40 mean orbits 2592 squares 39744 LP 0.24595 | exact bound 0.245950 BEATS all S | 14s
+41 mean orbits 2592 squares 39744 LP 0.24878 | exact bound 0.248774 BEATS all S | 7s
+42 mean orbits 1728 squares 23904 LP 0.23513 | exact bound 0.235125 BEATS all S | 2s
+43 mean orbits 3456 squares 58272 LP 0.29481 | exact bound 0.294810 BEATS all S | 13s
+44 mean orbits 2592 squares 39744 LP 0.14508 | exact bound 0.145082 BEATS all S | 11s
+45 mean orbits 2592 squares 39744 LP 0.26471 | exact bound 0.264707 BEATS all S | 10s
+46 mean orbits 2592 squares 39744 LP 0.26733 | exact bound 0.267329 BEATS all S | 6s
+47 mean orbits 1728 squares 23904 LP 0.24602 | exact bound 0.246013 BEATS all S | 2s
+48 mean orbits 3456 squares 58272 LP 0.29468 | exact bound 0.294672 BEATS all S | 19s
+49 mean orbits 2592 squares 39744 LP -4.27448 | exact bound -4.274486 no | 7s
+49 levels orbits 2592 squares 39744 LP 0.25645 | exact bound 0.256444 BEATS all S | 92s
+50 mean orbits 2592 squares 39744 LP 0.27063 | exact bound 0.270625 BEATS all S | 6s
+51 mean orbits 3456 squares 58272 LP 0.29049 | exact bound 0.290491 BEATS all S | 12s
+52 mean orbits 2592 squares 39744 LP 0.23832 | exact bound 0.238317 BEATS all S | 13s
+53 mean orbits 2016 squares 31200 LP 0.28299 | exact bound 0.282991 BEATS all S | 4s
+54 mean orbits 3024 squares 51672 LP 0.29522 | exact bound 0.295212 BEATS all S | 8s
+55 mean orbits 3024 squares 51672 LP 0.30135 | exact bound 0.301348 BEATS all S | 12s
+56 mean orbits 3024 squares 51672 LP 0.30054 | exact bound 0.300541 BEATS all S | 14s
+57 mean orbits 3024 squares 51672 LP 0.29892 | exact bound 0.298922 BEATS all S | 10s
+58 mean orbits 3024 squares 51672 LP 0.29413 | exact bound 0.294124 BEATS all S | 9s
+59 mean orbits 5184 squares 96336 LP 0.29316 | exact bound 0.293163 BEATS all S | 25s
+60 mean orbits 3888 squares 65880 LP 0.14020 | exact bound 0.140202 BEATS all S | 14s
+61 mean orbits 3888 squares 65880 LP 0.25128 | exact bound 0.251273 BEATS all S | 13s
+62 mean orbits 3888 squares 65880 LP 0.24893 | exact bound 0.248924 BEATS all S | 16s
+63 mean orbits 3888 squares 65880 LP 0.25146 | exact bound 0.251454 BEATS all S | 11s
+64 mean orbits 5184 squares 96336 LP 0.30087 | exact bound 0.300871 BEATS all S | 25s
+65 mean orbits 3888 squares 65880 LP 0.19590 | exact bound 0.195899 BEATS all S | 12s
+66 mean orbits 3888 squares 65880 LP 0.28191 | exact bound 0.281906 BEATS all S | 16s
+67 mean orbits 3888 squares 65880 LP 0.28288 | exact bound 0.282879 BEATS all S | 12s
+68 mean orbits 5184 squares 96336 LP 0.30091 | exact bound 0.300911 BEATS all S | 28s
+69 mean orbits 3888 squares 65880 LP -3.44722 | exact bound -3.447217 no | 13s
+69 levels orbits 3888 squares 65880 LP 0.25908 | exact bound 0.259074 BEATS all S | 395s
+70 mean orbits 5184 squares 96336 LP 0.30043 | exact bound 0.300423 BEATS all S | 32s
+71 mean orbits 3744 squares 72048 LP 0.30168 | exact bound 0.301681 BEATS all S | 17s
+72 mean orbits 3456 squares 58272 LP -3.42791 | exact bound -3.427919 no | 9s
+72 levels orbits 3456 squares 58272 LP 0.25968 | exact bound 0.259677 BEATS all S | 294s
+73 mean orbits 5184 squares 96336 LP 0.30033 | exact bound 0.300328 BEATS all S | 29s
+74 mean orbits 5184 squares 96336 LP 0.30500 | exact bound 0.305001 BEATS all S | 34s
+75 mean orbits 5184 squares 96336 LP 0.30126 | exact bound 0.301260 BEATS all S | 25s
+76 mean orbits 5184 squares 96336 LP 0.30000 | exact bound 0.299992 BEATS all S | 35s
+77 mean orbits 3888 squares 65880 LP -65.71428 | exact bound -65.714286 no | 12s
+77 levels orbits 3888 squares 65880 LP 0.24130 | exact bound 0.241296 BEATS all S | 216s
+78 mean orbits 3888 squares 65880 LP -4.45056 | exact bound -4.450558 no | 12s
+78 levels orbits 3888 squares 65880 LP 0.25914 | exact bound 0.259136 BEATS all S | 222s
+79 mean orbits 5184 squares 96336 LP 0.30452 | exact bound 0.304516 BEATS all S | 30s
+80 mean orbits 6912 squares 140544 LP 0.30588 | exact bound 0.305883 BEATS all S | 79s
+81 mean orbits 3456 squares 58272 LP 0.21727 | exact bound 0.217267 BEATS all S | 8s
+82 mean orbits 5184 squares 96336 LP 0.30101 | exact bound 0.301008 BEATS all S | 19s
+83 mean orbits 1008 squares 12744 LP -135.15069 | exact bound -135.150691 no | 1s
+83 levels orbits 1008 squares 12744 LP 0.19317 | exact bound 0.193165 BEATS all S | 14s
+84 mean orbits 2592 squares 39744 LP -13.07459 | exact bound -13.074598 no | 5s
+84 levels orbits 2592 squares 39744 LP 0.21579 | exact bound 0.215787 BEATS all S | 108s
+85 mean orbits 2592 squares 39744 LP 0.24778 | exact bound 0.247775 BEATS all S | 5s
+86 mean orbits 2592 squares 39744 LP 0.24926 | exact bound 0.249263 BEATS all S | 6s
+87 mean orbits 2592 squares 39744 LP 0.25180 | exact bound 0.251793 BEATS all S | 5s
+88 mean orbits 1728 squares 23904 LP 0.23542 | exact bound 0.235415 BEATS all S | 3s
+89 mean orbits 2592 squares 39744 LP -38.11730 | exact bound -38.117300 no | 4s
+89 levels orbits 2592 squares 39744 LP 0.21179 | exact bound 0.211792 BEATS all S | 59s
+90 mean orbits 1944 squares 27054 LP -243.49062 | exact bound -243.490616 no | 4s
+90 levels orbits 1944 squares 27054 LP 0.14537 | exact bound 0.145373 BEATS all S | 31s
+91 mean orbits 1944 squares 27054 LP -158.29227 | exact bound -158.292267 no | 3s
+91 levels orbits 1944 squares 27054 LP 0.18361 | exact bound 0.183604 BEATS all S | 38s
+92 mean orbits 1944 squares 27054 LP -147.25760 | exact bound -147.257603 no | 3s
+92 levels orbits 1944 squares 27054 LP 0.19118 | exact bound 0.191176 BEATS all S | 34s
+93 mean orbits 1296 squares 16236 LP -162.75069 | exact bound -162.750689 no | 1s
+93 levels orbits 1296 squares 16236 LP 0.18738 | exact bound 0.187378 BEATS all S | 12s
+94 mean orbits 2592 squares 39744 LP -38.10309 | exact bound -38.103088 no | 4s
+94 levels orbits 2592 squares 39744 LP 0.21963 | exact bound 0.219630 BEATS all S | 71s
+95 mean orbits 1944 squares 27054 LP -81.17723 | exact bound -81.177233 no | 3s
+95 levels orbits 1944 squares 27054 LP 0.18951 | exact bound 0.189512 BEATS all S | 50s
+96 mean orbits 1944 squares 27054 LP -38.84850 | exact bound -38.848507 no | 3s
+96 levels orbits 1944 squares 27054 LP 0.20116 | exact bound 0.201155 BEATS all S | 44s
+97 mean orbits 1296 squares 16236 LP -40.38732 | exact bound -40.387317 no | 1s
+97 levels orbits 1296 squares 16236 LP 0.19789 | exact bound 0.197887 BEATS all S | 12s
+98 mean orbits 2592 squares 39744 LP -36.53623 | exact bound -36.536236 no | 7s
+98 levels orbits 2592 squares 39744 LP 0.21816 | exact bound 0.218160 BEATS all S | 96s
+99 mean orbits 1944 squares 27054 LP -45.05087 | exact bound -45.050874 no | 4s
+99 levels orbits 1944 squares 27054 LP 0.20097 | exact bound 0.200969 BEATS all S | 55s
+100 mean orbits 1296 squares 16236 LP -45.12048 | exact bound -45.120480 no | 1s
+100 levels orbits 1296 squares 16236 LP 0.19985 | exact bound 0.199854 BEATS all S | 15s
+101 mean orbits 1512 squares 21258 LP -36.36231 | exact bound -36.362314 no | 2s
+101 levels orbits 1512 squares 21258 LP 0.21564 | exact bound 0.215641 BEATS all S | 21s
+102 mean orbits 666 squares 8157 LP -102.01272 | exact bound -102.012725 no | 1s
+102 levels orbits 666 squares 8157 LP 0.18436 | exact bound 0.184361 BEATS all S | 6s
+103 mean orbits 3456 squares 58272 LP 0.29735 | exact bound 0.297347 BEATS all S | 14s
+104 mean orbits 1728 squares 23904 LP 0.14020 | exact bound 0.140202 BEATS all S | 2s
+105 mean orbits 2592 squares 39744 LP 0.26407 | exact bound 0.264067 BEATS all S | 5s
+106 mean orbits 2592 squares 39744 LP 0.27967 | exact bound 0.279664 BEATS all S | 8s
+107 mean orbits 2592 squares 39744 LP 0.28361 | exact bound 0.283613 BEATS all S | 6s
+108 mean orbits 1728 squares 23904 LP 0.25518 | exact bound 0.255180 BEATS all S | 2s
+109 mean orbits 2592 squares 39744 LP 0.25157 | exact bound 0.251566 BEATS all S | 6s
+110 mean orbits 1944 squares 27054 LP -71.06422 | exact bound -71.064217 no | 4s
+110 levels orbits 1944 squares 27054 LP 0.21802 | exact bound 0.218020 BEATS all S | 71s
+111 mean orbits 1944 squares 27054 LP 0.13003 | exact bound 0.130028 BEATS all S | 5s
+112 mean orbits 1296 squares 16236 LP 0.05973 | exact bound 0.059727 BEATS all S | 1s
+113 mean orbits 2592 squares 39744 LP 0.25761 | exact bound 0.257607 BEATS all S | 6s
+114 mean orbits 1944 squares 27054 LP 0.18590 | exact bound 0.185896 BEATS all S | 5s
+115 mean orbits 666 squares 8157 LP 0.17292 | exact bound 0.172921 BEATS all S | 1s
+116 mean orbits 1512 squares 21258 LP 0.25749 | exact bound 0.257487 BEATS all S | 2s
+117 mean orbits 3456 squares 58272 LP 0.29903 | exact bound 0.299027 BEATS all S | 12s
+118 mean orbits 1728 squares 23904 LP 0.14508 | exact bound 0.145082 BEATS all S | 4s
+119 mean orbits 2592 squares 39744 LP 0.27460 | exact bound 0.274603 BEATS all S | 8s
+120 mean orbits 2592 squares 39744 LP 0.28609 | exact bound 0.286091 BEATS all S | 6s
+121 mean orbits 900 squares 12048 LP 0.27067 | exact bound 0.270670 BEATS all S | 1s
+122 mean orbits 2592 squares 39744 LP 0.26951 | exact bound 0.269504 BEATS all S | 10s
+123 mean orbits 1944 squares 27054 LP 0.05973 | exact bound 0.059727 BEATS all S | 4s
+124 mean orbits 1512 squares 21258 LP 0.27997 | exact bound 0.279970 BEATS all S | 3s
+125 mean orbits 1872 squares 29844 LP 0.29444 | exact bound 0.294441 BEATS all S | 4s
+126 mean orbits 1728 squares 23904 LP -4.27448 | exact bound -4.274486 no | 4s
+126 levels orbits 1728 squares 23904 LP 0.25868 | exact bound 0.258684 BEATS all S | 36s
+127 mean orbits 2592 squares 39744 LP 0.28180 | exact bound 0.281797 BEATS all S | 8s
+128 mean orbits 1512 squares 21258 LP 0.27908 | exact bound 0.279078 BEATS all S | 3s
+129 mean orbits 3024 squares 51672 LP 0.30911 | exact bound 0.309112 BEATS all S | 10s
+130 mean orbits 2268 squares 35289 LP 0.18724 | exact bound 0.187240 BEATS all S | 4s
+131 mean orbits 2268 squares 35289 LP 0.29021 | exact bound 0.290204 BEATS all S | 6s
+132 mean orbits 2268 squares 35289 LP 0.29109 | exact bound 0.291084 BEATS all S | 5s
+133 mean orbits 3024 squares 51672 LP 0.31120 | exact bound 0.311202 BEATS all S | 9s
+134 mean orbits 2268 squares 35289 LP -2.97036 | exact bound -2.970360 no | 4s
+134 levels orbits 2268 squares 35289 LP 0.27051 | exact bound 0.270509 BEATS all S | 104s
+135 mean orbits 2268 squares 35289 LP 0.29652 | exact bound 0.296511 BEATS all S | 6s
+136 mean orbits 3024 squares 51672 LP 0.30951 | exact bound 0.309510 BEATS all S | 10s
+137 mean orbits 2268 squares 35289 LP 0.25999 | exact bound 0.259981 BEATS all S | 4s
+138 mean orbits 903 squares 13902 LP 0.30317 | exact bound 0.303165 BEATS all S | 1s
+139 mean orbits 5184 squares 96336 LP 0.30050 | exact bound 0.300497 BEATS all S | 33s
+140 mean orbits 2592 squares 39744 LP 0.14020 | exact bound 0.140202 BEATS all S | 6s
+141 mean orbits 3888 squares 65880 LP 0.27373 | exact bound 0.273731 BEATS all S | 11s
+142 mean orbits 3888 squares 65880 LP 0.29166 | exact bound 0.291653 BEATS all S | 10s
+143 mean orbits 3888 squares 65880 LP 0.29401 | exact bound 0.294013 BEATS all S | 17s
+144 mean orbits 3888 squares 65880 LP 0.25924 | exact bound 0.259241 BEATS all S | 14s
+145 mean orbits 2916 squares 44955 LP -89.44370 | exact bound -89.443706 no | 5s
+145 levels orbits 2916 squares 44955 LP 0.21561 | exact bound 0.215605 BEATS all S | 138s
+146 mean orbits 2916 squares 44955 LP 0.13003 | exact bound 0.130028 BEATS all S | 4s
+147 mean orbits 3888 squares 65880 LP 0.26034 | exact bound 0.260335 BEATS all S | 16s
+148 mean orbits 1485 squares 22545 LP 0.20094 | exact bound 0.200934 BEATS all S | 2s
+149 mean orbits 5184 squares 96336 LP 0.30812 | exact bound 0.308120 BEATS all S | 31s
+150 mean orbits 2592 squares 39744 LP 0.19590 | exact bound 0.195899 BEATS all S | 4s
+151 mean orbits 3888 squares 65880 LP 0.29274 | exact bound 0.292741 BEATS all S | 14s
+152 mean orbits 1998 squares 33102 LP 0.29985 | exact bound 0.299848 BEATS all S | 5s
+153 mean orbits 3888 squares 65880 LP 0.29147 | exact bound 0.291470 BEATS all S | 17s
+154 mean orbits 2808 squares 49362 LP 0.30066 | exact bound 0.300662 BEATS all S | 6s
+155 mean orbits 2592 squares 39744 LP -3.44722 | exact bound -3.447217 no | 7s
+155 levels orbits 2592 squares 39744 LP 0.26159 | exact bound 0.261584 BEATS all S | 125s
+156 mean orbits 2808 squares 49362 LP 0.29987 | exact bound 0.299866 BEATS all S | 7s
+157 mean orbits 2808 squares 49362 LP 0.30480 | exact bound 0.304796 BEATS all S | 11s
+158 mean orbits 2592 squares 39744 LP -65.71428 | exact bound -65.714286 no | 6s
+158 levels orbits 2592 squares 39744 LP 0.24451 | exact bound 0.244514 BEATS all S | 96s
+159 mean orbits 2592 squares 39744 LP -4.45055 | exact bound -4.450558 no | 5s
+159 levels orbits 2592 squares 39744 LP 0.26178 | exact bound 0.261782 BEATS all S | 84s
+160 mean orbits 5184 squares 96336 LP 0.31292 | exact bound 0.312924 BEATS all S | 24s
+161 mean orbits 3888 squares 65880 LP -4.18914 | exact bound -4.189140 no | 14s
+161 levels orbits 3888 squares 65880 LP 0.26742 | exact bound 0.267424 BEATS all S | 249s
+162 mean orbits 2628 squares 48270 LP 0.31396 | exact bound 0.313954 BEATS all S | 10s
+163 mean orbits 5184 squares 96336 LP 0.30193 | exact bound 0.301927 BEATS all S | 26s
+164 mean orbits 2592 squares 39744 LP -65.71429 | exact bound -65.714286 no | 7s
+164 levels orbits 2592 squares 39744 LP 0.24726 | exact bound 0.247257 BEATS all S | 81s
+165 mean orbits 1998 squares 33102 LP -4.32659 | exact bound -4.326589 no | 3s
+165 levels orbits 1998 squares 33102 LP 0.27896 | exact bound 0.278958 BEATS all S | 73s
+166 mean orbits 1300 squares 24036 LP 0.31327 | exact bound 0.313267 BEATS all S | 3s
+167 mean orbits 1800 squares 29400 LP 0.30389 | exact bound 0.303883 BEATS all S | 4s
+168 mean orbits 2700 squares 48594 LP 0.30485 | exact bound 0.304847 BEATS all S | 7s
+169 mean orbits 756 squares 8643 LP -242.96178 | exact bound -242.961788 no | 1s
+169 levels orbits 756 squares 8643 LP 0.06683 | exact bound 0.066824 BEATS all S | 5s
+170 mean orbits 756 squares 8643 LP -158.29227 | exact bound -158.292267 no | 1s
+170 levels orbits 756 squares 8643 LP 0.18257 | exact bound 0.182565 BEATS all S | 8s
+171 mean orbits 756 squares 8643 LP -147.25760 | exact bound -147.257603 no | 1s
+171 levels orbits 756 squares 8643 LP 0.18784 | exact bound 0.187844 BEATS all S | 7s
+172 mean orbits 504 squares 5166 LP -162.75069 | exact bound -162.750689 no | 0s
+172 levels orbits 504 squares 5166 LP 0.18391 | exact bound 0.183908 BEATS all S | 2s
+173 mean orbits 2592 squares 39744 LP 0.25157 | exact bound 0.251566 BEATS all S | 5s
+174 mean orbits 1944 squares 27054 LP -89.44370 | exact bound -89.443706 no | 4s
+174 levels orbits 1944 squares 27054 LP 0.19923 | exact bound 0.199231 BEATS all S | 69s
+175 mean orbits 1944 squares 27054 LP -13.29970 | exact bound -13.299700 no | 3s
+175 levels orbits 1944 squares 27054 LP 0.21187 | exact bound 0.211868 BEATS all S | 45s
+176 mean orbits 1296 squares 16236 LP -14.79891 | exact bound -14.798915 no | 1s
+176 levels orbits 1296 squares 16236 LP 0.20692 | exact bound 0.206924 BEATS all S | 15s
+177 mean orbits 2592 squares 39744 LP 0.26098 | exact bound 0.260979 BEATS all S | 5s
+178 mean orbits 1944 squares 27054 LP 0.18590 | exact bound 0.185896 BEATS all S | 5s
+179 mean orbits 1296 squares 16236 LP 0.17161 | exact bound 0.171609 BEATS all S | 1s
+180 mean orbits 1512 squares 21258 LP 0.26128 | exact bound 0.261284 BEATS all S | 2s
+181 mean orbits 1296 squares 16236 LP -54.40092 | exact bound -54.400917 no | 1s
+181 levels orbits 1296 squares 16236 LP 0.20490 | exact bound 0.204901 BEATS all S | 15s
+182 mean orbits 2592 squares 39744 LP -65.71428 | exact bound -65.714286 no | 8s
+182 levels orbits 2592 squares 39744 LP 0.21466 | exact bound 0.214660 BEATS all S | 69s
+183 mean orbits 1296 squares 16236 LP -241.36595 | exact bound -241.365956 no | 2s
+183 levels orbits 1296 squares 16236 LP 0.14073 | exact bound 0.140725 BEATS all S | 18s
+184 mean orbits 1944 squares 27054 LP -92.66850 | exact bound -92.668505 no | 3s
+184 levels orbits 1944 squares 27054 LP 0.18995 | exact bound 0.189950 BEATS all S | 50s
+185 mean orbits 1944 squares 27054 LP -38.84851 | exact bound -38.848507 no | 3s
+185 levels orbits 1944 squares 27054 LP 0.21145 | exact bound 0.211451 BEATS all S | 37s
+186 mean orbits 1296 squares 16236 LP -48.47454 | exact bound -48.474543 no | 1s
+186 levels orbits 1296 squares 16236 LP 0.20723 | exact bound 0.207234 BEATS all S | 15s
+187 mean orbits 1944 squares 27054 LP -158.29227 | exact bound -158.292267 no | 3s
+187 levels orbits 1944 squares 27054 LP 0.19115 | exact bound 0.191149 BEATS all S | 38s
+188 mean orbits 1458 squares 18387 LP -319.94282 | exact bound -319.942821 no | 2s
+188 levels orbits 1458 squares 18387 LP 0.12556 | exact bound 0.125562 BEATS all S | 18s
+189 mean orbits 972 squares 11016 LP -319.94282 | exact bound -319.942821 no | 1s
+189 levels orbits 972 squares 11016 LP 0.13648 | exact bound 0.136482 BEATS all S | 7s
+190 mean orbits 1134 squares 14463 LP -143.73686 | exact bound -143.736859 no | 1s
+190 levels orbits 1134 squares 14463 LP 0.19777 | exact bound 0.197769 BEATS all S | 14s
+191 mean orbits 972 squares 11016 LP -319.94282 | exact bound -319.942821 no | 1s
+191 levels orbits 972 squares 11016 LP 0.12484 | exact bound 0.124835 BEATS all S | 6s
+192 mean orbits 1404 squares 20358 LP -37.14590 | exact bound -37.145906 no | 2s
+192 levels orbits 1404 squares 20358 LP 0.21467 | exact bound 0.214672 BEATS all S | 16s
+193 mean orbits 1296 squares 16236 LP -81.17723 | exact bound -81.177233 no | 1s
+193 levels orbits 1296 squares 16236 LP 0.19270 | exact bound 0.192701 BEATS all S | 14s
+194 mean orbits 1944 squares 27054 LP -38.75165 | exact bound -38.751649 no | 2s
+194 levels orbits 1944 squares 27054 LP 0.21457 | exact bound 0.214565 BEATS all S | 43s
+195 mean orbits 1296 squares 16236 LP -47.08604 | exact bound -47.086041 no | 1s
+195 levels orbits 1296 squares 16236 LP 0.21059 | exact bound 0.210587 BEATS all S | 12s
+196 mean orbits 1134 squares 14463 LP -38.11811 | exact bound -38.118107 no | 1s
+196 levels orbits 1134 squares 14463 LP 0.20873 | exact bound 0.208726 BEATS all S | 12s
+197 mean orbits 936 squares 12210 LP 0.21442 | exact bound 0.214422 BEATS all S | 1s
+198 mean orbits 2592 squares 39744 LP 0.26622 | exact bound 0.266221 BEATS all S | 5s
+199 mean orbits 2592 squares 39744 LP 0.24669 | exact bound 0.246684 BEATS all S | 4s
+200 mean orbits 2592 squares 39744 LP 0.28493 | exact bound 0.284928 BEATS all S | 7s
+201 mean orbits 1728 squares 23904 LP 0.25932 | exact bound 0.259320 BEATS all S | 4s
+202 mean orbits 1296 squares 16236 LP -71.06422 | exact bound -71.064217 no | 1s
+202 levels orbits 1296 squares 16236 LP 0.22672 | exact bound 0.226716 BEATS all S | 16s
+203 mean orbits 1296 squares 16236 LP 0.13003 | exact bound 0.130028 BEATS all S | 1s
+204 mean orbits 864 squares 9720 LP 0.03901 | exact bound 0.039006 BEATS all S | 0s
+205 mean orbits 2592 squares 39744 LP 0.29999 | exact bound 0.299987 BEATS all S | 9s
+206 mean orbits 1944 squares 27054 LP 0.20264 | exact bound 0.202641 BEATS all S | 2s
+207 mean orbits 1296 squares 16236 LP 0.17822 | exact bound 0.178219 BEATS all S | 1s
+208 mean orbits 1512 squares 21258 LP 0.29917 | exact bound 0.299165 BEATS all S | 2s
+209 mean orbits 1404 squares 20358 LP 0.24824 | exact bound 0.248237 BEATS all S | 3s
+210 mean orbits 1296 squares 16236 LP -71.06422 | exact bound -71.064217 no | 1s
+210 levels orbits 1296 squares 16236 LP 0.22267 | exact bound 0.222665 BEATS all S | 15s
+211 mean orbits 1944 squares 27054 LP 0.22222 | exact bound 0.222218 BEATS all S | 3s
+212 mean orbits 1134 squares 14463 LP 0.13481 | exact bound 0.134807 BEATS all S | 1s
+213 mean orbits 2592 squares 39744 LP 0.27460 | exact bound 0.274603 BEATS all S | 9s
+214 mean orbits 1296 squares 16236 LP 0.05257 | exact bound 0.052572 BEATS all S | 1s
+215 mean orbits 1512 squares 21258 LP 0.30057 | exact bound 0.300569 BEATS all S | 3s
+216 mean orbits 3024 squares 51672 LP 0.31548 | exact bound 0.315477 BEATS all S | 12s
+217 mean orbits 1512 squares 21258 LP 0.18724 | exact bound 0.187240 BEATS all S | 3s
+218 mean orbits 2268 squares 35289 LP 0.30258 | exact bound 0.302578 BEATS all S | 4s
+219 mean orbits 2268 squares 35289 LP 0.31142 | exact bound 0.311422 BEATS all S | 4s
+220 mean orbits 2268 squares 35289 LP 0.30167 | exact bound 0.301664 BEATS all S | 7s
+221 mean orbits 1701 squares 24057 LP 0.13446 | exact bound 0.134456 BEATS all S | 3s
+222 mean orbits 1323 squares 18900 LP 0.30751 | exact bound 0.307505 BEATS all S | 2s
+223 mean orbits 1638 squares 26484 LP 0.31450 | exact bound 0.314497 BEATS all S | 4s
+224 mean orbits 1512 squares 21258 LP -2.97036 | exact bound -2.970360 no | 2s
+224 levels orbits 1512 squares 21258 LP 0.27386 | exact bound 0.273865 BEATS all S | 26s
+225 mean orbits 2268 squares 35289 LP 0.30912 | exact bound 0.309114 BEATS all S | 7s
+226 mean orbits 2052 squares 33363 LP 0.28265 | exact bound 0.282644 BEATS all S | 4s
+227 mean orbits 3888 squares 65880 LP 0.25012 | exact bound 0.250117 BEATS all S | 13s
+228 mean orbits 3888 squares 65880 LP 0.29422 | exact bound 0.294220 BEATS all S | 11s
+229 mean orbits 1944 squares 27054 LP -89.44370 | exact bound -89.443706 no | 3s
+229 levels orbits 1944 squares 27054 LP 0.17931 | exact bound 0.179310 BEATS all S | 74s
+230 mean orbits 1944 squares 27054 LP 0.13003 | exact bound 0.130028 BEATS all S | 2s
+231 mean orbits 3888 squares 65880 LP 0.30706 | exact bound 0.307054 BEATS all S | 13s
+232 mean orbits 2916 squares 44955 LP 0.22541 | exact bound 0.225412 BEATS all S | 6s
+233 mean orbits 2106 squares 33750 LP 0.24824 | exact bound 0.248236 BEATS all S | 5s
+234 mean orbits 1944 squares 27054 LP -89.44370 | exact bound -89.443706 no | 2s
+234 levels orbits 1944 squares 27054 LP 0.22192 | exact bound 0.221916 BEATS all S | 42s
+235 mean orbits 2808 squares 49362 LP 0.31413 | exact bound 0.314124 BEATS all S | 8s
+236 mean orbits 2592 squares 39744 LP -4.18914 | exact bound -4.189140 no | 4s
+236 levels orbits 2592 squares 39744 LP 0.27113 | exact bound 0.271134 BEATS all S | 93s
+237 mean orbits 756 squares 8643 LP -158.29227 | exact bound -158.292267 no | 1s
+237 levels orbits 756 squares 8643 LP 0.17269 | exact bound 0.172690 BEATS all S | 8s
+238 mean orbits 567 squares 5859 LP -319.94282 | exact bound -319.942821 no | 0s
+238 levels orbits 567 squares 5859 LP 0.03363 | exact bound 0.033633 BEATS all S | 5s
+239 mean orbits 378 squares 3501 LP -319.94282 | exact bound -319.942821 no | 0s
+239 levels orbits 378 squares 3501 LP 0.02709 | exact bound 0.027091 BEATS all S | 2s
+240 mean orbits 441 squares 4620 LP -143.73686 | exact bound -143.736859 no | 0s
+240 levels orbits 441 squares 4620 LP 0.19658 | exact bound 0.196578 BEATS all S | 3s
+241 mean orbits 378 squares 3501 LP -319.94282 | exact bound -319.942821 no | 0s
+241 levels orbits 378 squares 3501 LP 0.13194 | exact bound 0.131940 BEATS all S | 1s
+242 mean orbits 1404 squares 20358 LP -4.32659 | exact bound -4.326590 no | 2s
+242 levels orbits 1404 squares 20358 LP 0.27932 | exact bound 0.279318 BEATS all S | 28s
+243 mean orbits 1296 squares 16236 LP -89.44370 | exact bound -89.443706 no | 1s
+243 levels orbits 1296 squares 16236 LP 0.20940 | exact bound 0.209404 BEATS all S | 23s
+244 mean orbits 1944 squares 27054 LP -1.78922 | exact bound -1.789222 no | 4s
+244 levels orbits 1944 squares 27054 LP 0.26915 | exact bound 0.269150 BEATS all S | 54s
+245 mean orbits 1296 squares 16236 LP 0.17102 | exact bound 0.171017 BEATS all S | 1s
+246 mean orbits 1134 squares 14463 LP -13.20934 | exact bound -13.209347 no | 1s
+246 levels orbits 1134 squares 14463 LP 0.22166 | exact bound 0.221658 BEATS all S | 19s
+247 mean orbits 972 squares 11016 LP -319.94282 | exact bound -319.942821 no | 1s
+247 levels orbits 972 squares 11016 LP 0.11570 | exact bound 0.115701 BEATS all S | 9s
+248 mean orbits 666 squares 8157 LP 0.16578 | exact bound 0.165784 BEATS all S | 1s
+249 mean orbits 1296 squares 16236 LP -81.17723 | exact bound -81.177233 no | 2s
+249 levels orbits 1296 squares 16236 LP 0.19667 | exact bound 0.196672 BEATS all S | 21s
+250 mean orbits 1944 squares 27054 LP -92.66850 | exact bound -92.668505 no | 3s
+250 levels orbits 1944 squares 27054 LP 0.19795 | exact bound 0.197950 BEATS all S | 37s
+251 mean orbits 972 squares 11016 LP -319.94282 | exact bound -319.942821 no | 1s
+251 levels orbits 972 squares 11016 LP 0.12122 | exact bound 0.121220 BEATS all S | 10s
+252 mean orbits 648 squares 6588 LP -319.94282 | exact bound -319.942821 no | 0s
+252 levels orbits 648 squares 6588 LP 0.12631 | exact bound 0.126305 BEATS all S | 6s
+253 mean orbits 1134 squares 14463 LP -44.11336 | exact bound -44.113356 no | 2s
+253 levels orbits 1134 squares 14463 LP 0.22289 | exact bound 0.222893 BEATS all S | 19s
+254 mean orbits 513 squares 5571 LP -319.94282 | exact bound -319.942821 no | 0s
+254 levels orbits 513 squares 5571 LP 0.11097 | exact bound 0.110971 BEATS all S | 3s
+255 mean orbits 702 squares 8295 LP 0.16963 | exact bound 0.169627 BEATS all S | 0s
+256 mean orbits 182 squares 1728 LP 0.14489 | exact bound 0.144887 BEATS all S | 0s
+257 mean orbits 1512 squares 21258 LP 0.30006 | exact bound 0.300063 BEATS all S | 4s
+258 mean orbits 1026 squares 13707 LP 0.22151 | exact bound 0.221513 BEATS all S | 1s
+259 mean orbits 756 squares 8676 LP 0.13481 | exact bound 0.134807 BEATS all S | 0s
+260 mean orbits 2268 squares 35289 LP 0.30635 | exact bound 0.306350 BEATS all S | 6s
+261 mean orbits 1134 squares 14463 LP -1.90585 | exact bound -1.905853 no | 2s
+261 levels orbits 1134 squares 14463 LP 0.26253 | exact bound 0.262533 BEATS all S | 30s
+262 mean orbits 693 squares 9534 LP 0.32150 | exact bound 0.321496 BEATS all S | 1s
+263 mean orbits 570 squares 7785 LP 0.23812 | exact bound 0.238122 BEATS all S | 0s
+264 mean orbits 378 squares 3501 LP -319.94282 | exact bound -319.942821 no | 0s
+264 levels orbits 378 squares 3501 LP 0.03917 | exact bound 0.039166 BEATS all S | 3s

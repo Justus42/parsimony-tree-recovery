@@ -1,0 +1,2 @@
+0 mean orbits 12 squares 28 LP 0.60000 | exact bound 0.600000 BEATS all S | 0s
+1 mean orbits 6 squares 9 LP 0.50000 | exact bound 0.500000 BEATS all S | 0s
