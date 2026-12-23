@@ -1,0 +1,6 @@
+acht orbits 13 edge orbits 18 0s
+acht minor squares 51 0s
+acht face orbits 32 pair classes 3 0s
+acht cuts 0 LP -1.9999999999519673 bound -2.0000000000600267 0s
+  minor viol 3.0819791163594346e-13 0
+no violated cut found

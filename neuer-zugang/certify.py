@@ -225,9 +225,10 @@ def lp_mmi(S, k, strict=True):
         for v in range(1, S.n // 2 + 1): g = np.nonzero((S.low[o] <= v) & (v <= S.cap[o]))[0]; R.append(g); C.append(yo[o[g]] + v - S.low[o[g]]); V.append(np.full(len(g), v if j < 4 else -v))
     P.rows(len(M), np.concatenate(R), np.concatenate(C), np.concatenate(V), 0, False); return P
 
-def prove(tree, k, limit=600, methods=('mean', 'levels', 'edges', 'mmi')):
+def prove(tree, k, limit=1500, methods=('mean', 'levels', 'edges', 'mmi')):
     S = Shape(tree); q = S.squares(); log = []
     for name in methods:
+        if name == 'mmi' and S.m**7 >= 2**63: break                      # too many orbits for four_parts, shape is reported OPEN
         P = lp_mean(S, k, q) if name == 'mean' else lp_levels(S, k, q) if name == 'levels' else lp_edges(S, k) if name == 'edges' else lp_mmi(S, k)
         val, bound = P.solve(limit); log.append((name, val, bound))
         if bound is not None and bound > 0: return True, S, log

@@ -12,9 +12,11 @@ Stand 23.12.2026, Claude Opus 5.6, Beweiser mit Sonderauftrag („Lohnt ein Moon
    **jeden** Baum S hat. Über alle Funktionen mit diesen Eigenschaften wird der Überschuss mit einem linearen Programm nach unten abgeschätzt.
    Ist das Ergebnis positiv, schlägt T **alle** anderen Bäume zugleich. Man braucht eine Rechnung je Form von T statt eine je Baumpaar.
 3. **Gerechnet**, mit exakter Schlussrechnung in ganzen Zahlen: Das gelingt für alle Formen von T bei (n, k) = (6,1), (9,2), (10,2), (11,2), (12,3), (13,3), (14,3).
-   {{N15}}
-4. {{N18}}
-5. **Für alle n ist nichts bewiesen.** Der Zugang liefert bisher Belege je Form, keine allgemeine Formel. Neue Paare (n, k) für die Vermutung beansprucht der Bericht nicht.
+   Bei (15,4), dem ersten Paar im Bereich, der im Repo noch offen ist, gelingt es für alle 265 Formen.
+   Damit ist **behauptet**: T gewinnt bei n = 15, k = 4 gegen jeden anderen Baum. Das ist rechnergestützt und ungeprüft.
+4. Bei (18,5) wurden nur zwei Formen gerechnet, beide aus neun Kirschen, also vom schwierigen Typ. Beide sind belegt, aber erst mit zusätzlichen Eigenschaften über das Weglassen von
+   einem oder zwei Blättern. Die Methode bricht dort also nicht, sie braucht aber mehr Eigenschaften als bei kleinen n.
+5. **Für alle n ist nichts bewiesen.** Der Zugang liefert bisher Belege je Form, keine allgemeine Formel. Das einzige Paar mit k ≥ 4, das ganz durchgerechnet ist, ist (15,4).
 
 ## 1. Die Frage und die Grenze 3k + 3
 
@@ -64,7 +66,7 @@ Danach wird die Schranke, die aus genau diesen Gewichten folgt, in ganzen Zahlen
 Vertrauen muss man dem Aufbau der Bedingungen in `certify.py`.
 
 Stufen: `mean` = (a), (b), (e) und nur der Mittelwert von s. `levels` = (a), (b), (c), (e). `edges` = (a) bis (e) mit gemeinsamen Verteilungen auf Kanten und Vierecken. `mmi` = `edges` und (m).
-(d2) benutzt nur das Zusatzprogramm `nebenrechnungen/cutting.py`.
+(d2) benutzt nur das Zusatzprogramm `nebenrechnungen/cutting.py`. Für `mmi` darf eine Form höchstens etwa 500 Bahnen haben.
 
 ## 4. Ergebnisse (gerechnet)
 
@@ -77,17 +79,32 @@ Stufen: `mean` = (a), (b), (e) und nur der Mittelwert von s. `levels` = (a), (b)
 | 12 | 3 | 37 | 28 / 8 / 1 | 0 | 0,0238 |
 | 13 | 3 | 66 | 52 / 14 / 0 | 0 | 0,2585 |
 | 14 | 3 | 135 | 130 / 5 / 0 | 0 | 0,1289 |
-{{ROW15}}
+| 15 | 4 | 265 | 178 / 87 / 0 | 0 | 0,0185 |
 
 Die Zahl „kleinste Schranke“ hängt vom Maßstab in (e) ab. Wichtig ist nur, dass sie positiv ist. k = 1, 2, 3 sind keine neuen Ergebnisse über die Vermutung, neu ist der Weg.
 
 **Kontrollen.** (1) Alle Eigenschaften (a) bis (e) und (m) wurden an 300 zufälligen Baumpaaren mit 9 Blättern ohne Verstoß nachgezählt. (2) Unterhalb der Grenze muss der Beleg scheitern:
 Bei n = 8, k = 2 und vier Kirschen gibt es einen echten Baum S mit D_2 = −2. Das Programm liefert mit `levels` und `edges` genau −2. Die Methode ist dort also scharf.
+(3) `check_certify.py` setzt 204 echte Baumpaare mit n = 9, 13, 15 in die Zeilen von `mean` und `levels` ein: Alle Zeilen sind erfüllt, die Zielgröße ist D_k (`ergebnisse/check.txt`).
+Alle Prüfungen stammen aus derselben Sitzung wie das Programm. Eine unabhängige Nachrechnung fehlt.
 
 **Woran die schwierigen Formen zu erkennen sind.** Raupen sind leicht, dort genügt (soweit gerechnet, n = 9 bis 15, Gleitkomma) schon der Mittelwert. Schwer sind Bäume aus vielen Kirschen (Paaren benachbarter Blätter).
 Die einzige Form bei n = 12, die alle Eigenschaften braucht, besteht aus sechs Kirschen. Ohne (m) ist ihr Minimum 0, mit (m) ist es 1/42.
 
-{{TEXT18}}
+**n = 18, k = 5.** Gerechnet sind nur zwei Formen aus neun Kirschen, mit `nebenrechnungen/cutting.py`. Dieses Programm ersetzt `edges` durch eine schlankere Fassung von (d) und kennt zusätzlich (d2) und (m).
+
+| benutzt | Kirschen in drei Dreiergruppen (`schnee18`) | Kirschen möglichst balanciert (`bal18`) |
+|---|---|---|
+| nur Mittelwert | −3479 | −3504 |
+| dazu (c) | −92,4 | −80,1 |
+| dazu (d) | **+0,0175, belegt** | −6,06 |
+| dazu (m), soweit verletzte Fälle gefunden wurden | nicht nötig | −0,97 |
+| (d) und (d2), ohne (m) | nicht nötig (Lauf nach 300 s abgebrochen, kein Ergebnis) | **+0,0026, belegt** |
+
+Fett sind exakte Schranken, die übrigen Zahlen sind Gleitkomma. Der Aufbau dieser Programme wurde mit je 20 zufälligen Bäumen S geprüft (`check_cutting.py`, für die Formen `zwoelf`, `elf`, `bal18`):
+Jeder echte Baum erfüllt alle Zeilen, und die Zielgröße stimmt mit D_k überein. Bei n = 8, k = 2 liefert auch dieses Programm genau −2.
+Zum Vergleich unterhalb der Grenze: Bei n = 11, k = 3 (fünf Kirschen und ein Blatt) ist das Minimum −8,4, obwohl alle Bäume im Abstand von ein oder zwei Nachbartauschen T unterliegen (kleinster Überschuss 4).
+Der Zugang verlangt also echt mehr als die Vermutung.
 
 **Suche nach Gegenbeispielen zur Methode.** Mit einem ganzzahligen Programm wurden Funktionen s gesucht, die auf Blöcken (a), (b) und die Verteilungen nach Weglassen beliebiger Blöcke erfüllen, aber kein Baum
 sein müssen. In allen fertigen Fällen war das kleinste D_k genau das eines echten Baums: Blockgrößen (2,2,2,2,2,2) mit n = 12: 8 und 16 (je nach Form), (2,2,2,2,2,5) mit n = 15: 40 und 80,
@@ -120,7 +137,11 @@ Python mit numpy, scipy, highspy. Je Aufruf höchstens 30 Minuten.
     python3 certify.py 14 3 0 4        # Teil 0 von 4, ebenso 1, 2, 3
     python3 certify.py 15 4 7 265 -v   # nur Form Nummer 7
     python3 nebenrechnungen/cutting.py zwoelf 3 25
+    python3 nebenrechnungen/cutting.py schnee18 5 20 nopairs
+    python3 nebenrechnungen/cutting.py bal18 5 20
+    python3 nebenrechnungen/check_certify.py 15 4 6 4
+    python3 nebenrechnungen/check_cutting.py 3 zwoelf 3
     python3 nebenrechnungen/adversary.py 3 25 2,2,2,2,2,2
     g++ -O3 -march=native -fopenmp nebenrechnungen/recoding.cpp -o recoding && ./recoding 9 2 50 1 1
 
-Ausgaben in `ergebnisse/`. n = 10, 11, 13, 14 {{OLD}} liefen mit einer gröberen Rundung (Nenner 2²²) als die jetzige Fassung, das macht die Schranken nur kleiner.
+Ausgaben in `ergebnisse/`. Die Läufe zu n = 10, 11, 13, 14 und ein Teil von n = 15 liefen mit einer gröberen Rundung (Nenner 2²²) als die jetzige Fassung, das macht die Schranken nur kleiner.

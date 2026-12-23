@@ -1,0 +1,4 @@
+schnee18 orbits 580 edge orbits 2565 1s
+schnee18 minor squares 34740 1s
+schnee18 face orbits 7300 pair classes 7 6s
+schnee18 cuts 0 LP 0.017631814465858042 bound 0.01754165238889982 60s

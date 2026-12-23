@@ -6,7 +6,7 @@ Constraints: (a),(b),(c),(e), the laws (d) and (d2); violated instances of (m) a
 added round by round.  Every round prints LP value and exact bound (integer weak duality, see ../certify.py); each bound is valid
 on its own because fewer constraints only lower the minimum.
 
-usage: cutting.py acht|elf|zwoelf|bal18|schnee18|bal15 K SECONDS     (no new round starts after SECONDS)
+usage: cutting.py acht|elf|zwoelf|bal18|schnee18|bal15 K SECONDS [nopairs]     (no new round starts after SECONDS; nopairs leaves out (d2))
 """
 import os,sys;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 from certify import *
@@ -76,12 +76,12 @@ def deck(P):
             z=np.nonzero(cls[di]==c)[0];P2.rows(1,0*z,mu(j)[z],ew[z],int((cls==c).sum())*sum(N1[j:]),True)
     return P2
 while time.time()-t0<secs:
-    P=pairs(deck(lp_levels(S,k,q)));
+    P=deck(lp_levels(S,k,q));P=P if 'nopairs' in sys.argv else pairs(P);
     if len(cuts):
         r=np.arange(len(cuts));P.rows(len(cuts),np.concatenate([r]*(7*K)),np.concatenate([cuts[:,c]*K+j for c in range(7) for j in range(K)]),np.repeat([1]*(4*K)+[-1]*(3*K),len(cuts)),0,False)
     if len(scuts):
         r=np.arange(len(scuts));P.rows(len(scuts),np.concatenate([r]*(4*K)),np.concatenate([S.m*K+scuts[:,c]*K+j for c in range(4) for j in range(K)]),np.repeat([1]*(2*K)+[-1]*(2*K),len(scuts)),0,False)
-    val,b=P.solve(300);x=P.x if hasattr(P,'x') else None
+    val,b=P.solve(1500);x=P.x if hasattr(P,'x') else None
     print(nm,'cuts',len(cuts),'LP',val,'bound',b,'%.0fs'%(time.time()-t0),flush=True)
     if b and b>0: break
     s=P.sol[:S.m*K].reshape(S.m,K).sum(1)
