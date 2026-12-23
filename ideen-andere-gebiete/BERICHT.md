@@ -95,7 +95,7 @@ X_d und Y_d zählen die Färbungen eines Blocks mit d Blättern nach Änderungsz
 und der letzte Exponent ist ≥ 0, weil |K| ≤ m. Also F·u^E ⪰ 0. Nun ist [z^k]Δ = 2[w^{k−1}]F·u^{n−3k−3}, mit E = n − 3k − 3 ≥ 2m − 8.
 *Echt positiv:* K = alle Blöcke, j = 0 hat r_0 > 0, denn die Baupläne sind verschieden. Der Beitrag enthält Π X̂_{d_i}·u^{8+E−2m}. Ist der Exponent > 0 oder ein d_i ≠ 2, sind alle Koeffizienten positiv. Sonst wäre n = 2m und E = 2m − 8, also 3k = n − 3 − E = 5, unmöglich. ∎
 
-**Einordnung.** Für m = 4 ist das der ganze Bereich n ≥ 3k + 3 (bekannt, im Kern Vu-Le). Für m ≤ 9 gibt es im Repo mehr. Neu ist nur die einfache Schranke für jedes m: Sie braucht keinen Rechner. Besser als die geprüften allgemeinen Schranken ist sie, solange 2m − 5 < 1,25k + 12 (für k ≤ 251, Schranke 4,25k + 12) oder 2m − 5 < k/2 + 200 ist (ab k = 252, Schranke 3,5k + 200). Gesucht nach „2m − 5“ im Repo: kein Treffer. Mit `check.py` an 150 Zufallspaaren exakt gegengerechnet. Sie wächst mit m und kann allein nie den ganzen Bereich geben.
+**Einordnung.** Für m = 4 ist das der ganze Bereich n ≥ 3k + 3 (bekannt, im Kern Vu-Le). Für m ≤ 9 gibt es im Repo mehr. Neu ist nur die einfache Schranke für jedes m: Sie braucht keinen Rechner. Besser als die geprüften allgemeinen Schranken ist sie, solange 2m − 5 unter dem Überschuss der besten dieser Schranken über 3k liegt: 1,25k + 12 für k ≤ 236, ab k = 237 der kleinste Wert aus 0,75k + 130, k/2 + 200 und k/4 + 520. Gesucht nach „2m − 5“ im Repo: kein Treffer. Mit `check.py` an 150 Zufallspaaren exakt gegengerechnet. Sie wächst mit m und kann allein nie den ganzen Bereich geben.
 
 ## 5. Was gefallen ist
 
