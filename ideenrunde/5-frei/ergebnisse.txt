@@ -63,3 +63,8 @@ n=12 k=3 #A_k=1120 D=748 D'=602 A_j=240 B0=106 B2=12
 n=13 k=3 #A_k=1632 D=1192 D'=1038 A_j=274 B0=130 B2=10
 n=13 k=3 #A_k=1632 D=1326 D'=1108 A_j=330 B0=144 B2=32
 tests 48 mismatches 0
+$ limit 1 1 check
+check: 200 pairs, 158 with L != 0 (up to 1.305), largest difference 0.00e+00
+$ limit (k -> infinity, floating point, copied)   seconds seed maxsites: 80 1 4 (4 threads) | 75 2 1 | 75 3 2 | 75 4 4 | 75 5 12
+evals 773488 rho 1.0214 | 338208 1.0214 | 286377 1.0214 | 204818 1.0213 | 90969 1.0182 ; no negative L
+example: scaffold 1 0 * | common 1 | T 1 4 3 2 * * 5 * 0 * *  S 1 4 5 * * 2 0 3 * * *  sizes 2 1 2 2 1 1  L=0.546875

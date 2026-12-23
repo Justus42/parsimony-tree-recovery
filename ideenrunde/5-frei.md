@@ -48,14 +48,16 @@ Erlaubt man, dass c von n und k abhängt, ist C_c sogar gleichwertig zur Vermutu
 | ebenso n = 10, k = 2, 5 bis 9 Blöcke | 1,056 |
 | ebenso n = 12, k = 3, 5 bis 8 Blöcke (11,1 Mio. Paare) | **1,129** |
 | ebenso n = 15, k = 4, 5 und 6 Blöcke | 1,043 |
-| gezielte Suche n = 12 (9 bis 12 Blöcke), 15 (7 bis 11), 18 (8, 9) | 1,086, 1,088, 1,059 |
+| gezielte Suche n = 12 (9, 10, 12 Blöcke), 15 (7 bis 11), 18 (8, 9) | 1,086, 1,088, 1,059 |
 | gezielte Suche n = 21, 24, 33 mit 6 bis 7 Blöcken | 1,022, 1,031, 1,025 |
-| lange Ketten mit bis zu 35 Blöcken, n = 15, 24, 33, 42 | 1,044, 1,022, 1,018, 1,008 |
+| lange Ketten mit bis zu 36 Blöcken, n = 15, 24, 33, 42 | 1,044, 1,022, 1,018, 1,008 |
+| Grenzfall k → ∞ (Λ statt D, Gleitkomma): bis zu 12 Umbaustellen mit je 3 bis 6 Blöcken in verzweigten Bäumen, 1,7 Mio. Auswertungen, fünf Startwerte | 1,021 |
 | *Gegenprobe außerhalb des Bereichs,* n = 14, k = 4, 7 Blöcke | 84 Paare mit D ≤ 0, dort fällt C |
 
-Die Suche findet bei n = 12 den vollständig bestimmten Höchstwert 1,129 selbst. ρ sinkt mit k. **Grenzen:** Ab n = 15 nur Suchen, bei n = 18 dünn. Stark verzweigte Bäume mit vielen Blöcken und n > 18 sind nicht geprüft.
+Die Suche findet bei n = 12 den vollständig bestimmten Höchstwert 1,129 selbst. Im Grenzfall fanden vier von fünf Läufen denselben Höchstwert an kleinen Paaren, viele Umbaustellen machen es also nicht schlimmer.
+In diesen Suchen sinkt ρ mit k. **Grenzen:** Ab n = 15 nur Suchen, bei n = 18 dünn. Im Grenzfall sind einzelne Umbaustellen höchstens sechs Blöcke groß. Große Umbauten in stark verzweigten Bäumen mit n > 18 sind nicht geprüft.
 
-**Schnellster nächster Test.** Viele Umbauten in großen verzweigten Bäumen, Grenzwert k → ∞ (die Λ-Zahl aus der Lageanalyse). Wächst ρ dort über 2, ist C½ tot.
+**Schnellster nächster Test.** Genau diese großen, verzweigten Umbauten. Wächst ρ dort über 2, ist C½ tot.
 
 ## 2. V1: zwei Blöcke in beiden Bäumen zugleich verschmelzen
 
@@ -94,6 +96,7 @@ g++ -O3 -march=native -fopenmp -o /tmp/rulec rulec.cpp   && /tmp/rulec 8 12 3   
 g++ -O3 -march=native -fopenmp -o /tmp/anneal anneal.cpp && /tmp/anneal 8 3 40 1 3     # Blöcke k Sekunden Startwert Ziel
 g++ -O3 -march=native -o /tmp/chain chain.cpp            && /tmp/chain 7 7 13 ; /tmp/chain cherry 10 45 1
 g++ -O3 -march=native -fopenmp -o /tmp/one one.cpp       # Aufruf für das Gegenbeispiel in ergebnisse.txt
+g++ -O3 -march=native -fopenmp -o /tmp/limit limit.cpp   && /tmp/limit 1 1 check && /tmp/limit 75 2   # Grenzfall
 python3 formula.py
 ```
 
