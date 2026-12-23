@@ -223,6 +223,328 @@ theorem sum_zero (m : X → ℕ) {v : X} (hv : m v = 0) (G : ({j : X // j ≠ v}
   rw [sum_split (fun j => wt (m j)) v fun _ f => G f]
   simp [Fintype.sum_option, hv]
 
+/-- With two leaves every edge joins them. -/
+theorem edge_of_card_eq_two {T : PhyloTree X} (hX : Fintype.card X = 2) {x y : X} (hne : x ≠ y) {a b : T.V}
+    (hab : T.graph.Adj a b) : (a = T.leaf x ∧ b = T.leaf y) ∨ (a = T.leaf y ∧ b = T.leaf x) := by
+  have h0 := card_inner (T := T) hX.ge
+  have hall : ∀ v : T.V, ∃ z, T.leaf z = v := fun v => by
+    by_contra hv
+    have : Finite T.V := T.finite
+    have : Nonempty {v // v ∉ Set.range T.leaf} := ⟨⟨v, hv⟩⟩
+    have := Nat.card_pos (α := {v // v ∉ Set.range T.leaf})
+    omega
+  have hXc : ∀ z, z = x ∨ z = y := fun z => by
+    by_contra hcon
+    push Not at hcon
+    have h3 : ({x, y, z} : Finset X).card = 3 :=
+      Finset.card_eq_three.2 ⟨_, _, _, hne, hcon.1.symm, hcon.2.symm, rfl⟩
+    have := Finset.card_le_univ ({x, y, z} : Finset X)
+    omega
+  obtain ⟨u, rfl⟩ := hall a
+  obtain ⟨v, rfl⟩ := hall b
+  rcases hXc u with rfl | rfl <;> rcases hXc v with rfl | rfl
+  exacts [(hab.ne rfl).elim, .inl ⟨rfl, rfl⟩, .inr ⟨rfl, rfl⟩, (hab.ne rfl).elim]
+
+/-- Two leaves, one of them of size 0. -/
+theorem sum_size_two (hX : Fintype.card X = 2) {x y : X} (hyx : y ≠ x) {m : X → ℕ} (hx : m x = 0) :
+    ∑ j, m j = m y := by
+  rw [Fintype.sum_eq_add_sum_subtype_ne _ y]
+  have : ∀ j : {j // j ≠ y}, m j.1 = 0 := fun j => by
+    rcases eq_or_ne j.1 x with h | h
+    · rw [h, hx]
+    · exfalso
+      have h3 : ({x, y, j.1} : Finset X).card = 3 :=
+        Finset.card_eq_three.2 ⟨_, _, _, hyx.symm, h.symm, j.2.symm, rfl⟩
+      have := Finset.card_le_univ ({x, y, j.1} : Finset X)
+      omega
+  simp [this]
+
+theorem sum_two (hX : Fintype.card X = 2) {x y : X} (hyx : y ≠ x) {m : X → ℕ} (hx : m x = 0)
+    (G : Option Bool → ℤ[X]) :
+    ∑ f : X → Option Bool, (∏ j, wt (m j) (f j)) * G (f y) = ∑ s, wt (m y) s * G s := by
+  have hone : ∑ f : {j // j ≠ y} → Option Bool, ∏ j, wt (m j.1) (f j) = 1 := by
+    have : ∀ j : {j // j ≠ y}, m j.1 = 0 := fun j =>
+      Finset.sum_eq_zero_iff.1 (by
+        have := Fintype.sum_eq_add_sum_subtype_ne m y
+        have := sum_size_two hX hyx hx
+        omega : ∑ j : {j // j ≠ y}, m j.1 = 0) j (mem_univ _)
+    simp only [this]
+    rw [← Fintype.prod_sum (fun (_ : {j // j ≠ y}) s => wt 0 s)]
+    simp [Fintype.sum_option]
+  rw [sum_split (fun j => wt (m j)) y fun s _ => G s]
+  refine sum_congr rfl fun s _ => ?_
+  rw [← Finset.sum_mul, hone, one_mul]
+
+/-- Splitting off a leaf, whose size becomes 0. -/
+theorem sum_split_update (m : X → ℕ) (x : X) (G : Option Bool → (X → Option Bool) → ℤ[X])
+    (hG : ∀ s f r, G s (Function.update f x r) = G s f) :
+    ∑ f : X → Option Bool, (∏ j, wt (m j) (f j)) * G (f x) f =
+      ∑ s, wt (m x) s * ∑ f : X → Option Bool, (∏ j, wt (Function.update m x 0 j) (f j)) * G s f := by
+  let ext (g : {j // j ≠ x} → Option Bool) (j : X) : Option Bool := if h : j = x then none else g ⟨j, h⟩
+  have he : ∀ s f, G s f = G s (ext fun j => f j.1) := fun s f => by
+    rw [← hG s f none]
+    congr 1
+    ext1 j
+    by_cases h : j = x
+    · subst h; simp [ext]
+    · simp [ext, h]
+  rw [sum_congr rfl fun f _ => by rw [he], sum_split (fun j => wt (m j)) x fun s g => G s (ext g)]
+  refine sum_congr rfl fun s _ => ?_
+  congr 1
+  have h0 := sum_zero (Function.update m x 0) (v := x) (by simp) fun g => G s (ext g)
+  simp only [← he] at h0
+  rw [h0]
+  exact sum_congr rfl fun f _ => by
+    congr 1
+    exact prod_congr rfl fun j _ => by rw [Function.update_of_ne j.2]
+
+omit [Fintype X] in
+theorem update_joinAt (f : X → Option Bool) {x v : X} (h : x ≠ v) (r : Option Bool) :
+    Function.update (joinAt f x v) ⟨x, h⟩ r = Function.update (fun j : {j // j ≠ v} => f j.1) ⟨x, h⟩ r := by
+  ext1 j
+  by_cases hj : j = ⟨x, h⟩
+  · subst hj; simp
+  · rw [Function.update_of_ne hj, Function.update_of_ne hj, joinAt, ite_eq_right fun e => hj (Subtype.ext e)]
+
+/-- **From a leaf to an edge.** The leaf `x` has size 0 and gets a state by hand: `M` for the first score, `E` for the
+second. Between it and the edge `a b` there is a path; `L` are the sizes of the subtrees along the path. -/
+theorem exists_parts_leaf (n : ℕ) : ∀ {X : Type*} [Fintype X] [DecidableEq X] (T : PhyloTree X),
+    Fintype.card X = n + 2 → ∀ (x : X) (m : X → ℕ), m x = 0 → (∀ y, y ≠ x → 1 ≤ m y) →
+    ∀ {a b : T.V}, T.graph.Adj a b → ∃ L : List ℕ, (∀ d ∈ L, 1 ≤ d) ∧ L.sum = ∑ j, m j ∧ L ≠ [] ∧
+      (2 ≤ L.length ∨ a = T.leaf x ∨ b = T.leaf x) ∧ ∀ c E M,
+      ∑ f : X → Option Bool, (∏ j, wt (m j) (f j)) * Polynomial.X ^ T.partialScore (Function.update f x M) =
+        phi0 L M ∧
+      ∑ f : X → Option Bool, (∏ j, wt (m j) (f j)) * (Polynomial.X ^ T.partialScore (Function.update f x M) *
+        (((T.edgeScore a b (Function.update f x E) (some c) : ℕ) : ℤ[X]) -
+          ((T.partialScore (Function.update f x M) : ℕ) : ℤ[X]))) = phi1 c L E M := by
+  induction n with
+  | zero =>
+    intro X _ _ T hX x m hx hm a b hab
+    have : Nontrivial X := Fintype.one_lt_card_iff_nontrivial.1 (by omega)
+    obtain ⟨y, hyx⟩ := exists_ne x
+    have hP : ∀ f r, T.partialScore (Function.update f x r) = clash r (f y) := fun f r => by
+      rw [partialScore_of_card_eq_two hX hyx.symm, Function.update_self, Function.update_of_ne hyx]
+    have hsum := sum_size_two hX hyx hx
+    have key := sum_two hX hyx hx
+    have hE : ∀ f E c, T.edgeScore a b (Function.update f x E) (some c) =
+        clash E (some c) + clash (join E (some c)) (f y) := fun f E c => by
+      have hadj := edge_of_card_eq_two hX hyx.symm hab
+      have : T.edgeScore a b (Function.update f x E) (some c) =
+          T.edgeScore (T.leaf x) (T.leaf y) (Function.update f x E) (some c) := by
+        rcases hadj with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+        · rfl
+        · exact edgeScore_comm _ _ _ _
+      have hyxadj : T.graph.Adj (T.leaf y) (T.leaf x) := by
+        rcases hadj with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+        exacts [hab.symm, hab]
+      rw [this, edgeScore_leaf hyxadj, Function.update_self, Function.update_idem, hP]
+    refine ⟨[m y], by simpa using hm y hyx, by simp [hsum], by simp, .inr ?_, fun c E M => ⟨?_, ?_⟩⟩
+    · rcases edge_of_card_eq_two hX hyx.symm hab with ⟨h, -⟩ | ⟨-, h⟩
+      exacts [.inl h, .inr h]
+    · simp only [hP, phi0, mul_one]
+      exact key fun s => Polynomial.X ^ clash M s
+    · simp only [hP, hE, phi0, phi1]
+      refine (key fun s => Polynomial.X ^ clash M s *
+        (((clash E (some c) + clash (join E (some c)) s : ℕ) : ℤ[X]) - ((clash M s : ℕ) : ℤ[X]))).trans ?_
+      refine sum_congr rfl fun s _ => ?_
+      have h1 : clash E (some c) + clash (join E (some c)) s = clash E s + clash (join E s) (some c) := by
+        have := clash_join E s (some c)
+        have h2 := clash_join E (some c) s
+        rw [clash_comm (some c) s, join_comm (some c) s] at h2
+        omega
+      rw [h1]
+      push_cast
+      ring
+  | succ n ih =>
+    intro X _ _ T hX x m hx hm a b hab
+    obtain ⟨u, w, p, h, ⟨hau, haw⟩, hbu, hbw⟩ := exists_isCherry_edge (by omega) hab
+    -- the leaf is in the cherry
+    have step : ∀ v, T.IsCherry x v p → a ≠ T.leaf x → a ≠ T.leaf v → b ≠ T.leaf x → b ≠ T.leaf v →
+        ∃ L : List ℕ, (∀ d ∈ L, 1 ≤ d) ∧ L.sum = ∑ j, m j ∧ L ≠ [] ∧
+      (2 ≤ L.length ∨ a = T.leaf x ∨ b = T.leaf x) ∧ ∀ c E M,
+      ∑ f : X → Option Bool, (∏ j, wt (m j) (f j)) * Polynomial.X ^ T.partialScore (Function.update f x M) =
+        phi0 L M ∧
+      ∑ f : X → Option Bool, (∏ j, wt (m j) (f j)) * (Polynomial.X ^ T.partialScore (Function.update f x M) *
+        (((T.edgeScore a b (Function.update f x E) (some c) : ℕ) : ℤ[X]) -
+          ((T.partialScore (Function.update f x M) : ℕ) : ℤ[X]))) = phi1 c L E M := by
+      intro v h ha1 ha2 hb1 hb2
+      have hcard := card_ne_add_one v
+      obtain ⟨L, h1, h2, h3, -, h4⟩ := ih (contract h) (by omega) ⟨x, h.ne⟩ (fun j => m j.1) hx
+        (fun j hj => hm j.1 fun e => hj (Subtype.ext e)) (a := ⟨a, ha1, ha2⟩) (b := ⟨b, hb1, hb2⟩) hab
+      have hP : ∀ f r, T.partialScore (Function.update f x r) = clash r (f v) +
+          (contract h).partialScore (Function.update (fun j => f j.1) ⟨x, h.ne⟩ (join r (f v))) := fun f r => by
+        rw [partialScore_contract h, joinAt_update_left h.ne, update_joinAt, Function.update_self,
+          Function.update_of_ne h.ne.symm]
+      have hE : ∀ f r c, T.edgeScore a b (Function.update f x r) (some c) = clash r (f v) +
+          (contract h).edgeScore ⟨a, ha1, ha2⟩ ⟨b, hb1, hb2⟩
+            (Function.update (fun j => f j.1) ⟨x, h.ne⟩ (join r (f v))) (some c) := fun f r c => by
+        rw [edgeScore_contract h (a := ⟨a, ha1, ha2⟩) (b := ⟨b, hb1, hb2⟩) hab, joinAt_update_left h.ne,
+          update_joinAt, Function.update_self, Function.update_of_ne h.ne.symm]
+      refine ⟨m v :: L, ?_, ?_, by simp, .inl ?_, fun c E M => ⟨?_, ?_⟩⟩
+      · intro d hd
+        rcases List.mem_cons.1 hd with rfl | hd
+        exacts [hm v h.ne.symm, h1 d hd]
+      · rw [List.sum_cons, h2, Fintype.sum_eq_add_sum_subtype_ne _ v]
+      · have := List.length_pos_iff.2 h3
+        simp; omega
+      · simp only [hP, phi0]
+        refine (sum_split (fun j => wt (m j)) v fun s f => Polynomial.X ^ (clash M s +
+          (contract h).partialScore (Function.update f ⟨x, h.ne⟩ (join M s)))).trans ?_
+        refine sum_congr rfl fun s _ => ?_
+        rw [← (h4 c E (join M s)).1]
+        congr 1
+        rw [mul_sum]
+        exact sum_congr rfl fun f _ => by rw [pow_add]; ring
+      · simp only [hP, hE, phi1]
+        refine (sum_split (fun j => wt (m j)) v fun s f => Polynomial.X ^ (clash M s +
+          (contract h).partialScore (Function.update f ⟨x, h.ne⟩ (join M s))) *
+          (((clash E s + (contract h).edgeScore ⟨a, ha1, ha2⟩ ⟨b, hb1, hb2⟩
+            (Function.update f ⟨x, h.ne⟩ (join E s)) (some c) : ℕ) : ℤ[X]) - ((clash M s +
+          (contract h).partialScore (Function.update f ⟨x, h.ne⟩ (join M s)) : ℕ) : ℤ[X]))).trans ?_
+        refine sum_congr rfl fun s _ => ?_
+        rw [← (h4 c E (join M s)).1, ← (h4 c (join E s) (join M s)).2]
+        congr 1
+        rw [mul_add, mul_sum, mul_sum, mul_sum, ← sum_add_distrib]
+        exact sum_congr rfl fun f _ => by rw [pow_add]; push_cast; ring
+    by_cases hxu : x = u
+    · subst hxu; exact step w h hau haw hbu hbw
+    by_cases hxw : x = w
+    · subst hxw; exact step u h.symm haw hau hbw hbu
+    have hcard := card_ne_add_one w
+    obtain ⟨L, h1, h2, h3, h5, h4⟩ := ih (contract h) (by omega) ⟨x, hxw⟩ (addAt m u w)
+      (by simp [addAt, hxu, hx])
+      (fun j hj => by
+        have := hm u (Ne.symm hxu)
+        have := hm j.1 fun e => hj (Subtype.ext e)
+        unfold addAt; split_ifs <;> omega)
+      (a := ⟨a, hau, haw⟩) (b := ⟨b, hbu, hbw⟩) hab
+    have hP : ∀ f r, T.partialScore (Function.update f x r) = clash (f u) (f w) +
+        (contract h).partialScore (Function.update (joinAt f u w) ⟨x, hxw⟩ r) := fun f r => by
+      rw [partialScore_contract h, joinAt_update_of_ne f hxu hxw, Function.update_of_ne (Ne.symm hxu),
+        Function.update_of_ne (Ne.symm hxw)]
+    have hE : ∀ f r c, T.edgeScore a b (Function.update f x r) (some c) = clash (f u) (f w) +
+        (contract h).edgeScore ⟨a, hau, haw⟩ ⟨b, hbu, hbw⟩
+          (Function.update (joinAt f u w) ⟨x, hxw⟩ r) (some c) := fun f r c => by
+      rw [edgeScore_contract h (a := ⟨a, hau, haw⟩) (b := ⟨b, hbu, hbw⟩) hab, joinAt_update_of_ne f hxu hxw,
+        Function.update_of_ne (Ne.symm hxu), Function.update_of_ne (Ne.symm hxw)]
+    have hleaf : ((contract h).leaf ⟨x, hxw⟩).1 = T.leaf x := contract_leaf_of_ne h hxu
+    refine ⟨L, h1, h2.trans (sum_addAt m h.ne), h3, ?_, fun c E M => ⟨?_, ?_⟩⟩
+    · rcases h5 with h5 | h5 | h5
+      · exact .inl h5
+      · exact .inr (.inl ((congrArg Subtype.val h5).trans hleaf))
+      · exact .inr (.inr ((congrArg Subtype.val h5).trans hleaf))
+    · rw [← (h4 c E M).1]
+      exact sum_contract_om m h.ne fun f => by rw [hP, pow_add]
+    · rw [← (h4 c E M).2]
+      exact sum_contract_om m h.ne fun f => by rw [hP, hE, pow_add]; push_cast; ring
+
+/-- **From an edge to an edge.** The demand `c` hangs at the edge `a b` for the first score and at `a' b'` for the
+second; `L` are the sizes of the subtrees along the path from one edge to the other. -/
+theorem exists_parts (n : ℕ) : ∀ {X : Type*} [Fintype X] [DecidableEq X] (T : PhyloTree X),
+    Fintype.card X = n + 2 → ∀ m : X → ℕ, (∀ y, 1 ≤ m y) →
+    ∀ {a b a' b' : T.V}, T.graph.Adj a b → T.graph.Adj a' b' →
+    ∃ L : List ℕ, (∀ d ∈ L, 1 ≤ d) ∧ L.sum = ∑ j, m j ∧ (3 ≤ L.length ∨ s(a, b) = s(a', b')) ∧ ∀ c,
+      ∑ f : X → Option Bool, (∏ j, wt (m j) (f j)) * (Polynomial.X ^ T.edgeScore a b f (some c) *
+        (((T.edgeScore a' b' f (some c) : ℕ) : ℤ[X]) - ((T.edgeScore a b f (some c) : ℕ) : ℤ[X]))) =
+      phi1 c L none (some c) := by
+  -- the first edge ends in a leaf
+  have start : ∀ (n : ℕ) {X : Type _} [Fintype X] [DecidableEq X] (T : PhyloTree X),
+    Fintype.card X = n + 2 → ∀ m : X → ℕ, (∀ y, 1 ≤ m y) →
+    ∀ {b a' b' : T.V} (x : X), T.graph.Adj (T.leaf x) b → T.graph.Adj a' b' →
+    ∃ L : List ℕ, (∀ d ∈ L, 1 ≤ d) ∧ L.sum = ∑ j, m j ∧ (3 ≤ L.length ∨ s(T.leaf x, b) = s(a', b')) ∧ ∀ c,
+      ∑ f : X → Option Bool, (∏ j, wt (m j) (f j)) * (Polynomial.X ^ T.edgeScore (T.leaf x) b f (some c) *
+        (((T.edgeScore a' b' f (some c) : ℕ) : ℤ[X]) - ((T.edgeScore (T.leaf x) b f (some c) : ℕ) : ℤ[X]))) =
+      phi1 c L none (some c) := by
+    intro n X _ _ T hX m hm b a' b' x hab hab'
+    obtain ⟨L, h1, h2, h3, h5, h4⟩ := exists_parts_leaf n T hX x (Function.update m x 0) (by simp)
+      (fun y hy => by simpa [hy] using hm y) hab'
+    refine ⟨m x :: L, ?_, ?_, ?_, fun c => ?_⟩
+    · intro d hd
+      rcases List.mem_cons.1 hd with rfl | hd
+      exacts [hm x, h1 d hd]
+    · rw [List.sum_cons, h2, Fintype.sum_eq_add_sum_subtype_ne _ x, Fintype.sum_eq_add_sum_subtype_ne m x,
+        Function.update_self, zero_add]
+      congr 1
+      exact sum_congr rfl fun j _ => Function.update_of_ne j.2 _ _
+    · rcases h5 with h5 | rfl | rfl
+      · left; simp; omega
+      · right; rw [eq_of_adj_leaf hab.symm hab'.symm]
+      · right; rw [eq_of_adj_leaf hab.symm hab', Sym2.eq_swap]
+    · have h6 := sum_split_update m x (fun s f => Polynomial.X ^ (clash s (some c) +
+          T.partialScore (Function.update f x (join s (some c)))) *
+        (((T.edgeScore a' b' (Function.update f x s) (some c) : ℕ) : ℤ[X]) - ((clash s (some c) +
+          T.partialScore (Function.update f x (join s (some c))) : ℕ) : ℤ[X])))
+        (fun s f r => by simp only [Function.update_idem])
+      simp only [Function.update_eq_self] at h6
+      simp only [edgeScore_leaf hab.symm]
+      rw [h6, phi1]
+      refine sum_congr rfl fun s _ => ?_
+      congr 1
+      rw [clash_comm (some c) s, join_comm (some c) s, show join none s = s from rfl,
+        ← (h4 c s (join s (some c))).1, ← (h4 c s (join s (some c))).2, mul_add, mul_sum, mul_sum, mul_sum,
+        ← sum_add_distrib]
+      exact sum_congr rfl fun f _ => by rw [pow_add]; push_cast; simp [clash]; ring
+  induction n with
+  | zero =>
+    intro X _ _ T hX m hm a b a' b' hab hab'
+    have : Nontrivial X := Fintype.one_lt_card_iff_nontrivial.1 (by omega)
+    obtain ⟨x, y, hne⟩ := exists_pair_ne X
+    rcases edge_of_card_eq_two hX hne hab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    exacts [start 0 T hX m hm x hab hab', start 0 T hX m hm y hab hab']
+  | succ n ih =>
+    intro X _ _ T hX m hm a b a' b' hab hab'
+    by_cases ha : ∃ x, T.leaf x = a
+    · obtain ⟨x, rfl⟩ := ha
+      exact start (n + 1) T hX m hm x hab hab'
+    by_cases hb : ∃ x, T.leaf x = b
+    · obtain ⟨x, rfl⟩ := hb
+      simp only [edgeScore_comm a, Sym2.eq_swap (a := a)]
+      exact start (n + 1) T hX m hm x hab.symm hab'
+    push Not at ha hb
+    obtain ⟨u, w, p, h, ⟨hau, haw⟩, hbu, hbw⟩ := exists_isCherry_edge (by omega) hab'
+    have hcard := card_ne_add_one w
+    obtain ⟨L, h1, h2, h3, h4⟩ := ih (contract h) (by omega) (addAt m u w)
+      (fun j => by
+        have := hm u
+        have := hm j.1
+        unfold addAt; split_ifs <;> omega)
+      (a := ⟨a, (ha _).symm, (ha _).symm⟩) (b := ⟨b, (hb _).symm, (hb _).symm⟩)
+      (a' := ⟨a', hau, haw⟩) (b' := ⟨b', hbu, hbw⟩) hab hab'
+    refine ⟨L, h1, h2.trans (sum_addAt m h.ne), ?_, fun c => ?_⟩
+    · refine h3.imp id fun e => ?_
+      have := congrArg (Sym2.map (Subtype.val : (contract h).V → T.V)) e
+      exact this
+    · rw [← h4 c]
+      refine sum_contract_om m h.ne fun f => ?_
+      rw [edgeScore_contract h (a := ⟨a, (ha _).symm, (ha _).symm⟩) (b := ⟨b, (hb _).symm, (hb _).symm⟩) hab,
+        edgeScore_contract h (a := ⟨a', hau, haw⟩) (b := ⟨b', hbu, hbw⟩) hab', pow_add]
+      push_cast
+      ring
+
+/-- **The message of a subtree.** Seen from the leaf `j`, all other leaves together act like one leaf of their size. -/
+theorem sum_message (n : ℕ) : ∀ {X : Type*} [Fintype X] [DecidableEq X] (T : PhyloTree X),
+    Fintype.card X = n + 2 → ∀ (j : X) (m : X → ℕ), m j = 0 → ∀ H : Option Bool → ℤ[X],
+    ∑ f : X → Option Bool, (∏ i, wt (m i) (f i)) *
+      (Polynomial.X ^ T.partialScore (Function.update f j none) * H (T.message f j)) =
+      ∑ s, wt (∑ i, m i) s * H s := by
+  induction n with
+  | zero =>
+    intro X _ _ T hX j m hj H
+    have : Nontrivial X := Fintype.one_lt_card_iff_nontrivial.1 (by omega)
+    obtain ⟨y, hy⟩ := exists_ne j
+    rw [sum_size_two hX hy hj, ← sum_two hX hy hj]
+    refine sum_congr rfl fun f _ => ?_
+    rw [message_of_card_eq_two hX hy.symm, partialScore_of_card_eq_two hX hy.symm]
+    simp [clash]
+  | succ n ih =>
+    intro X _ _ T hX j m hj H
+    obtain ⟨u, w, p, h, hu, hw⟩ := T.exists_isCherry_ne n hX j
+    have hcard := card_ne_add_one w
+    rw [← sum_addAt m h.ne, ← ih (contract h) (by omega) ⟨j, hw.symm⟩ (addAt m u w) (by simp [addAt, hu.symm, hj])]
+    refine sum_contract_om m h.ne fun f => ?_
+    rw [partialScore_contract h, joinAt_update_of_ne f hu.symm hw.symm, Function.update_of_ne hu,
+      Function.update_of_ne hw, message_contract h f hu.symm hw.symm, pow_add, mul_assoc]
+
 end Tree
 
 end Parsimony.Regraft
