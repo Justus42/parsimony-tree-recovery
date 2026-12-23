@@ -1,0 +1,12 @@
+1. inequality (I) is false (cherry {i,j} of T, value of T, T-i, T-j at k and of T-ij at k-1, gap)
+   n=12 k=3 a=0 (370, 184, 184, 100) -14
+   value of S and of S with 10, 11 joined: 370 384
+   n=13 k=4 a=1 (1958, 894, 894, 546) -28
+2. quartet bound: value / bound
+   n=15 k=4 a=0: 1652 / 2810.0000 = 0.58790
+   n=14 k=5 a=2: 5042 / 8610.0000 = 0.58560
+   n=12 k=3 a=0: 266 / 386.6250 = 0.68801
+   n=9 k=6 a=6: 5360 / 7648.0000 = 0.70084
+3. sharper bound with constant 1 is false: value, bound
+   n=9 k=2 a=0: 2, 2.03704
+   n=13 k=4 a=1: 24, 25.10689
