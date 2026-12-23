@@ -1,0 +1,2 @@
+Lemma 1: 40 random pairs exact
+Lemma 2: 48 random branchings, largest difference 1.4e-16
