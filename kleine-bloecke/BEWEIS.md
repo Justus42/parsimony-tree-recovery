@@ -1,7 +1,8 @@
 # Gemeinsame Teilbäume mit höchstens drei Blättern genügen, für jede Blockzahl
 
-**Status: behauptet, nicht geprüft.** Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 6. Satz 1 und 2 sind kurze Handbeweise, Satz 3 ist rechnergestützt. Nicht in Lean. Kein Mathematiker hat geprüft.
+**Status: behauptet, nicht geprüft.** Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 6. Satz 1 und 2 sind kurze Handbeweise, Satz 3 ist rechnergestützt. Kein Mathematiker hat geprüft.
 Eine frische, unbeteiligte Sitzung hat Text und Rechnung geprüft und keine Lücke gefunden (`../pruefungen/pr-078.md`). Ihre drei kleinen Befunde sind unten eingearbeitet.
+In Lean geprüft sind zwei Teile (`../pruefungen/pr-082.md`): Aus P\* folgt die ganze Vermutung, und T gewinnt bei höchstens **sechs** gemeinsamen Blöcken. Alles Übrige hier bleibt behauptet.
 Nachträglich berichtigt ist die Voraussetzung von Satz 1. Vorher stand dort „in Blöcke mit höchstens drei Blättern zerlegen lässt“, und das trifft wörtlich auf jedes Paar zu. Am Beweis ändert es nichts.
 **Die ganze Vermutung ist nicht bewiesen.** Satz 1 führt sie auf eine verschärfte Aussage über kleinere Bausteine zurück, und die ist offen (Abschnitt 6).
 
