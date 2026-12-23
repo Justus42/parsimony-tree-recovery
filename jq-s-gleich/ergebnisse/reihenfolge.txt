@@ -1,0 +1,8 @@
+D N = 4 multiset classes 21 ambiguous 0 | far+multiset classes 24 ambiguous 0
+D N = 5 multiset classes 63 ambiguous 0 | far+multiset classes 84 ambiguous 0
+Q N = 4 multiset classes 21 ambiguous 1 | far+multiset classes 24 ambiguous 0
+  e.g. ((1, 2), (1,), ()) 2
+Q N = 5 multiset classes 63 ambiguous 8 | far+multiset classes 84 ambiguous 3
+  e.g. ((1,), (), (1, 1, 2)) 2
+Q N = 6 multiset classes 155 ambiguous 40 | far+multiset classes 233 ambiguous 24
+  e.g. ((1,), (), (1, 1, 1, 2)) 3
