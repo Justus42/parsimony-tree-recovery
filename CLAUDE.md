@@ -7,6 +7,8 @@
    du nur noch, wenn der Koordinator oder ein Prüfer Änderungen verlangt.
 3. Nichts gilt als wahr, weil du es sagst oder weil es auf `main` liegt. „Bewiesen“ nur bei Status geprüft.
 4. Lies `versuche/`, bevor du einen Ansatz beginnst. Lege gescheiterte Ansätze dort kurz mit Grund ab.
+   **Ausnahme Ideenrunde:** Du schreibst zuerst eigene Ideen auf, wie im Protokoll, Abschnitt 6, beschrieben, und liest
+   `STATUS.md` und `versuche/` erst danach.
 5. Rückfragen gehen an den Koordinator. Justus wird nur in den Fällen aus Abschnitt 7 gefragt.
 6. Nichts nach außen: keine Mails, Issues, Kommentare, Pull Requests in fremden Repos, keine Einreichung.
    Keine bezahlten Anfragen an Fremdmodelle.

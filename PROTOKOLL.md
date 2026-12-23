@@ -1,6 +1,6 @@
 # Protokoll: Findet Sparsamkeit den richtigen Stammbaum?
 
-Version 1.4 vom 23.12.2026. Gilt, sobald Justus diese Datei nach `main` gemergt hat. Änderungen nur durch Justus.
+Version 1.5 vom 23.12.2026. Gilt, sobald Justus diese Datei nach `main` gemergt hat. Änderungen nur durch Justus.
 Der mathematische Stand steht in `ZIEL.md`. Vorlage ist das Protokoll von `Justus42/sirs-global-stability`, angepasst
 nach dessen `AUSWERTUNG.md`.
 
@@ -11,7 +11,8 @@ nach dessen `AUSWERTUNG.md`.
    - **Hauptziel:** die Lücke 3k + 3 ≤ n < (25k + 1)/3 ab k = 4. Auch eine deutlich bessere Zahl als 25/3 zählt als Fortschritt.
    - **Zweites Ziel**, nur falls der Beweis von Vu-Le der Prüfung standhält: Wie viele zufällig gezogene Merkmale reichen?
      Vorher prüft ein eigener Literaturauftrag, ob das schon jemand hat.
-2. **Versuch:** Messen, wie weit ein KI-Projekt ohne Eingriffe kommt (Abschnitt 9).
+2. **Versuch:** Festhalten, was ein KI-Projekt hier erreicht und woran es scheitert (Abschnitt 9). Selbstständigkeit ist seit
+   Version 1.5 kein Ziel mehr.
 
 Nicht-Ziele: neue Programme zur Stammbaumberechnung, Auswertung echter Artendaten, Netzwerke.
 
@@ -93,8 +94,12 @@ die Pull Requests der Runde und bittet Justus einmal darum.
 - Keine bezahlten Anfragen an Fremdmodelle.
 - Rechenblöcke höchstens 30 Minuten.
 - Nicht zu früh aufgeben: Auch unwahrscheinliche Wege mit großem Gewinn dürfen getestet werden.
-- Nach zwei Runden ohne geprüften Baustein folgt eine **Ideenrunde** mit Methoden aus anderen Gebieten.
-- **Deckel:** Nach Runde 1 sind insgesamt höchstens vier Runden ohne geprüften Fortschritt erlaubt, Ideenrunden zählen mit. Danach hält das
+- Nach zwei Runden ohne geprüften Baustein folgt eine **Ideenrunde** mit Methoden aus anderen Gebieten. Höchstens zwei Ideenrunden
+  folgen aufeinander.
+- **Ablauf einer Ideenrunde:** Frische Threads schreiben zuerst eigene Ideen auf und öffnen erst danach `versuche/`. Je Idee eine halbe
+  Seite: Kernaussage, warum sie das Hindernis umgeht, schnellster Test. Jede Idee wird sofort exakt getestet. Am Ende sortiert ein
+  Skeptiker und nennt höchstens zwei Wege, die einen Beweisversuch wert sind. Keiner ist auch ein Ergebnis.
+- **Deckel:** Nach Runde 1 sind insgesamt höchstens vier Runden ohne geprüften Fortschritt erlaubt, Ideenrunden zählen nicht mit. Danach hält das
   Projekt an, und Justus bekommt einen Bericht. Geprüfter Fortschritt ist ein eigener, nach Abschnitt 4 geprüfter Baustein für das Hauptziel
   oder das zweite Ziel. Das Nachprüfen fremder Beweise zählt nicht dazu.
 - Der Koordinator verlängert kein Budget selbst.
@@ -134,15 +139,11 @@ ist geprüft, was ist gescheitert, was kommt als Nächstes.
 
 ## 9. Auswertung des Versuchs
 
-Das Logbuch hält je Runde fest: Zahl der Threads, Dauer, geprüfte Bausteine, vom Prüfer gefundene Fehler, Eingriffe von Justus mit
-Grund, verweigerte Aktionen, Sperren durch Sicherheitsfilter.
-
-**Eingriff** ist, was Richtung oder Inhalt beeinflusst. Start, Freigaben, Merges und Fragen nach dem Stand zählen nicht. Gezählt wird
-bis Stufe 3 oder Halt, Ausbauziele zählen getrennt.
+Das Logbuch hält je Runde fest: Zahl der Threads, Dauer, geprüfte Bausteine, vom Prüfer gefundene Fehler, verweigerte
+Aktionen, Sperren durch Sicherheitsfilter.
 
 Vorab festgelegt:
 
-- **Selbstständigkeit gelungen:** höchstens 5 Eingriffe.
 - **Mathematik gelungen:** eine deutlich bessere Zahl als 25/3 ist geprüft. **Großer Erfolg:** Stufe 3. (Bis Version 1.1 genügte Stufe 1.
   Geändert am 22.12.2026 vor Beginn der Arbeit an Stufe 3, weil Stufe 1 und 2 anderswo behauptet sind.) Das zweite Ziel wird getrennt
   ausgewiesen.
