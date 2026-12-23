@@ -1,0 +1,1 @@
+n=6 k=1 part 0/1: shapes 2, proved by {'mean': 2}, open 0, smallest exact bound 0.5000, 0 s
