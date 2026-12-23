@@ -1,14 +1,14 @@
 # P⁺ in Ordnung 1, für alle Bäume und alle n
 
-Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 7. **Behauptet, nicht geprüft.** Kein Mathematiker hat geprüft, nichts steht in Lean, niemand hat gegengelesen.
+Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 7. **Behauptet, gegengelesen, nicht in Lean.** Eine frische KI-Sitzung hat die Beweise nachvollzogen und nachgerechnet, sie halten (`../pruefungen/pr-130.md`). Vier dort verlangte Klarstellungen sind eingearbeitet. Kein Mathematiker hat geprüft.
 Auftrag: Ordnung 1 von J∃ oder J_Σ für alle n (`../gemeinsame-kirsche/BERICHT.md`, dazu der Bericht des Gegenspielers in Pull Request 127, `kirsche-gegensuche/BERICHT.md`).
 
 ## 0. Kurz
 
 | | Aussage | Status |
 |---|---|---|
-| **Satz 1** | Für alle Paare T ≠ S mit n ≥ 9 Blättern ist der Koeffizient F_1 von w in F(T,S) positiv. Das ist P⁺ in Ordnung 1 | behauptet (Handbeweis, Abschnitte 2 bis 5) |
-| Folgerung | Der gemeinsame Kirschenschritt wird nur noch in den Ordnungen **ab 2** gebraucht | behauptet (Abschnitt 6) |
+| **Satz 1** | Für alle Paare T ≠ S mit n ≥ 9 Blättern ist der Koeffizient F_1 von w in F(T,S) positiv. Das ist P⁺ in Ordnung 1 | behauptet, gegengelesen (Handbeweis, Abschnitte 2 bis 5) |
+| Folgerung | Der gemeinsame Kirschenschritt wird nur noch in den Ordnungen **ab 2** gebraucht | behauptet, gegengelesen (Abschnitt 6), gestützt auf die Rechnung bis acht Blöcke in `../viele-tausche/` |
 | Ordnung 1 von J∃ und J_Σ selbst | dass der Vorsprung beim Entfernen einer Kirsche nicht wächst | **nicht bewiesen**, für P⁺ aber nicht mehr nötig |
 | „Ab Ordnung 2 gilt der Schritt für jede Kirsche“ | wäre die bequemste Fortsetzung | **falsch**: n = 50, Ordnung 3, Zuwachs −2723/2 (exakt gerechnet) |
 | Überträgt sich der Beweis auf höhere Ordnungen? | **nicht unmittelbar**, Gründe in Abschnitt 7 | Einschätzung |
@@ -34,7 +34,7 @@ Für e ∈ E(T) sei λ(e) = s(e) − 1 ≥ 0. Es ist λ(e) = 0 genau dann, wenn 
 (2a) Es gilt t(x) = 2 genau für x = e △ f mit zwei verschiedenen, nicht benachbarten Kanten e, f von T.
 (2b) Ein solches x hat höchstens zwei Darstellungen dieser Art. Hat es zwei, dann gibt es eine innere Kante h mit Nachbarkanten a, b am einen und c, d am anderen Ende, und die Darstellungen sind a △ c = b △ d.
 
-*Beweis.* Die Summe der drei Kanten an einer inneren Ecke ist 0. Diese n − 2 Relationen sind unabhängig, und weil die 2n − 3 Kanten den ganzen Raum der Merkmale (Dimension n − 1) erzeugen, sind es alle. Eine verschwindende Summe von Kanten ist also der Rand einer Menge W innerer Ecken: die Kanten mit genau einem Ende in W. Ein Zusammenhangsstück mit k Ecken hat k + 2 Randkanten, und keine Kante liegt im Rand zweier Stücke. Drei Kanten sind nur Rand einer einzelnen Ecke, also ist e △ f genau dann eine Kante, wenn e und f benachbart sind. t(x) ≤ 2 heißt: x ist Summe von höchstens zwei Kanten. Das gibt (2a). Zwei Darstellungen e △ f = e' △ f' haben vier verschiedene Kanten, die Rand sind. Dann ist W ein Paar benachbarter Ecken, verbunden durch h, und die vier Kanten sind a, b, c, d. Nicht benachbart sind nur Paare mit einer Kante von jedem Ende. ∎
+*Beweis.* Die Summe der drei Kanten an einer inneren Ecke ist 0. Diese n − 2 Relationen sind unabhängig, denn jede nichtleere Menge innerer Ecken hat Randkanten (Zählung unten). Weil die 2n − 3 Kanten den ganzen Raum der Merkmale (Dimension n − 1) erzeugen, sind das alle Relationen. Eine verschwindende Summe von Kanten ist also der Rand einer Menge W innerer Ecken: die Kanten mit genau einem Ende in W. Ein Zusammenhangsstück mit k Ecken hat k + 2 Randkanten, und keine Kante liegt im Rand zweier Stücke. Drei Kanten sind nur Rand einer einzelnen Ecke, also ist e △ f genau dann eine Kante, wenn e und f benachbart sind. t(x) ≤ 2 heißt: x ist Summe von höchstens zwei Kanten. Das gibt (2a). Zwei Darstellungen e △ f = e' △ f' haben vier verschiedene Kanten, die Rand sind. Dann ist W ein Paar benachbarter Ecken, verbunden durch h, und die vier Kanten sind a, b, c, d. Nicht benachbart sind nur Paare mit einer Kante von jedem Ende. Eine dritte Darstellung gibt es nicht: a und c legen h fest und damit auch b und d. ∎
 
 ## 2. Zwei Lemmata über das Umfärben
 
@@ -121,7 +121,7 @@ Sei n ≥ 9 und angenommen F_1 = 0. Dann ist Q(e) = 1 für jedes e ∈ E_d, also
 
 - Zwei Blätter: M + K ≤ 4 − 2. Unmöglich. *Also ist keine Kante in E_d eine Kirsche*, und jede Kirsche von T ist auch Kirsche von S.
 - Ein Blatt und h: K = ½ erzwingt M ≤ 3, und h ∉ E_d gibt K ≤ −½. Beides reicht nicht. Also **(A)** K = 0, M = 4, h ∈ E_d.
-- Zwei innere Kanten: K = ½ erzwingt M ≤ 3 und reicht nicht. Also **(B)** K = 1, M = 3, eine Kante am Ende ist eine Kirsche, die andere liegt in E_d, und beide geteilten x haben s(x) = 3. Oder **(C)** K = 0, M = 4.
+- Zwei innere Kanten: Dass beide Kirschen in E_d sind, ist nach dem ersten Punkt ausgeschlossen. K = ½ erzwingt M ≤ 3 und reicht nicht. Also **(B)** K = 1, M = 3, eine Kante am Ende ist eine Kirsche, die andere liegt in E_d, und beide geteilten x haben s(x) = 3. Oder **(C)** K = 0, M = 4.
 
 In (A) und (C) ist M = 4 = 2l, also hat nach Lemma 2 jedes Blatt dieser Seite Einbuße ≥ 1, und die Seite hat höchstens vier Blätter. Wegen n ≥ 9 hat deshalb **jedes e ∈ E_d mindestens ein Ende der Art (B)**.
 
@@ -133,7 +133,7 @@ Für 5 ≤ n ≤ 8 gibt der Beweis F_1 ≥ 0. Für das ausgenommene Paar (2,2,2,
 
 ## 6. Was das für den Kirschenschritt heißt
 
-> **Satz 2 (behauptet).** P⁺ und damit die ganze Vermutung folgen schon aus: Für jedes Paar mit mindestens neun gemeinsamen Blöcken und **jede Ordnung j ≥ 2** gibt es eine passende Kirsche {i,j'} von T, für die der Koeffizient von w^j in F(T,S) − F(T−ij', S−ij') nicht negativ ist. Die Kirsche darf von der Ordnung abhängen.
+> **Satz 2 (behauptet, gegengelesen).** P⁺ für alle Paare T ≠ S außer (2,2,2,2) und damit die ganze Vermutung folgen schon aus: Für jedes Paar mit mindestens neun gemeinsamen Blöcken und **jede Ordnung j ≥ 2** gibt es eine passende Kirsche {i,j'} von T, für die der Koeffizient von w^j in F(T,S) − F(T−ij', S−ij') nicht negativ ist. Die Kirsche darf von der Ordnung abhängen.
 
 *Beweis.* Die Induktion aus Satz 1 in `../gemeinsame-kirsche/BERICHT.md` läuft für jede Ordnung getrennt. Ordnung 0 ist Σλ(e) > 0, Ordnung 1 ist Satz 1 oben. Paare mit höchstens acht Blöcken sind wie dort durch `../viele-tausche/` erledigt (behauptet, gegengelesen). ∎
 

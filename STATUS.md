@@ -18,6 +18,7 @@ Die Vermutung: Ist n ≥ 3k + 3, dann gewinnt der richtige Baum T gegen jeden an
 - **Alle Bäume ab n ≥ 3k + √k,** aber erst ab einem riesigen, nicht bezifferten k. Gegengelesen.
 - **Ganzer Bereich für besondere Baumpaare,** gegengelesen: höchstens neun gemeinsame Teilbäume, viele Nachbartausche, getrennte Gruppen von Umbauten. Weitere Klassen nur ab riesigem k oder n.
 - **Ein neuer Induktionsschritt (J∃):** Eine Kirsche sind zwei Nachbarblätter von T. Für **mindestens eine** passende Kirsche soll gelten: Entfernt man sie aus beiden Bäumen, wächst der Vorsprung von T, geeignet umgerechnet, nicht. Daraus würde die ganze Vermutung für alle k folgen. Nur dieses „daraus folgt“ ist behauptet und gegengelesen. Dasselbe gilt für J_Σ, wo man die Summe über alle passenden Kirschen nimmt.
+- **Die knappste Stufe von P⁺ (Ordnung 1):** gilt für alle Baumpaare ab 9 Blättern. Behauptet, gegengelesen, ohne Lean. Der Induktionsschritt wird damit nur noch ab Ordnung 2 gebraucht. Ein neuer Fall der Vermutung ist das nicht.
 - **Grenze der Methode für k = 4:** Eine Formel für alle k ließ sich aus den Rechentabellen nicht ablesen. Die einfache Fassung ohne Blattpaare kann nicht für alle Bäume reichen (kurzer Handbeweis, vom Schriftführer gelesen und nachgerechnet, kein Prüfurteil).
 
 ## Offen
@@ -29,6 +30,6 @@ Die Vermutung: Ist n ≥ 3k + 3, dann gewinnt der richtige Baum T gegen jeden an
 
 ## Nächster Schritt
 
-- Runde 7 läuft seit 23.12.2026, 10:35 Uhr, bisher mit sieben Aufträgen, alle mit dem Ziel alle k. Einer läuft: Ein Beweiser versucht J∃ oder J_Σ zuerst in der knappsten Stufe (Ordnung 1) für jede Blattzahl. Der Angriff auf die Ungleichung zur Methode für k = 4 blieb ohne Gegenbeleg. Die Induktion im neuen Zugang ist gescheitert.
+- Runde 7 läuft seit 23.12.2026, 10:35 Uhr, bisher mit zehn Aufträgen, damit ist die Grenze erreicht. Einer läuft: Ein Gegenspieler sucht, ob die gemittelte Störung immer durch den Vorsprung beschränkt ist. Der Angriff auf die Ungleichung zur Methode für k = 4 blieb ohne Gegenbeleg. Die Induktion im neuen Zugang ist gescheitert, ebenso der Versuch, das Umfärben einzelner Blätter auf alle Ordnungen zugleich zu übertragen.
 - Vorgabe von Justus vom 23.12.2026: weiter an der ganzen Vermutung, auch auf unwahrscheinlichen Wegen, aber keine Sonderfälle mehr ohne erkennbaren Nutzen für alle k. Eine Runde hat höchstens 10 Aufträge oder 6 Stunden.
 - Runden ohne geprüften Fortschritt: 1 von höchstens 4.
