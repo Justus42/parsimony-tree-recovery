@@ -1,6 +1,7 @@
 # Gemeinsame Teilbäume mit höchstens drei Blättern genügen, für jede Blockzahl
 
 **Status: behauptet, nicht geprüft.** Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 6. Satz 1 und 2 sind kurze Handbeweise, Satz 3 ist rechnergestützt. Nicht in Lean. Kein Mathematiker hat geprüft.
+Eine frische, unbeteiligte Sitzung hat Text und Rechnung geprüft und keine Lücke gefunden (`../pruefungen/pr-078.md`). Ihre drei kleinen Befunde sind unten eingearbeitet.
 **Die ganze Vermutung ist nicht bewiesen.** Satz 1 führt sie auf eine verschärfte Aussage über kleinere Bausteine zurück, und die ist offen (Abschnitt 6).
 
 *Block* heißt ein gewurzelter Teilbaum, den T und S gemeinsam haben. Es sei t = l(x,T), s = l(x,S), Δ(z) = Σ_x z^t(s − t). Die Vermutung für S sagt [z^k]Δ > 0 für k ≥ 1, n ≥ 3k + 3.
@@ -39,7 +40,11 @@ Multipliziert mit (1 + 2z)^a, Koeffizient bei z^k:
 **Beide Terme liegen genau im Bereich,** wenn n + 2a ≥ 3k + 3 ist: links (n − 2) + 2(a + 1) = n + 2a ≥ 3k + 3, rechts (n − 3) + 2a ≥ 3(k − 1) + 3. Es geht nichts verloren und nichts wird verschenkt. Der erste Term ist nach Annahme > 0, der zweite auch, oder k − 1 = 0 und er ist 0 (kein Merkmal mit t = 0 hat s ≠ 0).
 Die Paare rechts haben denselben Bauplan T' ≠ S', sind also wieder verschieden. Induktion nach n führt auf Blöcke mit höchstens drei Blättern.
 
-Die Ausnahme (2,2,2,2) kommt nur aus (2,2,2,4) und (2,2,2,5). Für diese beiden, in jeder Reihenfolge, ist P\* direkt nachgerechnet (`check.py quick`). ∎
+Die Ausnahme (2,2,2,2) kommt nur aus (2,2,2,4) und (2,2,2,5), in jeder Reihenfolge. Dort genügt in (2), dass ihr Term **nicht negativ** ist (Hinweis des Prüfers). Mit Δ = 2z − 2z² ist
+
+    [z^k](1+2z)^a Δ = 2^{k−1}·(2·C(a, k−1) − C(a, k−2)) ≥ 0      für 3k ≤ 2a + 5, also für 8 + 2a ≥ 3k + 3.
+
+Bei (2,2,2,4) ist der zweite Term für k ≥ 2 positiv, und für k = 1 ist der erste gleich 2. Bei (2,2,2,5) ist der erste Term positiv. Satz 1 ist damit ein reiner Handbeweis. `check.py quick` rechnet beide Fälle zusätzlich nach. ∎
 
 **Warum man (1+2z)^a braucht.** Mit der einfachen Rekursion fällt n − 1 am Rand aus dem Bereich, und n − 2 bei gleichem k auch. Der Faktor 1 + 2z mischt k und k − 1 im Verhältnis 1 : 2, das sind im Mittel 2/3 Änderungen für zwei Blätter, also genau der Kurs drei Blätter je Änderung.
 
@@ -65,11 +70,11 @@ Es ist H(1) = ½Σ_x(s − t)² > 0. Also ist e(d) das Mittel von e(d−2) und e
 
   ein Polynom in b vom Grad höchstens L. Sind sein Wert und alle Vorwärtsdifferenzen an einer Stelle > 0 (oder identisch 0), ist es ab dort > 0.
 
-Alles sind Linearformen in den h_i, die nur von n und L abhängen (`rows.py`). `small_blocks.cpp` setzt für jedes Paar auf m Blöcken und alle 3^m Größen die Zahlen h_i ein, **nur mit ganzen Zahlen**.
+Alles sind Linearformen in den h_i, die nur von n und L abhängen (`rows.py`). Das Programm lässt Formen, die identisch 0 sind, still weg. Für die Differenzen ist das richtig, für den Wert selbst wäre es falsch. Das käme nur bei L = 1 vor, und L = 1 gibt es nicht. `small_blocks.cpp` setzt für jedes Paar auf m Blöcken und alle 3^m Größen die Zahlen h_i ein, **nur mit ganzen Zahlen**.
 
 **Welche Paare?** Zwei Blöcke in einer gemeinsamen Kirsche sind zusammen ein Block. Danach können sie größer als 3 sein, dann greift Satz 1 für den Bauplan mit weniger Blöcken. Es genügen also Baupläne ohne gemeinsame Kirsche.
 
-| Blöcke m | Baupläne | Fälle 3^m je Bauplan | nicht bewiesen |
+| Blöcke m | Baupläne | Fälle 3^m je Bauplan | vom Programm nicht bestätigt |
 |---|---|---|---|
 | 4 | 1 | 81 | 1, nämlich (2,2,2,2) |
 | 5 | 2 | 486 | 0 |
