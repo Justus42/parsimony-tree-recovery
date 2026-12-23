@@ -195,7 +195,109 @@ def test_sum_formula(rounds=60):
           'n >= 3k+3): %d' % (rounds, outside))
 
 
+def leaves(t):
+    return [t] if isinstance(t, int) else leaves(t[0]) + leaves(t[1])
+
+
+def outside(t, sub, outer=None):
+    """the rest of the tree, rooted where `sub` was attached"""
+    if t == sub:
+        return outer
+    inner, other = t if leaves(sub)[0] in leaves(t[0]) else (t[1], t[0])
+    return outside(inner, sub, other if outer is None else (other, outer))
+
+
+def replace(t, sub, new):
+    if t == sub:
+        return new
+    if isinstance(t, int):
+        return t
+    return (replace(t[0], sub, new), replace(t[1], sub, new))
+
+
+def pick(t, free=True, prob=.75):
+    """random set of disjoint inner edges below the root of t, ancestors first: list of (subtree, a, b, c)"""
+    if isinstance(t, int):
+        return []
+    out = []
+    kids = [k for k in (0, 1) if not isinstance(t[k], int)]
+    used = None
+    if free and kids and random.random() < prob:
+        used = random.choice(kids)
+        (a, b), c = t[used], t[1 - used]
+        out.append((t, a, b, c))
+    for k in (0, 1):
+        out += pick(t[k], k != used, prob)
+    return out
+
+
+def test_general_trees(rounds=40):
+    """sum formula for disjoint exchanges at arbitrary places of an arbitrary tree"""
+    many = 0
+    for _ in range(rounds):
+        n = random.randint(7, 11)
+        L = Labels()
+        T = (L.tree(1), L.tree(n - 1))
+        edges = pick(T[1])
+        S, R = T, []
+        for t, a, b, c in edges:
+            P = state(outside(T, t), outside(S, t), n)          # leaves of t only contribute a factor 2 each
+            m = 2 ** len(leaves(t))
+            p = [x // m for x in add(add(P[0], P[2], -1), P[3], -1)]
+            R = add(R, mul(mul(X(len(leaves(a))), X(len(leaves(b)))), mul(X(len(leaves(c))), p)))
+            S = replace(S, t, ((a, c), b))
+        assert R_of(delta(T, S, n)) == R
+        many += len(edges) >= 3
+    print('sum formula for exchanges at arbitrary places: ok for %d pairs, %d of them with 3 or more exchanges' % (rounds, many))
+
+
+def test_long_paths(rounds=300):
+    """Theorem A in numbers for longer paths (states instead of colourings), including n = 3k+3"""
+    for _ in range(rounds):
+        v, n, terms = block(1), 1, []
+        for _ in range(random.randint(2, 7)):
+            ev = random.choice('ABCN')
+            s = [sizes_small() for _ in range(3)]
+            terms.append(('N' if ev == 'N' else 'path', v, tuple(s if ev == 'N' else s[:2]), n + sum(s if ev == 'N' else s[:2])))
+            if ev == 'N':
+                v = apply(op(JOIN, JOIN, 0, (None, triple(*s))), v)
+            else:
+                i = 'ABC'.index(ev)
+                arms = [block(s[0]), block(s[1])]
+                arms.insert(i, None)
+                v = apply(op(T3, S3, i, arms), v)
+            n = terms[-1][3]
+            for _ in range(random.randint(2, 3)):
+                d = sizes_small()
+                v, n = apply(join_block(d), v), n + d
+        R = sum_formula(terms, n + 1)
+        n += 1
+        D = mul([0, 2, -2], R)
+        for k in range(1, (n - 3) // 3 + 1):
+            assert D[k] > 0
+    print('long paths: [z^k] Delta > 0 for all k with n >= 3k+3 in %d random cases' % rounds)
+
+
+def test_controls():
+    """the exact checker must reject wrong claims"""
+    from certify import LETTER, UNIT, _round, verify
+    from prove_path import BALL, P_holds, bound_holds
+    from tasks import N0, starts, steps
+    st = starts()
+    small = [h[:4] + (h[4] // 2,) for h in BALL]
+    assert not all(bound_holds(v, n, h) for _, v, n in st for h in small)
+    name, M, d = next(s for s in steps() if s[0] == 'gap(2, 2)')
+    t = BALL[2]
+    zero = [({}, 0)] * len(BALL)
+    assert not verify(M[LETTER[t[0]]], d, BALL, t[:4] + (t[4] // 4,), N0, zero)[0]
+    assert not P_holds([[], [], X(6), X(6), []], 6)
+    print('controls: wrong claims are rejected')
+
+
 if __name__ == '__main__':
     test_model()
     test_nonneg()
     test_sum_formula()
+    test_general_trees()
+    test_long_paths()
+    test_controls()

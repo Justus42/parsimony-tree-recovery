@@ -1,0 +1,6 @@
+m = 4, part 0 of 1: 1 pairs, 16 cases, not proved: 1
+   ((((0, 2), 3), 1), ((0, 3), (2, 1)), [2, 2, 2, 2], [1])
+m = 5, part 0 of 1: 2 pairs, 64 cases, not proved: 0
+m = 6, part 0 of 1: 18 pairs, 1152 cases, not proved: 0
+m = 7, part 0 of 1: 146 pairs, 18688 cases, not proved: 0
+m = 8, part 0 of 1: 2237 pairs, 572672 cases, not proved: 0

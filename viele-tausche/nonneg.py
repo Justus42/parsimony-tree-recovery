@@ -65,7 +65,7 @@ def _ge0(p):
     return all(c >= 0 for c in p)
 
 
-def _tail(F, k0):
+def _tail(F, k0, strict):
     lo, hi = min(F), max(F)
     e0 = lo - lo % 2
     if k0 + e0 <= 2:
@@ -74,10 +74,10 @@ def _tail(F, k0):
     E, DE = _part(F, e0, count, k0)
     O, DO = _part(F, e0 + 1, count, k0)
     if not any(O):
-        return _ge0(E)
+        return _ge0(E) and E[0] >= strict
     A, B = _mul(E, DO), _mul(O, DE)
     if _ge0(A) and _ge0(B):
-        return True
+        return A[0] + B[0] >= strict
     x4 = [2 * (3 * k0 + e0), 6]
     y4 = [2 * (k0 + e0) + 4, 2]
     plus = lambda p, c: [p[0] + c, p[1]]
@@ -92,21 +92,23 @@ def _tail(F, k0):
     n = max(len(left), len(right))
     left += [0] * (n - len(left))
     right += [0] * (n - len(right))
-    return _ge0([a - b for a, b in zip(left, right)])
+    diff = [a - b for a, b in zip(left, right)]
+    return _ge0(diff)        # the bounds for rho are strict, and A or B is non-zero at t = 0
 
 
-def prove(F, kmax=400):
-    """Returns k0 if F is proved non-negative, else None (a negative coefficient or no proof up to kmax)."""
+def prove(F, kmax=400, strict=False):
+    """Returns k0 if F is proved non-negative, else None (a negative coefficient or no proof up to kmax).
+    With strict=True: all coefficients are proved to be > 0."""
     F = {e: c for e, c in F.items() if c}
     if not F:
-        return 0
+        return None if strict else 0
     checked, k0 = 0, max(16, 6 - min(F))
     while True:
         for k in range(checked, k0):
-            if sum(c * U(e, k) for e, c in F.items()) < 0:
+            if sum(c * U(e, k) for e, c in F.items()) < strict:
                 return None
         checked = k0
-        if _tail(F, k0):
+        if _tail(F, k0, strict):
             return k0
         if k0 >= kmax:
             return None

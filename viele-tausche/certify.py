@@ -168,6 +168,8 @@ def _program(row, d, hyps, target, n0, extra):
         A.append(Z)
         b.append(np.zeros(K + 1))
         margin.append(np.ones(K + 1))
+        if tm == 'Y' and hyps[i][2] == 'X':      # Y_n has no constant term, X_n has one: m_h must start with w^1
+            margin[-1][0] = 0
     for n in (n0, n0 + 1, n0 + 2):
         big = fcoef(maj(tm, n + d), Wt - n - d)
         h = fcoef(add(mul(row[0], X(n)), mul(row[1], Y(n))), Wt - n - d)
@@ -196,10 +198,14 @@ def certify(row, d, hyps, target, n0):
     for extra in (1, 2):
         S, nb, A, b, margin, Aeq, beq = _program(row, d, hyps, target, n0, extra)
         N = A.shape[1]
+        upper = np.full(N, np.inf)
+        for i, h in enumerate(hyps):
+            if tm == 'Y' and h[2] == 'X':
+                upper[i * nb:(i + 1) * nb:S + 1] = 0
         for delta in (1e-3, 1e-4, 1e-5, 1e-6):         # smallest multipliers that leave the margin delta
             r = linprog(np.ones(2 * N), A_ub=np.hstack([A, -A]), b_ub=b - delta * margin,
-                        A_eq=np.hstack([Aeq, -Aeq]), b_eq=beq, bounds=(0, None), method='highs',
-                        options={'time_limit': 5.})
+                        A_eq=np.hstack([Aeq, -Aeq]), b_eq=beq, bounds=np.array([[0.] * 2 * N, list(upper) * 2]).T,
+                        method='highs', options={'time_limit': 5.})
             if r.status == 0:
                 ok, info = verify(row, d, hyps, target, n0, _round(r.x[:N] - r.x[N:], S, nb, len(hyps)))
                 if ok:

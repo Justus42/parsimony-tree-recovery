@@ -36,7 +36,7 @@ def main(weights=(('Y', 1), ('Y', 2)), delta=3.):
             r = max((x / y for x, y in zip(s, b) if y > 1e-9), default=0)
             base[f, g, m, W] = max(base[f, g, m, W], r * ce.UNIT)
     C = {k: c + delta for k, c in base.items()}
-    act, final = set(range(7)), False
+    act, final = {i for i, s in enumerate(STEPS) if s[0].startswith('gap')}, False
     with Pool() as pool:
         for it in range(200):
             hyps = [k + (c,) for k, c in C.items()]

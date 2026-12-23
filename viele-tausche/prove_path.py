@@ -50,9 +50,9 @@ def P_job(w):
 
 
 def summary(results):
-    good = [r for _, r in results if r[0]]
+    good = [r for _, r in results if r[0]] or [(0, 0, 0)]
     return 'certificates %d, failed %d, largest k0 %d, smallest margin %.0e' % (
-        len(results), len(results) - len(good), max(r[1] for r in good), min(r[2] for r in good))
+        len(results), sum(not r[0] for _, r in results), max(r[1] for r in good), min(r[2] for r in good))
 
 
 def main():

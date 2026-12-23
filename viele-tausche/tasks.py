@@ -25,8 +25,8 @@ def gaps():
 
 
 def steps():
-    """maps ball -> ball: two or three more blocks, or an exchange followed by a gap"""
-    out = [('gap%s' % (g,), word(g), sum(g)) for l in (2, 3) for g in multisets((1, 2), l)]
+    """maps ball -> ball: a gap, or an exchange followed by a gap"""
+    out = [('gap%s' % (g,), word(g), sum(g)) for g in gaps()]
     for name, M, d in exchanges():
         for g in gaps():
             out.append((name + 'gap%s' % (g,), matmul(word(g), M), d + sum(g)))
