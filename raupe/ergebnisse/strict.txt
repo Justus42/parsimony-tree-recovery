@@ -1,0 +1,9 @@
+caterpillar n=9 k=2 orbits 78 squares 510: LP 0.5300 exact bound 0.5300429180870196 proved 0 s
+caterpillar n=10 k=2 orbits 156 squares 1302: LP 0.3532 exact bound 0.3532290477724018 proved 0 s
+caterpillar n=11 k=2 orbits 300 squares 3202: LP 0.2468 exact bound 0.24678223320461257 proved 0 s
+caterpillar n=12 k=3 orbits 600 squares 7808: LP 0.3946 exact bound 0.3945678765139746 proved 0 s
+caterpillar n=13 k=3 orbits 1176 squares 18624: LP 0.3576 exact bound 0.3575560844556094 proved 1 s
+caterpillar n=14 k=3 orbits 2352 squares 43992: LP 0.2478 exact bound 0.24782772223989014 proved 4 s
+caterpillar n=15 k=4 orbits 4656 squares 102424: LP 0.2982 exact bound 0.298212256790066 proved 24 s
+caterpillar n=16 k=4 orbits 9312 squares 236384: LP 0.3151 exact bound 0.31505336303962395 proved 105 s
+caterpillar n=17 k=4 orbits 18528 squares 540000: LP 0.2509 exact bound 0.25087147033536894 proved 636 s
