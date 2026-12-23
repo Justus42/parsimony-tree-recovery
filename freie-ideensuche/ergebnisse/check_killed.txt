@@ -1,0 +1,17 @@
+K1 fails: colourings with two leaves of colour 1 and one change: caterpillar 2, three cherries 3
+K2 fails: #(t=1,s=2) = 8 but #(t=2,s=1) = 4; leads [0, 8, 18, -26] and [0, 12, 10, -22]
+positive control passed: at (8,2), outside the range, S is not always the only minimum
+K3 fails at (n,k) = (8,1): trees T != S without a better neighbour, per shape of S: [556, 564, 492, 640]
+K3 fails at (n,k) = (9,2): trees T != S without a better neighbour, per shape of S: [222, 236, 174, 244, 368, 378]
+K4: n = 9 has 2402 different rays R, the cone has 8 extreme rays:
+   R = (1, 2, 0)      common blocks 4, splits of T missing in S 1
+   R = (1, 4, 0)      common blocks 4, splits of T missing in S 1
+   R = (4, 23, 10)    common blocks 7, splits of T missing in S 4
+   R = (7, 49, 46)    common blocks 9, splits of T missing in S 6
+   R = (2, 16, 21)    common blocks 8, splits of T missing in S 2
+   R = (1, 8, 12)     common blocks 4, splits of T missing in S 1
+   R = (2, 9, 12)     common blocks 6, splits of T missing in S 2
+   R = (6, 17, 14)    common blocks 7, splits of T missing in S 4
+K5 fails: Delta(T,S) - Delta(T,repaired) = [0, 2, 8, -10, 0, 0] and [z^4](1+2z)^2 of it is -8 at n + 2a = 3k + 3
+K6 fails: h = [0, 18, 116, 256, 142, 0] quotients [(1, '29/9'), (2, '96/29')] are not decreasing
+remark: largest h_j(with common leaf) / (2 h_j) for 10 leaves, j = 1, 2, 3: [3.5, 3.31, 6.19]

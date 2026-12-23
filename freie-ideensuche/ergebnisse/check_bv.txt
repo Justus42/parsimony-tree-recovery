@@ -1,0 +1,45 @@
+positive control passed: (8,2) negative, range-free version fails at (2,2,2,6)
+all pairs, n = 8 (4 shapes of T, 10395 trees S, 0 s) | profiles: 304 | violations: 0
+   n=8 j=1 extended min quotient 0.0000  h=[0, 2, 0, 0]
+all pairs, n = 9 (6 shapes of T, 135135 trees S, 12 s) | profiles: 3454 | violations: 0
+   n=9 j=1 range    min quotient 2.0000  h=[0, 2, 4, 0]
+all pairs, n = 10 (11 shapes of T, 2027025 trees S, 237 s) | profiles: 126078 | violations: 0
+   n=10 j=1 range    min quotient 2.5000  h=[0, 8, 30, 0]
+all neighbour size patterns, n = 8..60 (formula) | profiles: 24728 | violations: 0
+   n=11 extended index: min quotient 1.0000
+   n=14 extended index: min quotient 1.0667
+   n=17 extended index: min quotient 1.0714
+   n=20 extended index: min quotient 1.0667
+   n=29 extended index: min quotient 1.0500
+   n=44 extended index: min quotient 1.0338
+   n=59 extended index: min quotient 1.0254
+   n=12 top index in range (the conjecture itself): min quotient 1.5000
+   n=21 top index in range (the conjecture itself): min quotient 1.2000
+   n=30 top index in range (the conjecture itself): min quotient 1.1250
+   n=60 top index in range (the conjecture itself): min quotient 1.0556
+   three-leaf step, n=15    quotients: [(1, 3.75), (2, 2.643), (3, 2.282)]
+   D1, n=11                 quotients: [(1, 3.25), (2, 2.802)]
+   regraft step, n=13       quotients: [(1, 2.333), (2, 2.083)]
+   V family, n=14           quotients: [(1, 2.286), (2, 2.04), (3, 1.882)]
+   V family, n=17           quotients: [(1, 2.2), (2, 1.99), (3, 1.826), (4, 1.654)]
+   V family, n=20           quotients: [(1, 2.154), (2, 1.977), (3, 1.839), (4, 1.687), (5, 1.519)]
+   two dense sites, n=18    quotients: [(1, 3.636), (2, 2.392), (3, 1.748), (4, 1.267)]
+   two dense sites, n=17    quotients: [(1, 3.6), (2, 2.323), (3, 1.65), (4, 1.087)]
+hard pairs from earlier counter-searches | profiles: 8 | violations: 0
+random pairs, neighbours and trees after 1 to 7 regrafts, n = 11..17 | profiles: 5056 | violations: 0
+   n=11 j=1 range    min quotient 2.5000  h=[0, 14, 70, 110, 30]
+   n=11 j=2 extended min quotient 1.0000  h=[0, 2, 12, 8, 0]
+   n=12 j=1 range    min quotient 2.6857  h=[0, 14, 94, 206, 126, 0]
+   n=12 j=2 range    min quotient 1.5000  h=[0, 2, 16, 24, 0, 0]
+   n=13 j=1 range    min quotient 2.5833  h=[0, 16, 124, 348, 348, 60]
+   n=13 j=2 range    min quotient 2.1000  h=[0, 2, 20, 56, 32, 0]
+   n=14 j=1 range    min quotient 2.7143  h=[0, 16, 152, 536, 760, 312, 0]
+   n=14 j=2 range    min quotient 2.1158  h=[0, 16, 152, 536, 760, 312, 0]
+   n=14 j=3 extended min quotient 1.4545  h=[0, 2, 24, 88, 96, 32, 0]
+   n=15 j=1 range    min quotient 2.6389  h=[0, 18, 190, 790, 1462, 1014, 120]
+   n=15 j=2 range    min quotient 2.0789  h=[0, 18, 190, 790, 1462, 1014, 120]
+   n=15 j=3 range    min quotient 1.6250  h=[0, 2, 28, 128, 208, 64, 0]
+   n=17 j=1 range    min quotient 2.9091  h=[0, 22, 320, 1964, 6028, 9182, 6116, 1272]
+   n=17 j=2 range    min quotient 2.3016  h=[0, 22, 320, 1964, 6028, 9182, 6116, 1272]
+   n=17 j=3 range    min quotient 2.0111  h=[0, 8, 144, 960, 2896, 3840, 1760, 128]
+   n=17 j=4 extended min quotient 1.5625  h=[0, 2, 40, 288, 896, 1120, 384, 0]
