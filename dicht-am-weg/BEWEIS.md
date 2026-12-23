@@ -1,6 +1,7 @@
 # Beliebig dichte Umbauten entlang eines Weges, für große k
 
-**Status: behauptet, nicht geprüft.** Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 6. Rechnergestützt (exakt, mit ganzen Zahlen). Nicht in Lean. Kein Mathematiker hat geprüft.
+**Status: behauptet, gegengelesen, ohne Lean.** Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 6. Rechnergestützt (exakt, mit ganzen Zahlen). Kein Mathematiker hat geprüft.
+Eine frische, unbeteiligte Sitzung hat Text und Rechnung geprüft und keine Lücke gefunden (`../pruefungen/pr-099.md`). Ihre Befunde sind unten eingearbeitet, an den Programmen ist nichts geändert.
 **Die ganze Vermutung ist nicht bewiesen,** auch nicht für große k. Satz 1 zeigt die offene Voraussetzung e ≥ δ aus `../ohne-glattheit/BEWEIS.md` für eine unendliche Klasse von Paaren. Verzweigte Baupläne ohne Abstand fehlen weiter.
 
 ## 1. Aussagen
@@ -13,7 +14,9 @@ t = l(x,T), s = l(x,S), W = s − t, Σ_x z^t(s − t) = (1 − z)H(z). Der *Üb
 
 Abstände werden **nicht** verlangt: Zwischen zwei Gruppen darf keine einzige freie Ecke liegen. Zahl der Gruppen und Größe der Blöcke sind beliebig. Innerhalb einer Gruppe darf beliebig umgebaut werden.
 
-Beispiele: beliebig viele Nachbartausche direkt hintereinander entlang eines Weges. Auch Tausche in Seitenästen mit drei Blöcken, die direkt am Weg hängen (Wegecke und Tausch zusammen haben fünf Arme). Das Umhängen von Ästen über bis zu drei Kanten, beliebig oft hintereinander.
+Zwischen zwei Gruppen bleibt aber immer die gemeinsame innere Kante, an der man schneidet. „Kein Abstand“ heißt also nicht, dass an jeder Kante getauscht werden darf: Einzelne Nachbartausche sind höchstens an jeder **zweiten** inneren Kante des Weges erlaubt. Tauscht man an lauter aufeinanderfolgenden Kanten, bleibt in der Regel keine gemeinsame Kante, und alles ist eine einzige Gruppe. Ab vier Kanten in Folge hat sie sieben oder mehr Arme und ist nicht erfasst.
+
+Beispiele: beliebig viele Nachbartausche entlang eines Weges, an jeder zweiten inneren Kante. Auch Tausche in Seitenästen mit drei Blöcken, die direkt am Weg hängen (Wegecke und Tausch zusammen haben fünf Arme). Das Umhängen von Ästen über bis zu drei Kanten, beliebig oft, mit je einer gemeinsamen Kante dazwischen.
 
 > **Satz 1.** Ist (T,S), T ≠ S, entlang eines Weges umgebaut (≤ 6 Arme) und n ≥ 9, so ist **e(T,S) ≥ 1/100**.
 
@@ -87,6 +90,7 @@ Hinter jedem umgebauten Glied außer dem letzten kommen noch mindestens zwei Bl�
 Für d ≥ 6 ist f_j(d) = ¾f_j(d−2) + ¼f_j(d−3), deshalb genügen d = 3, 4, 5.
 
 **Warum die Schranken für jede Länge gelten.** Es gibt einen beschränkten konvexen Bereich R im Raum der x (`region3.json`, `region4.json`, 70 bzw. 80 lineare Ungleichungen Dx ≤ s) mit:
+(Die Buchstaben hier sind nicht die aus der Ausgabe von `certify.py`. Dort steht (a) für (a) und (b) hier, (b) für (c) hier und (c) für die Schranke FIRST.)
 - **(a)** Alle Zustände mit n ≤ 8 werden einzeln aufgezählt. Jedes Glied, angewandt auf einen davon, gibt entweder wieder einen aufgezählten Zustand oder (ab n = 9) einen Punkt in R.
 - **(b)** Jedes Glied führt R in R über, für alle n ≥ 9 zugleich. Dafür werden ε und nε als freie Zahlen mit |ε| ≤ 2^{−9} und |nε| ≤ 9·2^{−9} behandelt.
 - **(c)** Die Schranken MID und LAST gelten auf R (wieder für alle erlaubten ε, nε) und auf allen aufgezählten Zuständen.
@@ -107,7 +111,7 @@ Für T_j genügt je ein Baum bis auf Umbenennen der Blöcke, weil alle S_j und a
 
 ## 5. Beweis von Satz 2 und 3
 
-**Satz 2.** Die Klasse ist unter Verkleinern abgeschlossen (nur Blockgrößen ändern sich). Nach Satz 1 ist e ≥ 1/100 für (T,S) und für alle Verkleinerungen mit n' ≥ 9. Satz A in `../ohne-glattheit/BEWEIS.md` mit δ = 1/100 gibt K.
+**Satz 2.** Die Klasse ist unter Verkleinern abgeschlossen. Verkleinert werden in Satz A die *größten* gemeinsamen Blöcke. Ein solcher Block kann mehrere Blöcke des Weges umfassen, etwa den Anfang samt freien Ecken oder eine gemeinsame Kirsche in einer Gruppe. Dann ändert sich auch der Bauplan. Eine ganze Gruppe umfasst er nie, denn in ihr sind T und S verschieden. Die Gruppe verliert also höchstens Arme und behält mindestens vier, das Paar bleibt in der Klasse. Nach Satz 1 ist e ≥ 1/100 für (T,S) und für alle Verkleinerungen mit n' ≥ 9. Satz A in `../ohne-glattheit/BEWEIS.md` mit δ = 1/100 gibt K.
 Verkleinerungen mit n' ≤ 8 kommen dort nur vor, wenn das Paar höchstens acht Blöcke hat. Dann gilt die Behauptung für alle k nach Satz 3 in `../kleine-bloecke/BEWEIS.md`. ∎
 
 **Satz 3.** Satz C dort verlangt e(T',T'^{(j)}) ≥ δ für jede Stelle j einzeln, alles andere unverändert. Die Beine der Stelle sind dann Blöcke, und (T',T'^{(j)}) ist entlang eines Weges umgebaut. Hat T' mindestens neun Blätter, gibt Satz 1 δ = 1/100. Bei r ≥ 2 Stellen ist das wegen der Ketten so. Bei r = 1 ist es Satz 2. ∎
@@ -116,9 +120,9 @@ Verkleinerungen mit n' ≤ 8 kommen dort nur vor, wenn das Paar höchstens acht 
 
 - `selftest.py`: 60 zufällige Paare bis 12 Blätter, alle 2^n Merkmale direkt ausgezählt: Σ_j über die Glieder, H(1) = ½ΣW² und (1) stimmen exakt. Die Rekursion in d für 200 Glieder. `links.py` (schnell, für alle S_j zugleich) gegen `model.py` (langsam) für 585 Glieder.
 - `certify.py` mit einem um 3 % verkleinerten Bereich wird abgelehnt.
-- `examples.py` rechnet mit dem langsamen Modell e exakt für zufällige lange Paare, bis 40 Glieder und 214 Blätter. Kleinster Wert je Länge zwischen 0,13 und 0,95, bei 40 Gliedern um 0,9. Der Wert 0,1333 bei n = 10 passt zu 2/15 aus `../kleine-bloecke/`. Die Schranke 1/100 ist also viel zu vorsichtig. Dabei wird auch jeder Zustand gegen `region4.json` und jedes f_j gegen die Schranken aus Abschnitt 4 geprüft (9.903 Zustände, 8.710 Beiträge).
+- `examples.py` rechnet mit dem langsamen Modell e exakt für zufällige lange Paare, bis 40 Glieder und 214 Blätter. Kleinster Wert je Länge zwischen 0,13 und 0,95, bei 40 Gliedern um 0,9. Der Wert 0,1333 bei n = 10 passt zu 2/15 aus `../kleine-bloecke/`. Das sind Zufallspaare. Wiederholt man die ungünstigste Gruppe endlos, bleibt e nach der Suche des Prüfers bei etwa 0,22 (Hinweis, kein Beleg). Gemessen am kleinsten gefundenen Wert 2/15 ist die Schranke 1/100 etwa um den Faktor 13 vorsichtig. Dabei wird auch jeder Zustand gegen `region4.json` und jedes f_j gegen die Schranken aus Abschnitt 4 geprüft (9.903 Zustände, 8.710 Beiträge).
 
-Alle Programme sind in derselben Sitzung entstanden.
+Alle Programme hier sind in derselben Sitzung entstanden. Der Prüfer hat Abbildungen, Zustände und Schranken mit eigenem Programm und anderem Verfahren (alle Ecken von R) bestätigt (`../pruefungen/pr-099/`). Seine Prüfung von (b) und der Schranken auf R nutzt gerundete Zahlen mit Sicherheitsabstand, exakt ist dort nur `certify.py`.
 
 ## 7. Was fehlt
 
