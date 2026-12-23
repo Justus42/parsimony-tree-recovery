@@ -1,0 +1,5 @@
+m=8: 2237 pairs, sha256 ddd94265726fc75b
+pairs_8.txt [0::4]: 560 of 560 pairs proved, 140000490 one-variable families, 46310082 mergers
+pairs_8.txt [1::4]: 559 of 559 pairs proved, 139747932 one-variable families, 46226874 mergers
+pairs_8.txt [2::4]: 559 of 559 pairs proved, 139749387 one-variable families, 46227165 mergers
+pairs_8.txt [3::4]: 559 of 559 pairs proved, 139752187 one-variable families, 46227725 mergers

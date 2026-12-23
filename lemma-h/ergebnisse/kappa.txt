@@ -1,0 +1,8 @@
+n = 6: |E[tau^2 (l(S') - l(S''))]| = 69/512 = 0.13477, E[(l(S') - l(S''))^2] = 0.37500, quotient 0.359
+n = 10: |E[tau^2 (l(S') - l(S''))]| = 9499/65536 = 0.14494, E[(l(S') - l(S''))^2] = 0.41016, quotient 0.353
+        neighbours (2,2,2,4): E W^2 = 0.01953, kappa / E W^2 is at least 7.42, conjecture M needs 17/18 = 0.944
+n = 12: |E[tau^2 (l(S') - l(S''))]| = 325055/2097152 = 0.15500, E[(l(S') - l(S''))^2] = 0.42578, quotient 0.364
+        neighbours (2,2,2,6): E W^2 = 0.02051, kappa / E W^2 is at least 7.56, conjecture M needs 17/18 = 0.944
+n = 8: |E[tau^2 (l(S') - l(S''))]| = 71/4096 = 0.01733, E[(l(S') - l(S''))^2] = 0.01562, quotient 1.109
+n = 10: |E[tau^2 (l(S') - l(S''))]| = 3841/131072 = 0.02930, E[(l(S') - l(S''))^2] = 0.01953, quotient 1.500
+n = 12: |E[tau^2 (l(S') - l(S''))]| = 72481/2097152 = 0.03456, E[(l(S') - l(S''))^2] = 0.02051, quotient 1.685

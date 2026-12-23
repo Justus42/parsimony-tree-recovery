@@ -1,0 +1,10 @@
+n = 6: largest |E[tau^2 (l(S') - l(S''))]| found 0.1348
+n = 7: largest |E[tau^2 (l(S') - l(S''))]| found 0.0732
+n = 8: largest |E[tau^2 (l(S') - l(S''))]| found 0.1327
+n = 9: largest |E[tau^2 (l(S') - l(S''))]| found 0.1033
+n = 10: largest |E[tau^2 (l(S') - l(S''))]| found 0.1449
+n = 11: largest |E[tau^2 (l(S') - l(S''))]| found 0.1320
+n = 12: largest |E[tau^2 (l(S') - l(S''))]| found 0.1543
+n = 13: largest |E[tau^2 (l(S') - l(S''))]| found 0.1423
+n = 14: largest |E[tau^2 (l(S') - l(S''))]| found 0.1631
+n = 15: largest |E[tau^2 (l(S') - l(S''))]| found 0.1446

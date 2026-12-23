@@ -1,8 +1,9 @@
 # T gewinnt gegen jeden Baum, der durch einmaliges Umhängen entsteht
 
 **Status: behauptet.** Stand 22.12.2026, Claude Opus 5.6, Beweiser in Runde 4 (Teilfrage A aus `nachbarweg/BEWEIS.md`, Abschnitt 6).
-Eine frische, unbeteiligte Sitzung hat Text und Rechnung geprüft und keine Lücke gefunden (`pruefungen/pr-027.md`). Ein Lean-Beweis fehlt.
-Der Beweis ist rechnergestützt: Zwei Abschätzungen (Lemma K und T) und die Fälle k ≤ 19 stehen auf Programmen in diesem Ordner. Nichts davon ist in Lean.
+Eine frische, unbeteiligte Sitzung hat Text und Rechnung geprüft und keine Lücke gefunden (`pruefungen/pr-027.md`).
+Satz A ist inzwischen in Lean geprüft, mit einem anderen Beweis (`LEAN.md`, Urteil in `../pruefungen/pr-080.md`). Der Papierbeweis hier bleibt behauptet.
+Der Beweis ist rechnergestützt: Zwei Abschätzungen (Lemma K und T) und die Fälle k ≤ 19 stehen auf Programmen in diesem Ordner. Dieser Beweisweg ist nicht in Lean.
 
 > **Satz A.** Sei k ≥ 1 und n ≥ 3k + 3. Entsteht S ≠ T aus dem binären Baum T, indem man einen Teilbaum abschneidet und irgendwo anders ansetzt, dann ist
 > Σ_{x ∈ A_k(T)} l(x,S) > Σ_{x ∈ A_k(T)} l(x,T).

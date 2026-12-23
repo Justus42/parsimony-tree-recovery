@@ -1,0 +1,5 @@
+status = effect of recolouring: 300 trees and characters
+Y(c+1) <= 2X(c): up to 199 leaves
+cherry argument: 4000 message patterns; window inequality: 56 cases
+recursion = brute force: 12 trees; counting lemma: 54 trees x 21 certificates, largest quotient 0.996
+balance with losses and monotonicity: 240 cases

@@ -1,0 +1,5 @@
+../sieben-bloecke/pairs_7.txt [0::4]: 37 of 37 pairs proved, 669429 one-variable families, 239072 mergers
+../sieben-bloecke/pairs_7.txt [1::4]: 37 of 37 pairs proved, 660380 one-variable families, 241022 mergers
+../sieben-bloecke/pairs_7.txt [2::4]: 36 of 36 pairs proved, 707889 one-variable families, 253071 mergers
+../sieben-bloecke/pairs_7.txt [3::4]: 36 of 36 pairs proved, 650739 one-variable families, 234103 mergers
+../sieben-bloecke/pairs_7.txt [0::1]: 146 of 146 pairs proved, 5193900 one-variable families, 1715782 mergers

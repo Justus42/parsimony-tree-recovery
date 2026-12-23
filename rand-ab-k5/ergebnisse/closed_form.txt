@@ -1,0 +1,14 @@
+emin(k) = 2^(k-1) Cat(k-1) and emin/|A_k| = (k+3) / (24 (4k^2-1)): checked for k = 2..199
+k=5: all NNI sizes, smallest (2,2,2,12), second smallest (2, 2, 4, 10) with 2.0000 emin
+k=10: all NNI sizes, smallest (2,2,2,27), second smallest (2, 2, 4, 25) with 2.0000 emin
+k=15: all NNI sizes, smallest (2,2,2,42), second smallest (2, 2, 4, 40) with 2.0000 emin
+k=20: all NNI sizes, smallest (2,2,2,57), second smallest (2, 2, 4, 55) with 2.0000 emin
+(2,2,2,n-6) is the unique minimum over all NNI neighbours for k = 2..20
+relative lead of (2,2,2,n-6) is 1/(k-1) for k = 3..199, unique smallest among all NNI sizes for k = 3..15
+k=3: regrafting over two edges (2;2,2,2,n-8): 3 emin; an NNI at both ends (2,2,2,n-12,2,2,2): - emin
+k=5: regrafting over two edges (2;2,2,2,n-8): 3 emin; an NNI at both ends (2,2,2,n-12,2,2,2): 2.142857142857143 emin
+k=8: regrafting over two edges (2;2,2,2,n-8): 3 emin; an NNI at both ends (2,2,2,n-12,2,2,2): 2.097902097902098 emin
+k=13: regrafting over two edges (2;2,2,2,n-8): 3 emin; an NNI at both ends (2,2,2,n-12,2,2,2): 2.080745341614907 emin
+k=25: regrafting over two edges (2;2,2,2,n-8): 3 emin; an NNI at both ends (2,2,2,n-12,2,2,2): 2.0709219858156027 emin
+k=50: regrafting over two edges (2;2,2,2,n-8): 3 emin; an NNI at both ends (2,2,2,n-12,2,2,2): 2.0664677156809548 emin
+k=100: regrafting over two edges (2;2,2,2,n-8): 3 emin; an NNI at both ends (2,2,2,n-12,2,2,2): 2.0644279578289733 emin

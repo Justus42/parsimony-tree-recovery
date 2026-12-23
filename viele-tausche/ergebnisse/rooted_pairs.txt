@@ -1,0 +1,11 @@
+exchanges with gaps (0,): 2262 states, negative at W=2: 4, smallest n: 5
+exchanges with gaps (1,): 1986 states, negative at W=2: 0, smallest n: None
+exchanges with gaps (0, 1): 2326 states, negative at W=2: 2, smallest n: 7
+n=3 pairs 1929, negative at W=2: 0, W=3: 0, W=4: 0
+n=4 pairs 1947, negative at W=2: 0, W=3: 0, W=4: 0
+n=5 pairs 1989, negative at W=2: 436, W=3: 0, W=4: 0
+n=6 pairs 1949, negative at W=2: 511, W=3: 0, W=4: 0
+n=7 pairs 2047, negative at W=2: 708, W=3: 0, W=4: 0
+n=8 pairs 2031, negative at W=2: 693, W=3: 1, W=4: 0
+n=9 pairs 1948, negative at W=2: 738, W=3: 2, W=4: 0
+n=10 pairs 1984, negative at W=2: 876, W=3: 0, W=4: 0

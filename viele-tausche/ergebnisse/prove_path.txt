@@ -1,0 +1,8 @@
+constants, unit 1/1024: q+ Y@1 79, q- Y@1 45, a+ Y@1 712, a- Y@1 525, b+ Y@1 590, b- Y@1 325, q+ Y@2 63, q- Y@2 37, a+ Y@2 430, a- Y@2 234, b+ Y@2 472, b- Y@2 262
+1. 80 start states: ok
+2. ball into itself: 140 maps, certificates 1680, failed 0, largest k0 400, smallest margin 1e-05
+3. P after the last 1 map(s): certificates 140, failed 8, largest k0 72, smallest margin 1e-04
+   refined: gap(2, 2), gap(2, 3), gap(2, 2, 2), B11gap(2, 2), A22gap(2, 2), B22gap(2, 2), N111gap(2, 2), N112gap(2, 2)
+3. P after the last 2 map(s): certificates 1120, failed 0, largest k0 368, smallest margin 1e-04
+   refined maps applied to the start states: ok
+ALL PROVED

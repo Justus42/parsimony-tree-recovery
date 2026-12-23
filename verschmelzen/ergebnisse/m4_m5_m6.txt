@@ -1,0 +1,3 @@
+pairs_4.txt [0::1]: 1 of 1 pairs proved, 16 one-variable families, 10 mergers
+../sieben-bloecke/pairs_5.txt [0::1]: 2 of 2 pairs proved, 332 one-variable families, 134 mergers
+../sieben-bloecke/pairs_6.txt [0::1]: 18 of 18 pairs proved, 29559 one-variable families, 13503 mergers

@@ -26,17 +26,55 @@ The acceptance check is taken from
 | `Parsimony/Separate.lean` | near every character there is one that has different scores on two different trees |
 | `Parsimony/Rare.lean` | the counting argument with rare exceptions and error terms |
 | `Parsimony/LargeK.lean` | Fischer's Conjecture 2 for `n ≥ (3 + ε)k` and all large `k` |
+| `Parsimony/SplitFamily.lean` | the characters with score at most 1, restricted to a part of the leaves; a leaf and the edge at which it hangs |
+| `Parsimony/TreeCount.lean` | at most `(2n)^(2r)` trees lack at most `r` splits of `T` |
+| `Parsimony/SampleGrowth.lean` | how many characters with score `k` tell two trees apart, for `n ≥ 16k² + 8k` |
+| `Parsimony/Sampling.lean` | random characters from `A_k(T)`: how many suffice, for `n ≥ 16k² + 8k` |
+| `Parsimony/Expand.lean` | replacing a leaf by a cherry |
+| `Parsimony/SampleOne.lean` | random characters for `k = 1`: the exact probability |
+| `Parsimony/SampleLower.lean` | at least `(2n-5)!!` trees; a lower bound for every method |
+| `Parsimony/SampleExamples.lean` | the probability as a measure; trees that meet the hypotheses |
 | `Parsimony/Drift.lean` | the bound (D) with an additional 1, if `v ≥ 1` and `n > 4v` |
 | `Parsimony/FullBalance.lean` | the balance lemma for all pairs of scores at once |
 | `Parsimony/FullTableCheck.lean` | a passed test of a table gives the hypotheses of that lemma |
 | `Parsimony/FullTablesA.lean`, `B`, `C` | the 31 tables, tested by the kernel |
 | `Parsimony/FullCounting.lean` | the counting argument for `4n ≥ 17k + 48`, and for smaller `n` if `k ≤ 27` |
 | `Parsimony/SeventeenQuarters.lean` | Fischer's Conjecture 2 for `4n ≥ 17k + 48`, and two trees with 17 leaves that meet the hypotheses |
+| `Parsimony/Lossy.lean` | the flow lemma and the balance lemma with a share of characters that is lost |
+| `Parsimony/RateTable.lean` | a passed test of a table with integers gives the hypotheses of that lemma |
+| `Parsimony/RateTables.lean` | the 6 tables, tested by the kernel |
+| `Parsimony/Exceptions.lean` | explicit bounds for the number of characters with few raising or few lowering flips |
+| `Parsimony/SeparateMany.lean` | at least one 256th as many characters separate two different trees as have score `m` |
+| `Parsimony/LayerBound.lean` | an explicit lower bound for the number of characters with score `v` |
+| `Parsimony/RareCounting.lean` | the counting argument with explicit constants: one numerical condition is left |
+| `Parsimony/CellCheck.lean` | a passed test in integers gives this condition for all `n`, `k` in a cell |
+| `Parsimony/GrowthTablesA.lean`, `B` | the 6 tables for the exceptions, tested by the kernel |
+| `Parsimony/Cells.lean` | the 33 cells for the three lines, tested by the kernel |
+| `Parsimony/BelowFour.lean` | Fischer's Conjecture 2 for `2n ≥ 7k + 400`, `4n ≥ 15k + 520` and `4n ≥ 13k + 2080` |
+| `Parsimony/Sequences.lean` | the recursion of the polynomials in the size of a subtree |
+| `Parsimony/Blocks.lean` | common rooted subtrees of two trees (`CommonSubtree`, `ComposedOf`); contracting a common cherry keeps them |
+| `Parsimony/BlockSum.lean` | the difference of two scores as a polynomial (`excess`), where a leaf may stand for a subtree |
+| `Parsimony/SmallTrees.lean` | a list that contains all trees with few leaves |
+| `Parsimony/Smoothed.lean` | the sharpened claim P*, and why common subtrees with at most three leaves suffice for it |
+| `Parsimony/Differences.lean` | a polynomial is positive if its iterated differences are |
+| `Parsimony/FixedPair.lean` | P* for one polynomial as finitely many linear conditions |
+| `Parsimony/Packing.lean` | many integers in one large integer |
+| `Parsimony/PackedTest.lean`, `SizeTable.lean`, `StartTable.lean` | the test of P* for many pairs of trees and all sizes, and why it is right |
+| `Parsimony/FewBlocks.lean` | from the test to all pairs of trees without a common cherry |
+| `Parsimony/SmallBlocks.lean` | Theorem 1 of `kleine-bloecke/BEWEIS.md`; the conjecture for at most six common subtrees; the kernel computes |
+| `Parsimony/SmallBlocksExample.lean` | two trees with 9 leaves and six common subtrees that meet the hypotheses for `k = 2` |
+| `Parsimony/RegraftCone.lean` | polynomials only: the coefficient that has to be positive for a single regraft is positive |
+| `Parsimony/EdgeScore.lean` | the score with an additional demand at an edge, and how it changes when a cherry is contracted |
+| `Parsimony/RegraftSum.lean` | sums over all characters along the path from one edge to another |
+| `Parsimony/Graft.lean` | hanging a subtree onto an edge: the new tree and its score |
+| `Parsimony/Regraft.lean` | `T` beats every tree that arises by moving one subtree, for `n ≥ 3k + 3`; what would be enough for the conjecture |
+| `Parsimony/RegraftExamples.lean` | the definition on two trees with 4 leaves, and trees with 6 leaves that meet the hypotheses |
 | `controls/Controls/` | deliberately inadmissible proofs that the check must reject after building them |
 | `controls/scan/` | texts that must be rejected before anything is built |
 | `scripts/check.sh` | the acceptance check run by GitHub Actions |
 | `scripts/source_check.py` | source check, runs before anything is built |
 | `scripts/AxiomAudit.lean` | lists the axioms behind every declaration and rejects all but the three standard ones |
+| `scripts/make_pairs.py` | prints the lists of pairs in `Parsimony/SmallBlocks.lean`; nobody has to trust it |
 | `scripts/compare.sh` | `lake comparator`, once `Challenge.lean`, `Solution.lean` and `comparator.json` exist |
 
 ```sh
@@ -125,6 +163,25 @@ The case `n ≥ 5k + 3` is the theorem above. The rest follows the plan of the p
 Recolouring single leaves and comparing both sums by crossing numbers go back to The-Anh Vu-Le, as above. The number of
 characters with a given score is known (Carter et al. 1990, Steel 1993); `Parsimony/Layers.lean` proves what is needed.
 
+## Randomly drawn characters
+
+Theorems 1, 2 and 5 of `stichproben/BEWEIS.md`. `m` characters are drawn independently and uniformly from `A_k(T)`, with
+replacement. `samples k m` is the set of all `m`-tuples from `A_k(T)`, `WinsSample` says that every tree that is not the same as
+`T` has a larger sum of scores on the tuple, and `winProb k m` is the number of tuples that `T` wins, divided by the number of all.
+`measure_winsSample` shows that this is the probability in the sense of measure theory (`Measure.pi` of `uniformOn`).
+
+| Paper | Theorem in `Parsimony.PhyloTree` | Differences |
+|---|---|---|
+| Theorem 1, exact probability for `k = 1`, `n ≥ 4` | `winProb_one` | none |
+| Theorem 1, `m ≥ (2n-3) ln((n-3)/δ)` suffices | `one_sub_le_winProb_one` | every `δ > 0` |
+| Theorem 2, `k ≥ 1`, `n ≥ 16k² + 8k`, `m ≥ (32/9) k 4^(k-1) (2n-3) (2 ln(2n) + ln(2/δ))` | `one_sub_le_winProb` | same constant; `δ ≤ 1` instead of `δ ≤ 1/2` |
+| Theorem 5, `m ≥ ln((1-δ)(2n-5)!!) / ln(2^n/\|A_k\|)` for every method | `one_sub_mul_le_of_method`, `log_div_log_le_of_method` | assumes `2k ≤ n`, otherwise `A_k(T)` is empty; a method is a function of the sample, without randomness of its own |
+| Theorem 5, at least `log₂ n - O(1)` | `card_le_of_method`, `card_le_of_winProb` | explicit: `n ≤ 12 * 2^m`, for `δ ≤ 1/2`, `n ≥ 3`, `2k ≤ n` |
+
+Nothing else is assumed. The number of trees is part of the proofs: `card_close_le` for the upper bound (Lemma 1 of the paper, with
+the same number but another proof, by removing leaves of cherries one by one) and `doubleFactorial_le_card_treeSplits` for the
+lower bound. Theorems 3 and 4 of the paper are not in Lean.
+
 ## The theorem for `n ≥ (17k + 48) / 4`
 
 `PhyloTree.isUniqueMPTree_of_seventeen_mul_add_le` in `Parsimony/SeventeenQuarters.lean`: for every binary phylogenetic tree
@@ -145,6 +202,101 @@ The proof follows the paper, with two differences:
 
 Recolouring single leaves, the bound (D), also with its additional 1, and charges on recolourings go back to The-Anh Vu-Le,
 as above; no Lean code is taken from there.
+
+## The theorems for `n ≥ 3.5k + 200`, `n ≥ 3.75k + 130` and `n ≥ 3.25k + 520`
+
+In `Parsimony/BelowFour.lean`: for every binary phylogenetic tree `T` with `n` leaves and every `k ≥ 1`, `T` is the unique
+maximum parsimony tree for `A_k(T)` as soon as one of these holds. Nothing else is assumed.
+
+| Condition | Theorem in `Parsimony.PhyloTree` |
+|---|---|
+| `2n ≥ 7k + 400` | `isUniqueMPTree_of_seven_mul_add_le` |
+| `4n ≥ 15k + 520` | `isUniqueMPTree_of_fifteen_mul_add_le` |
+| `4n ≥ 13k + 2080` | `isUniqueMPTree_of_thirteen_mul_add_le` |
+
+These are the theorems of `schranke-3-5k/BEWEIS.md` (pull request 54). The conjecture itself asks for `n ≥ 3k + 3`. For
+`k ≤ 236` they say nothing new, because `4n ≥ 17k + 48` is weaker there; that theorem is used for this part.
+
+The proof follows the paper: a flow that loses a small share, a bound for the exceptions, and enough characters that
+separate two trees. The tables for the flow and for the exceptions have the numbers from the paper, 6 of 6 and 6 of 21. Differences:
+
+- **Separating characters** (Lemma 2): the constant is 256 instead of 512, and the scores differ by at most 4.
+- **Final condition**: `4608 (1 + q^(R+1))^9` instead of `12288 (1 + q^(R+1))^12`, with `R` the field `high` of the table.
+- **Final computation**: the paper compares logarithms with many digits along each line. Here the range of
+  `(k - 5) / (n - k + 5)` is cut into 33 cells. In each cell all logarithms are bounded by integer multiples of
+  `log (65537 / 65536)`, and what is left is linear in `n` and `k`. Nobody has to trust how the cells were found.
+
+Recolouring single leaves, the bound (D) and charges on recolourings go back to The-Anh Vu-Le, as above; no Lean code is
+taken from there.
+
+## The theorem for few common subtrees
+
+`PhyloTree.totalScore_lt_of_composedOf_six` in `Parsimony/SmallBlocks.lean`: let `T` and `S` be different binary phylogenetic
+trees with the same `n` leaves that are composed of at most six common rooted subtrees. Then `T` has a smaller score on
+`A_k(T)` than `S`, for all `k ≥ 1` with `n ≥ 3k + 3`. Nothing else is assumed; the subtrees may have any size. This is the whole
+range of the conjecture, but only for such pairs. The conjecture itself asks for all trees `S`.
+
+| Paper | Lean |
+|---|---|
+| common rooted subtree (*Block*) with the leaf set `B` | `CommonSubtree T S B`: an edge of `T` and an edge of `S` each cut off a part with exactly the leaves in `B`, and a bijection between the parts keeps edges, root and leaf labels |
+| `T` and `S` are composed of at most `m` of them | `ComposedOf T S m`: the leaves get numbers below `m`, and the leaves with the same number are always the leaf set of a common rooted subtree |
+| `Δ(z)`, where the leaves of the smaller trees stand for blocks | `excess T S t`; the leaf `y` stands for a subtree with `t y + 1` leaves (`coeff_excess_zero`, `excess_contract`) |
+| P\*, for all `a ≥ 0`, `k ≥ 1` with `n + 2a ≥ 3k + 3` | `PStar p n` |
+| Theorem 1, first part: blocks with at most three leaves suffice | `pStar_of_small` |
+| Theorem 1: the conjecture for all pairs | `totalScore_lt_of_pStar` |
+| Theorem 3 for up to six blocks (the paper has nine) | `pStar_four`, `pStarFor_five`, `pStarFor_six` |
+
+`totalScore_lt_of_pStar` is a reduction, not a proof of the conjecture: its hypothesis, P\* for every number `m ≥ 5` of blocks with
+at most three leaves (`PStarFor m`), is open. In `PStarFor` a block enters through its number of leaves only, because its shape
+does not change `Δ`. `PStarFor` is about pairs without a common cherry of blocks. The paper contracts such cherries too, but
+the first sentence of its Theorem 1 does not say so.
+
+Differences from the paper proof: the exceptional pair with four blocks of two leaves each is settled with the known case
+`k = 1`. The tail of P\* for large `k` is tested with sums of iterated differences as in the paper, but for all pairs of trees at once, packed
+into one large number. The kernel evaluates this test (`check_four`, `check_five`, `check_six`); this takes about 40 seconds and 3.5 GB of memory.
+
+The recursion of the numbers of characters goes back to the sources named in `nachbarweg/BEWEIS.md`; no Lean code is taken
+from there.
+
+## Moving one subtree, for `n ≥ 3k + 3`
+
+`PhyloTree.IsRegraft.totalScore_lt` in `Parsimony/Regraft.lean`: let `k ≥ 1`, let `T` be a binary phylogenetic tree with
+`n ≥ 3k + 3` leaves, and let `S` be a tree that arises from `T` by moving one subtree and is not the same as `T`. Then `S` has
+a larger total score on `A_k(T)` than `T`. Nothing else is assumed. This is Theorem A (Satz A) of `umhaengen/BEWEIS.md`, for every `k`
+at once and without computed cases.
+
+What it does not say: nothing about trees `S` that are more than one move away from `T`. So it does not prove the
+conjecture for any new pair of `n` and `k`.
+
+**Moving one subtree** (`IsRegraft`) is defined by putting trees together, not by cutting:
+
+| In words | Lean |
+|---|---|
+| the leaves are divided into those of the subtree, `Z` (at least one), and the others, `Y` | `φ : Y ⊕ Z ≃ X`, `Nonempty Z` |
+| the rest is a binary tree `R` with leaves `Y` | `R : PhyloTree Y` |
+| the subtree with its root; the root counts as one more leaf | `P : PhyloTree (Option Z)`, the root is `P.leaf none` |
+| hang the subtree onto the edge `a b` of `R`: remove the edge, join the root to `a` and to `b` | `graft R P hab`, graph `graftGraph` |
+| `T` is the result for one edge of `R`, `S` for another or the same edge | `T.Same (…)`, `S.Same (…)` |
+
+This is subtree pruning and regrafting on unrooted trees: cut an edge of `T`, keep one side as subtree with the end of the
+edge as root, smooth out the vertex of degree 2 on the other side, and hang the subtree onto an edge there. That each such cut
+gives an `R` and a `P` as above is not a theorem here; a reader has to agree with the definition.
+`Examples.quartetA_isRegraft_quartetB` tests it on two trees that were written down independently. If both edges are the same, so
+are the trees (`graft_same`). If they differ and `n ≥ 6`, then `S` differs from `T` (use `totalScore_lt_of_graft` for `k = 1`).
+
+| Paper, `umhaengen/BEWEIS.md` | Lean |
+|---|---|
+| (7): `Δ = X_B Φ(d)`, where `d` are the sizes along the path | `PhyloTree.sum_graft` |
+| fewer than three parts: `S = T` | in `sum_graft`: three parts or the same edge |
+| section 3 and the rest: positive coefficients, with integrals, two estimates and computed cases for `k ≤ 19` | replaced by another proof, `Regraft.coeff_pos` |
+
+`PhyloTree.isUniqueMPTree_of_exists_better` states what would be enough: if every tree `S` that is not the same as `T` can be improved by
+moving one subtree, then `T` is the unique maximum parsimony tree. `conjecture_of_exists_better` is the same for Fischer's
+Conjecture 2. This hypothesis (Behauptung D in this repository) is **open**, and both theorems have it as a visible
+hypothesis. They do not need `IsRegraft.totalScore_lt`.
+
+Going along the path with Fitch's sets and the polynomials `xs` go back to The-Anh Vu-Le, as above, who treats neighbouring trees; no Lean
+code is taken from there.
 
 ## What a green check means
 
