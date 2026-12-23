@@ -1,0 +1,2 @@
+formula = direct count in 200 of 200 random cases
+n = 13 example: formula ok: True  X_f = [0, 2, 0, 0, 0, 0, -2, 0]  value at (k,a) = (6,4): -2

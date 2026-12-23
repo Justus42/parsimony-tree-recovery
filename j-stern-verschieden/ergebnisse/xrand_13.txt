@@ -1,0 +1,30 @@
+X fails and S is NOT one SPR from T:
+X fails: cherry (8,5) k=4 a=1 G=256 bestX=-2
+  T=(0,(((((((6,(11,3)),2),((1,10),12)),9),4),7),(8,5)))
+  S=(0,((((9,((1,(12,(2,6))),10)),4),7),(8,(5,(11,3)))))
+X fails: cherry (0,3) k=6 a=4 G=4608 bestX=-2
+  T=(0,(((7,(((9,((12,((4,(1,6)),8)),11)),10),2)),5),3))
+  S=(0,(((7,(((9,((12,((4,1),8)),11)),10),2)),5),(3,6)))
+X fails and S is NOT one SPR from T:
+X fails: cherry (12,1) k=4 a=1 G=562 bestX=-2
+  T=(0,((8,(6,((((7,2),5),((11,4),9)),10))),((12,1),3)))
+  S=(0,((8,(6,((4,((7,(5,11)),9)),10))),((12,(1,2)),3)))
+X fails: cherry (9,10) k=6 a=4 G=1902 bestX=-2
+  T=(0,(11,((((4,(3,(((2,(7,(9,10))),1),5))),8),12),6)))
+  S=(0,(11,((((2,((((4,((12,6),8)),3),5),1)),7),9),10)))
+X fails and S is NOT one SPR from T:
+X fails: cherry (2,6) k=4 a=1 G=422 bestX=-4
+  T=(0,(10,((((9,4),12),(11,((1,(7,((2,6),8))),5))),3)))
+  S=(0,((10,(3,(12,4))),(11,((1,(7,((6,(2,9)),8))),5))))
+cases 32983; X failures: S one SPR from T 6, other 3
+  distance 3 in S: cases 14819, X fails 9, Pos<0 0, W1<0 4
+  distance 4 in S: cases 4333, X fails 0, Pos<0 0, W1<0 2
+  distance 5 in S: cases 3164, X fails 0, Pos<0 0, W1<0 1
+  distance 6 in S: cases 3167, X fails 0, Pos<0 0, W1<0 2
+  distance 7 in S: cases 2815, X fails 0, Pos<0 0, W1<0 1
+  distance 8 in S: cases 2121, X fails 0, Pos<0 0, W1<0 2
+  distance 9 in S: cases 1487, X fails 0, Pos<0 0, W1<0 0
+  distance 10 in S: cases 740, X fails 0, Pos<0 0, W1<0 0
+  distance 11 in S: cases 270, X fails 0, Pos<0 0, W1<0 0
+  distance 12 in S: cases 67, X fails 0, Pos<0 0, W1<0 0
+n=13 pairs=25000 R=4: X fails 9, J★ fails 0, G>=Gain(T,U_f)/2 fails 0

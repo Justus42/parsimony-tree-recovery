@@ -1,0 +1,2 @@
+skeletons 300  Xi(sigma,rho) not strongly positive (normalised with n leaves, n - 1 for (0,0)): {('+', '-'): 7}
+skeletons 300  Xi(sigma,rho) not strongly positive (normalised with n leaves, n - 1 for (0,0)): {('+', '-'): 10}

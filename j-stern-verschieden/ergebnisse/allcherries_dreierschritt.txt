@@ -1,0 +1,15 @@
+n=15
+  cherry (0, 4) common: J★<0 [], W1<0 [], Pos<0 [], min gain/A 0.1 at (1, 0)
+  cherry (9, 14) common: J★<0 [], W1<0 [], Pos<0 [], min gain/A 0.1 at (1, 0)
+n=16
+  cherry (2, 6) common: J★<0 [], W1<0 [], Pos<0 [], min gain/A 0.1 at (1, 0)
+  cherry (10, 15) common: J★<0 [], W1<0 [], Pos<0 [], min gain/A 0.1 at (1, 0)
+n=18
+  cherry (3, 8) common: J★<0 [], W1<0 [], Pos<0 [], min gain/A 0.0833 at (1, 0)
+  cherry (12, 17) common: J★<0 [], W1<0 [], Pos<0 [], min gain/A 0.0833 at (1, 0)
+n=17
+  cherry (3, 6) common: J★<0 [], W1<0 [], Pos<0 [], min gain/A 0.0714 at (1, 0)
+  cherry (13, 15) common: J★<0 [], W1<0 [], Pos<0 [], min gain/A 0.0714 at (1, 0)
+n=20
+  cherry (0, 2) common: J★<0 [], W1<0 [], Pos<0 [], min gain/A 0.0714 at (1, 0)
+  cherry (10, 12) common: J★<0 [], W1<0 [], Pos<0 [], min gain/A 0.0714 at (1, 0)

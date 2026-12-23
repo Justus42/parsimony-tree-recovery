@@ -1,0 +1,12 @@
+n=9 trees=135135
+shapes=6
+n=9 cases(pair,T-only cherry,S°!=T°)=2367552
+  J★ fails                         0
+  X uniform (one f for all (k,a))  fails 0
+  X pointwise (f per (k,a))        fails 0   min best X_f/G = 0.0000 at 0 1 k2 a0
+  R_f = G - Delta(U_f,S) >= 0      fails 620774   min best R_f/G = -2.0000 at 0 25 k1 a0
+  G >= Gain(T,U_f)/2 for some f    fails 0
+  rest G - Gain(T,S*) >= 0         fails 1409716   min best rest/G = -4.2584 at 0 41811 k8 a9
+  G >= Gain(T,S*)/2                fails 38284
+  Gain(T,S*) < 0 (control)         0
+  W1 >= 0 fails 264,  Pos >= 0 fails 0
