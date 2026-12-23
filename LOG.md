@@ -114,3 +114,12 @@ Repo angelegt. Protokoll, Ziel und Vorarbeit stammen aus einem Chat von Justus m
 - **Auftrag 4, Opus 5.5 (155):** kein Filterabbruch, kein Beweis. Neu ist die Vermutung J_S★ (Kirsche von S), aus der die ganze Vermutung ebenso folgen würde (nur behauptet). Berichtigt: Mit dem Bereich 3k + 2 fällt J_S★ bei gemeinsamen Kirschen schon ab n = 8, nicht erst bei n = 10.
 - **Auftrag 6, Gegenspieler zu K (156):** **K ist wie aufgeschrieben widerlegt durch Rechnung** (n = 10, k = 3, a = 1 und n = 15, k = 4, a = 0). Der Schriftführer hat die Paare mit eigenem Programm exakt nachgezählt, gleiche Werte. Offen bleibt nur die Fassung mit a = 0 ab k = 5. Kein Gegenbeispiel zu Fischers Vermutung.
 - **Aufträge 7 und 8, M★ (157):** Gegen 17:41 Uhr stoppte ein Filter Auftrag 7 vor dem Beweis, nicht wiederholt, nicht umformuliert, kein Pull Request. Opus 5.5 übernahm ohne Filterabbruch. M★ ist nicht bewiesen. Berichtigt: M★ hat ab k = 4 rund 0,24 Luft, nicht 0,40. Die alte Zahl in 147 war eine Suchlücke, die Empfehlung „M★ zuerst“ fällt damit weg.
+
+## 23.12.2026, Runde 10 (Stufe 3), seit 18:15 Uhr, läuft
+
+- **Entscheidung von Justus, 18:12 Uhr:** „Mach mit J weiter, aber Gib auch mehrere Moonshotaufträge raus, ggf. Prüfung von Methodentransfer aus anderen Gebieten, ggf. Frage neu denken, ggf. unkonventionell angehen, ggf. Lageanalyse“. Der Koordinator hatte gefragt, ob der Wenn-dann-Satz aus Runde 9 zählt, und liest die Antwort als Ja. Der Zähler bleibt damit bei **3 von höchstens 4** Runden ohne geprüften Fortschritt.
+- **Eingriffe von Justus: 1, insgesamt 5.** Die Entscheidung gibt die Richtung vor. Damit ist die Grenze erreicht, bis zu der nach Abschnitt 9 „Selbstständigkeit gelungen“ gilt (höchstens 5).
+- **Aufträge (bisher 5, dazu der Schriftführer):** (1) Beweiser zu J★ mit Opus 5.5. (2) Moonshot: Methodentransfer aus anderen Gebieten. (3) Moonshot: Frage neu denken. (4) Moonshot: unkonventionelle Wege. (5) Lageanalyse.
+- **Grenze:** höchstens 10 Aufträge oder 6 Stunden, also spätestens bis 00:15 Uhr.
+- **Fremde Repos:** vor der Runde geprüft. vltanh unverändert (a657f5fb), sparklesviii23 auf 97c910f9, zwei neue Commits zu Tarnkappen für Wasserwellen, nichts zu unserem Thema.
+- **Protokoll 1.4 (129):** von Justus um 18:10 Uhr gemergt. Greift ein Sicherheitsfilter, übernimmt ein anderes Modell mit unverändertem Auftrag, in der Regel Opus 5.5. Freigabe, kein Eingriff.
