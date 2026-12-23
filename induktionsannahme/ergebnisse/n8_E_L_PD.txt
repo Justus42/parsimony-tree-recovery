@@ -1,0 +1,16 @@
+base sizes [6, 7]: 3 extreme valid inequalities over (E,L,PD):
+    -1.0000 +0.0000 +1.0000
+    -0.0000 +1.0000 -0.0000
+    +1.0000 +0.0000 +0.0000
+n=8: 7485 states
+  J* step < 0 somewhere: 0;  E < 0: 0;  L < 0: 4;  D < 0: 0
+  JQ every cherry: max admissible gamma 0.3571 at (0,((((((1,2),3),4),5),6),7)) (0,((((1,3),2),7),((4,5),6))) 1,2 (functional ('inf', 3)); infeasible 0
+  JQ for S° = T°: 109 states, min max-gamma 1.0000 at (0,(((((1,2),3),(4,7)),5),6)) (0,(((((1,2),3),(4,5)),7),6)) 4,7
+  JQ best cherry: min over pairs of max gamma 0.5405 e.g. ['(0,((((((1,2),3),4),5),6),7)) (0,((((1,(3,5)),2),7),(4,6))) 1,2', '(0,((((((1,2),3),4),5),6),7)) (0,((((1,(3,5)),2),7),(4,6))) 1,2']
+  cone test: 116 data points of size 8 outside the cone of sizes [6, 7]
+  after adding size 8: 4 extreme valid inequalities:
+    -1.0000 +0.0000 +1.0000
+    -0.1667 +1.0000 +0.1667
+    +0.2000 +1.0000 +0.0000
+    +1.0000 +0.0000 +0.0000
+   broken: [-0.  1. -0.] min -0.0825 at (0,(((((1,2),(3,7)),4),5),6)) (0,((((1,3),((2,7),4)),5),6)) 0,6 functional ('k', 3, 2) values {'E': np.float64(7.5), 'L': np.float64(-1.5), 'PD': np.float64(16.5)}
