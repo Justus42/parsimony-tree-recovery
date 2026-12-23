@@ -1,0 +1,12 @@
+m = 4, part 0 of 1: 1 pairs, 96 inequalities with LAMBDA = 1/11, not proved: 0, largest k0 16
+m = 5, part 0 of 1: 2 pairs, 480 inequalities with LAMBDA = 1/11, not proved: 0, largest k0 16
+m = 6, part 0 of 1: 18 pairs, 10368 inequalities with LAMBDA = 1/11, not proved: 0, largest k0 16
+m = 7, part 0 of 1: 146 pairs, 196224 inequalities with LAMBDA = 1/11, not proved: 0, largest k0 17
+m = 8, part 0 of 8: 280 pairs, 860160 inequalities with LAMBDA = 1/11, not proved: 0, largest k0 19
+m = 8, part 1 of 8: 280 pairs, 860160 inequalities with LAMBDA = 1/11, not proved: 0, largest k0 34
+m = 8, part 2 of 8: 280 pairs, 860160 inequalities with LAMBDA = 1/11, not proved: 0, largest k0 34
+m = 8, part 3 of 8: 280 pairs, 860160 inequalities with LAMBDA = 1/11, not proved: 0, largest k0 34
+m = 8, part 4 of 8: 280 pairs, 860160 inequalities with LAMBDA = 1/11, not proved: 0, largest k0 34
+m = 8, part 5 of 8: 279 pairs, 857088 inequalities with LAMBDA = 1/11, not proved: 0, largest k0 36
+m = 8, part 6 of 8: 279 pairs, 857088 inequalities with LAMBDA = 1/11, not proved: 0, largest k0 34
+m = 8, part 7 of 8: 279 pairs, 857088 inequalities with LAMBDA = 1/11, not proved: 0, largest k0 68

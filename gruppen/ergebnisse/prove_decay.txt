@@ -1,0 +1,8 @@
+first 5 blocks, weight W >= 4 -> W-1, factor 8/5: certificates 126, failed 0 
+first 4 blocks, weight W >= 8 -> W-1, factor 5/4: certificates 90, failed 0 
+4 blocks, weight W >= 4 -> W-1, factor 21/25: certificates 90, failed 0 
+3 blocks, weight W >= 8 -> W-1, factor 19/20: certificates 60, failed 0 
+9 blocks, weight 3 -> BALL, factor 3/4: certificates 660, failed 0 
+kappa = 157/128 (about 1.2266) for arms in BALL * 1/22
+G(m): {3: 46, 4: 54, 5: 61, 6: 67, 7: 73, 8: 79}
+ALL PROVED

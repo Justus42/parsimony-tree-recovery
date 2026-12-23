@@ -1,0 +1,6 @@
+functionals from group.py agree with the definition: ok (80)
+list of pairs: complete for m = 4, 5 (direct) and m = 6 (number of orbits)
+formula R = sum L_j(U_j): ok for 60 pairs, by number of groups [(1, 31), (2, 16), (3, 13)]
+control: LAMBDA = 1 is rejected (92 of 96 inequalities fail)
+chains of groups with small gaps: [z^k] Delta > 0 in all 428 cases with n >= 3k+3
+decay: 12 random groups, G(m) blocks later the state lies in BALL * 1.6e-11 (claimed: 1/22)
