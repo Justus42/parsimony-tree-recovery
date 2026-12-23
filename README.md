@@ -18,7 +18,7 @@ against Fischer's definitions:
   - every other tree obtained from it by moving a single subtree,
   - every other tree assembled from the same at most six subtrees,
   - every tree obtained from it by moving the two leaves of a cherry (two neighbouring leaves of T) one by one, so that they are
-    no longer a cherry. For these trees J★ (see below) holds as well.
+    no longer a cherry. For this cherry J★ (see below) holds as well.
 - **Implications only:** the full conjecture follows from any one of three statements, called D, P\* and J★ in this repository.
   All three are open, so this proves no new case. J★ says, roughly, that for n ≥ 3k + 3 T's lead
   over the other tree does not grow, suitably rescaled, when two neighbouring leaves of T are removed from both trees.
