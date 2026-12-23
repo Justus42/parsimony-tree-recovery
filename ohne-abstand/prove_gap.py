@@ -3,7 +3,7 @@
 K is the ball of viele-tausche/BEWEIS.md.  A chain that begins behind another group and a large gap receives a state in
 K/22 with at least five leaves, and the sum of its own contributions starts with 0.  Checked here:
   1. all conditions of prove_sum.py hold for such a beginning (F(D) is 0, the rest is a consequence of K/22);
-  2. four common blocks lead from the bounds INNER into K.
+  2. six common blocks lead from the bounds INNER into K.
 The bounds themselves behind a gap: prove_ball.py.
 """
 import sys
@@ -34,14 +34,14 @@ def main():
         print('conditions at the beginning of a chain behind a gap: %d of %d' % (sum(a), len(a)), [h[0] for h, x in zip(CONDITIONS, a) if not x][:5], flush=True)
         todo = []
         for k in K:
-            for sizes in combinations_with_replacement((1, 2, 3), 4):
+            for sizes in combinations_with_replacement((1, 2, 3), 6):
                 V = k
                 for d in sizes:
                     V = pull(V, block[d])
                 todo.append(V)
         b = pool.map(into_K, todo)
-        print('four blocks lead into K: %d of %d certificates' % (sum(b), len(b)), [V[0] for V, x in zip(todo, b) if not x][:5])
-    c, blocks = Fraction(1), 4                              # K -> 9/25 K after 8 or 9 blocks: viele-tausche/prove_tree.py
+        print('six blocks lead into K: %d of %d certificates' % (sum(b), len(b)), [V[0] for V, x in zip(todo, b) if not x][:5])
+    c, blocks = Fraction(1), 6                              # K -> 9/25 K after 8 or 9 blocks: viele-tausche/prove_tree.py
     while c > Fraction(1, 22):
         c, blocks = c * Fraction(9, 25), blocks + 8
     print('from a chain into K/22: %d blocks (46 are assumed)' % blocks)
