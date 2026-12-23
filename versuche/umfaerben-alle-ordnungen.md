@@ -42,7 +42,7 @@ Sei r die Zahl der Kanten von T, die S nicht hat. Getestet ist die einfachste so
 
 Nötig wäre mindestens 1, in hohen Ordnungen sogar etwa 4/3, denn so wächst F dort je zwei Blätter. Ein Schritt kann also etwa ein Fünftel des Vorsprungs je Unterschied verlieren. Gerechnet mit Gleitkomma über alle Merkmale, T in jeder Form. Ausgeschlossen ist damit nur dieser Schritt mit diesem r, **nicht** die Ungleichung selbst: F_j/r war in allen Fällen positiv. Mit dem Faktor von n statt von n − 2 geht es auch in Ordnung 1 nicht: In der Familie „eine Kirsche an die andere gehängt“ (Pull Request 127, n = 12 bis 40) ist F_1 = 2F_0, der Vorsprung je Unterschied bleibt also beschränkt, während er bei einem Nachbartausch mit n wächst.
 
-## 3. Offener Ansatz: Gemittelt über die Blätter ist die Störung klein
+## 3. Ansatz: Gemittelt über die Blätter ist die Störung klein (für Blätter inzwischen gefallen)
 
 **Status: Beobachtung an 16 Paaren, weder bewiesen noch ein Beleg.** Je Zeile die vier Paare aus `level.txt` (ein Nachbartausch an zufälligem T und an einer Raupe, zufällig vertauschte Blätter bei zufälligem T und bei einer Raupe):
 
@@ -53,9 +53,11 @@ Nötig wäre mindestens 1, in hohen Ordnungen sogar etwa 4/3, denn so wächst F 
 | 15, 4 | 1 | 0,137 · 0,055 · 0,057 · 0,049 | 2,06 · 0,82 · 0,86 · 0,74 |
 | 18, 5 | 1 | 0,031 · 0,080 · 0,048 · 0,048 | 0,56 · 1,44 · 0,87 · 0,87 |
 
-W ist hier der Mittelwert von W_y über alle n Blätter. Er war immer positiv und höchstens 14 % des Vorsprungs, unter dem Viertel, das nach der Skizze bezahlbar wäre. An einer einzelnen Stelle kann die Störung dagegen beliebig groß werden (Satz 4 in `../zusammenfuegen/`). Die Zahlen lassen die Frage zu:
+W ist hier der Mittelwert von W_y über alle n Blätter. Er war immer positiv und höchstens 14 % des Vorsprungs, unter dem Viertel, das nach der Skizze bezahlbar wäre. An einer einzelnen Stelle kann die Störung dagegen beliebig groß werden (Satz 4 in `../zusammenfuegen/`). Daraus entstand die Frage:
 
-> **Frage (offen).** Gibt es eine feste Zahl C mit Σ_y W_y ≤ C·(Vorsprung auf Stufe k) für alle Paare T ≠ S, alle n ≥ 3k + 3?
+> **Frage.** Gibt es eine feste Zahl C mit Σ_y W_y ≤ C·(Vorsprung auf Stufe k) für alle Paare T ≠ S, alle n ≥ 3k + 3?
+
+**Nachtrag:** Für Blätter ist die Antwort inzwischen nein (behauptet, Handbeweis und exakte Zahlen, nicht gegengelesen): Schon bei einem einzelnen Nachbartausch wächst der Quotient ohne Grenze, und bei n = 18 ist auch das Mittel über die Blätter das 1,20-Fache des Vorsprungs, siehe [Pull Request 134](https://github.com/Justus42/parsimony-tree-recovery/pull/134), `umfaerben-gegensuche/BERICHT.md`. Die 16 Paare oben waren also nicht typisch. Offen ist nur noch die Fassung für den Rest Br, gemittelt über die Enden von T (dort Abschnitt 5). Das Folgende ist der Stand davor.
 
 **Was für eine echte Abschätzung fehlt:**
 
