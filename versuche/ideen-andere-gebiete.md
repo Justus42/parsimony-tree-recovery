@@ -1,6 +1,6 @@
 # Ideen aus anderen Gebieten: fünf gefallen, eine bleibt
 
-Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 8. Nicht gegengelesen, kein Mathematiker hat geprüft. Einzelheiten, Programme und Bezeichnungen in `../ideen-andere-gebiete/BERICHT.md`.
+Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 8. Beweise im Bericht gegengelesen (`../pruefungen/pr-138.md`), kein Mathematiker hat geprüft. Einzelheiten, Programme und Bezeichnungen in `../ideen-andere-gebiete/BERICHT.md`.
 
 | Ansatz | Woran er scheitert |
 |---|---|
@@ -12,4 +12,4 @@ Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 8. Nicht gegengelesen, kein
 | F als nichtnegative Summe von Produkten über vier Gruppen von Blöcken | ab sechs Blöcken unmöglich (exaktes Zertifikat). Bei fünf ging es im Beispiel |
 | (j+1)·r_{j+1} ≥ (n − 8 − 2j)·r_j | für große j schon bei Nachbarbäumen falsch, für kleine j nur eine Verschärfung der Vermutung |
 
-**Bleibt offen und brauchbar:** V, „F_K/[w^K]u^{n−2} wächst nie mit K“. Kein Gegenbeispiel. Zusammen mit M folgt daraus die ganze Vermutung für alle k.
+**Bleibt offen und brauchbar:** V, „F_K/[w^K]u^{n−2} wächst nie mit K“. Kein Gegenbeispiel. Zusammen mit M folgt daraus die ganze Vermutung für alle k. Als Beweisweg inzwischen aufgegeben, siehe `ordnungsprinzip.md`.

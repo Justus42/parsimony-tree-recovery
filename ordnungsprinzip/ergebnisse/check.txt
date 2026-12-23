@@ -1,0 +1,11 @@
+b_(K+1)/b_K grows with e: ok (K, e < 60)
+1/K term of G_K: largest relative deviation after extrapolation 6.8e-05
+r_1 <= (2n-7) r_0: ok; largest r_1/r_0 - (2n-10) in the sample: 0
+consequence for the mean: ok on 20000 arbitrary vectors
+growth bounds alone: ok; n = 12, r = (1, 14), e = 10: G increases from K = 2 on
+  n   smallest mean of j minus (n-8)/3 allowed by the 1/K term of V(n-2), V(2n), V(n^2)
+  12   0.0411446  0.0080573  0.0002504   n * first = 0.494
+  20   0.0156880  0.0034355  0.0000371   n * first = 0.314
+  40   0.0036689  0.0008644  0.0000023   n * first = 0.147
+  80   0.0008756  0.0002130  0.0000001   n * first = 0.070
+ 160   0.0002136  0.0000527  0.0000000   n * first = 0.034

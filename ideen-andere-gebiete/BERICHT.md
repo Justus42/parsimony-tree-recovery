@@ -1,6 +1,7 @@
 # Ideen aus anderen Gebieten: Schwerpunkt und Gipfel, und was sie verbindet
 
-Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 8 (freier Auftrag). **P⁺ und die Vermutung sind damit nicht bewiesen.** Nichts steht in Lean, nichts ist gegengelesen, kein Mathematiker hat geprüft.
+Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 8 (freier Auftrag). **P⁺ und die Vermutung sind damit nicht bewiesen.** Nichts steht in Lean, kein Mathematiker hat geprüft.
+Satz 1, Satz 2, das Lemma und die symmetrische Form von M hat eine frische Sitzung gegengelesen und nachgerechnet, sie halten (`../pruefungen/pr-138.md`). Ihre Berichtigungen sind eingearbeitet. **Nachtrag:** Der Weg über V ist inzwischen aufgegeben, Gründe in `../ordnungsprinzip/BERICHT.md`.
 Frage: Welche Methode aus einem anderen Gebiet kann erklären, warum T für alle k ab n = 3k + 3 gewinnt?
 
 ## 0. Kurz
@@ -9,10 +10,10 @@ Frage: Welche Methode aus einem anderen Gebiet kann erklären, warum T für alle
 
 | | Aussage | Status |
 |---|---|---|
-| Satz 1 | Aus V und M folgen P⁺ und die ganze Vermutung **für alle k**, ohne unbezifferte Schranke | behauptet (kurzer Handbeweis) |
+| Satz 1 | Aus V und M folgen P⁺ und die ganze Vermutung **für alle k**, ohne unbezifferte Schranke | behauptet, gegengelesen (kurzer Handbeweis) |
 | V | F_K/[w^K]u^{n−2} wächst nie mit K | **vermutet**, kein Gegenbeispiel (Abschnitt 3) |
-| M | 3R'(1) > (n − 8)R(1) | **vermutet**, schon vorher im Repo |
-| Satz 2 | Mit m gemeinsamen Blöcken gewinnt T für alle k mit n ≥ 3k + 2m − 5 | behauptet (Handbeweis, ohne Rechner) |
+| M | 3R'(1) > (n − 8)R(1) für alle T ≠ S **außer (2,2,2,2)** | **vermutet**. Schon vorher im Repo war nur die Fassung mit „≥“, die strenge ist etwas stärker |
+| Satz 2 | Mit m gemeinsamen Blöcken gewinnt T für alle k mit n ≥ 3k + 2m − 5 | behauptet, gegengelesen (Handbeweis, ohne Rechner) |
 | (R) | (j+1)·r_{j+1} ≤ 2(n − 5 − j)·r_j | vermutet, kein Gegenbeispiel |
 | Fünf weitere Ideen | Abschnitt 5 | widerlegt durch Rechnung |
 
@@ -26,7 +27,7 @@ Frage: Welche Methode aus einem anderen Gebiet kann erklären, warum T für alle
 
     r_0 < r_1 < … < r_J   mit J = ⌊(n − 6)/3⌋.
 
-M heißt R'(1)/R(1) = Σ j·r_j / Σ r_j > (n − 8)/3. Zwischen „Schwerpunkt über (n−8)/3“ und „Gipfel frühestens bei J“ liegt eine Lücke, die ohne weiteres Wissen über die Form nicht zu schließen ist. Selbst bei nur reellen Nullstellen reicht der Satz von Darroch nicht (`../versuche/rand-3k3.md`), und die Nullstellen sind schon ab n = 9 nicht alle reell (Abschnitt 5).
+M heißt R'(1)/R(1) = Σ j·r_j / Σ r_j > (n − 8)/3. Beim Paar (2,2,2,2) mit n = 8 und R = 1 steht dort Gleichheit, M ist da also falsch, ebenso P⁺. Dieses Paar ist überall ausgenommen. Zwischen „Schwerpunkt über (n−8)/3“ und „Gipfel frühestens bei J“ liegt eine Lücke, die ohne weiteres Wissen über die Form nicht zu schließen ist. Selbst bei nur reellen Nullstellen reicht der Satz von Darroch nicht (`../versuche/rand-3k3.md`), und die Nullstellen sind schon ab n = 9 nicht alle reell (Abschnitt 5).
 
 **Symmetrische Form von M.** Mit m = (s + t)/2 gilt für jedes Paar exakt
 
@@ -38,11 +39,11 @@ Vertauscht man T und S, wechselt nur ΣW³ das Vorzeichen. M gilt also für (T,S
 
     Σ_x (m − (2n−7)/6)·W²  >  ⅙·|Σ_x W³|.
 
-Lesbar: Gewichtet man Merkmale danach, wie uneinig sich die Bäume sind (W²), dann liegt die mittlere Änderungszahl höchstens knapp 17/18 unter dem gewöhnlichen Mittel, mit einem Zuschlag für Schiefe. Die Seiten lassen sich nicht durch Σ|W|³ entkoppeln: Bei n = 8 ist das schon falsch (Zufallssuche, Gleitkomma), und für große, stark verschiedene Bäume wächst Σ|W|³/ΣW² vermutlich wie √n.
+Lesbar: Gewichtet man Merkmale danach, wie uneinig sich die Bäume sind (W²), dann liegt die mittlere Änderungszahl höchstens knapp 17/18 unter dem gewöhnlichen Mittel, mit einem Zuschlag für Schiefe. Die Seiten lassen sich nicht durch Σ|W|³ entkoppeln: Bei n = 10 ist das für 16 Paare falsch (Zählung in `../pruefungen/pr-138.md`; bei n = 8 nur für (2,2,2,2), bei n = 9 für keines), und für große, stark verschiedene Bäume wächst Σ|W|³/ΣW² vermutlich wie √n.
 
 ## 2. Das Ordnungsprinzip V
 
-b_K = [w^K]u^{n−2} = (n−2)/K!·Π_{i=1}^{K−1}(3K + n − 2 − 2i) > 0 und G_K = F_K/b_K.
+b_0 = 1, b_K = [w^K]u^{n−2} = (n−2)/K!·Π_{i=1}^{K−1}(3K + n − 2 − 2i) > 0 für K ≥ 1, und G_K = F_K/b_K.
 
 > **V (vermutet).** Für alle T ≠ S mit n ≥ 6 Blättern ist G_0 ≥ G_1 ≥ G_2 ≥ …
 
@@ -54,12 +55,14 @@ b_K = [w^K]u^{n−2} = (n−2)/K!·Π_{i=1}^{K−1}(3K + n − 2 − 2i) > 0 und
 
 Nach V fällt G_K gegen diesen Grenzwert, ist also immer größer oder gleich. Damit ist F_K = b_K·G_K > 0 für alle K. Der Rest ist Satz 1 in `../viele-tausche/BEWEIS.md` (behauptet, gegengelesen). ∎
 
+**Alle Paare zusammen.** M wird für alle T ≠ S außer (2,2,2,2) verlangt. Bei diesem Paar ist n = 8, im Bereich n ≥ 3k + 3 liegt nur k = 1, und [z¹]Δ = 2 > 0. Mit M nur in der Fassung „≥“ gäbe V bloß F_K ≥ 0. T gewinnt dann für n > 3k + 3, am Rand n = 3k + 3 bleibt „mindestens gleich gut“.
+
 **Unterschied zum Bekannten.** `../ohne-glattheit/BEWEIS.md` schließt aus M mit **festem** Abstand δ auf alle k ab einer riesigen, unbezifferten Schranke. Hier genügt M ohne festen Abstand, und es gibt keine Schranke für k. Der Preis ist V.
 
 **Bemerkungen.**
 1. *K = 0.* G_0 ≥ G_1 heißt r_1 ≤ 2(n − 5)r_0, das ist (R) für j = 0. Für Nachbarbäume mit Blöcken (1,1,1,n−3) gilt Gleichheit. Darum ist n − 2 der kleinste mögliche Exponent. Bei n − 3 gibt es Verletzungen.
-2. *Größerer Exponent.* Satz 1 gilt wörtlich mit jedem festen Exponenten e ≥ n − 2 statt n − 2. Das ist die schwächere Forderung, denn das Verhältnis b_{K+1}/b_K wächst mit dem Exponenten (gerechnet für e ≤ 80, K < 40, nicht bewiesen). Es würde also eine Fassung mit etwa 2n genügen. Umgekehrt folgt aus P⁺ nur, dass es an jeder einzelnen Stelle K einen passenden Exponenten gibt.
-3. *V ist nicht rein formal.* Für die abgeschnittene Binomialverteilung r_j = C(n−5, j)·2^j, j ≤ J, gilt (R) mit Gleichheit, V aber nur für J ≥ (n−6)/3 (exakt gerechnet für n = 8, 9, 12, 15, 20, K < 80). Die Grenze ist genau die der Vermutung.
+2. *Größerer Exponent.* Satz 1 gilt wörtlich mit jedem festen Exponenten e ≥ n − 2 statt n − 2. Das ist die schwächere Forderung, denn das Verhältnis b_{K+1}/b_K wächst mit dem Exponenten (Lemma 2 in `../ordnungsprinzip/BERICHT.md`), solange F_K ≥ 0 ist. Bei negativem F_K dreht sich die Richtung um. Es würde also eine Fassung mit etwa 2n genügen. Umgekehrt folgt aus P⁺ und M, dass V für einen genügend großen, vom Paar abhängigen Exponenten gilt (Satz A dort).
+3. *V ist nicht rein formal.* Für die abgeschnittene Binomialverteilung r_j = C(n−5, j)·2^j, j ≤ J, gilt (R) mit Gleichheit, V aber nur für J ≥ (n−6)/3 (exakt gerechnet für n = 9, 12, 15, 20, K < 80). Die Grenze ist genau die der Vermutung. Ausnahme ist n = 8: Dort gilt V auch für J = 0, das ist gerade R = 1 vom Paar (2,2,2,2).
 4. *Schärfer geht es nicht beliebig.* „G ist vollständig monoton“ (alle höheren Differenzen haben wechselndes Vorzeichen, dann wäre G eine Momentenfolge) ist falsch, schon die zweite Differenz bei K = 0, etwa r = (1, 4) bei n = 7.
 
 **Woher V kommen könnte.** t(x) ist die Wortlänge von x in der Gruppe F₂ⁿ/⟨1⟩, wenn die 2n − 3 Kanten von T die Erzeuger sind: Jedes Merkmal ist eine Summe von t Kantenaufteilungen. s ist subadditiv, s(x+y) ≤ s(x) + s(y). Damit sind Mittelwerte über die Stufe t = k etwas Ähnliches wie Mittelwerte über k-elementige Kantenmengen. Für solche Mittel gibt es in der Informationstheorie die Ungleichungen von Han und Shearer, und (R) hat genau diese Form: Der Zuwachs von Stufe zu Stufe ist nach oben durch den Zuwachs einer Binomialverteilung mit Verhältnis 2 begrenzt. Das erklärt die Richtung von V (Wachstum **höchstens** so groß wie …), beweist es aber nicht. Das nächste konkrete Teilziel wäre (R) für j = 0.
@@ -92,7 +95,7 @@ X_d und Y_d zählen die Färbungen eines Blocks mit d Blättern nach Änderungsz
 und der letzte Exponent ist ≥ 0, weil |K| ≤ m. Also F·u^E ⪰ 0. Nun ist [z^k]Δ = 2[w^{k−1}]F·u^{n−3k−3}, mit E = n − 3k − 3 ≥ 2m − 8.
 *Echt positiv:* K = alle Blöcke, j = 0 hat r_0 > 0, denn die Baupläne sind verschieden. Der Beitrag enthält Π X̂_{d_i}·u^{8+E−2m}. Ist der Exponent > 0 oder ein d_i ≠ 2, sind alle Koeffizienten positiv. Sonst wäre n = 2m und E = 2m − 8, also 3k = n − 3 − E = 5, unmöglich. ∎
 
-**Einordnung.** Für m = 4 ist das der ganze Bereich n ≥ 3k + 3 (bekannt, im Kern Vu-Le). Für m ≤ 9 gibt es im Repo mehr. Neu ist nur die einfache Schranke für jedes m: Sie ist besser als die allgemeine Schranke n ≥ 3,5k + 200, solange 2m − 5 < k/2 + 200 ist, und braucht keinen Rechner. Gesucht nach „2m − 5“ im Repo: kein Treffer. Mit `check.py` an 150 Zufallspaaren exakt gegengerechnet. Sie wächst mit m und kann allein nie den ganzen Bereich geben.
+**Einordnung.** Für m = 4 ist das der ganze Bereich n ≥ 3k + 3 (bekannt, im Kern Vu-Le). Für m ≤ 9 gibt es im Repo mehr. Neu ist nur die einfache Schranke für jedes m: Sie braucht keinen Rechner. Besser als die geprüften allgemeinen Schranken ist sie, solange 2m − 5 < 1,25k + 12 (für k ≤ 251, Schranke 4,25k + 12) oder 2m − 5 < k/2 + 200 ist (ab k = 252, Schranke 3,5k + 200). Gesucht nach „2m − 5“ im Repo: kein Treffer. Mit `check.py` an 150 Zufallspaaren exakt gegengerechnet. Sie wächst mit m und kann allein nie den ganzen Bereich geben.
 
 ## 5. Was gefallen ist
 
@@ -106,8 +109,7 @@ Alles exakt nachrechenbar mit `check.py` und `cluster_cone.py`, kurz auch in `..
 
 ## 6. Empfehlung
 
-- V und M als Paar im Auge behalten. Vor weiterer Arbeit ein Gegenspieler für V mit stark verschiedenen Bäumen und n = 16 bis 25.
-- Erstes Beweisziel: (R) für j = 0, also r_1 ≤ 2(n − 5)r_0. Das ist V bei K = 0, ohne Potenzreihen, nur über Merkmale mit t ≤ 2.
+- V nicht weiter als Beweisweg verfolgen: V enthält M fast ganz, und die abgeschwächte Fassung ist bei gegebenem M gleichwertig zu P⁺ (`../ordnungsprinzip/BERICHT.md`).
 - M bleibt der Kern. Die symmetrische Form in Abschnitt 1 ist die handlichste, die ich gefunden habe, einen Beweis habe ich nicht.
 
 **Quellen.** X_d, Y_d: Vu-Le (`vltanh/phylogenetics-open-questions`), wie in `../viele-tausche/`. P⁺, F, w: `../viele-tausche/BEWEIS.md`. Darroch, Han und Shearer aus dem Gedächtnis genannt und hier nirgends im Beweis benutzt. Ob V, (R) oder Satz 2 anderswo stehen, wurde nicht gesucht.
