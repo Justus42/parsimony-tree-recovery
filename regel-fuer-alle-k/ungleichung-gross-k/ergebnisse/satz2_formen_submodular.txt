@@ -1,0 +1,1 @@
+n18 (pseudo/n18.txt) n=18 k=5 orbits=3077 rad 1 sub 0: Optimal, min E/c = -1.0000, (k-1)E/c = -4.0000  [290s]

@@ -1,0 +1,13 @@
+# lemma3_cone.py (all characters, no symmetry), shape against itself. Value = min E/c over all mixtures; <= 0 means no table.
+# Positive control: exactly the forms where the conjecture fails (../../kleine-k/ergebnisse/gegenprobe.txt) must give <= 0.
+(8,2) rad 1: forms with min E/c <= 1e-6: [3] of 4; values [0.898, 1.0, 0.667, -1.0]
+(8,2) rad 2: forms with min E/c <= 1e-6: [3] of 4; values [0.976, 1.0, 0.667, -1.0]
+(11,3) rad 1: forms with min E/c <= 1e-6: [4, 13, 14] of 18; values [0.264, 0.25, 0.132, 0.143, -0.333, 0.186, 0.185, 0.432, 0.241, 0.135, 0.249, 0.263, 0.159, -1.0, -1.0, 0.193, 0.195, 0.133]
+(11,3) rad 2: forms with min E/c <= 1e-6: [4, 13, 14] of 18; values [0.408, 0.398, 0.293, 0.318, -0.333, 0.334, 0.417, 0.721, 0.427, 0.264, 0.403, 0.449, 0.313, -0.333, -0.333, 0.468, 0.465, 0.143]
+(9,2) rad 1: values of the 6 forms [1.9111, 2.0448, 1.7105, 1.0, 3.0, 3.0], all positive (tables exist, ../tabellen/)
+# lemma3_cone_sym.py against lemma3_cone.py, (12,3), two arms ((c,c),c) (90 orbits):
+U2 (12,3) rad 1 sub 0: plain Optimal 0.41667  sym Optimal 0.41667
+U2 (12,3) rad 1 sub 1: plain Optimal 0.44978  sym Optimal 0.44978
+U2 (12,3) rad 2 sub 0: plain Optimal 0.42911  sym Optimal 0.42911
+U2 (12,3) rad 2 sub 1: plain Optimal 0.48619  sym Optimal 0.48619
+# ../BERICHT.md section 2 (tangent version, |sigma - t| <= 1): 0.417 without and 0.431 with leaf pairs for this form.
