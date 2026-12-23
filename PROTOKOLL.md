@@ -1,6 +1,6 @@
 # Protokoll: Findet Sparsamkeit den richtigen Stammbaum?
 
-Version 1.2 vom 22.12.2026. Gilt, sobald Justus diese Datei nach `main` gemergt hat. Änderungen nur durch Justus.
+Version 1.3 vom 23.12.2026. Gilt, sobald Justus diese Datei nach `main` gemergt hat. Änderungen nur durch Justus.
 Der mathematische Stand steht in `ZIEL.md`. Vorlage ist das Protokoll von `Justus42/sirs-global-stability`, angepasst
 nach dessen `AUSWERTUNG.md`.
 
@@ -85,6 +85,7 @@ die Pull Requests der Runde und bittet Justus einmal darum.
 
 - Insgesamt 15 Runden, höchstens 3 Threads gleichzeitig. Kein Tageslimit: Die nächste Runde beginnt, sobald die vorige ausgewertet
   ist.
+- **Rundengrenze:** Eine Runde hat höchstens 10 Aufträge oder 6 Stunden, je nachdem, was zuerst erreicht ist.
 - Sparsam arbeiten: Ein Thread startet nur mit einer Frage, deren Antwort den nächsten Schritt ändert.
 - Keine bezahlten Anfragen an Fremdmodelle.
 - Rechenblöcke höchstens 30 Minuten.
