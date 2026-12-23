@@ -86,13 +86,13 @@ struct St{Z a,b;};
 const int BL=32;
 struct Eng{
   int n,k; i64 cnt; int W; std::vector<Z> leaf[MAXN]; // characters of A_k(T) with colour(leaf 0)=0
-  static void enumT(const Tree&T,const std::function<void(u64,const Z*)>&f){ // f(block index, 5 bit planes of l(x,T))
+  static void enumT(const Tree&T,const std::function<void(u64,const Z*)>&f,u32 frac=1){ // f(block index, 5 bit planes of l(x,T))
     int n=T.n;u64 blocks=(n-1)>9?1ull<<(n-1-9):1;static const u64 pat[6]={0xaaaaaaaaaaaaaaaaull,0xccccccccccccccccull,0xf0f0f0f0f0f0f0f0ull,0xff00ff00ff00ff00ull,0xffff0000ffff0000ull,0xffffffff00000000ull};
     Z L[MAXN];L[0]=_mm512_setzero_si512();
     for(int i=0;i<6;i++)L[1+i]=_mm512_set1_epi64(pat[i]);
     L[7]=_mm512_set_epi64(-1,0,-1,0,-1,0,-1,0);L[8]=_mm512_set_epi64(-1,-1,0,0,-1,-1,0,0);L[9]=_mm512_set_epi64(-1,-1,-1,-1,0,0,0,0);
     std::vector<std::array<int,3>>ord;order(T,ord);
-    for(u64 b=0;b<blocks;b++){for(int i=10;i<n;i++)L[i]=_mm512_set1_epi64((b>>(i-10)&1)?-1:0);
+    for(u64 b=0;b<blocks;b++){if(frac>1&&mix(b+77)%frac)continue;for(int i=10;i<n;i++)L[i]=_mm512_set1_epi64((b>>(i-10)&1)?-1:0);
       Z P[5];planes(T,ord,L,P);f(b,P);}
   }
   static void order(const Tree&T,std::vector<std::array<int,3>>&o){
@@ -109,9 +109,10 @@ struct Eng{
   }
   static inline Z comb(const St&x,const St&y,St&r){Z a=_mm512_and_si512(x.a,y.a),b=_mm512_and_si512(x.b,y.b);const Z one=_mm512_set1_epi64(-1);Z u=_mm512_andnot_si512(_mm512_or_si512(a,b),one);r.a=_mm512_or_si512(a,u);r.b=_mm512_or_si512(b,u);return u;}
   static inline Z eq(const Z*P,int k){Z m=_mm512_set1_epi64(-1);for(int i=0;i<5;i++)m=(k>>i&1)?_mm512_and_si512(m,P[i]):_mm512_andnot_si512(P[i],m);return m;}
-  Eng(const Tree&T,int k_):n(T.n),k(k_){
+  Eng(const Tree&T,int k_,u32 frac=1):n(T.n),k(k_){ // frac>1: only every frac-th block of 512 colourings, for search guidance
+
     std::vector<u32>xs;
-    enumT(T,[&](u64 b,const Z*P){alignas(64)u64 m[8];_mm512_store_si512(m,eq(P,k));for(int j=0;j<8;j++)for(u64 w=m[j];w;w&=w-1)xs.push_back((u32)((b<<9|j<<6|__builtin_ctzll(w))<<1));});
+    enumT(T,[&](u64 b,const Z*P){alignas(64)u64 m[8];_mm512_store_si512(m,eq(P,k));for(int j=0;j<8;j++)for(u64 w=m[j];w;w&=w-1)xs.push_back((u32)((b<<9|j<<6|__builtin_ctzll(w))<<1));},frac);
     cnt=xs.size();W=(cnt+511)/512;
     for(int i=0;i<n;i++){leaf[i].assign(W,_mm512_setzero_si512());u64*d=(u64*)leaf[i].data();for(i64 j=0;j<cnt;j++)if(xs[j]>>i&1)d[j>>6]|=1ull<<(j&63);}
   }
