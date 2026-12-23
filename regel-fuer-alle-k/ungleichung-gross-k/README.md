@@ -89,15 +89,17 @@ Mischungen, „eng“ = |σ − t| ≤ 1.
 | 21, 6 | drei Äste mit je 7 Blättern | 4.217 | 0,993 (eng) |
 | 24, 7 | vier Äste ((c, c), c) | 7.425 | 0,949 (eng) |
 | 24, 7 | drei Äste mit je 8 Blättern | 922 | 1,650 (eng) |
-| 27, 8 | drei Äste mit je 9 Blättern | 6.621 | PLATZ27 |
+| 27, 8 | drei Äste mit je 9 Blättern | 6.621 | nicht gelöst |
 
 Bei (21, 6) stand im Zwischenstand nur „mindestens 0,075“. Die Werte bei (24, 7) stimmen mit `../BERICHT.md` überein (0,158 und 0,275 vor dem Faktor 6).
-Drei Äste aus je drei (c, Blatt) bei (27, 8) haben 170.687 Bahnen, dafür reichte der Speicher nicht.
+Bei (27, 8) brach das Innere-Punkte-Verfahren zweimal mit einem numerischen Fehler ab, das Simplexverfahren erreichte die Zeitgrenze von 27 Minuten.
+Sein letzter Zwischenwert (−0,39) ist nur eine untere Schranke für das Minimum und sagt über das Vorzeichen nichts. Drei Äste aus je drei (c, Blatt) bei
+(27, 8) haben 170.687 Bahnen, dafür reichte der Speicher nicht.
 
 **Einordnung.** Die Werte liegen bei den kirschenreichen Formen nahe 1, also nahe beim knappsten Nachbarbaum, und fallen mit k nicht erkennbar.
 Das spricht dafür, dass die Ungleichung mit Blattpaaren für diese Formen mit q ≈ 1/(k − 1) gilt. Es sind aber nur sieben Formen, alle sehr
 gleichmäßig, und die Zahl der Bahnen begrenzt die Rechnung auf n ≤ 27. Eine Mischung, die nur von t und wenigen örtlichen Größen abhängt, ist in
-diesen Programmen enthalten, denn sie rechnen über **alle** Mischungen.
+diesen Programmen enthalten, denn sie rechnen über **alle** Mischungen (die enge Fassung über alle mit |σ − t| ≤ 1).
 
 ## 4. Submodularität
 
