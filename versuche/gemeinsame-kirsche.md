@@ -1,6 +1,6 @@
 # T und S gemeinsam um eine Kirsche von T verkleinern
 
-Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 7. Ausführlich in `../gemeinsame-kirsche/BERICHT.md`. Nur Behauptungen und Rechnung, nicht gegengelesen.
+Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 7. Ausführlich in `../gemeinsame-kirsche/BERICHT.md`. Nur Behauptungen und Rechnung, ohne Lean. Der Schluss von J∃ auf die Vermutung ist gegengelesen (`../pruefungen/pr-124.md`), J∃ selbst ist vermutet.
 
 - **Idee:** P⁺ durch Induktion. Entfernt man eine Kirsche von T aus beiden Bäumen, soll kein Koeffizient von F wachsen. Braucht keine gemeinsame Kante.
 - **Für jede Kirsche: falsch** bei n = 15 (exakt gezählt), obwohl es für alle Paare mit höchstens acht Blöcken exakt stimmt.
