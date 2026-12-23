@@ -1,0 +1,18 @@
+BALL1: q+@1 135, q-@1 125, a+@1 830, a-@1 810, b+@1 730, b-@1 700, q+@2 100, q-@2 95, a+@2 650, a-@2 630, b+@2 580, b-@2 545
+42 letters, 24 start states
+start states: ok
+words of 1 letter(s): 431 certificates, 115 words go on (36 of them for P)
+   these words on the start states: 115 ok, 0 failed; on BALL * 1/22: 115 ok, 0 failed
+words of 2 letter(s): 4646 certificates, 184 words go on (149 of them for P)
+   these words on the start states: 184 ok, 0 failed; on BALL * 1/22: 184 ok, 0 failed
+words of 3 letter(s): 7614 certificates, 114 words go on (106 of them for P)
+   these words on the start states: 114 ok, 0 failed; on BALL * 1/22: 114 ok, 0 failed
+words of 4 letter(s): 4746 certificates, 42 words go on (42 of them for P)
+   these words on the start states: 42 ok, 0 failed; on BALL * 1/22: 42 ok, 0 failed
+words of 5 letter(s): 1758 certificates, 6 words go on (6 of them for P)
+   these words on the start states: 6 ok, 0 failed; on BALL * 1/22: 6 ok, 0 failed
+words of 6 letter(s): 251 certificates, 1 words go on (1 of them for P)
+   these words on the start states: 1 ok, 0 failed; on BALL * 1/22: 1 ok, 0 failed
+words of 7 letter(s): 42 certificates, 0 words go on (0 of them for P)
+from BALL1 into BALL * 1/22: 40 blocks
+ALL PROVED
