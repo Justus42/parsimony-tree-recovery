@@ -1,0 +1,26 @@
+X fails: cherry (0,1) k=5 a=3 G=416 bestX=-2
+  T=(0,((6,((4,(11,(3,((((2,8),7),10),5)))),9)),1))
+  S=(0,((6,((4,(11,(3,((10,7),5)))),9)),(1,(2,8))))
+X fails: cherry (6,0) k=5 a=3 G=416 bestX=-2
+  T=(0,(6,(10,(((4,(((9,((1,8),5)),3),11)),2),7))))
+  S=(0,((6,(1,8)),(10,(((4,(((9,5),3),11)),2),7))))
+X fails: cherry (2,4) k=5 a=3 G=416 bestX=-2
+  T=(0,((3,(5,((11,(((1,(6,(2,4))),10),7)),8))),9))
+  S=(0,(9,((((1,(((((5,3),8),11),7),10)),6),2),4)))
+X fails: cherry (3,6) k=3 a=0 G=70 bestX=-4
+  T=(0,((9,((3,6),4)),((8,((10,11),1)),(2,(5,7)))))
+  S=(0,((9,(((6,(10,11)),3),4)),(((2,(8,1)),5),7)))
+X fails: cherry (10,5) k=5 a=3 G=416 bestX=-2
+  T=(0,((11,(((9,((1,(2,(6,4))),3)),8),7)),(10,5)))
+  S=(0,((11,(((9,((1,2),3)),8),7)),(10,(5,(6,4)))))
+cases 39241
+  distance 3 in S: cases 17329, X fails 6, Pos<0 0, W1<0 3
+  distance 4 in S: cases 5795, X fails 0, Pos<0 0, W1<0 3
+  distance 5 in S: cases 4258, X fails 0, Pos<0 0, W1<0 2
+  distance 6 in S: cases 3946, X fails 0, Pos<0 0, W1<0 3
+  distance 7 in S: cases 3291, X fails 0, Pos<0 0, W1<0 3
+  distance 8 in S: cases 2512, X fails 0, Pos<0 0, W1<0 0
+  distance 9 in S: cases 1374, X fails 0, Pos<0 0, W1<0 0
+  distance 10 in S: cases 610, X fails 0, Pos<0 0, W1<0 0
+  distance 11 in S: cases 126, X fails 0, Pos<0 0, W1<0 0
+n=12 pairs=30000 R=4: X fails 6, J★ fails 0, G>=Gain(T,U_f)/2 fails 0

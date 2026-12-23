@@ -1,0 +1,2 @@
+n=13 trials=400: G<0 0, X_e<0 0, G(T,U_e)<0 0, both 0; not strongly positive: X_e 0, G(T,U_e) 0
+n=14 trials=400: G<0 0, X_e<0 0, G(T,U_e)<0 0, both 0; not strongly positive: X_e 0, G(T,U_e) 0

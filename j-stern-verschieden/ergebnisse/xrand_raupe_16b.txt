@@ -1,0 +1,38 @@
+X fails: cherry (8,10) k=5 a=1 G=1248 bestX=-2
+  T=(0,((((((((((9,(4,2)),7),6),12),11),5),13),14),3),(1,(15,(8,10)))))
+  S=(0,(((((5,11),13),14),3),(1,(15,((8,((((9,(4,2)),7),6),12)),10)))))
+X fails: cherry (15,13) k=8 a=6 G=250854 bestX=-2
+  T=(0,((((((((((11,(6,12)),1),10),7),14),2),3),8),4),(9,(5,(15,13)))))
+  S=(0,((((((((((11,6),1),10),7),14),2),3),8),4),(9,(5,((15,12),13)))))
+X fails: cherry (12,13) k=7 a=4 G=22762 bestX=-2
+  T=(0,(14,(6,(2,(11,(8,(9,(7,(10,(1,(3,(4,(5,(15,(12,13)))))))))))))))
+  S=(0,(14,(6,((((((((((((11,2),8),9),7),10),1),3),4),5),15),13),12))))
+X fails: cherry (5,9) k=5 a=1 G=1248 bestX=-2
+  T=(0,(11,(4,(6,(10,(3,(8,(2,(14,(12,(7,(15,(13,(1,(5,9)))))))))))))))
+  S=(0,(11,(4,(6,(10,(3,(((((((((2,8),14),12),7),15),13),1),5),9)))))))
+X fails: cherry (14,15) k=7 a=4 G=31996 bestX=-2
+  T=(0,((((((((10,(14,15)),7),6),2),9),5),1),(12,(13,(4,(3,(11,8)))))))
+  S=(0,((((((((10,(15,(14,3))),7),6),2),9),5),1),(12,(13,(4,(11,8))))))
+X fails and S is NOT one SPR from T:
+X fails: cherry (11,6) k=5 a=1 G=1440 bestX=-2
+  T=(0,(((((((((3,(9,12)),5),13),4),8),2),15),10),(1,(7,(14,(11,6))))))
+  S=(0,((((2,8),15),10),(1,(7,(14,((11,(13,(((3,(9,12)),5),4))),6))))))
+X fails and S is NOT one SPR from T:
+X fails: cherry (11,2) k=5 a=1 G=2678 bestX=-6
+  T=(0,((((((((((((1,(11,2)),10),4),5),7),15),6),12),14),8),13),(3,9)))
+  S=(0,((12,6),(14,((11,(2,(1,(10,(4,(5,(7,15))))))),((13,8),(3,9))))))
+cases 3259; X failures: S one SPR from T 21, other 2
+  distance 3 in S: cases 1352, X fails 23, Pos<0 0, W1<0 0
+  distance 4 in S: cases 398, X fails 0, Pos<0 0, W1<0 0
+  distance 5 in S: cases 230, X fails 0, Pos<0 0, W1<0 0
+  distance 6 in S: cases 204, X fails 0, Pos<0 0, W1<0 0
+  distance 7 in S: cases 188, X fails 0, Pos<0 0, W1<0 0
+  distance 8 in S: cases 180, X fails 0, Pos<0 0, W1<0 0
+  distance 9 in S: cases 182, X fails 0, Pos<0 0, W1<0 0
+  distance 10 in S: cases 144, X fails 0, Pos<0 0, W1<0 0
+  distance 11 in S: cases 131, X fails 0, Pos<0 0, W1<0 0
+  distance 12 in S: cases 120, X fails 0, Pos<0 0, W1<0 0
+  distance 13 in S: cases 72, X fails 0, Pos<0 0, W1<0 0
+  distance 14 in S: cases 45, X fails 0, Pos<0 0, W1<0 0
+  distance 15 in S: cases 13, X fails 0, Pos<0 0, W1<0 0
+n=16 pairs=4000 R=-6: X fails 23, J★ fails 0, G>=Gain(T,U_f)/2 fails 0

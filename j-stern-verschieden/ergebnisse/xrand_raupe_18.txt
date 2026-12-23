@@ -1,0 +1,29 @@
+X fails: cherry (10,9) k=9 a=6 G=823270 bestX=-2
+  T=(0,((((((15,(10,9)),1),5),8),4),(3,(11,(16,(2,(12,(7,(17,(14,(6,13)))))))))))
+  S=(0,((((((15,(9,(10,6))),1),5),8),4),(3,(11,(16,(2,(12,(7,(17,(14,13))))))))))
+X fails: cherry (11,16) k=7 a=3 G=45030 bestX=-6
+  T=(0,((((((((((3,(11,16)),17),15),5),12),10),13),8),1),(14,(6,(7,(9,(4,2)))))))
+  S=(0,((((((((((3,(11,(16,14))),17),15),5),12),10),13),8),1),(6,(7,(9,(4,2))))))
+X fails: cherry (3,1) k=7 a=3 G=26112 bestX=-2
+  T=(0,(((((((((13,(12,16)),8),6),2),11),10),9),7),(17,(14,(5,(4,(15,(3,1))))))))
+  S=(0,((((((2,6),11),10),9),7),(17,(14,(5,(4,(15,((3,((13,(12,16)),8)),1))))))))
+X fails: cherry (2,5) k=8 a=5 G=347644 bestX=-2
+  T=(0,((12,(7,9)),(17,(6,(3,(11,(8,(15,(14,(16,(10,(1,(4,(13,(2,5)))))))))))))))
+  S=(0,((17,(6,(3,(11,(8,(15,(14,(16,(10,(1,(4,(13,((2,12),5))))))))))))),(7,9)))
+cases 363; X failures: S one SPR from T 4, other 0
+  distance 3 in S: cases 160, X fails 4, Pos<0 0, W1<0 0
+  distance 4 in S: cases 29, X fails 0, Pos<0 0, W1<0 0
+  distance 5 in S: cases 17, X fails 0, Pos<0 0, W1<0 0
+  distance 6 in S: cases 19, X fails 0, Pos<0 0, W1<0 0
+  distance 7 in S: cases 15, X fails 0, Pos<0 0, W1<0 0
+  distance 8 in S: cases 16, X fails 0, Pos<0 0, W1<0 0
+  distance 9 in S: cases 15, X fails 0, Pos<0 0, W1<0 0
+  distance 10 in S: cases 19, X fails 0, Pos<0 0, W1<0 0
+  distance 11 in S: cases 12, X fails 0, Pos<0 0, W1<0 0
+  distance 12 in S: cases 14, X fails 0, Pos<0 0, W1<0 0
+  distance 13 in S: cases 16, X fails 0, Pos<0 0, W1<0 0
+  distance 14 in S: cases 12, X fails 0, Pos<0 0, W1<0 0
+  distance 15 in S: cases 10, X fails 0, Pos<0 0, W1<0 0
+  distance 16 in S: cases 7, X fails 0, Pos<0 0, W1<0 0
+  distance 17 in S: cases 2, X fails 0, Pos<0 0, W1<0 0
+n=18 pairs=600 R=-4: X fails 4, J★ fails 0, G>=Gain(T,U_f)/2 fails 0
