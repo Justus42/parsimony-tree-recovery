@@ -1,6 +1,6 @@
 # Beliebig viele Nachbartausche: T gewinnt im ganzen Bereich n ≥ 3k + 3
 
-**Status: behauptet, nicht geprüft.** Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 6. Satz 1, 2 und 3 sind kurze Handbeweise, Satz A und B sind rechnergestützt (exakt, mit ganzen Zahlen). Nicht in Lean. Kein Mathematiker hat geprüft.
+**Status: behauptet.** Von einer frischen Sitzung gegengelesen und nachgerechnet, keine Lücke gefunden (`../pruefungen/pr-088.md`), ohne Lean. Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 6. Satz 1, 2 und 3 sind kurze Handbeweise, Satz A und B sind rechnergestützt (exakt, mit ganzen Zahlen). Nicht in Lean. Kein Mathematiker hat geprüft.
 **Die ganze Vermutung ist nicht bewiesen.** Satz A und B gelten nur für Bäume S, die aus T durch Nachbartausche mit genügend Abstand entstehen. Neu ist, dass die Zahl der gemeinsamen Blöcke und der Abstand von T und S dabei unbegrenzt sind.
 
 *Block*: gewurzelter Teilbaum, den T und S gemeinsam haben, auch ein einzelnes Blatt. *Nachbartausch* an einer inneren Kante mit den vier Seiten a, b | c, d: ersetzt sie durch a, c | b, d oder a, d | b, c. t = l(x,T), s = l(x,S), Δ(z) = Σ_x z^t(s − t). Die Vermutung für S heißt [z^k]Δ > 0 für k ≥ 1, n ≥ 3k + 3.
@@ -126,10 +126,12 @@ bleibt eine Polynomungleichung in k, die nach Verschieben um k₀ lauter nichtne
 |---|---|---|
 | 1 Startzustände, (K) und P̂ | 80 | 0 |
 | 2 Kugel in sich | 140 Abbildungen, 1.680 Belege | 0 |
-| 3 P̂ nach der letzten Abbildung | 140 Belege | 8 |
+| 3 P̂ nach der letzten Abbildung | 140 Belege | 8 (siehe unter der Tabelle) |
 | 3 dieselben 8 mit jeder möglichen Abbildung davor, und auf den Startzuständen | 1.120 Belege | 0 |
 
-**Schluss.** Wähle ein Ende von W als Wurzel und arbeite die Tausche der Reihe nach ab. U_j besteht aus dem Zustand am Weg bis e_j. Beim Typ (iii) hängt noch der ganze Rest des Weges daran, das ist ein weiterer Block. Also liegt U_j in einem der Fälle von Schritt 1 bis 3 (oder ist U_1), P̂(U_j) ist nichtnegativ, und (5) gibt P⁺. ∎
+Zur Zählung (Hinweis des Prüfers): Die 140 Abbildungen stehen für 210 Fälle, gleiche sind zusammengefasst. Die acht ohne direkten Beleg sind einzeln gezählt zehn, weil N112, N121 und N211 zusammenfallen.
+
+**Schluss.** Wähle ein Ende von W als Wurzel und arbeite die Tausche der Reihe nach ab. U_j besteht aus dem Zustand am Weg bis e_j. Beim Typ (iii) hängt noch der ganze Rest des Weges daran, das ist ein weiterer Block. Also liegt U_j in einem der Fälle von Schritt 1 bis 3 (oder ist U_1), P̂(U_j) ist nichtnegativ, und (5) gibt P⁺, außer bei (2,2,2,2). Dort ist F = 1 und nur k = 1 im Bereich, [z¹]Δ = 2 > 0. ∎
 
 ## 6. Beweis von Satz B
 
@@ -154,7 +156,9 @@ Wähle ein Blatt als Wurzel. In U_j sind nur einige der Kanten aus K schon getau
 - P̂ bei dichten Tauschen und bei beliebigen Paaren: `rooted_pairs.py`, Ausgabe in `ergebnisse/`.
 - P⁺ bei vielen Blöcken: Zufallssuche `search.sh`, 691.187 Paare bis 30 Blätter, keine Verletzung. Mit dem falschen Bereich n ≥ 3k + 2 findet sie 879 Verletzungen bei 250.602 Paaren. Gleitkomma, nur ein Hinweis.
 
-Alle Programme sind in dieser Sitzung entstanden. Eine unabhängige Fassung gibt es noch nicht.
+Alle Programme hier sind in derselben Sitzung entstanden. Eine unabhängige Fassung hat der Prüfer geschrieben (`../pruefungen/pr-088/`), sie bestätigt alle 6.024 Belege und P⁺ bis acht Blöcke. Zwei Hinweise von ihm:
+- `nonneg.py` prüft mit `strict=True` einen Sonderfall nicht (beide Teile null bei k = k₀). Betroffen ist nur `p_plus.py`, die Fassung des Prüfers prüft ihn und kommt zum selben Ergebnis.
+- Die Belege liegen nicht im Repo, die Programme suchen sie bei jedem Lauf neu. Mit einer anderen scipy-Version kann die Suche scheitern, ein falsches „bewiesen“ entsteht daraus nicht.
 
 ## 8. Was fehlt
 
