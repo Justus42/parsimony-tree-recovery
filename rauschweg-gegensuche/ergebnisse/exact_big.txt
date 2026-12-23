@@ -1,0 +1,1 @@
+n=5005 k=1540, a = c = cherry, b, d balanced with 2500 and 2501 leaves: C_2 < 0 (exact)

@@ -94,7 +94,7 @@ Alles Gleitkomma. Die Zahl ist das kleinste F′(r)/(r·F(1)) über acht Stellen
 | 9, 30 | 22 Mio., ebenso, größter bis 14 | **0,0099** |
 | 10, 33 | ein Teil von 40, ebenso, größter bis 15 | **−0,012** (7 Treffer) |
 
-- **Beliebige Paare** bei n = 18 (`full.cpp`, alle Färbungen, Suche): kleinster Wert 0,163, also kaum unter dem der Nachbartausche.
+- **Beliebige Paare** bei n = 18 (`full.cpp`, alle Färbungen, Suche mit nur je rund 9.000 Auswertungen): kleinster Wert 0,163 (Vorlauf, `ergebnisse/full_earlier_run.txt`), also kaum unter dem der Nachbartausche.
 - **Bei k = 9** habe ich um das knappste Paar herum alle S gerechnet, die höchstens zwei Umhängungen von T entfernt sind (rund 3,7 Mio., `two.cpp`, nur C₂): C₂ bleibt positiv, am kleinsten ist es beim Nachbartausch selbst. Auch eine Suche, die T mitverändert, fand nichts (`pairs.cpp`).
 - Der kleinste Anstieg liegt fast immer bei r nahe 0. Mittlere r waren nie der erste Ort, an dem N bricht.
 - **Nicht abgedeckt:** n > 3k + 3 für k = 6 bis 9, für k ≥ 7 Nachbartausche außerhalb der genannten Größen und bei n ≥ 21 die Paare mit mehreren Umbauten für mittlere r.
