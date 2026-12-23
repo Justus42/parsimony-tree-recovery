@@ -51,7 +51,7 @@ Stand 23.12.2026, Claude Opus 5.6, Ideenrunde. **Nichts ist bewiesen, nichts geg
 
 ### Ergebnis
 
-**Eine Idee bleibt übrig, die Flächen-Systeme (I2, geschärft).** Das ist eine Klasse, die viel mehr als Bäume enthält und beim Weglassen von Blättern erhalten bleibt. In allen fertigen Rechnungen gelten in ihr sowohl die
+**Eine Idee bleibt übrig, die Flächen-Systeme (I2, geschärft).** Das ist eine Klasse, die mehr als Bäume enthält und beim Weglassen von Blättern erhalten bleibt. In allen fertigen Rechnungen gelten in ihr sowohl die
 Vermutung als auch der Kirschenschritt J★. Ein Beweis für alle n ist das nicht, und eine Idee dafür habe ich nicht. Die übrigen vier Ideen tragen nicht.
 
 | Idee | Stand | Grund |
@@ -73,18 +73,18 @@ die Regeln echter Bäume: Farbtausch, G(`*`) = min(G(0), G(1)), Schritte höchst
 Jeder Baum S gibt ein solches G. Aus F folgt also J★ und daraus die ganze Vermutung (dieser zweite Schritt ist in Lean geprüft).
 
 **Warum das das Hindernis umgeht.** G° ist G mit zwei Löchern und liegt wieder in K₂. Der Kopplungsterm (B) ist eine Größe auf den Flächen, die Klasse führt ihn also mit. Die Aussage ist linear in G. Für festes T, k, a ist sie
-ein lineares Programm, und eine Lösung des dualen Programms beweist J★ für dieses T gegen **alle** S zugleich.
+ein lineares Programm, und eine Lösung des dualen Programms beweist J★ für dieses T gegen **alle** S zugleich (bei Blöcken: alle S mit denselben Blöcken).
 
 **Was daran neu ist.** Die Klasse ohne S steht schon in `../neuer-zugang/BERICHT.md` („S-freie Vermutung“), Blattpaare ohne Löcher in `../kleine-k/BEWEIS.md`. Neu sind Flächen **mit** Löchern und vor allem, dass der Induktionsschritt selbst in der Klasse zu gelten scheint.
 `neuer-zugang`, Abschnitt 6, Punkt 2, nennt genau diesen Schritt als fehlend.
 
-**Gerechnet** (Gleitkomma, danach untere Schranke in ganzen Zahlen. Für echte Bäume ist der Wert ganzzahlig, eine Schranke über −1 genügt also für „≥ 0“). Der kleinste Wert war immer 0, angenommen bei G = T:
+**Gerechnet** (Gleitkomma, danach untere Schranke in ganzen Zahlen. Für echte Bäume ist der Wert ganzzahlig, eine Schranke über −1 genügt also für „≥ 0“). Der kleinste Wert war im Rahmen der Rechengenauigkeit immer 0, das ist der Wert bei G = T:
 
 | Was | Bäume T | n, k | untere Schranke |
 |---|---|---|---|
 | J★ | alle Formen, alle Kirschen | n = 6, 7, 8, k bis n − 1 | über −0,01 |
-| J★ | 12 Fälle, vier der sechs Formen (die übrigen nicht fertig) | n = 9, k = 2 und 3 | über −0,01 |
-| J★ | acht Blöcke, Kirsche nur in T | 14, 3 und 15, 4 | über −0,01 |
+| J★ | sechs Kirschen aus vier der sechs Formen (Rest nicht fertig) | n = 9, k = 2 und 3 | über −0,01 |
+| J★ | acht Blöcke, Kirsche aus zwei einzelnen Blättern, je eine Form | 14, 3 und 15, 4 | über −0,01 |
 | J★ | neun Kirschen, zwei Formen, je eine Kirsche | 18, 5 | über −0,01 |
 | J★ | 407 Zufallsfälle mit sieben Blöcken, a von 0 bis 9 | n = 10 bis 31 | über −0,3 |
 | Vermutung | neun Blöcke zu drei Blättern | 27, 8 | über −0,01 |
