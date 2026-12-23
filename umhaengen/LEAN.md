@@ -1,7 +1,7 @@
 # Satz A in Lean
 
-**Status: behauptet.** Stand 23.12.2026, Claude Opus 5.6, Beweiser für Lean in Runde 6. Text und Lean-Code stammen von einer KI, kein Mathematiker hat sie geprüft.
-Lean hat den Beweis angenommen. Ob die Aussage in Lean das Gemeinte sagt, muss noch eine unbeteiligte Sitzung vergleichen.
+**Status: geprüft** nach Abschnitt 4 des Protokolls, Urteil in `../pruefungen/pr-080.md` zu Commit `c703ab0`. Das gilt für die Lean-Sätze, die Zusatzsätze sind nur als Wenn-dann-Sätze geprüft.
+Stand 23.12.2026, Claude Opus 5.6, Beweiser für Lean in Runde 6. Text und Lean-Code stammen von einer KI, kein Mathematiker hat sie geprüft.
 
 > **Satz A.** Sei k ≥ 1, T ein binärer Baum mit n ≥ 3k + 3 Blättern, und S entstehe aus T, indem man einen Teilbaum abschneidet und an einer Kante des Restes
 > wieder ansetzt. Ist S nicht derselbe Baum wie T, dann ist l(A_k(T), S) > l(A_k(T), T).
