@@ -65,7 +65,7 @@ A(T) hängt nur von der **Form** von T ab, also nicht von den Blattnamen: Vertau
 auch für zwei gleiche, eine Tabelle (g, φ, θ, ε) mit A + B > −ε zu haben. Verschiedene Paare dürfen verschiedene Tabellen haben.
 
 Neu gegenüber `../schranke-4-25k/BEWEIS.md` ist, dass die Zahlen von w abhängen dürfen und dass θ und η das t an einer Stelle mit dem s an einer Nachbarstelle vergleichen. w und die Nachbarschaft sind für beide Bäume dieselben. Ohne w fand das lineare Programm schon bei n = 9, k = 2 keine Tabelle.
-Meist reicht η = 0. Nur für einige sehr gleichmäßige Formen bei n = 15 wurde η gebraucht.
+Meist reicht η = 0. Gebraucht wurde η für einige sehr gleichmäßige Formen bei n = 15 und für die großen Gruppen, in denen Formen auch mit sich selbst verglichen werden, bei n = 17 (ohne η müsste man sie viel feiner teilen).
 
 ## 4. Die beiden Minima sind Minimalschnitte (n = 15, 16, 17)
 
@@ -93,7 +93,7 @@ die Kosten mit der Größe der Klasse malnehmen. Verbunden sind zwei Klassen, we
 |---|---|---|---|---|
 | 15, 4 | 265 | 70.225 | 79 | 2 |
 | 16, 4 | 552 | 304.704 | 10 | 0 |
-| 17, 4 | 1.132 | 1.281.424 | @@N17@@ | 0 |
+| 17, 4 | 1.132 | 1.281.424 | 10 | 3 |
 
 Am Rand n = 15 ist es am knappsten: Für die 47 gleichmäßigsten Formen mit 6 oder 7 Kirschen (Kirsche = zwei Blätter am selben inneren Knoten) braucht man viele kleine Gruppen, danach wird es leichter.
 
@@ -153,8 +153,7 @@ k = 2 und k = 3 im ganzen Bereich. Dafür gibt es schon fremde Ergebnisse (`../l
     ./check_flows /tmp/shapes_15.txt 4 tabellen/ft15_3
     ./check_cert  /tmp/shapes_15.txt 4 tabellen/n15/*.txt
 
-Der Liste der Formen muss man nicht glauben, die Vollständigkeit prüft das Programm. Dauer mit vier Kernen: n = 15 etwa 3 Minuten, n = 16 etwa 10, n = 17 @@T17@@, n = 18 bis 20 je 5 bis 20 Minuten. Mit mehreren Aufrufen lässt sich das aufteilen, dann muss
-man die Paare selbst zusammenzählen (bei n = 16 und 17 so geschehen, siehe die Ausgaben).
+Der Liste der Formen muss man nicht glauben, die Vollständigkeit prüft das Programm. Dauer mit einem Kern: n = 15 etwa 2 Minuten, n = 16 etwa 5, n = 17 @@T17@@, n = 18 bis 20 je @@T20@@.
 
 Die Tabellen hat `suche/search_cert.py` oder ein Vorläufer davon gefunden, mit Gleitkommazahlen. Darauf kommt es für den Beweis nicht an. `make_flow_table.py` findet die Fluss-Tabellen.
 
