@@ -9,7 +9,7 @@ for f in sorted(glob.glob(d+'/fam_*.txt')):
         if float(m[6]) < x[2]: x[2:] = [float(m[6]), m[7]]
 for (n, nm), x in sorted(fam.items()): print(f'fam n={n} {nm}: pairs {x[0]}, E<=0 {x[1]}, min r {x[2]:.5f}  {x[3][:150]}')
 prof = defaultdict(lambda: (9, ''))
-for f in sorted(glob.glob(d+'/anneal_*.txt')):
+for f in sorted(glob.glob(d+'/anneal*.txt')):
     for l in open(f):
         if l.startswith('RESULT'): print(l[:150].rstrip()); n = int(re.search(r'n=(\d+)', l)[1])
         m = re.match(r'  missing splits (\d+): min (\w) (\S+) (.*)', l)
