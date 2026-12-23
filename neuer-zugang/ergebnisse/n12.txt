@@ -1,0 +1,2 @@
+   OPEN (0, (((((1, 2), (3, 7)), ((4, 8), (9, 10))), (5, 11)), 6)) orbits 32 mean: LP -46.3446 exact bound -46.3456; levels: LP -1.3483 exact bound -1.3483; edges: LP 0.0000 exact bound -0.0031;
+n=12 k=3 part 0/1: shapes 37, proved by {'mean': 28, 'levels': 8}, open 1, smallest exact bound 0.0396, 10 s

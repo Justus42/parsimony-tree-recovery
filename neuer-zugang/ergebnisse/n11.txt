@@ -1,0 +1,1 @@
+n=11 k=2 part 0/1: shapes 18, proved by {'mean': 18}, open 0, smallest exact bound 0.1545, 1 s
