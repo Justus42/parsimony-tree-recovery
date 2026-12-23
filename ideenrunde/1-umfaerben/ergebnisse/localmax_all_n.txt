@@ -1,0 +1,13 @@
+r=1: 14 profiles, 9 alive
+   4t - 1n: converged after 3 rounds: 4t - 1n >= 0 for all n >= 2
+   39t - 10n: diverges
+r=2: 41 profiles, 16 alive
+   3t - 1n: converged after 4 rounds: 3t - 1n >= 0 for all n >= 2
+   29t - 10n: diverges
+r=3: 81 profiles, 22 alive
+   8t - 3n: converged after 6 rounds: 8t - 3n >= -1 for all n >= 2
+   13t - 5n: diverges
+r=4: 142 profiles, 29 alive
+   5t - 2n: converged after 8 rounds: 5t - 2n >= -1 for all n >= 2
+   12t - 5n: diverges
+   7t - 3n: diverges

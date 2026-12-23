@@ -1,0 +1,3 @@
+n=8 k=2 r=2 shapes 4 pairs 41576: flow missing for 34, of these 2 because R_k < R_{k-1}
+n=9 k=2 r=2 shapes 6 pairs 810804: flow missing for 0, of these 0 because R_k < R_{k-1}
+n=9 k=2 r=1 shapes 6 pairs 810804: flow missing for 0, of these 0 because R_k < R_{k-1}

@@ -1,0 +1,19 @@
+// Idea 6: how many leaves must be changed to get from a source (t<=k-1<s or s<=k-1<t) to the nearest sink (t<=k<s or s<=k<t)?
+// T, S random trees over m common blocks that are cherries (3 classes: 00, 01, 11), with j single leaves; k = (n-3)/3. Hill climbing on S and T.
+// Usage: radius cherries singles seed secs
+#include <bits/stdc++.h>
+using namespace std; int m, W, C; vector<int> mul; typedef vector<array<int,2>> Ch; struct TT { Ch c; int root; };
+static string str(const TT& t, int v) { return t.c[v][0] < 0 ? to_string(v) : "(" + str(t, t.c[v][0]) + "," + str(t, t.c[v][1]) + ")"; }
+static TT rnd(mt19937& g) { TT t; t.c.assign(m, {-1, -1}); vector<int> f(m - 1); iota(f.begin(), f.end(), 0); while (f.size() > 1) { int a = g() % f.size(), x = f[a]; f.erase(f.begin() + a); int b = g() % f.size(); t.c.push_back({x, f[b]}); f[b] = t.c.size() - 1; } t.root = f[0]; return t; }
+static void mut(TT& t, mt19937& g) { if (g() & 1) { int a = g() % (m - 1), b = g() % (m - 1); for (size_t p = m; p < t.c.size(); p++) for (int& v : t.c[p]) v = v == a ? b : v == b ? a : v; return; }
+  for (int q = 0; q < 200; q++) { int p = m + g() % (t.c.size() - m), e = g() & 1, c = t.c[p][e]; if (t.c[c][0] < 0) continue; swap(t.c[p][1 - e], t.c[c][g() & 1]); return; } }
+static vector<vector<uint8_t>> st; static vector<uint8_t> base;
+static vector<uint8_t> eval(const TT& U) { vector<uint8_t> L = base; function<vector<uint8_t>(int)> go = [&](int v) { if (v < m) return st[v]; auto a = go(U.c[v][0]), b = go(U.c[v][1]); for (int x = 0; x < W; x++) { uint8_t i = a[x] & b[x], z = !i; a[x] = i | (uint8_t)(3 * z); L[x] += z; } return a; }; auto a = go(U.root); for (int x = 0; x < W; x++) L[x] += !(a[x] & st[m - 1][x]); return L; }
+int main(int c, char** a) { C = atoi(a[1]); int j = atoi(a[2]); mt19937 g(atoi(a[3])); double secs = atof(a[4]); m = C + j; int n = 2 * C + j, k = (n - 3) / 3; vector<int> q(m); mul.assign(m + 1, 1); for (int i = 0; i < m; i++) { q[i] = i < C ? 3 : 2; mul[i + 1] = mul[i] * q[i]; } W = mul[m];
+  st.assign(m, vector<uint8_t>(W)); base.assign(W, 0); for (int x = 0; x < W; x++) for (int i = 0; i < m; i++) { int o = x / mul[i] % q[i]; st[i][x] = q[i] == 3 ? (o == 0 ? 1 : o == 1 ? 3 : 2) : o + 1; base[x] += q[i] == 3 && o == 1; }
+  auto score = [&](const TT& T, const TT& S, int& far) { auto t = eval(T), s = eval(S); if (t == s) return 0.; auto in = [&](int x, int h) { return (t[x] <= h && s[x] > h) || (s[x] <= h && t[x] > h); }; vector<int8_t> d(W, -1); vector<int> Q; for (int x = 0; x < W; x++) if (in(x, k)) { d[x] = 0; Q.push_back(x); }
+    for (size_t i = 0; i < Q.size(); i++) { int x = Q[i]; for (int b = 0; b < m; b++) { int o = x / mul[b] % q[b]; for (int p = max(0, o - 1); p <= min(q[b] - 1, o + 1); p++) { int y = x + (p - o) * mul[b]; if (d[y] < 0) { d[y] = d[x] + 1; Q.push_back(y); } } if (q[b] == 2) continue; } }
+    far = 0; long cnt = 0; for (int x = 0; x < W; x++) if (in(x, k - 1)) { if (d[x] > far) far = d[x], cnt = 0; cnt += d[x] == far; } return far + min(0.99, cnt / 1000.); };
+  auto t0 = chrono::steady_clock::now(); auto el = [&] { return chrono::duration<double>(chrono::steady_clock::now() - t0).count(); }; int best = 0; string w; long pairs = 0; map<int, long> hist;
+  while (el() < secs) { TT T = rnd(g), S = rnd(g); int f; double v = score(T, S, f); for (int it = 0; it < 60 && el() < secs; it++) { TT T2 = T, S2 = S; mut(g() & 1 ? T2 : S2, g); if (g() % 3 == 0) mut(g() & 1 ? T2 : S2, g); int f2; double u = score(T2, S2, f2); pairs++; hist[f2]++; if (u >= v) { v = u; T = T2; S = S2; f = f2; } if (f2 > best) { best = f2; w = "T=" + str(T2, T2.root) + " S=" + str(S2, S2.root); } } }
+  printf("n=%d k=%d cherries %d singles %d pairs %ld: farthest source %d leaves  %s | ", n, k, C, j, pairs, best, w.c_str()); for (auto& h : hist) printf("%d:%ld ", h.first, h.second); puts(""); }
