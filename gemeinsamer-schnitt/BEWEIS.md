@@ -61,7 +61,14 @@ Der Induktionsschritt und die Tests aus `../verschmelzen/BEWEIS.md`, Abschnitte 
 Also darf man annehmen, dass Seite 1 keinen solchen Block hat. `instances.py` listet das auf, bis auf Umbenennen. `check_instances.py` vergleicht die Liste für m = 6, 7, 8 mit der unabhängig erzeugten Paarliste aus `../sieben-bloecke/pairs.py`: Es fehlt nichts.
 Einige Fälle stehen doppelt in der Liste, das schadet nicht.
 
-@TABLE@
+| Blöcke | Einträge | bewiesen | Familien mit einer Variablen | Programm |
+|---|---|---|---|---|
+| 6 | 1 | 1 | 4.933 | `merge_w`, dazu exakt |
+| 7 | 8 | 8 | 284.570 | `merge_w`, dazu exakt |
+| 8 | 111 | 111 | 27.751.025 | `merge_w`, drei Einträge zusätzlich exakt |
+| 9 | 1.575 | 1.575 | 2.721.428.990 | `merge_w`, etwa 45 Minuten auf 4 Kernen |
+
+„Exakt“ heißt: `check.py prove` mit dem ganzzahligen Programm `../verschmelzen/merge_check.py`. **Für neun Blöcke gibt es keine exakte Gegenrechnung**, und beide Programme stammen von mir. Ausgaben in `ergebnisse/`.
 
 Damit ist Satz E bewiesen, soweit Text und Programme stimmen. ∎
 
