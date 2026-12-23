@@ -1,0 +1,317 @@
+# Outputs of the review programs, 23 Dec 2026, tables of commit 3c2dfbc
+
+## mincut, n = 9
+n = 9: 6 shapes, same set as the own enumeration
+e17e6c30d8.txt: 6 x 6, accepted 36, min A = 114, min B = -148, min A+B = -34, eps = 100000
+n = 9, k = 2: 36 of 36 ordered pairs of shapes accepted, 6 of 6 pairs (i,i)
+COMPLETE
+
+## mincut, n = 10
+n = 10: 11 shapes, same set as the own enumeration
+0c76e52919.txt: 5 x 5, accepted 25, min A = 3574789, min B = 6726094, min A+B = 10300883, eps = 100000
+1a3b0739d8.txt: 3 x 2, accepted 6, min A = 5434297, min B = 8645129, min A+B = 14079426, eps = 100000
+3e25262e1f.txt: 1 x 10, accepted 10, min A = 13503417, min B = 5699023, min A+B = 19202440, eps = 100000
+46cc139124.txt: 5 x 5, accepted 25, min A = -508, min B = 484, min A+B = -24, eps = 100000
+58b56fbf88.txt: 2 x 3, accepted 6, min A = 4287362, min B = 3153823, min A+B = 7441185, eps = 100000
+680d0e63b2.txt: 1 x 1, accepted 1, min A = -123, min B = 123, min A+B = 0, eps = 100000
+8aa000a762.txt: 2 x 2, accepted 4, min A = 375, min B = -398, min A+B = -23, eps = 100000
+9db5934e22.txt: 5 x 5, accepted 25, min A = 12055480, min B = 4315406, min A+B = 16370886, eps = 100000
+b15515c76e.txt: 10 x 1, accepted 10, min A = 16855277, min B = 8501056, min A+B = 25356333, eps = 100000
+c01d18a452.txt: 3 x 3, accepted 9, min A = 220, min B = -285, min A+B = -65, eps = 100000
+n = 10, k = 2: 121 of 121 ordered pairs of shapes accepted, 11 of 11 pairs (i,i)
+COMPLETE
+
+## mincut, n = 12
+n = 12: 37 shapes, same set as the own enumeration
+51062c144b.txt: 25 x 25, accepted 625, min A = -99, min B = -222, min A+B = -321, eps = 100000
+5e75c2928d.txt: 2 x 2, accepted 4, min A = 106, min B = -109, min A+B = -3, eps = 100000
+90c13cafbc.txt: 10 x 27, accepted 270, min A = 3302068, min B = 3210506, min A+B = 6512574, eps = 100000
+c859c560a5.txt: 10 x 10, accepted 100, min A = 275, min B = -580, min A+B = -305, eps = 100000
+cdc183c2e0.txt: 25 x 12, accepted 300, min A = 11529494, min B = 15458992, min A+B = 26988486, eps = 100000
+e9420d8cdf.txt: 2 x 35, accepted 70, min A = 4060968, min B = 68280672, min A+B = 72341640, eps = 100000
+n = 12, k = 3: 1369 of 1369 ordered pairs of shapes accepted, 37 of 37 pairs (i,i)
+COMPLETE
+
+## mincut, n = 13
+n = 13: 66 shapes, same set as the own enumeration
+01d358e025.txt: 6 x 60, accepted 360, min A = 39647680, min B = 9760697, min A+B = 49408377, eps = 100000
+180ffd3ce2.txt: 24 x 42, accepted 1008, min A = 4600373, min B = 537816, min A+B = 5138189, eps = 100000
+57e88f3120.txt: 18 x 18, accepted 324, min A = 3586, min B = -3942, min A+B = -356, eps = 100000
+5f0b55590f.txt: 18 x 18, accepted 324, min A = -2003, min B = 1306, min A+B = -697, eps = 100000
+6a4e1f008f.txt: 24 x 24, accepted 576, min A = 2618, min B = -2826, min A+B = -208, eps = 100000
+72f1285951.txt: 18 x 18, accepted 324, min A = 4285538, min B = 6238325, min A+B = 10523863, eps = 100000
+86633926aa.txt: 6 x 6, accepted 36, min A = -2223, min B = 2189, min A+B = -34, eps = 100000
+a20abc3a24.txt: 18 x 18, accepted 324, min A = 4175769, min B = 5152144, min A+B = 9327913, eps = 100000
+e26dea87c4.txt: 36 x 30, accepted 1080, min A = 12608464, min B = 24054901, min A+B = 36663365, eps = 100000
+n = 13, k = 3: 4356 of 4356 ordered pairs of shapes accepted, 66 of 66 pairs (i,i)
+COMPLETE
+
+## mincut, n = 14
+n = 14: 135 shapes, same set as the own enumeration
+083fc3ef95.txt: 54 x 54, accepted 2916, min A = -6421, min B = -3827, min A+B = -10248, eps = 10000000
+10dbcfb64e.txt: 24 x 111, accepted 2664, min A = 10580097, min B = 6423419, min A+B = 17003516, eps = 100000
+17e24892c4.txt: 55 x 55, accepted 3025, min A = 29856, min B = -33682, min A+B = -3826, eps = 10000000
+17ed4518b0.txt: 14 x 13, accepted 182, min A = 15215125, min B = 12032705, min A+B = 27247830, eps = 100000
+51475719f7.txt: 27 x 27, accepted 729, min A = 7209328, min B = 7080612, min A+B = 14289940, eps = 100000
+653a7bdb24.txt: 13 x 13, accepted 169, min A = 1821, min B = -6186, min A+B = -4365, eps = 10000000
+69a32a248e.txt: 2 x 133, accepted 266, min A = 46341433, min B = 12703665, min A+B = 59045098, eps = 100000
+6aa5db673f.txt: 14 x 13, accepted 182, min A = 8882865, min B = 14628141, min A+B = 23511006, eps = 100000
+7a16cc8ca2.txt: 13 x 14, accepted 182, min A = 6943743, min B = 12735375, min A+B = 19679118, eps = 100000
+8ae4395c14.txt: 13 x 13, accepted 169, min A = 7868, min B = -8829, min A+B = -961, eps = 100000
+8ed4b74adb.txt: 54 x 81, accepted 4374, min A = 3833072, min B = 14173276, min A+B = 18006348, eps = 100000
+a9cb16b848.txt: 13 x 14, accepted 182, min A = 1022963, min B = 2115101, min A+B = 3138064, eps = 100000
+b39abaf24b.txt: 2 x 2, accepted 4, min A = 940, min B = -993, min A+B = -53, eps = 10000000
+ba039066e9.txt: 27 x 27, accepted 729, min A = 5428624, min B = 3602570, min A+B = 9031194, eps = 100000
+eacbf3e5ee.txt: 55 x 80, accepted 4400, min A = 2683741, min B = 2221152, min A+B = 4904893, eps = 100000
+fc4779590c.txt: 24 x 24, accepted 576, min A = 43129, min B = -46673, min A+B = -3544, eps = 10000000
+n = 14, k = 3: 18225 of 18225 ordered pairs of shapes accepted, 135 of 135 pairs (i,i)
+COMPLETE
+
+## mincut, n = 15
+n = 15: 265 shapes, same set as the own enumeration
+au15_043d8138e1.txt: 1 x 1, accepted 1, min A = 224704545, min B = 252854521, min A+B = 477559066, eps = 100000
+au15_0bcf355079.txt: 4 x 5, accepted 20, min A = 73640326, min B = 53232392, min A+B = 126872718, eps = 100000
+au15_12ee2d9501.txt: 2 x 1, accepted 2, min A = 68858130, min B = 75143173, min A+B = 144001303, eps = 100000
+au15_16e414125b.txt: 1 x 2, accepted 2, min A = 22648483, min B = 125444476, min A+B = 148092959, eps = 100000
+au15_19abafc924.txt: 1 x 1, accepted 1, min A = -4412, min B = 4412, min A+B = 0, eps = 100000
+au15_245afc2fe4.txt: 18 x 18, accepted 324, min A = 7197393, min B = 8348552, min A+B = 15545945, eps = 100000
+au15_27f58239f4.txt: 1 x 1, accepted 1, min A = 102511079, min B = 77733327, min A+B = 180244406, eps = 100000
+au15_31cf75ba15.txt: 2 x 1, accepted 2, min A = 125342592, min B = 88217793, min A+B = 213560385, eps = 100000
+au15_344137a180.txt: 2 x 2, accepted 4, min A = 13058476, min B = 33053705, min A+B = 46112181, eps = 100000
+au15_3be01fe428.txt: 5 x 4, accepted 20, min A = 25567468, min B = 46652416, min A+B = 72219884, eps = 100000
+au15_3f4dd44ac5.txt: 1 x 2, accepted 2, min A = 10568295, min B = 47812133, min A+B = 58380428, eps = 100000
+au15_42fce68126.txt: 1 x 1, accepted 1, min A = -5385, min B = 5385, min A+B = 0, eps = 100000
+au15_4563ef16fa.txt: 2 x 2, accepted 4, min A = 331, min B = -1138, min A+B = -807, eps = 100000
+au15_4934ac9079.txt: 1 x 2, accepted 2, min A = 32518105, min B = 50300622, min A+B = 82818727, eps = 100000
+au15_49645354e4.txt: 9 x 9, accepted 81, min A = 65357700, min B = 52730166, min A+B = 118087866, eps = 100000
+au15_4c03fd5516.txt: 2 x 2, accepted 4, min A = -16111, min B = 15962, min A+B = -149, eps = 100000
+au15_4f7d06457c.txt: 3 x 3, accepted 9, min A = 16051875, min B = 23347589, min A+B = 39399464, eps = 100000
+au15_528f316312.txt: 1 x 1, accepted 1, min A = -16202, min B = 16202, min A+B = 0, eps = 100000
+au15_54282efed3.txt: 1 x 1, accepted 1, min A = 143260341, min B = 75604182, min A+B = 218864523, eps = 100000
+au15_55178b784d.txt: 1 x 1, accepted 1, min A = 110547828, min B = 98279574, min A+B = 208827402, eps = 100000
+au15_553c51bc7a.txt: 1 x 1, accepted 1, min A = 97896456, min B = 103860898, min A+B = 201757354, eps = 100000
+au15_59042c0496.txt: 3 x 3, accepted 9, min A = 11636307, min B = 7926510, min A+B = 19562817, eps = 100000
+au15_5e9849d02a.txt: 5 x 5, accepted 25, min A = 2549, min B = -3319, min A+B = -770, eps = 100000
+au15_61d44434d9.txt: 1 x 1, accepted 1, min A = 12377, min B = -12377, min A+B = 0, eps = 100000
+au15_685652660e.txt: 1 x 1, accepted 1, min A = 33684147, min B = 77352158, min A+B = 111036305, eps = 100000
+au15_6c91b65855.txt: 1 x 1, accepted 1, min A = 107220977, min B = 133429285, min A+B = 240650262, eps = 100000
+au15_76af44e7c3.txt: 9 x 9, accepted 81, min A = 20121, min B = -21265, min A+B = -1144, eps = 100000
+au15_798e66744f.txt: 1 x 1, accepted 1, min A = 3036, min B = -3036, min A+B = 0, eps = 100000
+au15_79b88e3541.txt: 1 x 2, accepted 2, min A = 72830197, min B = 53087106, min A+B = 125917303, eps = 100000
+au15_80f92a342a.txt: 1 x 1, accepted 1, min A = 98979242, min B = 45552421, min A+B = 144531663, eps = 100000
+au15_830f2974ac.txt: 4 x 5, accepted 20, min A = 10116100, min B = 45745161, min A+B = 55861261, eps = 100000
+au15_871a5acd7a.txt: 2 x 1, accepted 2, min A = 61604666, min B = 6122059, min A+B = 67726725, eps = 100000
+au15_8c0e152b9f.txt: 5 x 4, accepted 20, min A = 23754154, min B = 31262755, min A+B = 55016909, eps = 100000
+au15_90f21215fd.txt: 5 x 4, accepted 20, min A = 37753167, min B = 40178983, min A+B = 77932150, eps = 100000
+au15_963d810a51.txt: 3 x 2, accepted 6, min A = 51482463, min B = 23603834, min A+B = 75086297, eps = 100000
+au15_974936ea4b.txt: 4 x 4, accepted 16, min A = -32736, min B = 32192, min A+B = -544, eps = 100000
+au15_a1861b5163.txt: 2 x 2, accepted 4, min A = -4237, min B = 4118, min A+B = -119, eps = 100000
+au15_b1842d9ed7.txt: 3 x 2, accepted 6, min A = 18801368, min B = 18395482, min A+B = 37196850, eps = 100000
+au15_b22304f77c.txt: 1 x 1, accepted 1, min A = 8383, min B = -8383, min A+B = 0, eps = 100000
+au15_b2e5331857.txt: 9 x 9, accepted 81, min A = 38064943, min B = 82500712, min A+B = 120565655, eps = 100000
+au15_b3424ab292.txt: 2 x 2, accepted 4, min A = 59244289, min B = 43729617, min A+B = 102973906, eps = 100000
+au15_b3e1c7978a.txt: 6 x 5, accepted 30, min A = 109855991, min B = 92342246, min A+B = 202198237, eps = 100000
+au15_b58a7ccb82.txt: 2 x 3, accepted 6, min A = 24379429, min B = 39791090, min A+B = 64170519, eps = 100000
+au15_c69d82130e.txt: 18 x 18, accepted 324, min A = 6574294, min B = 4190231, min A+B = 10764525, eps = 100000
+au15_ccd458f483.txt: 1 x 1, accepted 1, min A = 55057815, min B = 71567221, min A+B = 126625036, eps = 100000
+au15_d4b283df3d.txt: 1 x 1, accepted 1, min A = 53824087, min B = 37114905, min A+B = 90938992, eps = 100000
+au15_d84fa75f39.txt: 2 x 2, accepted 4, min A = 65001555, min B = 77027799, min A+B = 142029354, eps = 100000
+au15_e53daa8454.txt: 1 x 1, accepted 1, min A = 48629997, min B = 21194106, min A+B = 69824103, eps = 100000
+au15_e74c0665d4.txt: 2 x 3, accepted 6, min A = 9967389, min B = 23385259, min A+B = 33352648, eps = 100000
+au15_e7aa2ab5d0.txt: 1 x 1, accepted 1, min A = 140272397, min B = 179572721, min A+B = 319845118, eps = 100000
+au15_e8928e2fc4.txt: 9 x 9, accepted 81, min A = 3879595, min B = 5482631, min A+B = 9362226, eps = 100000
+au15_ea62d5a0d6.txt: 1 x 1, accepted 1, min A = 63613540, min B = 41620713, min A+B = 105234253, eps = 100000
+au15_eb8bad9dc3.txt: 2 x 2, accepted 4, min A = 135173981, min B = 46285332, min A+B = 181459313, eps = 100000
+au15_ee75e82ab9.txt: 2 x 1, accepted 2, min A = 33120280, min B = 30295796, min A+B = 63416076, eps = 100000
+au15_ef49a278b8.txt: 9 x 9, accepted 81, min A = 7209464, min B = 6624700, min A+B = 13834164, eps = 100000
+au15_f3169949ee.txt: 5 x 6, accepted 30, min A = 53154349, min B = 84693793, min A+B = 137848142, eps = 100000
+au15_f450131019.txt: 4 x 5, accepted 20, min A = 33511604, min B = 20023154, min A+B = 53534758, eps = 100000
+au15_ff5f9b27d2.txt: 1 x 1, accepted 1, min A = 39800043, min B = 55375542, min A+B = 95175585, eps = 100000
+ax15_b00e871030.txt: 9 x 9, accepted 81, min A = 28782, min B = -34365, min A+B = -5583, eps = 10000000
+ax15b_80ef5511fd.txt: 8 x 8, accepted 64, min A = 33280, min B = -41192, min A+B = -7912, eps = 10000000
+c15b_2_2.txt: 76 x 76, accepted 5776, min A = 12306, min B = -13762, min A+B = -1456, eps = 500000
+c15b_2_5.txt: 76 x 109, accepted 8284, min A = 90041903, min B = 35376011, min A+B = 125417914, eps = 500000
+c15b_2_6.txt: 76 x 80, accepted 6080, min A = 134771491, min B = 46907769, min A+B = 181679260, eps = 500000
+c15b_6_2.txt: 80 x 76, accepted 6080, min A = 39389842, min B = 53486396, min A+B = 92876238, eps = 500000
+c15d_5_2.txt: 109 x 76, accepted 8284, min A = 24153735, min B = 32668431, min A+B = 56822166, eps = 500000
+c15d_5_5.txt: 109 x 109, accepted 11881, min A = 7278, min B = -7737, min A+B = -459, eps = 500000
+c15d_5_60.txt: 109 x 36, accepted 3924, min A = 27932477, min B = 7425628, min A+B = 35358105, eps = 500000
+c15d_5_62.txt: 109 x 33, accepted 3597, min A = 11674413, min B = 50853084, min A+B = 62527497, eps = 500000
+c15d_5_7.txt: 109 x 11, accepted 1199, min A = 186897643, min B = 243239906, min A+B = 430137549, eps = 500000
+c15d_60_5.txt: 36 x 109, accepted 3924, min A = 17905841, min B = 56700885, min A+B = 74606726, eps = 500000
+c15d_60_62.txt: 36 x 33, accepted 1188, min A = 42872388, min B = 23188109, min A+B = 66060497, eps = 500000
+c15d_60_7.txt: 36 x 11, accepted 396, min A = 1367623, min B = 60412730, min A+B = 61780353, eps = 500000
+c15d_62_5.txt: 33 x 109, accepted 3597, min A = 43645382, min B = 58421362, min A+B = 102066744, eps = 500000
+c15d_62_60.txt: 33 x 36, accepted 1188, min A = 29930895, min B = 3045437, min A+B = 32976332, eps = 500000
+c15d_62_62.txt: 33 x 33, accepted 1089, min A = 9977, min B = -10846, min A+B = -869, eps = 500000
+c15d_62_7.txt: 33 x 11, accepted 363, min A = 12119784, min B = 147262578, min A+B = 159382362, eps = 500000
+c15d_7_5.txt: 11 x 109, accepted 1199, min A = 294701441, min B = 160032778, min A+B = 454734219, eps = 500000
+c15d_7_60.txt: 11 x 36, accepted 396, min A = 162805179, min B = 50228459, min A+B = 213033638, eps = 500000
+c15d_7_62.txt: 11 x 33, accepted 363, min A = 120076595, min B = 90249655, min A+B = 210326250, eps = 500000
+n = 15, k = 4: 70225 of 70225 ordered pairs of shapes accepted, 265 of 265 pairs (i,i)
+COMPLETE
+
+## mincut, n = 16
+n = 16: 552 shapes, same set as the own enumeration
+au16_049d1a9412.txt: 52 x 52, accepted 2704, min A = -24890, min B = 19225, min A+B = -5665, eps = 100000
+au16_2456b8bb75.txt: 183 x 183, accepted 33489, min A = 10786, min B = -20570, min A+B = -9784, eps = 100000
+au16_357a696a91.txt: 4 x 548, accepted 2192, min A = 525209183, min B = 191142575, min A+B = 716351758, eps = 100000
+au16_44a62462e7.txt: 107 x 445, accepted 47615, min A = 143512093, min B = 216877077, min A+B = 360389170, eps = 100000
+au16_8bd303e2e0.txt: 107 x 107, accepted 11449, min A = -31631, min B = 29449, min A+B = -2182, eps = 100000
+au16_98eca50836.txt: 206 x 346, accepted 71276, min A = 4278165, min B = 3575852, min A+B = 7854017, eps = 100000
+au16_9ff29cf410.txt: 52 x 500, accepted 26000, min A = 32701338, min B = 12679252, min A+B = 45380590, eps = 100000
+au16_e143c5f398.txt: 183 x 369, accepted 67527, min A = 8544981, min B = 1087358, min A+B = 9632339, eps = 100000
+au16_e492e07bf7.txt: 4 x 4, accepted 16, min A = -1067, min B = 767, min A+B = -300, eps = 100000
+au16_e9e30d2303.txt: 206 x 206, accepted 42436, min A = 5489, min B = -9130, min A+B = -3641, eps = 100000
+n = 16, k = 4: 304704 of 304704 ordered pairs of shapes accepted, 552 of 552 pairs (i,i)
+COMPLETE
+
+## mincut, n = 17
+n = 17: 1132 shapes, same set as the own enumeration
+05981e5514.txt: 360 x 360, accepted 129600, min A = -5873828, min B = -1829417, min A+B = -7703245, eps = 10000000
+32d90e6dc5.txt: 144 x 144, accepted 20736, min A = -68335, min B = 18856, min A+B = -49479, eps = 10000000
+au17_3abb9b22b0.txt: 360 x 772, accepted 277920, min A = 11415523, min B = 255976, min A+B = 11671499, eps = 100000
+au17_5c5e32637d.txt: 23 x 23, accepted 529, min A = 9120, min B = -10118, min A+B = -998, eps = 100000
+au17_6a7f9f4ecb.txt: 182 x 950, accepted 172900, min A = 11165142, min B = 16430704, min A+B = 27595846, eps = 100000
+au17_81434ccfcd.txt: 144 x 988, accepted 142272, min A = 175925116, min B = 478934811, min A+B = 654859927, eps = 100000
+au17_a646ec9ecd.txt: 182 x 182, accepted 33124, min A = -37857, min B = 33545, min A+B = -4312, eps = 100000
+au17_b5f8d40c99.txt: 23 x 1109, accepted 25507, min A = 395255335, min B = 532887939, min A+B = 928143274, eps = 100000
+au17_cced7a05df.txt: 423 x 709, accepted 299907, min A = 4105823, min B = 4746607, min A+B = 8852430, eps = 100000
+e559a98266.txt: 423 x 423, accepted 178929, min A = -152583, min B = -899336, min A+B = -1051919, eps = 10000000
+n = 17, k = 4: 1281424 of 1281424 ordered pairs of shapes accepted, 1132 of 1132 pairs (i,i)
+COMPLETE
+
+## mincut -nosym, n = 15, four of the 79 tables (hence NOT COMPLETE)
+n = 15: 265 shapes, same set as the own enumeration
+ax15_b00e871030.txt: 9 x 9, accepted 81, min A = 28782, min B = -34365, min A+B = -5583, eps = 10000000
+ax15b_80ef5511fd.txt: 8 x 8, accepted 64, min A = 33280, min B = -41192, min A+B = -7912, eps = 10000000
+c15d_5_5.txt: 109 x 109, accepted 11881, min A = 7278, min B = -7737, min A+B = -459, eps = 500000
+au15_c69d82130e.txt: 18 x 18, accepted 324, min A = 6574294, min B = 4190231, min A+B = 10764525, eps = 100000
+n = 15, k = 4 (no symmetries): 12345 of 70225 ordered pairs of shapes accepted, 126 of 265 pairs (i,i)
+NOT COMPLETE
+
+## flows, (15,3), (18,4), (19,4)
+n = 15: 265 shapes, same set as the own enumeration
+inequality holds, least value 0
+n = 15, k = 3: shapes 0..264, 4 options, 345 maximum flows, 0 failures ( 0 0 0 0 )
+HOLDS FOR ALL SHAPES
+n = 18: 2410 shapes, same set as the own enumeration
+inequality holds, least value 0
+n = 18, k = 4: shapes 0..2409, 6 options, 87 maximum flows, 0 failures ( 0 0 0 0 0 0 )
+HOLDS FOR ALL SHAPES
+n = 19: 5098 shapes, same set as the own enumeration
+inequality holds, least value 0
+n = 19, k = 4: shapes 0..5097, 5 options, 49 maximum flows, 0 failures ( 0 0 0 0 0 )
+HOLDS FOR ALL SHAPES
+
+## flows, (20,4), run in 19 pieces
+n = 20: 11020 shapes, same set as the own enumeration
+inequality holds, least value 0
+n = 20, k = 4: shapes 0..579, 5 options, 0 maximum flows, 0 failures ( 0 0 0 0 0 )
+n = 20, k = 4: shapes 580..1159, 5 options, 0 maximum flows, 0 failures ( 0 0 0 0 0 )
+n = 20, k = 4: shapes 1160..1739, 5 options, 0 maximum flows, 0 failures ( 0 0 0 0 0 )
+n = 20, k = 4: shapes 1740..2319, 5 options, 0 maximum flows, 0 failures ( 0 0 0 0 0 )
+n = 20, k = 4: shapes 2320..2899, 5 options, 0 maximum flows, 0 failures ( 0 0 0 0 0 )
+n = 20, k = 4: shapes 2900..3479, 5 options, 0 maximum flows, 0 failures ( 0 0 0 0 0 )
+n = 20, k = 4: shapes 3480..4059, 5 options, 0 maximum flows, 0 failures ( 0 0 0 0 0 )
+n = 20, k = 4: shapes 4060..4639, 5 options, 0 maximum flows, 0 failures ( 0 0 0 0 0 )
+n = 20, k = 4: shapes 4640..5219, 5 options, 0 maximum flows, 0 failures ( 0 0 0 0 0 )
+n = 20, k = 4: shapes 5220..5799, 5 options, 0 maximum flows, 0 failures ( 0 0 0 0 0 )
+n = 20, k = 4: shapes 5800..6379, 5 options, 0 maximum flows, 0 failures ( 0 0 0 0 0 )
+n = 20, k = 4: shapes 6380..6959, 5 options, 0 maximum flows, 0 failures ( 0 0 0 0 0 )
+n = 20, k = 4: shapes 6960..7539, 5 options, 0 maximum flows, 0 failures ( 0 0 0 0 0 )
+n = 20, k = 4: shapes 7540..8119, 5 options, 0 maximum flows, 0 failures ( 0 0 0 0 0 )
+n = 20, k = 4: shapes 8120..8699, 5 options, 0 maximum flows, 0 failures ( 0 0 0 0 0 )
+n = 20, k = 4: shapes 8700..9279, 5 options, 0 maximum flows, 0 failures ( 0 0 0 0 0 )
+n = 20, k = 4: shapes 9280..9859, 5 options, 0 maximum flows, 0 failures ( 0 0 0 0 0 )
+n = 20, k = 4: shapes 9860..10439, 5 options, 0 maximum flows, 0 failures ( 0 0 0 0 0 )
+n = 20, k = 4: shapes 10440..11019, 5 options, 0 maximum flows, 0 failures ( 0 0 0 0 0 )
+
+## small.py
+n = 7, shape 1, two-flip terms False: LP (-15440, -213889), mincut (-15440, -213889), without symmetries (-15440, -213889) ok
+n = 7, shape 0, two-flip terms True: LP (-89477, -104946), mincut (-89477, -104946), without symmetries (-89477, -104946) ok
+n = 7, shape 1, two-flip terms False: LP (-133167, -69357), mincut (-133167, -69357), without symmetries (-133167, -69357) ok
+n = 7, shape 1, two-flip terms True: LP (-133454, -38117), mincut (-133454, -38117), without symmetries (-133454, -38117) ok
+n = 7, shape 1, two-flip terms False: LP (-151015, -22055), mincut (-151015, -22055), without symmetries (-151015, -22055) ok
+n = 7, shape 1, two-flip terms True: LP (-111989, -234881), mincut (-111989, -234881), without symmetries (-111989, -234881) ok
+n = 8, shape 0, two-flip terms False: LP (-338705, -231291), mincut (-338705, -231291), without symmetries (-338705, -231291) ok
+n = 8, shape 1, two-flip terms True: LP (-542949, 36181), mincut (-542949, 36181), without symmetries (-542949, 36181) ok
+n = 8, shape 2, two-flip terms False: LP (-223272, -131222), mincut (-223272, -131222), without symmetries (-223272, -131222) ok
+n = 8, shape 3, two-flip terms True: LP (-222694, -192681), mincut (-222694, -192681), without symmetries (-222694, -192681) ok
+n = 8, shape 0, two-flip terms False: LP (-179362, -366088), mincut (-179362, -366088), without symmetries (-179362, -366088) ok
+n = 8, shape 2, two-flip terms True: LP (-440970, -25364), mincut (-440970, -25364), without symmetries (-440970, -25364) ok
+n = 9, shape 4, two-flip terms False: LP (-801893, -259573), mincut (-801893, -259573), without symmetries (-801893, -259573) ok
+n = 9, shape 1, two-flip terms True: LP (-1079310, -1265447), mincut (-1079310, -1265447), without symmetries (-1079310, -1265447) ok
+n = 9, shape 0, two-flip terms False: LP (-594574, -347655), mincut (-594574, -347655), without symmetries (-594574, -347655) ok
+n = 9, shape 2, two-flip terms True: LP (-907268, -5330), mincut (-907268, -5330), without symmetries (-907268, -5330) ok
+n = 9, shape 2, two-flip terms False: LP (-605321, -520571), mincut (-605321, -520571), without symmetries (-605321, -520571) ok
+n = 9, shape 4, two-flip terms True: LP (-1316875, -1027427), mincut (-1316875, -1027427), without symmetries (-1316875, -1027427) ok
+n = 10, shape 8, two-flip terms False: LP (-741736, -1736406), mincut (-741736, -1736406), without symmetries (-741736, -1736406) ok
+n = 10, shape 1, two-flip terms True: LP (-1836207, 138521), mincut (-1836207, 138521), without symmetries (-1836207, 138521) ok
+n = 10, shape 1, two-flip terms False: LP (-1332021, -578897), mincut (-1332021, -578897), without symmetries (-1332021, -578897) ok
+n = 10, shape 10, two-flip terms True: LP (-920175, -1299131), mincut (-920175, -1299131), without symmetries (-920175, -1299131) ok
+n = 10, shape 10, two-flip terms False: LP (-993202, -968345), mincut (-993202, -968345), without symmetries (-993202, -968345) ok
+n = 10, shape 8, two-flip terms True: LP (-1003732, -3196188), mincut (-1003732, -3196188), without symmetries (-1003732, -3196188) ok
+
+## controls.py
+n = 8: 4 shapes, same set as the own enumeration
+cut8_e17e6c30d8.txt: 4 x 4, accepted 0, min A = 13122707, min B = -104685369, min A+B = -91562662, eps = 100000
+n = 8, k = 2: 0 of 16 ordered pairs of shapes accepted, 0 of 4 pairs (i,i)
+NOT COMPLETE
+
+n = 11: 18 shapes, same set as the own enumeration
+cut11_51062c144b.txt: 18 x 18, accepted 0, min A = -6238678816, min B = -5737117763, min A+B = -11975796579, eps = 100000
+cut11_5e75c2928d.txt: 18 x 18, accepted 0, min A = -5380673563, min B = -4646592883, min A+B = -10027266446, eps = 100000
+cut11_90c13cafbc.txt: 18 x 18, accepted 0, min A = 10041770, min B = -3448404771, min A+B = -3438363001, eps = 100000
+cut11_c859c560a5.txt: 18 x 18, accepted 0, min A = -2272680569, min B = -2214260956, min A+B = -4486941525, eps = 100000
+cut11_cdc183c2e0.txt: 18 x 18, accepted 0, min A = -5107187866, min B = -1136870686, min A+B = -6244058552, eps = 100000
+cut11_e9420d8cdf.txt: 18 x 18, accepted 0, min A = -9029525221, min B = -6588131365, min A+B = -15617656586, eps = 100000
+n = 11, k = 3: 0 of 324 ordered pairs of shapes accepted, 0 of 18 pairs (i,i)
+NOT COMPLETE
+
+n15/au15_c69d82130e.txt: 'g -2185847 2678342 -58937 5685129 -45689' -> 'g -2185847 2678342 -58937 -4314871 -4568': bad.txt: 18 x 18, accepted 0, min A = 6574294, min B = -89812944770, min A+B = -89806370476, eps = 100000
+n15/au15_c69d82130e.txt: 'p 4 5 6 3912197' -> 'p 4 5 6 13912197': bad.txt: 18 x 18, accepted 0, min A = 6574294, min B = -23073638053, min A+B = -23067063759, eps = 100000
+n15/au15_c69d82130e.txt: 'q 7 3 7 -1 -2010302' -> 'q 7 3 7 -1 -3010302': bad.txt: 18 x 18, accepted 324, min A = 6574294, min B = 4190231, min A+B = 10764525, eps = 100000
+n15/ax15_b00e871030.txt: 'g -197815514 -166727321 117486637 327244' -> 'g -197815514 -166727321 117486637 132724': bad.txt: 9 x 9, accepted 0, min A = 28782, min B = -2834076631194, min A+B = -2834076602412, eps = 10000000
+n15/ax15_b00e871030.txt: 'p 2 3 6 -375607405' -> 'p 2 3 6 -1375607405': bad.txt: 9 x 9, accepted 0, min A = -13860732382, min B = -34365, min A+B = -13860766747, eps = 10000000
+n15/ax15_b00e871030.txt: 'q 5 6 5 1 9240680' -> 'q 5 6 5 1 109240680': bad.txt: 9 x 9, accepted 0, min A = 31849885053, min B = -720000033133, min A+B = -688150148080, eps = 10000000
+n15/ax15_b00e871030.txt: 'r 4 2 7 0 -22143767' -> 'r 4 2 7 0 77856233': bad.txt: 9 x 9, accepted 0, min A = 8289897865, min B = -105707933453, min A+B = -97418035588, eps = 10000000
+ft15_3 with o 0 1 13000: ['inequality holds, least value 0', 'n = 15, k = 3: shapes 0..264, 4 options, 756 maximum flows, 265 failures ( 265 0 0 0 )', 'REJECTED']
+ft15_3 with o 2 3 40000: ['inequality holds, least value 0', 'n = 15, k = 3: shapes 0..264, 4 options, 614 maximum flows, 207 failures ( 0 0 207 0 )', 'REJECTED']
+ft15_3 with f 0 2 1 2100000: ['inequality fails at t = 3, s = 1', 'REJECTED', '']
+ft15_3 with 100000 1000000 99576: ['inequality holds, least value 0', 'n = 15, k = 3: shapes 0..264, 4 options, 505 maximum flows, 0 failures ( 0 0 0 0 )', 'HOLDS FOR ALL SHAPES']
+
+## pairs11.py
+n = 8, k = 2: (shape of T, shape of S): least E up to colour swap {(3, 3): -1}
+n = 11, k = 3: (shape of T, shape of S): least E up to colour swap {(4, 4): -2, (13, 13): -2, (13, 17): 0, (14, 14): -2, (17, 13): 0}
+
+## tie.py
+shape 4 ((4,10),((5,(6,(7,(8,2)))),((0,1),(3,9)))) E = -2 second count -2 both colours -4 S splits [0, 3, 260, 388, 452, 484, 487, 520, 1007]
+shape 13 ((5,10),((6,(7,2)),(((0,1),(3,8)),(4,9)))) E = 0 second count 0 both colours 0 S splits [0, 3, 132, 196, 264, 528, 724, 988, 991]
+shape 13 ((5,10),((6,(7,2)),(((0,1),(3,8)),(4,9)))) E = -2 second count -2 both colours -4 S splits [0, 3, 132, 196, 264, 528, 531, 795, 991]
+shape 14 ((6,10),((7,2),(5,(((0,1),(3,8)),(4,9))))) E = -2 second count -2 both colours -4 S splits [0, 3, 132, 264, 528, 531, 795, 827, 959]
+shape 17 ((9,10),((4,8),((5,(6,2)),((0,1),(3,7))))) E = 0 second count 0 both colours 0 S splits [0, 3, 68, 100, 136, 272, 275, 411, 511]
+
+## direct.py scores, identity
+Fitch = minimum over all inner colourings, n = 4..8, 15 random trees
+E = 720, c = 523, P/Q = 401.892, R/Q = 312.878 ok
+E = 2244, c = 1039, P/Q = 1102.410, R/Q = 1131.200 ok
+E = 224, c = 176, P/Q = 142.952, R/Q = 79.288 ok
+E = 2913, c = 1156, P/Q = 1487.098, R/Q = 1414.342 ok
+E = 1296, c = 668, P/Q = 1649.780, R/Q = -360.460 ok
+E = 5817, c = 1556, P/Q = 3480.194, R/Q = 2321.246 ok
+E = 1201, c = 589, P/Q = 1870.263, R/Q = -675.153 ok
+E = 4805, c = 1424, P/Q = 2936.228, R/Q = 1854.532 ok
+E = 2136, c = 877, P/Q = 1085.888, R/Q = 1041.342 ok
+E = 9319, c = 1978, P/Q = 4498.330, R/Q = 4800.890 ok
+E = 1456, c = 670, P/Q = 724.456, R/Q = 724.844 ok
+
+## direct.py attack 15 4, eight pieces
+n = 15, k = 4: 34 shapes, 18768 pairs; five smallest (E up to colour swap, shape): [(20, 32), (20, 96), (20, 184), (20, 192), (40, 72)]; shapes with E <= 0: []
+n = 15, k = 4: 33 shapes, 18216 pairs; five smallest (E up to colour swap, shape): [(20, 33), (20, 89), (20, 97), (20, 185), (20, 193)]; shapes with E <= 0: []
+n = 15, k = 4: 33 shapes, 18216 pairs; five smallest (E up to colour swap, shape): [(20, 34), (20, 90), (20, 98), (20, 186), (20, 194)]; shapes with E <= 0: []
+n = 15, k = 4: 33 shapes, 18216 pairs; five smallest (E up to colour swap, shape): [(20, 35), (20, 91), (20, 99), (20, 187), (20, 195)]; shapes with E <= 0: []
+n = 15, k = 4: 33 shapes, 18216 pairs; five smallest (E up to colour swap, shape): [(20, 36), (20, 92), (20, 100), (20, 188), (20, 196)]; shapes with E <= 0: []
+n = 15, k = 4: 33 shapes, 18216 pairs; five smallest (E up to colour swap, shape): [(20, 93), (20, 101), (20, 181), (20, 189), (20, 253)]; shapes with E <= 0: []
+n = 15, k = 4: 33 shapes, 18216 pairs; five smallest (E up to colour swap, shape): [(20, 6), (20, 94), (20, 102), (20, 182), (20, 190)]; shapes with E <= 0: []
+n = 15, k = 4: 33 shapes, 18216 pairs; five smallest (E up to colour swap, shape): [(20, 31), (20, 95), (20, 183), (20, 191), (20, 247)]; shapes with E <= 0: []
