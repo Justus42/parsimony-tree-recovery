@@ -26,9 +26,12 @@ Paare mit mehr als acht Blöcken und mehr als einem Umhängen.)
 *Beweis.* `../umhaengen/BEWEIS.md`, Abschnitt 2, gibt Δ = X_B·Φ(d) mit B = 1, d = (1, …, 1), A = n − 1. Dort ist Π(d) = 1, und γ ist 0 (A gerade) oder z^{n/2} (A ungerade), steht also erst über k. Es bleibt für 1 ≤ k
 [z^k](X_n − 2zX_{n−1}) = 2^k·(C(n−1−k, k) − C(n−1−k, k−1)), und n − 1 − k = 2k + 2. Weiter ist C(2k+2, k) − C(2k+2, k−1) = C(2k+2, k)·3/(k+3) und |A_k| = 2^k(C(2k+2, k) + C(2k+3, k)) = 2^k·C(2k+2, k)·(1 + (2k+3)/(k+3)) = 2^k·C(2k+2, k)·3(k+2)/(k+3). ∎
 
-(Direkt ausgezählt für k = 1 bis 5, der Quotient für k < 400.) In der Suche ist das ferne Blatt das **knappste Paar in Klasse A**, siehe Tabelle.
+(Direkt ausgezählt für k = 1 bis 5, der Quotient für k < 400.) In der Suche bis n = 18 ist das ferne Blatt das **knappste Paar in Klasse A**, siehe Tabelle.
 
 > **Vermutung A′.** Für n = 3k + 3 und Paare ohne gemeinsamen Schnitt ist E ≥ |A_k|/(k+2).
+
+**Nachtrag vom 23.12.2026: A′ ist widerlegt durch Rechnung.** Bei n = 21, k = 6 gibt es ein Paar ohne gemeinsamen Schnitt mit E = 63.712, aber |A_k|/(k+2) = 64.064. Das Beispiel steht in `../ecken-summe/BERICHT.md`, Abschnitt 5, zwei Sitzungen haben es mit eigenen Programmen gezählt.
+T gewinnt auch dort, für Fischers Vermutung ist es **kein** Gegenbeispiel. Bis n = 18 bleibt das ferne Blatt das knappste gefundene Paar.
 
 ## 3. Messungen
 

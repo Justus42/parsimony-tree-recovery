@@ -21,6 +21,8 @@ Ob die Aussagen anderswo stehen, wurde nicht gesucht.
 
 ## 2. Änderungszahl als Summe über die Ecken
 
+Die Formel stand schon im Repo: `../versuche/m-stern.md`, Abschnitt 2, Formel (1). Das war hier zuerst übersehen. Als direkter Beweisweg für die Vermutung ist sie gescheitert, siehe `../ecken-summe/BERICHT.md`.
+
 > **Satz 1.** Für jeden gewurzelten binären Baum T mit n Blättern und jedes Merkmal x ist
 >
 >     3·l(x,T) = n − Σ_{innere Ecken e} u_{L(e)}·u_{R(e)} − u_Wurzel²,

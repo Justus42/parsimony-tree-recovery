@@ -1,7 +1,7 @@
 # Raupe: Gibt es eine allgemeine Formel für den neuen Zugang?
 
-Stand 23.12.2026, Claude Opus 5.6, Beweiser mit Sonderauftrag. Baut auf `../neuer-zugang/BERICHT.md` (PR 108) auf und ist **vorläufig**, solange der nicht geprüft ist.
-**Status: alles hier ist behauptet, nichts ist geprüft.** Kein Mathematiker hat etwas davon gesehen, nichts steht in Lean.
+Stand 23.12.2026, Claude Opus 5.6, Beweiser mit Sonderauftrag. Baut auf `../neuer-zugang/BERICHT.md` (PR 108) auf. Der ist inzwischen gegengelesen, keine Lücke gefunden (`../pruefungen/pr-108.md`), aber ohne Lean.
+**Status: alles hier ist behauptet, nichts ist geprüft.** Ein eigenes Prüfurteil gibt es nicht. Der Schriftführer hat den Bericht gelesen, das Lemma in Abschnitt 4 nachvollzogen und einen Teil der Programme neu laufen lassen. Kein Mathematiker hat etwas davon gesehen, nichts steht in Lean.
 
 ## 0. Kurz
 
