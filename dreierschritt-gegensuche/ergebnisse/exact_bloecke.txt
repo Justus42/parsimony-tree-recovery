@@ -1,0 +1,4 @@
+n 56 min c_k(Delta) > 0: True
+  (cherry, l) up to symmetry: 26 failing: 26 | best (value, k, cherry, l, level): (-0.0004946006236298895, 19, (2, 6), 7, 0) | COUNTEREXAMPLE up to K
+n 112 min c_k(Delta) > 0: True
+  (cherry, l) up to symmetry: 33 failing: 33 | best (value, k, cherry, l, level): (-0.0007048625606666818, 37, (2, 6), 7, 0) | COUNTEREXAMPLE up to K

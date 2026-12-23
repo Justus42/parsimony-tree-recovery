@@ -1,0 +1,5 @@
+n=15 strong -0.000983 (cherry 9,14 leaf 11) weak -0.000983 at row 4
+n=16 strong -0.000438 (cherry 2,6 leaf 0) weak -0.000438 at row 7
+n=18 strong -0.000332 (cherry 3,8 leaf 0) weak -0.000332 at row 13
+n=17 strong -0.002212 (cherry 3,6 leaf 0) weak -0.002212 at row 6
+n=20 strong -0.002465 (cherry 2,0 leaf 4) weak -0.002465 at row 7
