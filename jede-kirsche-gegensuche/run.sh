@@ -1,5 +1,5 @@
 #!/bin/bash
-# Repeats all searches except the complete runs for n = 11 and n = 12 (see BERICHT.md). About 12 minutes on 4 cores.
+# Repeats all searches except the complete runs for n = 11 and n = 12 (see BERICHT.md). About 10 minutes on 4 cores.
 # Search results depend on the speed of the machine (time limits); the complete runs do not.
 cd "$(dirname "$0")" || exit 1
 B=${BUILD:-/tmp/jk}

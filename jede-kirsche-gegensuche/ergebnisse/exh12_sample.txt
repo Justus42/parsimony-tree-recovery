@@ -1,0 +1,5 @@
+n=12 shapes 37 range J>=3k+3 M>=3k+2 sym=1 part 3/400 pairs 11647249 cherry tests 43168217 violations J 0 M 0 zero J (k>1) 1 violating (cherry,k<=30) 0
+n=12 shapes 37 range J>=3k+3 M>=3k+2 sym=1 part 57/400 pairs 11920704 cherry tests 44065696 violations J 0 M 0 zero J (k>1) 1 violating (cherry,k<=30) 0
+n=12 shapes 37 range J>=3k+3 M>=3k+2 sym=1 part 111/400 pairs 11774848 cherry tests 43947249 violations J 0 M 0 zero J (k>1) 0 violating (cherry,k<=30) 0
+n=12 shapes 37 range J>=3k+3 M>=3k+2 sym=1 part 222/400 pairs 12280860 cherry tests 45746317 violations J 0 M 0 zero J (k>1) 1 violating (cherry,k<=30) 0
+(M was not computed in these runs.)
