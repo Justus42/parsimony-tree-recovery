@@ -143,7 +143,7 @@ k = 2 und k = 3 im ganzen Bereich. Dafür gibt es schon fremde Ergebnisse (`../l
 - `selftest.py` rechnet für zufällige echte Baumpaare die Gleichung E = εc + P + R, die Tatsachen (a) bis (c) und die Schranken A und B mit eigenem Code nach. Ausgabe in `ergebnisse/selftest.txt`, ohne Abweichung.
 - `check_cert -full` rechnet ohne Symmetrien. Bei n = 12 über alle Paare und bei n = 15 für die beiden Tabellen mit η kommen dieselben Ergebnisse heraus (`ergebnisse/check_cert_full.txt`; „NOT COMPLETE“ steht dort bei n = 15 nur, weil es zwei von 79 Tabellen sind).
 - Eine absichtlich verfälschte Tabelle wird abgelehnt (`ergebnisse/gegenprobe.txt`).
-- Die Prüfung hat unterwegs echte Fehler gefunden: Eine an 20 Stichproben gefundene Tabelle für n = 18 fiel bei 2 von 2.410 Formen durch und wurde ersetzt. Ein Zählfehler im Prüfprogramm bei η fiel auf, weil Suche und Prüfung nicht übereinstimmten.
+- Die Prüfung hat unterwegs echte Fehler gefunden: Eine an 20 Stichproben gefundene Tabelle für n = 18 fiel bei 2 von 2.410 Formen durch und wurde ersetzt. Ein Zählfehler im Prüfprogramm bei η fiel auf, weil Suche und Prüfung nicht übereinstimmten. Bei n = 17 ließ die letzte Tabelle zunächst 13 von 1.281.424 Paaren offen, weil die Suche zu grob gerundet hatte. Sie wurde neu gesucht.
 
 ## 9. Nachrechnen
 
@@ -153,7 +153,7 @@ k = 2 und k = 3 im ganzen Bereich. Dafür gibt es schon fremde Ergebnisse (`../l
     ./check_flows /tmp/shapes_15.txt 4 tabellen/ft15_3
     ./check_cert  /tmp/shapes_15.txt 4 tabellen/n15/*.txt
 
-Der Liste der Formen muss man nicht glauben, die Vollständigkeit prüft das Programm. Dauer mit einem Kern: n = 15 etwa 2 Minuten, n = 16 etwa 5, n = 17 @@T17@@, n = 18 bis 20 je @@T20@@.
+Der Liste der Formen muss man nicht glauben, die Vollständigkeit prüft das Programm. Dauer mit einem Kern: n = 15 etwa 2 Minuten, n = 16 etwa 5, n = 17 etwa 35 (mit vier Kernen 9), n = 18 bis 20 etwa 5 bis 25 Minuten.
 
 Die Tabellen hat `suche/search_cert.py` oder ein Vorläufer davon gefunden, mit Gleitkommazahlen. Darauf kommt es für den Beweis nicht an. `make_flow_table.py` findet die Fluss-Tabellen.
 

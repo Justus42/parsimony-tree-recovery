@@ -1,0 +1,13 @@
+n = 17: 1132 shapes, complete (sum n!/|Aut| = (2n-5)!!)
+tabellen/n17/05981e5514.txt: k=4  360 x 360 pairs, covered 129600, min A = -5873828, min B = -1829417, eps = 10000000 (unit 1/1000000000)
+tabellen/n17/32d90e6dc5.txt: k=4  144 x 144 pairs, covered 20736, min A = -68335, min B = 0, eps = 10000000 (unit 1/1000000000)
+tabellen/n17/au17_3abb9b22b0.txt: k=4  360 x 772 pairs, covered 277920, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+tabellen/n17/au17_5c5e32637d.txt: k=4  23 x 23 pairs, covered 529, min A = 0, min B = -10118, eps = 100000 (unit 1/10000000)
+tabellen/n17/au17_6a7f9f4ecb.txt: k=4  182 x 950 pairs, covered 172900, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+tabellen/n17/au17_81434ccfcd.txt: k=4  144 x 988 pairs, covered 142272, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+tabellen/n17/au17_a646ec9ecd.txt: k=4  182 x 182 pairs, covered 33124, min A = -37857, min B = 0, eps = 100000 (unit 1/10000000)
+tabellen/n17/au17_b5f8d40c99.txt: k=4  23 x 1109 pairs, covered 25507, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+tabellen/n17/au17_cced7a05df.txt: k=4  423 x 709 pairs, covered 299907, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+tabellen/n17/e559a98266.txt: k=4  423 x 423 pairs, covered 178929, min A = -152583, min B = -899336, eps = 10000000 (unit 1/1000000000)
+n = 17, k = 4: covered 1281424 of 1281424 shape pairs
+ALL PAIRS COVERED

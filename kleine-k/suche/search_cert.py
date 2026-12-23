@@ -19,7 +19,7 @@ import numpy as np
 from numpy.ctypeslib import ndpointer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SC = 10 ** 6
+SC = 10 ** 8        # finer than eps / 2^(n-1), else the exact check rejects borderline tables
 
 
 # ---------- characters of a shape modulo its symmetries ----------
@@ -198,14 +198,14 @@ def solve(task):
     say('task', len(A), len(B), 'same' if same else 'disjoint', 'dim', tab.d, 'cuts', len(log))
     def worst(sd, a, mg):
         q = Q(a, False); C = tab.cost(x, q, sd) - mg * np.abs(np.arange(1, tab.L + 1)[None, :] - q.t[:, None])
-        v, lab = mincut(q, tab.L, np.round(np.minimum(C, 1e8) * SC).astype(np.int64) * q.size[:, None]); return v / SC / q.size.sum(), lab
+        v, lab = mincut(q, tab.L, np.round(np.minimum(C, 1e6) * SC).astype(np.int64) * q.size[:, None]); return v / SC / q.size.sum(), lab
     while True:
         if left() < 0: save(); return task, None, z, it
         bad = 0
         for sd, L in ((0, ta), (1, tb)):
             for a in L:
                 v, lab = worst(sd, a, mg)
-                if v < -1e-6 and (not same or (lab != Q(a).t).any()):
+                if v < -1e-8 and (not same or (lab != Q(a).t).any()):
                     cut(sd, a, lab); bad += 1
                     if len(ta) + len(tb) <= 6:
                         for m2 in (.01, .03, .1): cut(sd, a, worst(sd, a, mg + m2)[1])
@@ -213,7 +213,7 @@ def solve(task):
             val += 1; V = []; rest = [(0, a) for a in A if a not in ta] + [(1, b) for b in B if b not in tb]; cnt = 0
             for i in np.random.default_rng(val).permutation(len(rest)):
                 sd, a = rest[i]; v, lab = worst(sd, a, 0); cnt += 1
-                if v < -2e-7: V.append((v, sd, a)); cut(sd, a, lab)
+                if v < -1e-8: V.append((v, sd, a)); cut(sd, a, lab)
                 if len(V) >= 12 or left() < 0: break
             say('  test', val, 'round', it, 'z %.4f' % z, 'violated', len(V), 'of', cnt, '(%d)' % len(rest), '%.0fs' % (time.time() - t0))
             if not V and cnt == len(rest): save(); tab.write('%s/%s.txt' % (OUT, nm), x, A, B); return task, True, z, it

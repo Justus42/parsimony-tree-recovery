@@ -11,6 +11,7 @@ Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 6. Der Weg, der ging, steht
 | Minimalschnitt-Bilanz mit w, aber ohne den Vergleich von Nachbarn (θ) | Reicht am Rand nicht | w als Zusatzgröße ist trotzdem der entscheidende Schritt: Bei k = 2, n = 9 wird aus −0,25 ein Überschuss von 0,89 |
 | Eine Tabelle für alle Formen | Geht bei k = 2, n = 9, aber schon bei k = 3, n = 12 nicht mehr | Gruppen von Formen, bei Misserfolg halbieren |
 | Bilanz mit θ, aber ohne Blattpaare (η), bei n = 15 | Bei 12 sehr gleichmäßigen Formen gibt es auch für das Paar aus der Form mit sich selbst keine Tabelle | Mit η geht es, und mit deutlichem Abstand (0,027 statt 0) |
+| Große Gruppen mit sich selbst vergleichen, ohne η | Bei n = 17 fand die Suche für 360, dann 180, dann 90 Formen keine Tabelle, bei n = 14 für 54 nicht | Mit η geht es für 423, 360 und 144 Formen auf einmal. Wer das für k = 5 versucht, sollte gleich mit η anfangen |
 
 **Gegenprobe, die scheitern muss.** Bei n = 8, k = 2 und n = 11, k = 3 stimmt die Vermutung nicht. Dort findet die Suche für die bekannten Baumformen mit Gegenbeispiel keine Tabelle.
 
