@@ -14,7 +14,7 @@ comes from `T` by taking out the two leaves of the cherry and putting them back 
 * `cherryStep_of_same_rest`: J* holds for this cherry, for all `k`.
 * `totalScore_lt_of_same_rest`: Fischer's Conjecture 2 holds for these pairs of trees, including the boundary `n = 3 k + 3`.
 
-The proof follows `j-stern-gleich/BEWEIS.md` in this repository. There is one tree with the leaves of `T` and one more leaf `p`
+The proof follows `j-stern-gleich/BERICHT.md` in this repository. There is one tree with the leaves of `T` and one more leaf `p`
 at the place of the cherry (`exists_common`), and all sums run over its three arms (`exists_arms`).
 -/
 

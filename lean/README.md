@@ -73,6 +73,14 @@ The acceptance check is taken from
 | `Parsimony/SuitableCherry.lean` | Theorem 1a of `gemeinsame-kirsche/BERICHT.md` from seven common subtrees on, said with splits |
 | `Parsimony/CherryStep.lean` | the inequality J\*, and the conjecture as a consequence of it; J\* is a hypothesis and **open** |
 | `Parsimony/CherryStepExample.lean` | two trees with 4 leaves that meet the definitions behind J\* |
+| `Parsimony/SeriesCone.lean` | the "levels" of power series: coefficients of `(1 − z)(1 + 2z)^r p` that are not negative, and their products |
+| `Parsimony/LevelCheck.lean` | a test, evaluated by the kernel, that shows that a polynomial with integer coefficients has a level |
+| `Parsimony/ArmCheck.lean`, `ArmTables.lean`, `ArmLevelsA.lean` to `ArmLevelsC.lean`, `ArmLevels.lean` | the 42 inequalities of `j-stern-gleich/BERICHT.md` for one arm: the test, its numbers, its evaluation, and the result for arms of any length |
+| `Parsimony/Amalgam.lean` | two trees that differ in one leaf each have a common tree with both leaves |
+| `Parsimony/ThreeArmsSum.lean` | sums over all characters of a tree as sums over the three arms between three of its leaves |
+| `Parsimony/ThreeArmsForm.lean`, `ThreeArmsCheck.lean`, `ThreeArmsLevel.lean` | the sum over three arms as a trilinear form, its decomposition into 143 terms, and why its coefficients are positive |
+| `Parsimony/SameRest.lean` | J\* and the conjecture if `T` and `S` are the same without a cherry of `T`, for every `k` |
+| `Parsimony/SameRestExample.lean` | trees that meet the hypotheses of `SameRest.lean`, for every `k` with exactly `3k + 3` leaves |
 | `controls/Controls/` | deliberately inadmissible proofs that the check must reject after building them |
 | `controls/scan/` | texts that must be rejected before anything is built |
 | `scripts/check.sh` | the acceptance check run by GitHub Actions |
@@ -333,6 +341,44 @@ blocks are left. The pair (2,2,2,2) itself is settled with the known case `k = 1
 
 Positive control: J\* holds for all trees with 4 or 5 leaves (`cherryStep_of_card_le_five`), and `Examples.quartet_cherryStep` is a concrete instance.
 For larger trees there are only computations without a counterexample (`jede-kirsche/`, `jede-kirsche-gegensuche/`), nothing in Lean; J\* is open.
+
+## J\* if the trees are the same without the cherry
+
+`PhyloTree.lead_pos_of_same_rest` in `Parsimony/SameRest.lean`: let `T` and `S` be binary phylogenetic trees with the same `n` leaves. Let
+the leaves `i`, `j` be a cherry of `T`, but not of `S`. Without the leaves `i` and `j`, let `T` and `S` be the same tree. Then for all
+`k ≥ 1` and `a ≥ 0` with `n + 2a ≥ 3k + 3`, the coefficient of `z^k` in `(1 + 2z)^a Δ(T, S)` is **positive**.
+
+In other words, `S` comes from `T` by taking out the two leaves of a cherry and putting them back one by one, not as a cherry. Two consequences:
+
+- `cherryStep_of_same_rest`: J\* holds for `T`, `S` and this cherry, for all `k`. The second part of J\* is zero here.
+- `totalScore_lt_of_same_rest`: for `k ≥ 1` and `n ≥ 3k + 3`, `S` has a larger total score on `A_k(T)` than `T`. This is Fischer's
+  Conjecture 2 for these pairs of trees, including the boundary `n = 3k + 3`.
+
+What it does not say: nothing about trees that still differ without `i` and `j`. So J\* itself stays **open**, and nothing follows for any new
+pair of `n` and `k`. It also does not cover trees `S` in which `i`, `j` is a cherry at another place; that is a move of one subtree, for
+which `IsRegraft.totalScore_lt` gives the case `a = 0`.
+
+The hypotheses can be met: `Examples.exists_same_rest` gives such trees for every `n ≥ 6`, and `Examples.exists_same_rest_boundary` for every
+`k ≥ 1` with exactly `n = 3k + 3` leaves.
+
+| Paper, `j-stern-gleich/BERICHT.md` | Lean |
+|---|---|
+| `T° = S°` | `T.IsWithout i j T'`, `S.IsWithout i j S'`, `T'.Same S'` |
+| section 2, all places of the two leaves | `PhyloTree.exists_common`: one tree `R` with the remaining leaves and `i`, `j`, `p`; `S` is `R` without `p`, and `T` arises if the cherry hangs at `p`. Two applications of `exists_amalgam`, by induction over cherries, without a list of places |
+| three arms, at most one of them empty | `Regraft.exists_arms`, `PhyloTree.exists_lead_eq` |
+| formula (1) and the trilinear form `h` | not used; the sum over three arms is computed directly (`Series.walk_eq`, `Series.threeSum_eq`), and `2(1 − z)` appears in `Series.lead_ok` |
+| the substitution `z = w u³` and "level `p`" | `Series.Lev`, said with the coefficients of `(1 − z)(1 + 2z)^r p` |
+| section 4, the 42 expressions for arms of any length | `Series.targets_holds` |
+| several arms as one arm | `Series.armOf_append` |
+| the decomposition (5) | `Series.lead_ok`, evaluated by the kernel |
+| section 5, strictness | `Series.slev_main` |
+
+Differences from the paper proof: section 5 bounds the main term if no arm is empty by its first summand, and does not mention the other three. They are
+not negative (`Series.lev_D`), so the argument is right. If all three arms have size 2, the paper computes eight cases; here the main term is enough.
+
+The numbers of the certificate are those of `j-stern-gleich/certificate.json`, written as integers. Lean does not trust them: every inequality and
+the decomposition are tested by definitions in this directory that are proved to be right. The kernel evaluates these tests (`decide +kernel`); this takes
+about three minutes in total.
 
 ## What a green check means
 
