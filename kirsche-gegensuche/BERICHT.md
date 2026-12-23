@@ -39,9 +39,9 @@ Die Werte in der letzten Spalte gelten, wo nichts anderes steht, für Paare mit 
 | alle Ordnungen 1 bis 36, n = 13 bis 20, S hat alle 2 bis 7 Kirschen (`high.cpp`) | 174 Mio. Auswertungen | siehe Abschnitt 2 |
 | Ordnung 1, teils 2 und 3, n = 15 bis 40 (`low.cpp`, `low_any.cpp`, `chain.cpp`) | rund 500 Mio. Auswertungen | siehe Abschnitt 2 |
 
-**Positivkontrolle.** Alle Programme geben für das bekannte Paar mit n = 15 dieselben Zahlen (7, −1, 147/2, 172). Die Suche `high.cpp` findet ohne Vorgabe selbst einen solchen Fall bei n = 15 mit vier Kirschen, nach 26 Sekunden. Eine Suche nach „keine Kirsche“ lässt sich so nicht kontrollieren, weil kein Beispiel bekannt ist.
+**Positivkontrolle.** Die beiden Zählwege in `trees.h` und `engine.h` und das getrennt geschriebene `check.py` geben für das bekannte Paar mit n = 15 dieselben Zahlen (7, −1, 147/2, 172). Funde der Programme für niedrige Ordnungen (n = 18, 22, 24, 26) hat `check.py` exakt bestätigt. Die Suche `high.cpp` findet ohne Vorgabe selbst einen solchen Fall bei n = 15 mit vier Kirschen, nach 26 Sekunden. Eine Suche nach „keine Kirsche“ lässt sich so nicht kontrollieren, weil kein Beispiel bekannt ist.
 
-**Nicht abgedeckt:** alle S bei n = 13 und T mit drei oder mehr Kirschen, sobald S nicht alle davon hat; von n = 15 an nur Stichproben; Ordnungen über 36 (nur 80 zufällige Paare exakt bis Ordnung 120, `check.py`); hohe Ordnungen ab n = 21. Gemeinsame Blöcke mit mehr als einem Blatt sind enthalten, soweit n reicht.
+**Nicht abgedeckt:** bei n = 13 ein T mit drei oder mehr Kirschen, von denen S mindestens eine nicht hat; bei n = 14 jedes S, dem eine Kirsche von T fehlt; von n = 15 an nur Stichproben; Ordnungen über 36 (nur 80 zufällige Paare exakt bis Ordnung 120, `check.py`); hohe Ordnungen ab n = 21. Gemeinsame Blöcke mit mehr als einem Blatt sind enthalten, soweit n reicht.
 
 ## 2. Wie knapp es wird
 
