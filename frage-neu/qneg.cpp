@@ -1,0 +1,7 @@
+// Is Q (version B) itself nonnegative?  Search minimising Q_K / F_K over K.  usage: qneg n mode secs seed [K]; mode 0 all pairs, 1 search, 2 pairs from stdin
+#include "quart.h"
+int main(int ac,char**av){ int n=atoi(av[1]),mode=atoi(av[2]); double secs=atof(av[3]); mt19937 g(atoi(av[4])); KM=ac>5?atoi(av[5]):30; initX(n); initP(n); Eng e; e.n=n; auto t0=chrono::steady_clock::now(); auto el=[&]{return chrono::duration<double>(chrono::steady_clock::now()-t0).count();};
+  vector<double> mn(KM+1,1e9); double worst=1e9; string ex; long np=0,neg=0; bool done=true; auto val=[&](const Tree&T,const Tree&S,const vector<QT>&m){ vector<double> D; e.D(T,S,D); VL F=Fser(D,n),Q=QserB(m,S); np++; if(F[0]==0) return 1e9; double b=1e9; for(int k=0;k<=KM;k++){ if(F[k]<=0) printf("F_%d=%Lg !\n",k,F[k]); double r=Q[k]/F[k]; mn[k]=min(mn[k],r); b=min(b,r);} if(b<-1e-9) neg++; if(b<worst){worst=b; ex=norm(T)+" "+norm(S);} return b; };
+  if(mode==2){ string a,b; while(cin>>a>>b){ if((int)count(a.begin(),a.end(),',')+1!=n) continue; Tree T=fromstr(a,n),S=fromstr(b,n); val(T,S,qalg(T)); val(S,T,qalg(S)); } }
+  else while(el()<secs){ Tree T=randtree(n,g),S=randtree(n,g); auto m=qalg(T); double b=val(T,S,m); for(int it=0;it<400&&el()<secs;it++){ Tree T2=T,S2=S; int c=g()%3; if(c!=1) S2=spr(S,g); if(c!=0) T2=spr(T,g); auto m2=qalg(T2); double b2=val(T2,S2,m2); if(b2<=b){b=b2;T=T2;S=S2;m=m2;} } }
+  printf("n=%d pairs %ld negative Q: %ld  min Q/F %.5f %s\n  by K:",n,np,neg,worst,ex.c_str()); for(int k=0;k<=KM;k+=(k<8?1:4)) printf(" %d:%.4f",k,mn[k]); puts(""); }
