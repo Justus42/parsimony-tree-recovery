@@ -84,14 +84,16 @@ um 2 (1902 gegen 1904). In den Läufen mit festem k ist der Grenzwert bei M★ v
 für einen Verstoß bei größeren n, schließt ihn aber nicht aus.
 
 **Zweites Programm** `recount.py` (Wegepackung nach Menger, ganze Zahlen, eigene Aufzählung der Kanten f): 13 knappe Paare aus `cases.txt`,
-k = 1 bis 14, das kleinste und das nächste a. Kein Verstoß (`ergebnisse/recount.txt`). Es prüft nur diese 13 Paare, nicht die Suche.
+k = 1 bis 14, das kleinste und das nächste a. Kein Verstoß (`ergebnisse/recount.txt`). Die Werte für k = 21, 101
+und 401 in Abschnitt 0 (letztes Paar der Liste, kleinstes a) sind mit denselben Funktionen gerechnet, die Ausgabe ist nicht abgelegt. Es prüft nur diese 13 Paare, nicht die Suche.
 
 ## 3. Einschränkungen
 
 1. Im ersten Block für M★ blieb die Suche an Blättern in gemeinsamen Kirschen hängen (dort ist der Gewinn 2zΔ eines kleineren Paars und kann 0
    sein). Die Vorzeichen sind trotzdem geprüft, gezielt gesucht wurde dort aber schlecht. Erst die Läufe mit festem k lassen solche Blätter aus.
 2. Für X½ sind je k nur die zwei kleinsten a geprüft. Weil f von (k,a) abhängen darf, folgen größere a daraus **nicht**. Bei M★ genügt
-   das kleinste a, wenn alle kleineren k mitgeprüft sind. In Läufen mit festem k ist das nicht der Fall.
+   das kleinste a, wenn alle kleineren k mitgeprüft sind. Das ist nur bei
+   n = 7 fast der Fall (dort fehlt k = 1). Die Läufe ab k = 3 oder 4 und die mit festem k sagen über größere a nichts.
 3. „Kein Verstoß“ heißt: in diesen Stichproben nicht. Die Grenzwertzeilen und die Quotienten sind Gleitkommarechnungen auf exakten Zählungen.
 
 ## 4. Nicht erledigt
