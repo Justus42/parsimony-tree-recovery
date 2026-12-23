@@ -54,7 +54,7 @@ x^i ist x mit umgefärbtem Blatt i. Für eine Blattmenge A steht s(A) für das M
   Die Bilder unterscheiden sich also auf keiner Kante stärker als die Wörter. Ihre vier Stellen sind Fortsetzungen zu A, B, C, D. Summieren über alle Kanten gibt die Behauptung.
 
 (m) ist in der Physik als „monogamy of mutual information“ für kleinste Schnitte bekannt, auch der Beweis über solche Zuordnungen („proof by contraction“) stammt von dort, siehe Abschnitt 2 und 3 von
-[arXiv:2506.18086](https://arxiv.org/abs/2506.18086), wo er Bao u. a. 2015 zugeschrieben wird. Die eine Suche dazu und eine zweite nach Submodularität bei Parsimonie waren kurz. Ob jemand (b) oder (m) schon für die Vermutung benutzt hat, ist damit nicht geklärt.
+[arXiv:2506.18086](https://arxiv.org/abs/2506.18086), wo er Bao u. a. 2015 zugeschrieben wird. Aussage (b) ist ein Spezialfall von Satz 3.2 in Steel und Faller 2008, „Markovian log-supermodularity, and its applications in phylogenetics“ ([arXiv:0805.2936](https://arxiv.org/abs/0805.2936)), siehe `../literatur/2026-12-23-literaturwache-runde-8.md`, Abschnitt 4. Die eine Suche zu (m) und eine zweite nach Submodularität bei Parsimonie waren kurz. Ob jemand (b) oder (m) schon für die Vermutung benutzt hat, ist damit nicht geklärt.
 
 ## 3. Der Beleg
 
