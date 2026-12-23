@@ -1,0 +1,6 @@
+positive control passed: one bare site (n = 8) violates the extended step
+two sites, one leaf          n=17  quotients [(1, 3.6), (2, 2.3229), (3, 1.6502), (4, 1.087)]
+two sites, two cherries      n=20  quotients [(1, 3.6923), (2, 2.5), (3, 1.9303), (4, 1.4861), (5, 1.0769)]
+two sites, chain of four     n=20  quotients [(1, 3.6923), (2, 2.5), (3, 1.9384), (4, 1.4941), (5, 1.0691)]
+two sites, seven leaves      n=23  quotients [(1, 3.75), (2, 2.6), (3, 2.0911), (4, 1.723), (5, 1.3969), (6, 1.0648)]
+three sites, one cherry      n=26  quotients [(1, 3.7895), (2, 2.665), (3, 2.1888), (4, 1.8625), (5, 1.5894), (6, 1.3291), (7, 1.0623)]
