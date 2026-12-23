@@ -1,0 +1,2 @@
+n = 7: 1888 pairs, no end with Br >= 0: 0, all ends with Br >= 0: 1884
+n = 8: 41576 pairs, no end with Br >= 0: 0, all ends with Br >= 0: 41564

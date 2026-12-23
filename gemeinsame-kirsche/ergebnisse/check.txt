@@ -1,0 +1,23 @@
+1. J at 34 cherries of random pairs, 8 to 10 leaves: no negative coefficient up to order 24
+2. Formula for the rest Br: equal to F(T,S) - F(-ij) - 2wF(-ijl) in 6 random cases
+7. D_k(T,S) - D_k(-ij) - 2 D_(k-1)(-ij) for random pairs with (n,k) = (6,1), (9,2), (10,2): smallest value 2
+3. T = (0, (((1, (((5, (8, 10)), 6), 7)), 4), ((2, 9), 3))) 
+   S = (0, ((4, 1), (3, (2, (9, (10, (8, (5, (7, 6)))))))))
+   end (2,9),3: Br = 2, -2, 3, 12, ...  negative at orders [1]
+   end (8,10),5: Br = 2, -3, 3, 14, ...  negative at orders [1]
+   cherry 2,9: J = 2, 6, 27, 98, ...  negative at orders []
+   cherry 8,10: J = 2, 5, 19, 62, ...  negative at orders []
+4. T = (0, ((6, 4), (((5, 3), 2), 1))) S = (0, ((((4, 6), 2), (5, 3)), 1)) 
+   leaves 3,4 (no cherry of T): F(T,S) - F(-ij) = 0, -2, -8, -32, ...  negative at orders [1, 2, 3, 4, 5, 6]
+   T = (0, (6, ((((2, 4), 3), (1, 5)), 7))) S = (0, (2, ((5, 4), ((3, 6), (7, 1))))) 
+   difference of J(0,6) with and without cherry 1,5: 0, 5, 11, 57/2, ...  negative at orders [10, 11, 12, 13, 14, 15]
+5. T = (0, (2, ((4, (((7, 1), 6), 3)), (5, 8)))) S = (0, (2, (4, (3, (((1, (8, 5)), 7), 6))))) 
+   end (0,2),5: Br/F at orders 0, 1, 2, 10, 24: [0.25, -0.2, -0.339, -0.538, -0.579]
+8. T = (0, (3, ((5, 13), (((6, (9, (((((11, 10), 7), 12), 8), 4))), 1), (14, 2))))) S = (0, (3, (((2, 14), (12, (8, ((9, (6, 1)), 4)))), (7, ((11, 10), (5, 13))))))
+   cherry 0,3: J = 6, 19, 97, 250, ...  negative at orders []
+   cherry 2,14: J = 6, 19, 97, 250, ...  negative at orders []
+   cherry 5,13: J = 8, 25, 100, 258, ...  negative at orders []
+   cherry 10,11: J = 7, -1, 147/2, 172, ...  negative at orders [1]
+6. n = 8: 4 shapes of T, 392 trees S with S - ij = T - ij at the first cherry, of these equal at all cherries: 2
+6. n = 9: 6 shapes of T, 852 trees S with S - ij = T - ij at the first cherry, of these equal at all cherries: 0
+6. n = 10: 11 shapes of T, 2134 trees S with S - ij = T - ij at the first cherry, of these equal at all cherries: 0
