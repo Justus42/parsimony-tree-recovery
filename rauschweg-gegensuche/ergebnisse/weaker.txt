@@ -1,0 +1,12 @@
+1. common noise: F(r)/F(1)
+  k=12 n=39: min -0.0025 at r=0.380, negative up to r=0.505, falling up to r=0.380, max is F(1): True
+  k=30 n=93: min -0.0408 at r=0.625, negative up to r=0.780, falling up to r=0.625, max is F(1): True
+  k=100 n=303: min -0.1802 at r=0.785, negative up to r=0.920, falling up to r=0.785, max is F(1): True
+  k=300 n=903: min -0.3251 at r=0.850, negative up to r=0.960, falling up to r=0.850, max is F(1): True
+  k=1000 n=3003: min -0.4843 at r=0.890, negative up to r=0.980, falling up to r=0.890, max is F(1): True
+  k=3000 n=9003: min -0.6869 at r=0.930, negative up to r=0.990, falling up to r=0.930, max is F(1): True
+2. separate rates for a, b, c, d on the grid 0, 1/6, .., 1
+  k=10 n=33: best path has smallest step -1.09e-16 (in units of F(1))
+  k=30 n=93: best path has smallest step -1.16e-15 (in units of F(1))
+  k=100 n=303: best path has smallest step -2.41e-03 (in units of F(1))
+  k=300 n=903: best path has smallest step -7.34e-03 (in units of F(1))
