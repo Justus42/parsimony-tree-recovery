@@ -10,9 +10,10 @@ Bei jeder Zahl steht, ob sie *exakt* (ganze Zahlen) oder in *Gleitkomma* gerechn
 2. **Die einfache Bilanz reicht grundsätzlich nicht.** Einfach heißt: Sie vergleicht t und s nur am selben Merkmal und an direkten Nachbarn (φ und θ, ohne η). Satz 1 zeigt mit einem kurzen Handbeweis, warum es für manche Formen
    keine solche Tabelle geben kann. Das trifft 9 der 265 Formen bei n = 15, k = 4 (exakt). Für k = 5 und k = 6 ist es am Rand an je einer Form exakt belegt.
 3. **Mit Blattpaaren (η) ist kein Hindernis aufgetaucht.** An allen am Rand gerechneten Formen bis k = 8 bleibt der Spielraum positiv (Gleitkomma, nur eine notwendige Bedingung). Ob es für jedes k und jede Form eine Tabelle gibt, ist **offen**.
-4. **Mit Blattpaaren genügt eine einzige Tabelle für alle Formen** bei (12, 3), (13, 3) und (14, 3) (exakt). In PR 106 brauchte (12, 3) sechs Tabellen. Eine Formel in n, k und w wäre also nicht schon dadurch ausgeschlossen, dass jede Form
+4. **Mit Blattpaaren genügt eine einzige Tabelle für alle Formen** bei (12, 3), (13, 3) und (14, 3) (exakt). Bei (15, 4) ist das offen, die Suche fand keine. In PR 106 brauchte (12, 3) sechs Tabellen. Eine Formel in n, k und w wäre also nicht schon dadurch ausgeschlossen, dass jede Form
    ihre eigene Tabelle braucht.
-5. **Die Tabellen werden mit k verwickelter.** Für (9, 2) genügen die Stufen von t und s allein. Bei (12, 3) fand die Suche ohne Blattpaare oder ohne die Änderung von w keine gemeinsame Tabelle mehr. Eine geschlossene Formel konnte ich in keiner lesen.
+5. **Ein Beweis ohne geschlossene Formel ist denkbar** (Abschnitt 5): Es würde eine Ungleichung genügen, in der keine Tabelle mehr vorkommt. Bewiesen ist sie nicht.
+6. **Die Tabellen werden mit k verwickelter.** Für (9, 2) genügen die Stufen von t und s allein. Bei (12, 3) fand die Suche ohne Blattpaare oder ohne die Änderung von w keine gemeinsame Tabelle mehr. Eine geschlossene Formel konnte ich in keiner lesen.
 
 ## 1. Woran man das Scheitern erkennt
 
@@ -85,13 +86,13 @@ Ein negativer Wert hieße: keine Tabelle. Ein positiver Wert heißt nur, dass di
 | 12, 3 | zwei Äste mit je drei Kirschen | 0,417 | 0,431 | 0,5 |
 | 15, 4 | Nummer 252 | −1 | 0,333 | 1/3 |
 | 18, 5 | drei Äste mit je drei Kirschen | 0,222 | 0,250 | 1/4 |
-| 21, 6 | drei Äste mit je 7 Blättern | −0,172 | nicht einzeln gerechnet | |
+| 21, 6 | drei Äste mit je 7 Blättern | −0,172 | mindestens 0,075 (aus einer engeren Fassung) | |
 | 24, 7 | vier Äste mit je drei Kirschen | 0,028 | 0,158 | 1/6 |
 | 24, 7 | drei Äste mit je 8 Blättern | 0,168 | 0,275 | |
 | 27, 8 | drei Äste mit je 9 Blättern | −0,318 | 0,193 | |
 
 Bemerkenswert ist, dass die Schranke am Rand mehrmals genau den Wert 1/(k − 1) trifft. Diesen Wert hat der knappste Nachbarbaum (`../rand-ab-k5/BERICHT.md`, Abschnitt 2). Ein größeres ε kann dort keine Tabelle haben.
-Eine Rechnung für (30, 9) lief in die Zeitgrenze. Für große k gibt es keinen Beweis, weder dass Blattpaare reichen noch dass sie irgendwann versagen.
+Bei (18, 5) sind weitere gleichmäßige Formen gerechnet, alle Ergebnisse positiv (kleinstes 0,245), einige Rechnungen brachen numerisch ab und zählen nicht. Eine Rechnung für (30, 9) lief in die Zeitgrenze. Für große k gibt es keinen Beweis, weder dass Blattpaare reichen noch dass sie irgendwann versagen.
 
 ## 3. Eine Tabelle für alle Formen
 
@@ -107,9 +108,10 @@ Eine Rechnung für (30, 9) lief in die Zeitgrenze. Für große k gibt es keinen 
 
 Neue Fälle der Vermutung sind das nicht, (12, 3) bis (14, 3) stehen schon in `../kleine-k/`. Neu ist, dass eine Tabelle genügt. Ohne Blattpaare geht das bei (12, 3) nicht (Gleitkomma: −0,22, passend zu `../versuche/kleine-k.md`).
 
-_(Läuft noch, wird ergänzt.)_
+**Bei (15, 4) ist es offen.** Drei Suchläufe nach einer Tabelle für alle 265 Formen, samt Fortsetzungen, endeten ohne Ergebnis: Der Spielraum schrumpfte langsam auf etwa 0, bevor alle Bedingungen erfüllt waren. Ein Gegenbeleg ist das nicht. Das lineare Programm über die
+gesammelten 7.470 Bedingungen des ersten Laufs erlaubt noch ε bis 0,049 (Gleitkomma), der Abbruch kann also an der Rechengenauigkeit der Suche liegen. Fertig sind für (15, 4) weiterhin nur die 79 Tabellen aus PR 106.
 
-_(Läuft noch, wird ergänzt.)_
+Bei (18, 5) habe ich dasselbe für neun gleichmäßige Formen auf einmal begonnen und nach etwa 30 Minuten Rechenzeit ohne Ergebnis abgebrochen.
 
 ## 4. Gesucht: die Formel
 
@@ -132,17 +134,30 @@ also als notwendige Bedingung, an sehr gleichmäßigen Formen am Rand:
 
 - Ganz ohne k passt eine Tabelle für fünf Formen mit k = 3, 4, 4, 5 und 7 (0,085). Kommt die Form mit k = 6 aus drei Ästen dazu, scheitert der Ansatz (−0,083).
 - Dürfen die Einträge zusätzlich linear von 1/k abhängen, passt es für alle sechs, quadratisch ebenso (0,011 und 0,049, der größere Wert gehört zum größeren Ansatz). Das ist wenig wert: Schon linear sind es 370 freie Zahlen bei nur sechs Formen.
-_(Läuft noch, wird ergänzt.)_
+- Mit der zusätzlichen Form aus vier Ästen mit je drei Kirschen (24, 7) und dem linearen Ansatz lief die Rechnung in die Zeitgrenze, dazu gibt es kein Ergebnis.
 - Für die vollen Bedingungen ist das Kappen auf Stufen nahe k so nicht erlaubt: Kappt man auch φ, gibt es schon bei (9, 2) für keine Form gegen sich selbst eine Tabelle.
 
 **Folge.** Es gibt keinen Kandidaten für eine Formel, den man an Stichproben für k = 5 und 6 hätte testen können. Dieser Teil des Auftrags ist gescheitert.
 
-## 5. Was das für die nächsten Schritte heißt
+## 5. Ginge es ohne geschlossene Formel?
 
-- **Nicht weiterverfolgen:** Bilanzen nur mit φ und θ. Nach Satz 1 und 2 können sie am Rand nicht für alle Formen reichen, egal wie viel man rechnet.
-- **Offen und sinnvoll:** Die Bilanz benutzt von S nur „Schrittweite 1“ und „höchstens w“. `../neuer-zugang/BERICHT.md` zeigt, dass die Submodularität von l(·, S) die fehlende starke Eigenschaft ist. Zusammen mit der Zerlegung in einen T- und einen S-Teil könnte das
-  kleinere Tabellen geben. Gerechnet ist das nicht.
-- Die Fassung hier ist auf Vergleiche von T mit derselben Form gestützt (andere Benennung). Das ist der schwierigste Teil, denn bei gleicher Form ist A + B nie größer als 0.
+Ja, im Prinzip. Man muss die Tabelle nicht hinschreiben, es genügt zu zeigen, dass es eine **gibt**. Das lässt sich ohne Tabelle sagen:
+
+> **Lemma 3.** Seien T und S Formen mit n Blättern. σ sei eine Mischung zulässiger Funktionen neben t = l(·, T), τ eine Mischung zulässiger Funktionen neben s = l(·, S), und die gemittelten Paarzahlen von (t, σ) und (τ, s) seien am selben Merkmal, an Nachbarn und an
+> Blattpaaren (je Werten von w) gleich. Setze E = Σ_{t = k} (σ − k) und c = #{t < k ≤ σ}, beides gemittelt. Gibt es ein q > 0 mit E ≥ q·c für **alle** solchen Paare (σ, τ), dann gibt es für (T, S) eine Tabelle mit ε = q.
+
+*Beweis.* Für ε = q ist das größte mögliche A(T) + B(S) nach dem Minimax-Satz das kleinste E − q·c über alle solchen Paare: Die Mischungen bilden zwei Vielecke in endlich vielen Dimensionen, der Ausdruck P(t, σ) + R(τ, s) ist linear in der Tabelle und in den Mischungen,
+und wo die Paarzahlen nicht übereinstimmen, wird er für passende Tabellen beliebig groß. Das kleinste E − q·c ist nach Voraussetzung ≥ 0, also gibt es eine Tabelle mit A(T) + B(S) > −q. ∎
+
+Damit wird aus der Suche nach einer Formel eine **Ungleichung ohne Tabelle, ohne ε und ohne w-Formel**: „Gleiche Paarzahlen erzwingen E ≥ q·c.“ Mit c ≥ 1 aus dem Fall k − 1 wäre das ein Induktionsschritt für alle k. Gleitkomma und nur nahe bei t (Abschnitt 2) passt dazu
+q = 1/(k − 1) oder etwas weniger. **Eine Beweisidee dafür habe ich nicht**, und die Aussage ist stärker als die Vermutung, kann also für große k falsch sein, obwohl die Vermutung stimmt.
+
+**Vorschlag für den nächsten Schritt**, in dieser Reihenfolge:
+
+1. **Erst angreifen.** Für große k gezielt Mischungen mit gleichen Paarzahlen und E ≤ 0 suchen, die nur von t und wenigen örtlichen Größen abhängen. Findet man eine, ist die Bilanz mit Blattpaaren für alle k erledigt, und man spart sich den Rest.
+2. **Eine Eigenschaft dazunehmen.** Die Bilanz benutzt von S nur „Schrittweite 1“ und „höchstens w“. `../neuer-zugang/BERICHT.md` nennt die Submodularität von l(·, S) als starke Eigenschaft. Verlangt man sie auch von σ und τ, bleiben weniger Mischungen übrig, und Lemma 3 gilt
+   sinngemäß weiter. Ob dann vielleicht schon Nachbarn ohne Blattpaare reichen, ist nicht gerechnet. An den neun Formen aus Satz 1 ließe es sich schnell testen.
+3. **Nicht weiterverfolgen:** Bilanzen nur mit φ und θ in der jetzigen Fassung (Satz 1 und 2) und das Ausrechnen von Tabellen für einzelne weitere n.
 
 ## 6. Nachrechnen
 

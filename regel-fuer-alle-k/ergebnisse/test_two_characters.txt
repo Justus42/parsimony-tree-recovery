@@ -1,0 +1,3 @@
+k = 2: 3 random tables, always -1 - eps
+k = 3: 6 random tables, always -1 - eps
+k = 4: 27 random tables, always -1 - eps
