@@ -1,0 +1,13 @@
+far leaf n=6 k=1: E=6, E/|A_k|=1/3, X=1.1667
+far leaf n=9 k=2: E=36, E/|A_k|=1/4, X=1.0000
+far leaf n=12 k=3: E=224, E/|A_k|=1/5, X=1.0110
+far leaf n=15 k=4: E=1440, E/|A_k|=1/6, X=1.0000
+far leaf n=18 k=5: E=9504, E/|A_k|=1/7, X=1.0004
+far leaf: formula E = |A_k|/(k+2) for k < 400
+smallest X, class A n=12 k=3: E=254, E/|A_k|=0.2268, X=0.6575
+smallest X, class A n=18 k=5: E=17048, E/|A_k|=0.2563, X=0.6420
+smallest E, class B n=12 k=3: E=8, E/|A_k|=0.0071, X=0.1905
+random pairs without common split n=9 k=2 (300 pairs): E/|A_k| mean 0.503, smallest 0.361
+random pairs without common split n=12 k=3 (300 pairs): E/|A_k| mean 0.562, smallest 0.438
+random pairs without common split n=15 k=4 (100 pairs): E/|A_k| mean 0.613, smallest 0.502
+random pairs without common split n=18 k=5 (12 pairs): E/|A_k| mean 0.625, smallest 0.569
