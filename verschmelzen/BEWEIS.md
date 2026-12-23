@@ -1,6 +1,7 @@
 # T gewinnt gegen jeden Baum mit höchstens acht gemeinsamen Teilbäumen, ganzer Bereich n ≥ 3k + 3
 
 **Status: behauptet, nicht geprüft.** Stand 22.12.2026, Claude Opus 5.6, Beweiser in Runde 6. Rechnergestützt, nicht in Lean. Kein Mathematiker hat geprüft.
+Eine frische Sitzung hat gegengelesen und mit eigenem Programm, aber derselben Beweisidee nachgerechnet, keine Lücke gefunden (`../pruefungen/pr-066.md`). Ihre Anmerkungen sind am 23.12.2026 eingearbeitet.
 **Die ganze Vermutung ist damit nicht bewiesen**, siehe Abschnitt 7.
 
 *Block* heißt wie in `../sieben-bloecke/BEWEIS.md`: ein gewurzelter Teilbaum, den T und S gemeinsam haben. Lässt sich die Blattmenge in m Blöcke zerlegen, so entstehen T und S aus zwei Bäumen T', S' auf m Blättern,
@@ -75,7 +76,7 @@ Sei f(t) = X_t·f1 + Y_t·f0 mit Polynomen f0 = f(0), f1 = f(1). Für alle t ≥
 
 Haben T' und S' eine gemeinsame Kirsche, sind diese zwei Blöcke zusammen ein Block, also hat man weniger Blöcke. Bis drei Blöcke ist S = T. Es bleiben die Paare auf m = 4, …, 8 Blättern ohne gemeinsame Kirsche, bis auf Umbenennen: 1, 2, 18, 146, 2.237.
 
-| Blöcke | Paare | bewiesen | Familien mit einer Variablen | Programm |
+| Blöcke | Paare | vom Programm bestätigt | Familien mit einer Variablen | Programm |
 |---|---|---|---|---|
 | 4 | 1 | 1 | 16 | exakt |
 | 5 | 2 | 2 | 332 | exakt |
@@ -85,12 +86,17 @@ Haben T' und S' eine gemeinsame Kirsche, sind diese zwei Blöcke zusammen ein Bl
 
 Die beiden Programme zählen verschieden viele Familien, weil das exakte doppelte Fälle erkennt.
 
-Damit ist Satz D bewiesen, soweit Text und Programme stimmen. ∎
+Daraus folgt Satz D, soweit Text und Programme stimmen. ∎ Der Status bleibt „behauptet“, solange ein Lean-Beweis fehlt.
 
 **`merge_check.py`** (m = 4 bis 7) rechnet durchgehend mit ganzen Zahlen beliebiger Größe. Gleitkomma steuert nur die Wahl von r.
 **`merge_fast.cpp`** (alle m, für m = 8 nötig) ist dieselbe Induktion. Die Polynome sind exakt (128 Bit, Überlauf wird geprüft). Nur der letzte Schritt aus Abschnitt 4 läuft mit Gleitkommazahlen: `weights.py` berechnet die Linearformen in f0, f1 exakt und rundet erst dann. Eine Zeile zählt nur als positiv, wenn sie das 10^−13-Fache
 der Summe der Beträge übersteigt, bei höchstens 88 Summanden also weit mehr als der Rundungsfehler. Unklare Fälle zählen als „nicht bewiesen“. Die höchste Differenz ist exakt (2I+1)!·2^I·(f0(1) + f1(1)), das wird mit ganzen Zahlen geprüft.
-Beide Programme stammen von mir und sind nach demselben Text geschrieben, das zweite ist also keine unabhängige Prüfung.
+Beide Programme stammen von mir und sind nach demselben Text geschrieben, das zweite ist also keine unabhängige Prüfung. Auch das Programm des Prüfers benutzt dieselbe Induktion. Ein Fehler in der Idee fiele dadurch nicht auf, die Idee hat er von Hand geprüft.
+Unabhängig von ihr sind nur sein direktes Auszählen (acht Blöcke, k ≤ 4, je Fall eine Blockform) und Stichproben bis k = 60.
+
+**Warum `merge_fast.cpp` doppelte Fälle auslassen darf** (Feld `lo`, Begründung aus dem Prüfurteil). Der Induktionsschritt verlangt P(g mit u = e) und P(g mit v = e) für alle e < 2r. Punkte mit u < 2r und v < 2r kämen dabei doppelt vor, und beim Festhalten einer Variablen
+gilt das weiter für die übrigen. Das Programm merkt sich in `lo`, bis wohin eine Variable schon erledigt ist, und lässt Punkte mit t_i < lo_i weg. Diese Punkte sind Werte derselben Funktion und werden im früheren Zweig „t_i = e“ gezeigt. Dieser Zweig setzt nur Zweige voraus, die noch früher
+kamen, also dreht sich nichts im Kreis. Nach einem Verschmelzen ist die Funktion neu, dort beginnt `lo` wieder bei 0. Das Programm des Prüfers lässt nichts weg und kommt zum selben Ergebnis.
 
 ## 6. Rechenproben
 
@@ -112,7 +118,7 @@ Nötig sind Python 3 und für die Baumliste numpy, für acht Blöcke zusätzlich
 2. **Der Aufwand wächst schnell.** Von sieben auf acht Blöcke stieg die Zahl der Familien etwa auf das Hundertfache. Mehr Blöcke bringen die ganze Vermutung nicht näher.
 3. **Was dafür spricht, dass es nicht an der Methode liegt:** Ob die Behauptung nach allen Verschmelzungen für große k noch stimmt, hing bei sechs Blöcken (alle 18 Paare) und sieben Blöcken (die ersten 12) nur von der Folge der r ab, nicht vom Baumpaar (`pattern.py`, bei k = 120). Der Spielraum scheint also kaum vom Baumpaar
    abzuhängen. Das ist nur gerechnet.
-4. Eine Aussage, die für beliebige Bäume gelten könnte und die Vermutung auf Paare ohne gemeinsamen Schnitt zurückführen würde, steht in `../versuche/kirschen-induktion.md` (W). Sie ist nur gerechnet. Sieben andere Kandidaten sind dort widerlegt.
+4. Eine Aussage, die für beliebige Bäume gelten könnte und die Vermutung auf weniger Baumpaare zurückführen würde, steht in `../versuche/kirschen-induktion.md` (W). Übrig blieben die Paare, deren Blockbäume keinen gemeinsamen Schnitt haben, darunter die Nachbarbäume. W ist nur gerechnet. Sieben andere Kandidaten sind dort widerlegt.
 
 **Für Lean** ist dieser Weg vermutlich günstiger als die Integralmethode: ein kurzes Lemma, eine Induktion und Listen ganzer Zahlen. Für acht Blöcke wären die Listen aber sehr groß.
 
