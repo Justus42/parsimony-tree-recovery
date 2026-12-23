@@ -35,7 +35,7 @@ Die Vermutung: Ist n ≥ 3k + 3, dann gewinnt der richtige Baum T gegen jeden an
 
 ## Nächster Schritt
 
-- Runde 8 läuft seit 23.12.2026, 13:45 Uhr, bisher mit neun Aufträgen. Aussichtsreich sind derzeit M und J★. Es laufen ein Beweiser zu M und ein Gegenspieler zu J★. V ist widerlegt. Die Literaturwache fand keine neue fremde Lösung.
+- Runde 8 läuft seit 23.12.2026, 13:45 Uhr, bisher mit neun Aufträgen. Im Blick ist jetzt vor allem J★, dort läuft ein Gegenspieler. V ist widerlegt. Ein Beweis von M gelang nicht, und M allein führt nicht mehr zur ganzen Vermutung. Die Literaturwache fand keine neue fremde Lösung.
 - Runde 7 ist zu Ende (zehn Aufträge, kein geprüfter Baustein). Gescheitert sind die Induktion im neuen Zugang, das Umfärben einzelner Blätter für alle Ordnungen zugleich und eine feste Schranke für die Störung, die dabei entsteht. Der Angriff auf die Ungleichung zur Methode für k = 4 blieb ohne Gegenbeleg.
 - Vorgabe von Justus vom 23.12.2026: weiter an der ganzen Vermutung, auch auf unwahrscheinlichen Wegen, aber keine Sonderfälle mehr ohne erkennbaren Nutzen für alle k. Eine Runde hat höchstens 10 Aufträge oder 6 Stunden.
 - Runden ohne geprüften Fortschritt: 2 von höchstens 4.
