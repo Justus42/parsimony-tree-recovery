@@ -1,0 +1,119 @@
+  qhull failed: QH6154 Qhull precision error: Initial simplex is flat (facet 1 is coplanar with the interior point)
+
+While executing:  | qhull i Qt Q12
+Options selected for Qhull 2020.2.r 2020/08/31:
+  run-id 596656933  incidence  Qtriangulate  Q12-allow-wide  _pre-merge
+  _zero-centrum  _max-width 1.2  Error-roundoff 2e-15  _one-merge 1.8e-14
+  _near-inside 8.9e-14  Visible-distance 1.2e-14  U-max-coplanar 1.2e-14
+  Width-outside 2.4e-14  _wide-facet 7.1e-14  _maxoutside 2.4e-14
+
+precision problems (corrected unless 'Q0' or an error)
+    533 zero divisors during gaussian elimination
+
+The input to qhull appears to be less than 4 dimensional, or a
+computation has overflowed.
+
+Qhull could not construct a clearly convex simplex from points:
+- p195(v5):  0.51   0.1   0.6   0.6
+- p1(v4):     0     0  0.71  0.71
+- p391(v3):  0.71  0.71     0     0
+- p551(v2):  0.98  0.19     0     0
+- p0(v1):     0     0     0     0
+
+The center point is coplanar with a facet, or a vertex is coplanar
+with a neighboring facet.  The maximum round off error for
+computing distances is 2e-15.  The center point, facets and distances
+to the center point are as follows:
+
+center point     0.44   0.1997   0.2621   0.2621
+
+facet p1 p391 p551 p0 distance=    0
+facet p195 p391 p551 p0 distance=    0
+facet p195 p1 p551 p0 distance=    0
+facet p195 p1 p391 p0 distance=    0
+facet p195 p1 p391 p551 distance=    0
+
+These points either have a maximum or minimum x-coordinate, or
+they maximize the determinant for k coordinates.  Trial points
+are first selected from points that maximize a coordinate.
+
+The min and max coordinates for each dimension are:
+  0:         0    0.9823  difference= 0.9823
+  1:    -0.466    0.7071  difference= 1.173
+  2:         0    0.7071  difference= 0.7071
+  3:         0    0.7071  difference= 0.7071
+
+If the input should be full dimensional, you have several options that
+may determine an initial simplex:
+  - use 'QJ'  to joggle the input and make it full dimensional
+  - use 'QbB' to scale the points to the unit cube
+  - use 'QR0' to randomly rotate the input for different maximum points
+  - use 'Qs'  to search all points for the initial simplex
+  - use 'En'  to specify a maximum roundoff error less than 2e-15.
+  - trace execution with 'T3' to see the determinant for each point.
+
+If the input is lower dimensional:
+  - use 'QJ' to joggle the input and make it full dimensional
+  - use 'Qbk:0Bk:0' to delete coordinate k from the input.  You should
+    pick the coordinate with the least range.  The hull will have the
+    correct topology.
+  - determine the flat containing the points, rotate the points
+    into a coordinate plane, and delete the other coordinates.
+  - add one or more points to make the input full dimensional.
+
+n<=6: 0 extreme valid inequalities (J, JQ, PD, PQ >= 0 combinations):
+n=7: 7238 directions; violate an inequality extreme at the previous sizes: 0
+n<=7: 10 extreme valid inequalities (J, JQ, PD, PQ >= 0 combinations):
+    -0.1116 +0.7438 -0.3678 +1.0000
+    -0.0000 -0.0000 -0.7500 +1.0000
+    -0.0000 +0.0000 +1.0000 -1.0000
+    +0.2593 +0.3346 -0.7500 +1.0000
+    +0.3693 -0.3693 -0.5859 +1.0000
+    +0.5625 -0.5625 -0.5000 +1.0000
+    +1.0000 -0.8300 +0.3956 -0.1489
+    +1.0000 -0.5833 +0.2037 -0.2037
+    +1.0000 -0.5294 +0.0000 -0.0000
+    +1.0000 +0.1333 -0.0000 +0.0000
+n=8: 174669 directions; violate an inequality extreme at the previous sizes: 87371
+   broken: {'J': np.float64(-0.11157), 'JQ': np.float64(0.743802), 'PD': np.float64(-0.367769), 'PQ': np.float64(1.0)} worst -0.196398099415541
+   broken: {'J': np.float64(-0.0), 'JQ': np.float64(-0.0), 'PD': np.float64(-0.75), 'PQ': np.float64(1.0)} worst -0.54489320275
+   broken: {'J': np.float64(-0.0), 'JQ': np.float64(0.0), 'PD': np.float64(1.0), 'PQ': np.float64(-1.0)} worst -0.16265001199999995
+   broken: {'J': np.float64(0.259294), 'JQ': np.float64(0.334572), 'PD': np.float64(-0.75), 'PQ': np.float64(1.0)} worst -0.5238227215
+   broken: {'J': np.float64(0.369308), 'JQ': np.float64(-0.369308), 'PD': np.float64(-0.585863), 'PQ': np.float64(1.0)} worst -0.403863684189668
+   broken: {'J': np.float64(0.5625), 'JQ': np.float64(-0.5625), 'PD': np.float64(-0.5), 'PQ': np.float64(1.0)} worst -0.394622802125
+   broken: {'J': np.float64(1.0), 'JQ': np.float64(-0.83), 'PD': np.float64(0.395556), 'PQ': np.float64(-0.148889)} worst -0.018073017771854938
+   broken: {'J': np.float64(1.0), 'JQ': np.float64(-0.583333), 'PD': np.float64(0.203704), 'PQ': np.float64(-0.203704)} worst -0.05640429144681397
+   broken: {'J': np.float64(1.0), 'JQ': np.float64(-0.529412), 'PD': np.float64(0.0), 'PQ': np.float64(-0.0)} worst -0.08300418537141602
+n<=8: 32 extreme valid inequalities (J, JQ, PD, PQ >= 0 combinations):
+    -0.1458 +1.0000 -0.1458 +1.0000
+    -0.1454 +1.0000 -0.1449 +0.9944
+    -0.0561 +0.3861 +1.0000 -0.6721
+    -0.0558 +0.3828 +1.0000 -0.6730
+    -0.0057 +0.0388 -0.1926 +1.0000
+    -0.0000 -0.0000 -0.1905 +1.0000
+    +0.0000 -0.0000 +1.0000 -0.7917
+    +0.0000 +0.0417 -0.1944 +1.0000
+    +0.0000 +0.9667 -0.1944 +1.0000
+    +0.0714 +0.1786 -0.2143 +1.0000
+    +0.0714 +0.9524 -0.2143 +1.0000
+    +0.2941 -0.2941 +1.0000 -0.7059
+    +0.4362 -0.4195 +1.0000 -0.6756
+    +0.4375 -0.1875 -0.2143 +1.0000
+    +0.5000 -0.5000 -0.0000 +1.0000
+    +0.7539 -0.7539 +0.1088 +1.0000
+    +1.0000 -1.0000 +0.2727 +0.7273
+    +1.0000 -0.9615 +0.2937 +0.4499
+    +1.0000 -0.8642 +0.2701 +0.1056
+    +1.0000 -0.8511 +0.6430 -0.3167
+    +1.0000 -0.8393 +0.3929 -0.1112
+    +1.0000 -0.8144 +0.2121 +0.1443
+    +1.0000 -0.6260 +0.3068 -0.1984
+    +1.0000 -0.6098 +0.3171 -0.2195
+    +1.0000 -0.5000 +0.3289 -0.3020
+    +1.0000 -0.4934 -0.0454 +0.2119
+    +1.0000 -0.4512 +0.2195 -0.2195
+    +1.0000 -0.4481 +0.1698 -0.1698
+    +1.0000 -0.3571 +0.0000 -0.0000
+    +1.0000 +0.1111 +0.4444 -0.4444
+    +1.0000 +0.1333 -0.0000 +0.0000
+    +1.0000 +0.1333 +0.4133 -0.4133

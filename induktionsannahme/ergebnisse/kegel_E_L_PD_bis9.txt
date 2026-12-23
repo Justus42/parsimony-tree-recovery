@@ -1,0 +1,25 @@
+n<=6: 3 extreme valid inequalities (E, L, PD >= 0 combinations):
+    -1.0000 +0.0000 +1.0000
+    -0.0000 +1.0000 -0.0000
+    +1.0000 +0.0000 +0.0000
+n=7: 2704 directions; violate an inequality extreme at the previous sizes: 0
+n<=7: 3 extreme valid inequalities (E, L, PD >= 0 combinations):
+    -1.0000 +0.0000 +1.0000
+    -0.0000 +1.0000 -0.0000
+    +1.0000 +0.0000 +0.0000
+n=8: 60252 directions; violate an inequality extreme at the previous sizes: 77
+   broken: {'E': np.float64(-0.0), 'L': np.float64(1.0), 'PD': np.float64(-0.0)} worst -0.08247861
+n<=8: 4 extreme valid inequalities (E, L, PD >= 0 combinations):
+    -1.0000 +0.0000 +1.0000
+    -0.1667 +1.0000 +0.1667
+    +0.2000 +1.0000 -0.0000
+    +1.0000 +0.0000 +0.0000
+n=9: 2004762 directions; violate an inequality extreme at the previous sizes: 441
+   broken: {'E': np.float64(-0.166667), 'L': np.float64(1.0), 'PD': np.float64(0.166667)} worst -0.105833396833291
+   broken: {'E': np.float64(1.0), 'L': np.float64(0.0), 'PD': np.float64(0.0)} worst -0.23570226
+n<=9: 5 extreme valid inequalities (E, L, PD >= 0 combinations):
+    -1.0000 -0.0000 +1.0000
+    -1.0000 +1.0000 +1.0000
+    +0.2000 +1.0000 +0.0000
+    +1.0000 +0.0000 +1.0000
+    +1.0000 +0.2500 +0.0000

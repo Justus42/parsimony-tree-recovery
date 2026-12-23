@@ -1,0 +1,45 @@
+== ../frage-neu/pairs.txt n=13
+  T=(0,(((((1,((3,8),12)),2),7),5),(4,(((6,9),11),10))))...  cherries 2: J* step ok at 2; JQ gamma every 1.6134, best 1.6269; E<0 at 0, L<0 at 0
+== ../frage-neu/pairs.txt n=15
+  T=(0,(1,((4,(8,7)),((3,(((13,11),5),(6,(2,(10,(9,12)))))),14))...  cherries 4: J* step ok at 4; JQ gamma every 1.0079, best 2.2130; E<0 at 0, L<0 at 0
+  T=(0,(1,(4,(12,(9,(10,(2,(6,((5,(13,11)),(3,((7,8),14)))))))))...  cherries 3: J* step ok at 3; JQ gamma every 1.8404, best 896.0000; E<0 at 0, L<0 at 0
+== ../frage-neu/pairs.txt n=20
+  T=(0,(1,(4,(5,(6,(7,(8,(9,(10,(11,(12,(13,(14,(15,(16,(17,(18,...  cherries 2: J* step ok at 2; JQ gamma every 1.6539, best 1.6607; E<0 at 0, L<0 at 0
+== ../frage-neu/pairs.txt n=22
+  T=(0,(18,(((3,2),1),((11,17),((14,19),(7,(8,(6,(12,(9,((((((13...  cherries 5: J* step ok at 5; JQ gamma every 1.0646, best 2.6350; E<0 at 0, L<0 at 0
+  T=(0,(1,(18,(7,(8,(6,(12,(9,(((((((((((((2,3),17),11),19),14),...  cherries 2: J* step ok at 2; JQ gamma every 0.7439, best 0.8998; E<0 at 0, L<0 at 0
+== ../dreierschritt-gegensuche/beispiele/dreierschritt.txt n=15
+  T=(0,(4,((3,(8,(((1,(7,((12,(13,11)),(9,14)))),10),6))),(2,5))...  cherries 4: J* step ok at 4; JQ gamma every 0.6544, best 1.4761; E<0 at 0, L<0 at 0
+  T=(0,((3,(((7,(10,(((6,(13,((12,(9,14)),11))),8),1))),2),5)),4...  cherries 2: J* step ok at 2; JQ gamma every 0.8334, best 0.8795; E<0 at 0, L<0 at 0
+== ../dreierschritt-gegensuche/beispiele/dreierschritt.txt n=16
+  T=(0,(1,(5,(3,((2,6),(4,(((12,((8,((7,11),9)),14)),(10,15)),13...  cherries 4: J* step ok at 4; JQ gamma every 1.2051, best 2.3392; E<0 at 0, L<0 at 0
+  T=(0,((5,((4,(2,6)),3)),(1,(7,(11,(((14,((13,(10,15)),12)),8),...  cherries 2: J* step ok at 2; JQ gamma every 0.9812, best 1.0141; E<0 at 0, L<0 at 0
+== ../dreierschritt-gegensuche/beispiele/dreierschritt.txt n=17
+  T=(0,((5,((8,((10,(12,(9,((((14,(16,11)),(15,13)),1),4)))),2))...  cherries 4: J* step ok at 4; JQ gamma every 0.5829, best 0.9348; E<0 at 0, L<0 at 0
+  T=(0,((1,(9,(4,(12,((8,((16,(11,(14,(15,13)))),2)),10))))),(7,...  cherries 2: J* step ok at 2; JQ gamma every 0.8857, best 0.9348; E<0 at 0, L<0 at 0
+== ../dreierschritt-gegensuche/beispiele/dreierschritt.txt n=18
+  T=(0,(4,(2,(1,(7,(5,((3,8),(6,(((14,((10,((9,13),11)),16)),(12...  cherries 4: J* step ok at 4; JQ gamma every 1.5011, best 2.5182; E<0 at 0, L<0 at 0
+  T=(0,((4,(((7,((6,(3,8)),5)),1),2)),(9,(13,(((16,((15,(12,17))...  cherries 2: J* step ok at 2; JQ gamma every 1.0217, best 1.0217; E<0 at 0, L<0 at 0
+== ../dreierschritt-gegensuche/beispiele/dreierschritt.txt n=20
+  T=(0,(2,((7,6),(4,(9,((8,(3,(5,1))),((19,(14,((10,12),(17,16))...  cherries 6: J* step ok at 6; JQ gamma every 1.2865, best 1.8491; E<0 at 0, L<0 at 0
+  T=(0,(2,(4,(7,(6,(1,(5,(8,(9,(3,(13,((18,(15,(11,((17,(14,(12,...  cherries 2: J* step ok at 2; JQ gamma every 0.8207, best 0.8207; E<0 at 0, L<0 at 0
+== ../dreierschritt-gegensuche/beispiele/raupenfamilie.txt n=8
+  T=(0,(1,(2,(3,(4,(5,(6,7)))))))...  cherries 2: J* step ok at 2; JQ gamma every 0.3571, best 1.5238; E<0 at 0, L<0 at 0
+== ../dreierschritt-gegensuche/beispiele/raupenfamilie.txt n=10
+  T=(0,(1,(2,(3,(4,(5,(6,(7,(8,9)))))))))...  cherries 2: J* step ok at 2; JQ gamma every 0.2875, best 1.1053; E<0 at 0, L<0 at 0
+== ../dreierschritt-gegensuche/beispiele/raupenfamilie.txt n=12
+  T=(0,(1,(2,(3,(4,(5,(6,(7,(8,(9,(10,11)))))))))))...  cherries 2: J* step ok at 2; JQ gamma every 0.2730, best 1.0207; E<0 at 0, L<0 at 0
+== ../dreierschritt-gegensuche/beispiele/raupenfamilie.txt n=14
+  T=(0,(1,(2,(3,(4,(5,(6,(7,(8,(9,(10,(11,(12,13)))))))))))))...  cherries 2: J* step ok at 2; JQ gamma every 0.2715, best 1.0000; E<0 at 0, L<0 at 0
+== ../dreierschritt-gegensuche/beispiele/raupenfamilie.txt n=16
+  T=(0,(1,(2,(3,(4,(5,(6,(7,(8,(9,(10,(11,(12,(13,(14,15))))))))...  cherries 2: J* step ok at 2; JQ gamma every 0.2720, best 0.9975; E<0 at 0, L<0 at 0
+== ../dreierschritt-gegensuche/beispiele/raupenfamilie.txt n=18
+  T=(0,(1,(2,(3,(4,(5,(6,(7,(8,(9,(10,(11,(12,(13,(14,(15,(16,17...  cherries 2: J* step ok at 2; JQ gamma every 0.2724, best 0.9985; E<0 at 0, L<0 at 0
+== ../dreierschritt-gegensuche/beispiele/vierer_paare.txt n=8
+  T=(0,(5,(6,(4,(((2,1),3),7)))))...  cherries 2: J* step ok at 2; JQ gamma every 0.7778, best 0.7778; E<0 at 0, L<0 at 0
+== ../dreierschritt-gegensuche/beispiele/vierer_paare.txt n=16
+  T=(0,(5,(6,(4,(8,(9,(10,(11,(12,(13,(14,(15,(((2,1),3),7))))))...  cherries 2: J* step ok at 2; JQ gamma every 0.6488, best 0.6488; E<0 at 0, L<0 at 0
+== ../dreierschritt-gegensuche/beispiele/vierer_paare.txt n=18
+  T=(0,(5,(6,(4,(8,(9,(10,(11,(12,(13,(14,(15,(16,(17,(((2,1),3)...  cherries 2: J* step ok at 2; JQ gamma every 0.6487, best 0.6487; E<0 at 0, L<0 at 0
+== ../dreierschritt-gegensuche/beispiele/vierer_paare.txt n=20
+  T=(0,(5,(6,(4,(8,(9,(10,(11,(12,(13,(14,(15,(16,(17,(18,(19,((...  cherries 2: J* step ok at 2; JQ gamma every 0.6525, best 0.6525; E<0 at 0, L<0 at 0
