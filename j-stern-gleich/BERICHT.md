@@ -2,6 +2,9 @@
 
 Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 10 (siebter Auftrag). **Alles hier ist nur behauptet:** nichts gegengelesen, nichts in Lean, kein Mathematiker hat geprüft. **Fischers Vermutung im Ganzen ist nicht bewiesen, J★ auch nicht:** Der Fall S° ≠ T° bleibt offen.
 
+> **Nachtrag vom 23.12.2026:** Der Satz und die Folgerung sind inzwischen **in Lean geprüft** (`../lean/Parsimony/SameRest.lean`, Pull Request 170, Urteil in `../pruefungen/pr-170.md`). Das gilt für die Lean-Sätze. Dieser Text hier hat kein eigenes Prüfurteil, der Vermerk „nur behauptet“ gilt für ihn weiter.
+> **Ergänzung zu Abschnitt 5:** Ist kein Arm leer, fallen dort DXX, XDX und XXD ohne Begründung weg. Das ist erlaubt, weil D Stufe 0 hat, diese Summanden also nicht negativ sind.
+
 T, S sind binäre Bäume auf denselben n Blättern, t = l(x,T), s = l(x,S), Δ(T,S) = Σ_x z^t (s − t). {i,j} ist eine Kirsche von T, die S **nicht** hat. T°, S° sind T, S ohne i und j.
 
 > **Satz (behauptet, rechnergestützt).** Sei T° = S°. Dann ist für alle ganzen k ≥ 1, a ≥ 0 mit n + 2a ≥ 3k + 3
