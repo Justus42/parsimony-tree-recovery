@@ -1,0 +1,4 @@
+positive control passed: (8,2) has D_2 = -2, Fitch = Sankoff, neighbour formula
+identities (U1), (U2), (U3) hold on 60 random pairs with 7 to 11 leaves
+identity (U4) holds on 25 random four-block trees with arbitrary g
+common-cherry recursions for H and G (section 4) hold on 39 pairs

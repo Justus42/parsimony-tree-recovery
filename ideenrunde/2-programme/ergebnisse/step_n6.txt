@@ -1,0 +1,12 @@
+6 (((((0, 1), 2), 3), 4), 5) (4, 5) k 1 a 0 edges 1.844e-08 (exact bound -4.7e-10) faces 1.844e-08 (exact bound -4.7e-10) 0s
+6 ((((0, 1), (2, 5)), 3), 4) (3, 4) k 1 a 0 edges 0 (exact bound -9.5e-12) faces 0 (exact bound -9.5e-12) 0s
+6 (((((0, 1), 2), 3), 4), 5) (4, 5) k 2 a 2 edges 4.407e-09 (exact bound -1e-09) faces 4.407e-09 (exact bound -1e-09) 0s
+6 ((((0, 1), (2, 5)), 3), 4) (3, 4) k 2 a 2 edges -8.527e-13 (exact bound -2e-09) faces -8.527e-13 (exact bound -2e-09) 0s
+6 (((((0, 1), 2), 3), 4), 5) (4, 5) k 3 a 3 edges -4 (exact bound -4) faces 8.952e-07 (exact bound -2.9e-06) 0s
+6 ((((0, 1), (2, 5)), 3), 4) (3, 4) k 3 a 3 edges 3.016e-08 (exact bound -4.9e-10) faces 3.016e-08 (exact bound -4.9e-10) 0s
+6 (((((0, 1), 2), 3), 4), 5) (4, 5) k 4 a 5 edges -20 (exact bound -20) faces 1.073e-06 (exact bound -2e-06) 0s
+6 ((((0, 1), (2, 5)), 3), 4) (3, 4) k 4 a 5 edges 1.219e-05 (exact bound -1.2e-08) faces 1.219e-05 (exact bound -1.2e-08) 0s
+6 (((((0, 1), 2), 3), 4), 5) (4, 5) k 5 a 6 edges -120 (exact bound -1.2e+02) faces 6.772e-07 (exact bound -6e-08) 0s
+6 ((((0, 1), (2, 5)), 3), 4) (3, 4) k 5 a 6 edges -40 (exact bound -40) faces 7.554e-07 (exact bound -1.1e-05) 0s
+6 (((((0, 1), 2), 3), 4), 5) (4, 5) k 6 a 8 edges -672 (exact bound -6.7e+02) faces 0.0001683 (exact bound -4.5e-05) 0s
+6 ((((0, 1), (2, 5)), 3), 4) (3, 4) k 6 a 8 edges 1.849e-06 (exact bound -2e-07) faces 1.849e-06 (exact bound -2e-07) 0s

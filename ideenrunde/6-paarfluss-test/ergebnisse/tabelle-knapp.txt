@@ -1,0 +1,12 @@
+== 4 of 8 changed
+n=192 k=63 rho 0.789 change up-half +0.0120 (limit -0.0150), down-half +0.0354, corner 0.0933, R_k/R_(k-1) 1.0812; share placed q=1: 1.00000 q=2: 1.00000 q=3: 1.00000 q=4: 1.00000 q=6: 1.00000; free line works for c = 0.60..1.20, sin/x = 0.929
+n=768 k=255 rho 0.789 change up-half -0.0019 (limit -0.0150), down-half +0.0264, corner 0.0354, R_k/R_(k-1) 1.0197; share placed q=1: 0.99849 q=2: 1.00000 q=3: 1.00000 q=4: 1.00000 q=6: 1.00000; free line works for c = 0.82..1.08, sin/x = 0.929
+== exchange of cherries, 6 leaves
+n=192 k=63 rho 0.978 change up-half +0.0003 (limit -0.0005), down-half +0.0009, corner 0.0300, R_k/R_(k-1) 1.0167; share placed q=1: 0.99976 q=2: 1.00000 q=3: 1.00000 q=4: 1.00000 q=6: 1.00000; free line works for c = 0.60..1.20, sin/x = 0.993
+n=768 k=255 rho 0.978 change up-half -0.0002 (limit -0.0005), down-half +0.0007, corner 0.0385, R_k/R_(k-1) 1.0039; share placed q=1: 0.99875 q=2: 1.00000 q=3: 1.00000 q=4: 1.00000 q=6: 1.00000; free line works for c = 0.60..1.20, sin/x = 0.993
+== swap in caterpillar 6
+n=192 k=63 rho 0.869 change up-half +0.0100 (limit -0.0072), down-half +0.0205, corner 0.0871, R_k/R_(k-1) 1.0847; share placed q=1: 1.00000 q=2: 1.00000 q=3: 1.00000 q=4: 1.00000 q=6: 1.00000; free line works for c = 0.60..1.20, sin/x = 0.956
+n=768 k=255 rho 0.870 change up-half +0.0012 (limit -0.0072), down-half +0.0145, corner 0.0407, R_k/R_(k-1) 1.0205; share placed q=1: 1.00000 q=2: 1.00000 q=3: 1.00000 q=4: 1.00000 q=6: 1.00000; free line works for c = 0.82..1.18, sin/x = 0.956
+== reversed caterpillar 8
+n=192 k=63 rho 0.876 change up-half +0.0052 (limit -0.0067), down-half +0.0158, corner 0.0888, R_k/R_(k-1) 1.0597; share placed q=1: 1.00000 q=2: 1.00000 q=3: 1.00000 q=4: 1.00000 q=6: 1.00000; free line works for c = 0.60..1.20, sin/x = 0.958
+n=768 k=255 rho 0.877 change up-half -0.0009 (limit -0.0066), down-half +0.0115, corner 0.0413, R_k/R_(k-1) 1.0145; share placed q=1: 0.99872 q=2: 1.00000 q=3: 1.00000 q=4: 1.00000 q=6: 1.00000; free line works for c = 0.82..1.16, sin/x = 0.959

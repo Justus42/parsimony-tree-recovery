@@ -1,0 +1,1 @@
+n=8, k=2: T loses in 2 of 602 pairs, flagged 2; flagged although T does not lose: 0

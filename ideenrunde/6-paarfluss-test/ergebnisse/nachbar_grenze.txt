@@ -1,0 +1,15 @@
+cherry           n=102 k=33 largest slope 1.131; |X^(k-1)|/|X^(k-2)| 1.0313; smallest places/weight: one leaf -0.0000, two leaves 1.0313
+cherry           n=390 k=129 largest slope 1.126; |X^(k-1)|/|X^(k-2)| 1.0078; smallest places/weight: one leaf 0.6688, two leaves 1.0078
+cherry           n=966 k=321 largest slope 1.126; |X^(k-1)|/|X^(k-2)| 1.0031; smallest places/weight: one leaf 0.8197, two leaves 1.0031
+((..)(..))       n=102 k=33 largest slope 1.131; |X^(k-1)|/|X^(k-2)| 1.0313; smallest places/weight: one leaf -0.0000, two leaves 1.0313
+((..)(..))       n=390 k=129 largest slope 1.126; |X^(k-1)|/|X^(k-2)| 1.0078; smallest places/weight: one leaf 0.6688, two leaves 1.0078
+((..)(..))       n=966 k=321 largest slope 1.126; |X^(k-1)|/|X^(k-2)| 1.0031; smallest places/weight: one leaf 0.8197, two leaves 1.0031
+caterpillar 4    n=102 k=33 largest slope 0.989; |X^(k-1)|/|X^(k-2)| 1.0313; smallest places/weight: one leaf 0.7800, two leaves 1.0313
+caterpillar 4    n=390 k=129 largest slope 0.985; |X^(k-1)|/|X^(k-2)| 1.0078; smallest places/weight: one leaf 0.9478, two leaves 1.0078
+caterpillar 4    n=966 k=321 largest slope 0.985; |X^(k-1)|/|X^(k-2)| 1.0031; smallest places/weight: one leaf 0.9847, two leaves 1.0031
+caterpillar 6    n=102 k=33 largest slope 0.965; |X^(k-1)|/|X^(k-2)| 1.0313; smallest places/weight: one leaf 1.0079, two leaves 1.0313
+caterpillar 6    n=390 k=129 largest slope 0.962; |X^(k-1)|/|X^(k-2)| 1.0078; smallest places/weight: one leaf 1.0078, two leaves 1.0078
+caterpillar 6    n=966 k=321 largest slope 0.961; |X^(k-1)|/|X^(k-2)| 1.0031; smallest places/weight: one leaf 1.0031, two leaves 1.0031
+((..).)((..).)   n=102 k=33 largest slope 0.965; |X^(k-1)|/|X^(k-2)| 1.0313; smallest places/weight: one leaf 1.0079, two leaves 1.0313
+((..).)((..).)   n=390 k=129 largest slope 0.962; |X^(k-1)|/|X^(k-2)| 1.0078; smallest places/weight: one leaf 1.0078, two leaves 1.0078
+((..).)((..).)   n=966 k=321 largest slope 0.961; |X^(k-1)|/|X^(k-2)| 1.0031; smallest places/weight: one leaf 1.0031, two leaves 1.0031

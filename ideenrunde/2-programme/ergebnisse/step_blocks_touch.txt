@@ -1,0 +1,12 @@
+S9x2 ['step=0', 'touch']
+vars 64332 rows 106942 words 2314 edges 11907 faces 7526 build 1s
+n 18 k 5 a 0 min -55.95976917511143 exact lower bound -55.96163211966632 scale 512 38s
+BAL9x2 ['step=0', 'touch']
+vars 78191 rows 130128 words 2920 edges 14580 faces 9030 build 1s
+n 18 k 5 a 0 min -66.67656267081475 exact lower bound -66.67728275374975 scale 512 60s
+M8 ['step=0,1', 'touch', 'cherry4']
+vars 13833 rows 22200 words 524 edges 2133 faces 1199 build 0s
+n 14 k 3 a 0 min -6.7356653349288536 exact lower bound -6.7357003422948765 scale 128 2s
+M8c ['step=0,1', 'touch', 'cherry4']
+vars 27018 rows 43556 words 976 edges 4212 faces 2320 build 0s
+n 15 k 4 a 0 min -320.0340840231247 exact lower bound -320.0341462897777 scale 256 5s

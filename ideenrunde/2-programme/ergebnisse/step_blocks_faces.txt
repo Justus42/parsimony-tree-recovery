@@ -1,0 +1,7 @@
+M8 ['step=0,1']
+vars 27231 rows 40402 words 524 edges 2133 faces 1199 build 0s
+n 14 k 3 a 0 min 3.672613956950954e-06 exact lower bound -3.1250237952917814e-08 scale 128 3s
+--
+M8c ['step=0,1']
+vars 52568 rows 78285 words 976 edges 4212 faces 2320 build 0s
+n 15 k 4 a 0 min 5.019272066419944e-06 exact lower bound -5.161494482308626e-05 scale 256 9s

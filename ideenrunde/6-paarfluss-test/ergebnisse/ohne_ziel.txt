@@ -1,0 +1,2 @@
+fewest colourings crossing k within two leaves of a colouring with t = k-1, s = k (annealing, 45 to 55 s each, no exhaustive search)
+n=12 k=3 seed 1: 2 ; n=15 k=4 seed 2: 4 ; n=18 k=5 seed 1: 5 ; n=21 k=6 seed 3: 6 ; n=24 k=7 seed 1: 7 ; n=24 k=7 seed 5: 9 ; n=30 k=9 seed 1: 9
