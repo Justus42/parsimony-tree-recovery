@@ -1,0 +1,14 @@
+101 [15.043, 24.086, 26.393, 21.825, 10.853, -5.52] limit [14, 22, 24, 20, 10, -6]
+1001 [14.099, 22.195, 24.224, 20.171, 10.081, -5.952] limit [14, 22, 24, 20, 10, -6]
+10001 [14.01, 22.019, 24.022, 20.017, 10.008, -5.995] limit [14, 22, 24, 20, 10, -6]
+n=8: Lambda=312, 3*Lambda°=252, slack 0.19231
+n=9: Lambda=388, 3*Lambda°=324, slack 0.16495
+n=10: Lambda=1228, 3*Lambda°=1044, slack 0.14984
+n=11: Lambda=2268, 3*Lambda°=1920, slack 0.15344
+n=12: Lambda=4840, 3*Lambda°=4152, slack 0.14215
+n=14: Lambda=19212, 3*Lambda°=16488, slack 0.14179
+n=7: J = F1 + F2 in 150 random cases; negative: J 0, F1 13, F2 0
+n=8: J = F1 + F2 in 120 random cases; negative: J 0, F1 6, F2 0
+n=9: J = F1 + F2 in 60 random cases; negative: J 0, F1 4, F2 0
+n=11: Lambda(T,S), then with j moved to i, i moved to j: [3132, 3144, 3144]
+n=15: Lambda(T,S)=61192, smallest value with the cherry at one of 23 places: 61232

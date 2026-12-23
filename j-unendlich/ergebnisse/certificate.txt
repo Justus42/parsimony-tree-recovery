@@ -1,0 +1,6 @@
+block sizes d>=4 are convex combinations of 1,2,3; weights at infinity ['1/9', '4/9', '4/9']
+q-arm: 8 states, body with 2*47 vertices, invariance 0.92000 (<=1 needed), gauge at 20 blocks 0.06855  [3s]
+p-arm: 14 states, body with 2*85 vertices, invariance 0.92000 (<=1 needed), gauge at 20 blocks 0.10255  [13s]
+1634^2 x 1710 triples: min Phi = 0.0416666667 at (2,) (2,) ()
+min over triples with at least one tail vertex: 0.074098
+largest 1-norm of a vector 2.16, crude rounding bound 1.1e-12; proof ok: True  [19s]
