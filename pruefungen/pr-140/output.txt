@@ -1,0 +1,32 @@
+# step.cpp, check_step.py: all pairs
+J* all pairs: n = 5..5, 28 cases (0 with P = 0), violated in 0, tail undecided 0, late tail 0; outside the range, violations (case, k <= 30): n+2a >= 3k+2: 0, n+2a >= 3k+1: 0, n+2a >= 3k+0: 0 
+J* all pairs: n = 6..6, 520 cases (4 with P = 0), violated in 0, tail undecided 0, late tail 0; outside the range, violations (case, k <= 30): n+2a >= 3k+2: 0, n+2a >= 3k+1: 0, n+2a >= 3k+0: 4052 
+J* all pairs: n = 7..7, 4720 cases (12 with P = 0), violated in 0, tail undecided 0, late tail 0; outside the range, violations (case, k <= 30): n+2a >= 3k+2: 0, n+2a >= 3k+1: 334, n+2a >= 3k+0: 17106 
+J* all pairs: n = 8..8, 124728 cases (30 with P = 0), violated in 0, tail undecided 0, late tail 0; outside the range, violations (case, k <= 30): n+2a >= 3k+2: 120, n+2a >= 3k+1: 2808, n+2a >= 3k+0: 1316952 
+J* all pairs: n = 9..9, 2567546 cases (72 with P = 0), violated in 0, tail undecided 0, late tail 0; outside the range, violations (case, k <= 30): n+2a >= 3k+2: 224, n+2a >= 3k+1: 28250, n+2a >= 3k+0: 22956762 
+J* n = 10, part 0: n = 10..10, 19765381 cases (41 with P = 0), violated in 0, tail undecided 0, late tail 0; outside the range, violations (case, k <= 30): n+2a >= 3k+2: 294, n+2a >= 3k+1: 82160, n+2a >= 3k+0: 239862194 
+J* n = 10, part 1: n = 10..10, 19765386 cases (43 with P = 0), violated in 0, tail undecided 0, late tail 0; outside the range, violations (case, k <= 30): n+2a >= 3k+2: 490, n+2a >= 3k+1: 84118, n+2a >= 3k+0: 239084976 
+J* n = 10, part 2: n = 10..10, 19765389 cases (40 with P = 0), violated in 0, tail undecided 0, late tail 0; outside the range, violations (case, k <= 30): n+2a >= 3k+2: 56, n+2a >= 3k+1: 81491, n+2a >= 3k+0: 239902951 
+J* n = 10, part 3: n = 10..10, 19757780 cases (36 with P = 0), violated in 0, tail undecided 0, late tail 0; outside the range, violations (case, k <= 30): n+2a >= 3k+2: 168, n+2a >= 3k+1: 81648, n+2a >= 3k+0: 239135771 
+M* all pairs: n = 5..5, 70 cases (8 with P = 0), violated in 0, tail undecided 0, late tail 0; outside the range, violations (case, k <= 30): n+2a >= 3k+1: 0, n+2a >= 3k+0: 0, n+2a >= 3k-1: 930 
+M* all pairs: n = 6..6, 1248 cases (40 with P = 0), violated in 0, tail undecided 0, late tail 0; outside the range, violations (case, k <= 30): n+2a >= 3k+1: 0, n+2a >= 3k+0: 488, n+2a >= 3k-1: 4968 
+M* all pairs: n = 7..7, 13216 cases (60 with P = 0), violated in 0, tail undecided 0, late tail 0; outside the range, violations (case, k <= 30): n+2a >= 3k+1: 30, n+2a >= 3k+0: 2746, n+2a >= 3k-1: 172482 
+M* all pairs: n = 8..8, 332608 cases (192 with P = 0), violated in 0, tail undecided 0, late tail 0; outside the range, violations (case, k <= 30): n+2a >= 3k+1: 448, n+2a >= 3k+0: 28676, n+2a >= 3k-1: 3523652 
+M* all pairs: n = 9..9, 7297236 cases (380 with P = 0), violated in 0, tail undecided 0, late tail 0; outside the range, violations (case, k <= 30): n+2a >= 3k+1: 532, n+2a >= 3k+0: 271803, n+2a >= 3k-1: 97968341 
+M* n = 10, part 0: n = 10..10, 55743557 cases (236 with P = 0), violated in 0, tail undecided 0, late tail 0; outside the range, violations (case, k <= 30): n+2a >= 3k+1: 1540, n+2a >= 3k+0: 750706, n+2a >= 3k-1: 681485987 
+M* n = 10, part 1: n = 10..10, 55743578 cases (229 with P = 0), violated in 0, tail undecided 0, late tail 0; outside the range, violations (case, k <= 30): n+2a >= 3k+1: 1764, n+2a >= 3k+0: 759789, n+2a >= 3k-1: 681547029 
+M* n = 10, part 2: n = 10..10, 55743583 cases (237 with P = 0), violated in 0, tail undecided 0, late tail 0; outside the range, violations (case, k <= 30): n+2a >= 3k+1: 1548, n+2a >= 3k+0: 758804, n+2a >= 3k-1: 681552238 
+M* n = 10, part 3: n = 10..10, 55741922 cases (234 with P = 0), violated in 0, tail undecided 0, late tail 0; outside the range, violations (case, k <= 30): n+2a >= 3k+1: 1778, n+2a >= 3k+0: 757060, n+2a >= 3k-1: 681582007 
+
+# random pairs: 59401 (n = 11..14) and 2487 (n = 15..18) for J*, 19781 and 1192 for M*
+J* r2a: n = 11..14, 225978 cases (379 with P = 0), violated in 0, tail undecided 0, late tail 0; outside the range, violations (case, k <= 30): n+2a >= 3k+2: 0, n+2a >= 3k+1: 7421, n+2a >= 3k+0: 2153466 
+J* r2b: n = 15..18, 12122 cases (11 with P = 0), violated in 0, tail undecided 0, late tail 0; outside the range, violations (case, k <= 30): n+2a >= 3k+2: 0, n+2a >= 3k+1: 258, n+2a >= 3k+0: 117706 
+M* r1a: n = 11..14, 247209 cases (526 with P = 0), violated in 0, tail undecided 0, late tail 0; outside the range, violations (case, k <= 30): n+2a >= 3k+1: 605, n+2a >= 3k+0: 23560, n+2a >= 3k-1: 2604695 
+M* r1b: n = 15..17, 19042 cases (20 with P = 0), violated in 0, tail undecided 0, late tail 0; outside the range, violations (case, k <= 30): n+2a >= 3k+1: 0, n+2a >= 3k+0: 873, n+2a >= 3k-1: 193752 
+
+# formulas.py
+lemma 1: 80 pairs exact, 550 colourings in case O
+common cherry, J* = M* one leaf down: 40 pairs exact
+block reduction and cherry inside a block, d = 3, 4: 30 pairs exact
+smallest a: recursion exact, ranges ok
+lemma 2: 6 pairs, k = 1..6 (also outside the range), largest relative error 8.0e-08
