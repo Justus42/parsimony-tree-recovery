@@ -16,3 +16,7 @@
 (15,4) form 251 rad 1 sub 1: Optimal, min E/c = 0.3333, (k-1)E/c = 1.0000  [1017s]
 (15,4) form 252 rad 1 sub 1: Optimal, min E/c = 0.3333, (k-1)E/c = 1.0000  [1086s]
 (15,4) form 254 rad 1 sub 1: Optimal, min E/c = 0.3333, (k-1)E/c = 1.0000  [1218s]
+(15,4) form 252 rad 0 (only phi) sub 0: Optimal, min E/c = -1.0000, (k-1)E/c = -3.0000  [14s]
+(15,4) form 252 rad 0 (only phi) sub 1: Optimal, min E/c = 0.2455, (k-1)E/c = 0.7364  [47s]
+(15,4) form 239 rad 0 (only phi) sub 0: Optimal, min E/c = -1.0000, (k-1)E/c = -3.0000  [51s]
+(15,4) form 239 rad 0 (only phi) sub 1: Optimal, min E/c = 0.2583, (k-1)E/c = 0.7750  [64s]

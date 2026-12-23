@@ -3,7 +3,7 @@
 Averaging a solution over the symmetry group gives a solution with the same E and c, so the LP over orbit variables has the
 same value as the LP over all characters.  Variables, constraints and meaning as in lemma3_cone.py.
 
-usage: python3 lemma3_cone_sym.py NAME k rad sub      NAME a key of SHAPES below, or a labelled tree like ((0,1),(2,3),4)
+usage: python3 lemma3_cone_sym.py NAME k rad sub [tangent]      NAME a key of SHAPES below, or a labelled tree like ((0,1),(2,3),4)
 needs numpy, scipy, highspy
 """
 import sys, os, itertools, time
@@ -47,7 +47,12 @@ def orbit(s, y):
     return s.map[s.id(y)]
 
 
-def solve(s, k, rad=1, sub=False, tl=1800, verbose=False):
+def solve(s, k, rad=1, sub=False, tl=1800, verbose=False, tangent=False, keymode='full', crossover='off', solver='ipm'):
+    """tangent=True: only sigma in {t-1, t, t+1} (levels t and t+1 move), a restriction of the adversary, so the value
+    is an upper bound for the full one; a value <= 0 still means: no table.
+    keymode: which pair statistics must agree. 'full': binned by (w(x), w(y) - w(x)); 'dw': only by w(y) - w(x);
+    'none': not binned by w at all.  Coarser bins = fewer constraints on the adversary = tables whose entries do
+    not depend on w (or only on its change)."""
     import highspy
     n, N = s.n, s.N
     T, W, size = s.T.astype(np.int64), s.W.astype(np.int64), s.size.astype(float)
@@ -65,6 +70,10 @@ def solve(s, k, rad=1, sub=False, tl=1800, verbose=False):
         sl = slice(side * NV, (side + 1) * NV)
         lo[sl] = np.where(one, -np.inf, 0.0)
         hi[sl] = np.where(one, 0.0, np.inf)
+        if tangent:
+            far = (Ls < T[os_]) | (Ls > T[os_] + 1)
+            lo[sl][far] = 0.0
+            hi[sl][far] = 0.0
     Ir, Jc, Vv = [], [], []
     nr = 0
     m = (Ls < W[os_]) & ((Ls + 1 <= T[os_]) | (Ls >= T[os_] + 1))
@@ -104,10 +113,21 @@ def solve(s, k, rad=1, sub=False, tl=1800, verbose=False):
             nsq += len(r)
         if verbose:
             print('tight squares (with repeats)', nsq, flush=True)
-    Aub = sp.coo_matrix((np.concatenate(Vv), (np.concatenate(Ir), np.concatenate(Jc))), shape=(nr, nvar)).tocsr()
+    Ir, Jc, Vv = np.concatenate(Ir), np.concatenate(Jc), np.concatenate(Vv)
+    fixed = (lo == 0) & (hi == 0)
+    keep = ~fixed[Jc]
+    Aub = sp.coo_matrix((Vv[keep], (Ir[keep], Jc[keep])), shape=(nr, nvar)).tocsr()
+    del Ir, Jc, Vv
     Aub.sum_duplicates()
+    Aub.eliminate_zeros()
+    Aub = Aub[np.diff(Aub.indptr) > 0]
     # pair statistics
-    key = lambda d, a, b, wx, dw: (((d * LL + a) * LL + b) * LL + wx) * 5 + dw + 2
+    def key(d, a, b, wx, dw):
+        if keymode == 'dw':
+            wx = 0 * wx
+        elif keymode == 'none':
+            wx, dw = 0 * wx, 0 * dw
+        return (((d * LL + a) * LL + b) * LL + wx) * 5 + dw + 2
     KI, KJ, KV = [], [], []
     L1 = n // 2 + 1
     for d in range(rad + 1):
@@ -144,7 +164,8 @@ def solve(s, k, rad=1, sub=False, tl=1800, verbose=False):
     h = highspy.Highs()
     h.setOptionValue('output_flag', False)
     h.setOptionValue('time_limit', float(tl))
-    h.setOptionValue('solver', 'ipm')
+    h.setOptionValue('solver', solver)
+    h.setOptionValue('run_crossover', crossover)
     lp = highspy.HighsLp()
     lp.num_col_ = nvar; lp.num_row_ = M.shape[0]
     lp.col_cost_ = obj
@@ -159,7 +180,8 @@ def solve(s, k, rad=1, sub=False, tl=1800, verbose=False):
 
 if __name__ == '__main__':
     nm, k, rad, sub = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), bool(int(sys.argv[4]))
+    tangent = len(sys.argv) > 5 and sys.argv[5] == 'tangent'
     t0 = time.time()
     s = build_sym(SHAPES[nm] if nm in SHAPES else shape_of(eval(nm)))
-    st, v = solve(s, k, rad, sub, verbose=True)
-    print(f'{nm} n={s.n} k={k} rad={rad} sub={int(sub)}: {st}, min E/c = {v:.4f}, (k-1)E/c = {v * (k - 1):.4f}, {time.time() - t0:.0f}s', flush=True)
+    st, v = solve(s, k, rad, sub, verbose=True, tangent=tangent)
+    print(f'{nm} n={s.n} k={k} rad={rad} sub={int(sub)} tangent={int(tangent)}: {st}, min E/c = {v:.4f}, (k-1)E/c = {v * (k - 1):.4f}, {time.time() - t0:.0f}s', flush=True)
