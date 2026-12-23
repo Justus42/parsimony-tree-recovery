@@ -1,0 +1,9 @@
+[2, 2, 2, 3] n 9 K 2 slack*n^2 -3.7125 delta_K*n 0.1250
+[2, 2, 2, 6] n 12 K 3 slack*n^2 -4.8508 delta_K*n 0.0857
+[2, 2, 2, 9] n 15 K 4 slack*n^2 -5.3319 delta_K*n 0.0694
+[2, 2, 2, 12] n 18 K 5 slack*n^2 -5.8112 delta_K*n 0.0606
+[2, 2, 2, 15] n 21 K 6 slack*n^2 -6.1826 delta_K*n 0.0551
+[2, 2, 2, 21] n 27 K 8 slack*n^2 -7.2839 delta_K*n 0.0485
+[2, 2, 2, 30] n 36 K 11 slack*n^2 -8.9898 delta_K*n 0.0435
+[2, 2, 14, 15] n 33 K 10 slack*n^2 -8.4629 delta_K*n 0.1067
+[8, 8, 8, 9] n 33 K 10 slack*n^2 -8.5038 delta_K*n 0.2924

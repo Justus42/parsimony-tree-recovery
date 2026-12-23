@@ -1,0 +1,7 @@
+triple-viol k=2 T=((1,((((2,(3,4)),5),8),6)),7) S=((((((1,6),5),8),(3,4)),2),7) ch 3 4 l 2
+triple-viol k=2 T=((1,((((2,(3,4)),5),8),6)),7) S=(((1,(3,4)),(((2,5),6),8)),7) ch 0 7 l 1
+triple-viol k=2 T=((1,((((2,(3,4)),5),8),6)),7) S=((((((1,6),5),8),2),(3,4)),7) ch 3 4 l 2
+shapes 6 finished 1
+n=9 c=3 KM=8 pairs 810804 tests(ch,l) 17972822 | viol any l 47226, nearest l 3620 | cherries with no good l 4, avg over l bad 6220, avg over nearest bad 910 | pairs with no good cherry (nearest avg) 0 | min gain ratio -0.3645
+pendant triples 1216206, violated 4
+viol by k: 2:20806 3:6136 4:9008 6:7532 8:3744

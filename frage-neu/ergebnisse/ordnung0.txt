@@ -1,0 +1,4 @@
+n=27 shape 2 moveT 1 evals 690769  min dF0/dQ0 0.5002  dF0 1 dQ0 1.999
+n=11 shape 0 moveT 1 evals 2951279  min dF0/dQ0 0.5714  dF0 1 dQ0 1.750
+n=15 shape 2 moveT 1 evals 1983734  min dF0/dQ0 0.5161  dF0 1 dQ0 1.938
+n=51 shape 2 moveT 1 evals 206150  min dF0/dQ0 0.5005  dF0 1 dQ0 1.998
