@@ -54,7 +54,7 @@ Erlaubt man, dass c von n und k abhängt, ist C_c sogar gleichwertig zur Vermutu
 | Grenzfall k → ∞ (Λ statt D, Gleitkomma): bis zu 12 Umbaustellen mit je 3 bis 6 Blöcken in verzweigten Bäumen, 1,7 Mio. Auswertungen, fünf Startwerte | 1,021 |
 | *Gegenprobe außerhalb des Bereichs,* n = 14, k = 4, 7 Blöcke | 84 Paare mit D ≤ 0, dort fällt C |
 
-Die Suche findet bei n = 12 den vollständig bestimmten Höchstwert 1,129 selbst. Im Grenzfall fanden vier von fünf Läufen denselben Höchstwert an kleinen Paaren, viele Umbaustellen machen es also nicht schlimmer.
+Die Suche findet bei n = 12 den vollständig bestimmten Höchstwert 1,129 selbst. Im Grenzfall fanden drei von fünf Läufen denselben Höchstwert an kleinen Paaren, die anderen zwei lagen darunter, viele Umbaustellen machen es also nicht schlimmer.
 In diesen Suchen sinkt ρ mit k. **Grenzen:** Ab n = 15 nur Suchen, bei n = 18 dünn. Im Grenzfall sind einzelne Umbaustellen höchstens sechs Blöcke groß. Große Umbauten in stark verzweigten Bäumen mit n > 18 sind nicht geprüft.
 
 **Schnellster nächster Test.** Genau diese großen, verzweigten Umbauten. Wächst ρ dort über 2, ist C½ tot.
