@@ -12,7 +12,7 @@ Stand 23.12.2026, Claude Opus 5.6, Gegenspieler in Runde 8. Ziel war, J★ und M
 | Gezielt am Rand n = 3k + 3, a = 0, für n = 12, 15, 18, 21 | J★ hält | Stichprobe |
 | Paare aus früheren Suchen im Projekt (35.152 Stück, n = 7 bis 26) | beide halten, M★ nur bis n = 22 gerechnet | Gleitkomma |
 | Geht der kleinste relative Gewinn mit wachsendem n gegen 0? | **am Rand kein Hinweis darauf**, er bleibt bei rund 4 bis 5 %, bis n = 311. Für festes kleines k fällt er etwa wie 1/n | Stichprobe |
-| M★ | hat außerhalb eines trivialen Falls deutlich mehr Luft als J★ | Stichprobe |
+| M★ | kein Verstoß. **Berichtigt am 23.12.2026:** Hier stand „deutlich mehr Luft als J★“. Das trägt nicht, siehe Hinweis am Ende von Abschnitt 3 | Stichprobe |
 
 Weil es keinen Treffer gibt, stellt sich die Frage nach einer Ersatzkirsche (Satz 1 braucht nur eine) nicht.
 
@@ -77,6 +77,8 @@ und n + 2a ≥ 3k + 2 geht genau in den Bereich von P\* für das kleinere Paar �
 
 **M★ außerhalb des trivialen Falls:** ab k = 4 liegt der kleinste gefundene Wert für n = 12 bis 16 bei 0,40 oder darüber. Knapp wird es nur bei k = 2, dort fällt er mit n (0,083 bei n = 16).
 
+> **Berichtigung (Schriftführer, 23.12.2026, nach Pull Request 157):** Die 0,40 ist eine Suchlücke, kein Rechenfehler. Die Suche hat nur das Minimum über alle k zugleich verfolgt, und das liegt fast immer bei k = 2. Mit festem k findet dasselbe Programm 0,24 bis 0,26 für k = 4 bis 6 (`../mstern-blatt/BERICHT.md`, Abschnitt 2). Den Wert 72/296 ≈ 0,243 bei n = 14, k = 4 hat der Schriftführer mit eigenem Programm exakt bestätigt. An gemeinsamen Kirschen ist es derselbe Gewinn wie bei J★, nur durch einen kleineren Vorsprung geteilt.
+
 ## 4. Warum viele Umbauten J★ nicht kippen
 
 Der aussichtsreichste Angriff war, dass sich die Störungen vieler ferner Umbauten an der Kirsche addieren. Gemessen habe ich den Gewinn geteilt durch das, was ohne Wechselwirkung zu erwarten wäre: Gewinn ohne die fernen Umbauten plus ein Viertel ihres Vorsprungs. Ein Gegenbeispiel bräuchte einen Wert unter 0.
@@ -92,7 +94,7 @@ Die Störung frisst also bis knapp zur Hälfte des Gewinns auf, mehr fand die Su
 ## 5. Empfehlung
 
 1. J★ und M★ sind nach dieser Suche glaubwürdig genug, um daran zu arbeiten. Eine weitere Suche derselben Art lohnt nicht. Bewiesen ist damit kein Fall.
-2. **M★ zuerst.** Es hat ab k = 4 viel mehr Luft, und der Fall, in dem der Gewinn 0 werden kann (i in einer gemeinsamen Kirsche), ist in einer Induktion durch P\* für ein kleineres Paar erledigt.
+2. **M★ zuerst.** (Überholt, siehe Berichtigung in Abschnitt 3: M★ ist nicht leichter als J★.) Es hat ab k = 4 viel mehr Luft, und der Fall, in dem der Gewinn 0 werden kann (i in einer gemeinsamen Kirsche), ist in einer Induktion durch P\* für ein kleineres Paar erledigt.
 3. Ein Beweis von J★ muss die Bauart aus Abschnitt 3 scharf treffen: Dort bleiben nur 4 bis 5 % übrig, und der Gleichheitsfall liegt direkt daneben. Abschätzungen, die einen festen Anteil des Vorsprungs verschenken, dürfen am Rand höchstens etwa 4 % kosten.
 
 ## 6. Wiederholen

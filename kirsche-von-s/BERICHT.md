@@ -11,7 +11,7 @@ Stand 23.12.2026, Claude Opus 5.5, Beweiser in der Ideenrunde (Runde 9, vierter 
 | Satz 1 | J_S★ für jede Kirsche von S ⇒ ganze Vermutung | behauptet, Beweis wie Satz 1 in `../jede-kirsche/` mit vertauschten Rollen bei der Wahl der Kirsche, nicht gegengelesen |
 | Luft | Kirschen, die nur einer der Bäume hat, haben rund dreimal so viel Luft wie die knappsten Fälle von J★. Knapp sind **gemeinsame** Kirschen, vor allem in Paaren, deren Kirschen alle gemeinsam sind | Rechnung, Suche |
 | J_S ohne Bereichsgrenze | jede Ordnung in w, ohne n + 2a ≥ 3k + 3 | **widerlegt durch Rechnung**, n = 22, zwei Programme |
-| J_S★ mit Bereich 3k + 2 | | **widerlegt durch Rechnung**, n = 10, k = 10. Bis n = 9 hält es |
+| J_S★ mit Bereich 3k + 2 | | **widerlegt durch Rechnung**, n = 10, k = 10. Bis n = 9 hält es, aber nur für Kirschen, die T nicht hat. Mit gemeinsamen Kirschen fällt es schon bei n = 8 (berichtigt vom Schriftführer, 23.12.2026, mit eigenem Programm gerechnet) |
 | Blockkirschen | Statt einzelner Blätter zwei größte gemeinsame Blöcke entfernen, die in S eine Kirsche bilden. Dann wird nie eine gemeinsame Kirsche entfernt | **widerlegt durch Rechnung**, n = 9, Block aus zwei Blättern plus ein Blatt, zwei Programme |
 | M als Landschaft | Die gewichtete Länge aus M hat außer T keine lokalen Minima unter Nachbartauschen | **widerlegt durch Rechnung**, n = 7 |
 | Zerlegung nach Farben | Der Teil mit verschiedenen Farben auf der Kirsche von S ist für sich ≥ 0, der mit gleichen Farben nicht | Rechnung, n = 6 und 7 |
