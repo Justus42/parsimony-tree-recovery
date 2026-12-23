@@ -1,0 +1,2 @@
+7 {'pairs': np.int64(1888), 'M_G': np.int64(0), 'M_W1': np.int64(0), 'M_P': np.int64(40), 'M_noleaf': np.int64(0), 'J_G': np.int64(0), 'J_W1': np.int64(0), 'J_Pos': np.int64(0), 'J_nocherry': np.int64(0), 'J_nocherry_G': np.int64(0)}
+{}

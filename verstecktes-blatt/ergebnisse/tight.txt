@@ -1,0 +1,13 @@
+n 13 D[1..6] [np.int64(18), np.int64(108), np.int64(224), np.int64(0), np.int64(-288), np.int64(-62)]
+ cherry (3, 8): J bad [] W1 bad [] Pos bad [] | min J/val (0.2222222222222222, 1, 0) W1/val (0.0, 1, 0) Pos/val (0.1111111111111111, 2, 0)
+ cherry (6, 9): J bad [] W1 bad [] Pos bad [] | min J/val (1.0, 1, 0) W1/val (0.0, 1, 0) Pos/val (1.0, 1, 0)
+n 15 D[1..6] [np.int64(28), np.int64(270), np.int64(896), np.int64(1064), np.int64(-282), np.int64(-1360)]
+ cherry (0, 1): J bad [] W1 bad [] Pos bad [] | min J/val (0.05440494590417311, 8, 6) W1/val (0.0, 1, 0) Pos/val (0.05440494590417311, 8, 6)
+ cherry (7, 8): J bad [] W1 bad [] Pos bad [] | min J/val (0.31993817619783615, 8, 6) W1/val (0.0, 1, 0) Pos/val (0.1901081916537867, 8, 6)
+ cherry (11, 13): J bad [] W1 bad [] Pos bad [] | min J/val (0.0, 1, 0) W1/val (0.0, 1, 0) Pos/val (0.0, 1, 0)
+n 20 D[1..6] [np.int64(32), np.int64(416), np.int64(2800), np.int64(10192), np.int64(18304), np.int64(8448)]
+ cherry (0, 1): J bad [] W1 bad [] Pos bad [] | min J/val (0.125, 1, 0) W1/val (0.0, 1, 0) Pos/val (0.0625, 2, 0)
+ cherry (2, 3): J bad [] W1 bad [] Pos bad [] | min J/val (1.0, 1, 0) W1/val (0.0, 1, 0) Pos/val (1.0, 1, 0)
+n 22 D[1..6] [np.int64(86), np.int64(1368), np.int64(10832), np.int64(49376), np.int64(130180), np.int64(172704)]
+ cherry (0, 1): J bad [] W1 bad [] Pos bad [] | min J/val (0.28360413589364847, 3, 0) W1/val (0.0, 1, 0) Pos/val (0.20212248865845756, 4, 0)
+ cherry (2, 3): J bad [] W1 bad [] Pos bad [] | min J/val (0.39035087719298245, 2, 0) W1/val (0.0, 1, 0) Pos/val (0.18667714914445602, 9, 4)
