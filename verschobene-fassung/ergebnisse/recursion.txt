@@ -1,0 +1,1 @@
+recursion ok, 300 random triples

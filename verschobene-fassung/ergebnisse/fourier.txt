@@ -1,0 +1,4 @@
+n 6 k 1 shapes 2 frequencies with the wrong sign per shape: min 4 max 10 of 31 even ones
+n 9 k 2 shapes 6 frequencies with the wrong sign per shape: min 41 max 112 of 255 even ones
+n 10 k 2 shapes 11 frequencies with the wrong sign per shape: min 165 max 233 of 511 even ones
+n 12 k 3 shapes 37 frequencies with the wrong sign per shape: min 445 max 878 of 2047 even ones
