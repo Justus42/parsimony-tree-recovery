@@ -61,7 +61,7 @@ def lead(D,t,sizes,k,a):
         for e in range(len(p)):
             if p[e] and 0<=k-e: c[(sig==s)&(t==k-e)]=p[e]
     return c
-def run(tree,sizes,k,a=0,verbose=True,squares=True,step=None,mark=True,obj=None,tl=1500):
+def run(tree,sizes,k,a=0,verbose=True,squares=True,step=None,mark=True,obj=None,tl=1500,facesel=None,codim=None,distsel=None,fix=None):
     t0=time.time(); B=len(sizes); N=3**B; P=[3**b for b in range(B)]
     t,dig=fitch_words(tree,B); D=np.array(dig,dtype=np.int8)
     cap=np.minimum((D==0).sum(0),(D==1).sum(0))
@@ -80,6 +80,11 @@ def run(tree,sizes,k,a=0,verbose=True,squares=True,step=None,mark=True,obj=None,
     def mu(o,j): return [(off[o]+j-lo[o],1.)] if lo[o]<=j<=hi[o] else []
     neg=lambda T:[(c,-v) for c,v in T]
     for o in range(no): row([(off[o]+i,1.) for i in range(hi[o]-lo[o]+1)],1.,1.)
+    if fix is not None:                     # control: insert a real tree S (averaged over the symmetries)
+        sS=fitch_words(fix,B)[0]; cn=np.bincount(orb)
+        for o in range(no):
+            w_=np.where(orb==o)[0]
+            for j in range(lo[o],hi[o]+1): q=float((sS[w_]==j).sum())/len(w_); row([(off[o]+j-lo[o],1.)],q,q)
     # oriented edges (v,b,s): v has * at b, end = v with colour s at b
     ids=np.concatenate([np.where(D[b]==2)[0]+N*b for b in range(B)]); M=len(ids); pos=np.full(N*B,-1); pos[ids]=np.arange(M)
     v=ids%N;b=ids//N; maps=[]
@@ -118,7 +123,9 @@ def run(tree,sizes,k,a=0,verbose=True,squares=True,step=None,mark=True,obj=None,
             bpa=np.array(bp); maps.append(rank(w[sv],PI[bpa[prA[si,0]],bpa[prA[si,1]]]))
         so=propagate(len(sv),maps); reps=np.unique(so,return_index=True)[1]; nsq=len(reps)
         for i in reps:
-            vv=sv[i]; p,q=prs[si[i]]; oo=orb[vv]; S={}
+            vv=sv[i]; p,q=prs[si[i]]
+            if facesel is not None and not facesel(p,q): continue
+            oo=orb[vv]; S={}
             for m in range(lo[oo],hi[oo]+1):
                 for h,_ in enumerate(PAT): S[m,h]=nv; nv+=1
                 row([(S[m,h],1.) for h in range(len(PAT))]+neg(mu(oo,m)),0.,0.)
@@ -139,7 +146,8 @@ def run(tree,sizes,k,a=0,verbose=True,squares=True,step=None,mark=True,obj=None,
     order=np.argsort(sub,kind='stable'); st=np.searchsorted(sub[order],np.arange((1<<B)+1)); seen=set()
     for R in range(1<<B):
         ws=order[st[R]:st[R+1]]; cn=np.bincount(orb[ws]); o=np.nonzero(cn)[0]; key=(tuple(o),tuple(cn[o]))
-        if key in seen: continue
+        if key in seen or (codim is not None and bin(R).count('1')<B-codim): continue
+        if distsel is not None and not distsel(R): continue
         seen.add(key)
         for j in range(cap[ws].max()+1):
             T=[(c,float(x)) for oo_ in o for c,_ in mu(oo_,j) for x in (cn[oo_],)]
@@ -162,6 +170,9 @@ def run(tree,sizes,k,a=0,verbose=True,squares=True,step=None,mark=True,obj=None,
     return val,bound
 if __name__=='__main__':
     from big import R
+    st=next((tuple(map(int,x[5:].split(','))) for x in sys.argv if x.startswith('step=')),None); kw={}
+    if 'touch' in sys.argv: kw['facesel']=lambda p,q: p in st or q in st
+    if 'cherry4' in sys.argv: kw['distsel']=lambda R_: (R_|sum(1<<i for i in st))==(1<<len(sz))-1
     R['S9x2']=(R['S9x3'][0],[2]*9); R['CTRL']=(((0,1),(2,3)),[2]*4)
     nm=sys.argv[1]; T,sz=R[nm]; n=sum(sz)
-    A_=next((int(x[2:]) for x in sys.argv if x.startswith('a=')),0); print(nm,sys.argv[2:]); run(T,sz,2 if nm=='CTRL' else (n+2*A_-3)//3,A_,squares='nosq' not in sys.argv,step=next((tuple(map(int,x[5:].split(','))) for x in sys.argv if x.startswith('step=')),None))
+    A_=next((int(x[2:]) for x in sys.argv if x.startswith('a=')),0); print(nm,sys.argv[2:]); run(T,sz,2 if nm=='CTRL' else (n+2*A_-3)//3,A_,squares='nosq' not in sys.argv,step=st,**kw)

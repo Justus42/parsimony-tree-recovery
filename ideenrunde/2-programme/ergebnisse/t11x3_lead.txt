@@ -1,0 +1,2 @@
+T11x3 []
+vars 234491 rows 309461 words 2102 edges 10269 faces 7404 build 4s

@@ -1,0 +1,23 @@
+5 words class - trees 0.0 spread over trees 100
+5 full colourings only class - trees 0.0 spread over trees 80
+5 words class - trees 0.0 spread over trees 122
+5 full colourings only class - trees 0.0 spread over trees 58
+objectives where the class is larger: 0 of 4
+6 words class - trees 0.0 spread over trees 416
+6 full colourings only class - trees -0.0 spread over trees 160
+6 words class - trees 0.0 spread over trees 304
+6 full colourings only class - trees -0.0 spread over trees 150
+6 words class - trees 0.0 spread over trees 258
+6 full colourings only class - trees 0.0 spread over trees 120
+6 words class - trees 0.0 spread over trees 424
+6 full colourings only class - trees -0.0 spread over trees 216
+objectives where the class is larger: 0 of 8
+7 words class - trees -43.0535 spread over trees 744
+7 full colourings only class - trees -0.0 spread over trees 374
+objectives where the class is larger: 1 of 2
+7 cherry words class - trees 0.0 spread over trees 374
+7 full colourings only class - trees -2.4103 spread over trees 434
+objectives where the class is larger: 1 of 2
+7 cherry words class - trees 0.0 spread over trees 436
+7 full colourings only class - trees 0.0 spread over trees 360
+objectives where the class is larger: 0 of 2
