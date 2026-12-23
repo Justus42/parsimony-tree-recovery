@@ -1,0 +1,8 @@
+n=15 k=1 a=0: smallest normalised pair part -0.0228, evaluations 189333, pair (0, ((((((((2, 10), 6), 4), (7, (8, 3))), (1, 13)), (12, (9, 5))), 11), 14)) | (0, (((((((2, 10), (4, 6)), (7, (8, 3))), (1, 13)), (12, (9, 5))), 11), 14))
+n=18 k=5 a=0: smallest normalised pair part +0.2947, evaluations 137426
+n=24 k=2 a=0: smallest normalised pair part +0.0105, evaluations 94009
+n=24 k=3 a=0: smallest normalised pair part +0.0729, evaluations 86434
+n=28 k=4 a=0: smallest normalised pair part +0.0871, evaluations 61123
+n=30 k=9 a=0: smallest normalised pair part +0.3513, evaluations 65490
+n=33 k=5 a=0: smallest normalised pair part +0.1086, evaluations 44615
+n=54 k=10 a=0: smallest normalised pair part +0.1580, evaluations 18863
