@@ -1,0 +1,36 @@
+## n = 15, n15/ax15b_80ef5511fd
+0 sum(s-k) = 862  cost_T/Q = 542.723  cost_S/Q = 312.357
+1 sum(s-k) = 5184  cost_T/Q = 2834.505  cost_S/Q = 2327.855
+2 sum(s-k) = 1034  cost_T/Q = 576.028  cost_S/Q = 450.772
+3 sum(s-k) = 4734  cost_T/Q = 2667.469  cost_S/Q = 2045.371
+4 sum(s-k) = 1816  cost_T/Q = 862.670  cost_S/Q = 941.990
+5 sum(s-k) = 4750  cost_T/Q = 2515.996  cost_S/Q = 2213.084
+ok, smallest sum(s-k) and c: (862, 692)
+## n = 15, n15/c15d_62_62
+0 sum(s-k) = 1498  cost_T/Q = 862.273  cost_S/Q = 592.227
+1 sum(s-k) = 5234  cost_T/Q = 2554.928  cost_S/Q = 2567.972
+2 sum(s-k) = 1640  cost_T/Q = 845.109  cost_S/Q = 740.391
+3 sum(s-k) = 5024  cost_T/Q = 2657.274  cost_S/Q = 2259.926
+4 sum(s-k) = 608  cost_T/Q = 310.795  cost_S/Q = 282.805
+5 sum(s-k) = 4484  cost_T/Q = 2271.618  cost_S/Q = 2111.082
+ok, smallest sum(s-k) and c: (608, 288)
+## n = 12, n12/51062c144b
+0 sum(s-k) = 330  cost_T/Q = 178.259  cost_S/Q = 150.481
+1 sum(s-k) = 626  cost_T/Q = 372.916  cost_S/Q = 251.104
+2 sum(s-k) = 192  cost_T/Q = 101.885  cost_S/Q = 89.415
+3 sum(s-k) = 626  cost_T/Q = 347.435  cost_S/Q = 276.645
+4 sum(s-k) = 100  cost_T/Q = 50.749  cost_S/Q = 48.811
+5 sum(s-k) = 740  cost_T/Q = 373.324  cost_S/Q = 364.616
+ok, smallest sum(s-k) and c: (100, 44)
+## n = 16, n16/au16_98eca50836 (pair 2: the random regraft gave S = T again)
+0 sum(s-k) = 1504  cost_T/Q = 774.680  cost_S/Q = 721.960
+1 sum(s-k) = 11614  cost_T/Q = 5301.484  cost_S/Q = 6281.396
+2 sum(s-k) = 0  cost_T/Q = 3.223  cost_S/Q = -3.223
+3 sum(s-k) = 10390  cost_T/Q = 4866.447  cost_S/Q = 5494.113
+ok, smallest sum(s-k) and c: (1504, 736)
+## n = 17, n17/05981e5514
+0 sum(s-k) = 3184  cost_T/Q = 1626.496  cost_S/Q = 1542.604
+1 sum(s-k) = 19988  cost_T/Q = 9461.282  cost_S/Q = 10486.538
+2 sum(s-k) = 3420  cost_T/Q = 1632.695  cost_S/Q = 1774.545
+3 sum(s-k) = 20828  cost_T/Q = 10226.118  cost_S/Q = 10561.442
+ok, smallest sum(s-k) and c: (3184, 1490)

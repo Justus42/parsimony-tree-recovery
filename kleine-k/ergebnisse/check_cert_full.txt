@@ -1,0 +1,14 @@
+n = 12: 37 shapes, complete (sum n!/|Aut| = (2n-5)!!)
+t12/51062c144b.txt: k=3  25 x 25 pairs, covered 625, min A = -99, min B = -222, eps = 100000 (unit 1/10000000)
+t12/5e75c2928d.txt: k=3  2 x 2 pairs, covered 4, min A = 0, min B = -109, eps = 100000 (unit 1/10000000)
+t12/90c13cafbc.txt: k=3  10 x 27 pairs, covered 270, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+t12/c859c560a5.txt: k=3  10 x 10 pairs, covered 100, min A = 0, min B = -580, eps = 100000 (unit 1/10000000)
+t12/cdc183c2e0.txt: k=3  25 x 12 pairs, covered 300, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+t12/e9420d8cdf.txt: k=3  2 x 35 pairs, covered 70, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+n = 12, k = 3: covered 1369 of 1369 shape pairs (without symmetries)
+ALL PAIRS COVERED
+n = 15: 265 shapes, complete (sum n!/|Aut| = (2n-5)!!)
+/home/user/parsimony-tree-recovery/kleine-k/tabellen/n15/ax15_b00e871030.txt: k=4  9 x 9 pairs, covered 81, min A = 0, min B = -34365, eps = 10000000 (unit 1/1000000000)
+/home/user/parsimony-tree-recovery/kleine-k/tabellen/n15/ax15b_80ef5511fd.txt: k=4  8 x 8 pairs, covered 64, min A = 0, min B = -41192, eps = 10000000 (unit 1/1000000000)
+n = 15, k = 4: covered 145 of 70225 shape pairs (without symmetries)
+NOT COMPLETE

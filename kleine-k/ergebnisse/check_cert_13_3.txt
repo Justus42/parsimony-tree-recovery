@@ -1,0 +1,12 @@
+n = 13: 66 shapes, complete (sum n!/|Aut| = (2n-5)!!)
+tabellen/n13/01d358e025.txt: k=3  6 x 60 pairs, covered 360, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+tabellen/n13/180ffd3ce2.txt: k=3  24 x 42 pairs, covered 1008, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+tabellen/n13/57e88f3120.txt: k=3  18 x 18 pairs, covered 324, min A = 0, min B = -3942, eps = 100000 (unit 1/10000000)
+tabellen/n13/5f0b55590f.txt: k=3  18 x 18 pairs, covered 324, min A = -2003, min B = 0, eps = 100000 (unit 1/10000000)
+tabellen/n13/6a4e1f008f.txt: k=3  24 x 24 pairs, covered 576, min A = 0, min B = -2826, eps = 100000 (unit 1/10000000)
+tabellen/n13/72f1285951.txt: k=3  18 x 18 pairs, covered 324, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+tabellen/n13/86633926aa.txt: k=3  6 x 6 pairs, covered 36, min A = -2223, min B = 0, eps = 100000 (unit 1/10000000)
+tabellen/n13/a20abc3a24.txt: k=3  18 x 18 pairs, covered 324, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+tabellen/n13/e26dea87c4.txt: k=3  36 x 30 pairs, covered 1080, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+n = 13, k = 3: covered 4356 of 4356 shape pairs
+ALL PAIRS COVERED
