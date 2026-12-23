@@ -1,0 +1,12 @@
+n=10 c=2 mmax=1: cases 1372, with a good cherry of T 1372, of S 1372, of either 1372; every cherry of T good 1258, every of S 1258, every 1258
+n=10 c=2 mmax=3: cases 466, with a good cherry of T 466, of S 466, of either 466; every cherry of T good 415, every of S 423, every 411
+n=11 c=2 mmax=3: cases 384, with a good cherry of T 384, of S 384, of either 384; every cherry of T good 347, every of S 353, every 342
+n=12 c=2 mmax=0: cases 354, with a good cherry of T 350, of S 354, of either 354; every cherry of T good 268, every of S 306, every 245
+n=12 c=2 mmax=2: cases 250, with a good cherry of T 250, of S 250, of either 250; every cherry of T good 226, every of S 232, every 225
+n=13 c=2 mmax=0: cases 506, with a good cherry of T 505, of S 506, of either 506; every cherry of T good 375, every of S 447, every 339
+n=13 c=2 mmax=2: cases 548, with a good cherry of T 548, of S 548, of either 548; every cherry of T good 513, every of S 514, every 512
+n=14 c=2 mmax=3: cases 280, with a good cherry of T 280, of S 280, of either 280; every cherry of T good 256, every of S 257, every 253
+n=7 c=2 mmax=3: cases 332, with a good cherry of T 332, of S 332, of either 332; every cherry of T good 316, every of S 318, every 314
+n=8 c=2 mmax=3: cases 408, with a good cherry of T 408, of S 408, of either 408; every cherry of T good 380, every of S 385, every 377
+n=9 c=2 mmax=0: cases 1284, with a good cherry of T 1270, of S 1284, of either 1284; every cherry of T good 1084, every of S 1215, every 1059
+n=9 c=2 mmax=3: cases 405, with a good cherry of T 405, of S 405, of either 405; every cherry of T good 368, every of S 376, every 368

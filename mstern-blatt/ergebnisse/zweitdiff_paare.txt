@@ -1,0 +1,5 @@
+n=14, k=4, 72/296 (from the n=15 J* pair) | leaf 0 | (6, 7)(common):ok, (8, 11)(S):ok, (10, 12)(common):ok
+n=12, k=4, ann 0.25 | leaf 0 | (3, 6)(S):ok, (7, 8)(common):ok
+n=15, k=5, ann 0.253 | leaf 0 | (1, 12)(S):ok, (2, 3)(common):ok, (5, 11)(common):ok
+n=16, k=6, ann 0.258 | leaf 0 | (1, 11)(common):ok, (4, 12)(S):ok, (8, 14)(common):ok
+n=13 pair where H fails, leaf 3 | leaf 3 | (6, 9)(common):ok, (10, 11)(S):ok

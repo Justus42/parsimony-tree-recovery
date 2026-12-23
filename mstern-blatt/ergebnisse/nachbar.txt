@@ -1,0 +1,4 @@
+n=7 c=2 {'cases': 420, 'none': 0, 'sib_ok': 290, 'sib_cases': 290}
+n=8 c=2 {'cases': 480, 'none': 0, 'sib_ok': 302, 'sib_cases': 302}
+n=9 c=2 {'cases': 540, 'none': 0, 'sib_ok': 322, 'sib_cases': 322}
+n=10 c=2 {'cases': 600, 'none': 0, 'sib_ok': 356, 'sib_cases': 356}
