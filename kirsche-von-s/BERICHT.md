@@ -9,7 +9,7 @@ Stand 23.12.2026, Claude Opus 5.5, Beweiser in der Ideenrunde (Runde 9, vierter 
 |---|---|---|
 | **J_S★** | Der Kirschenschritt aus J★, aber mit einer Kirsche **von S** statt von T (Abschnitt 1) | **vermutet.** Für Kirschen, die T nicht hat: alle Paare mit 7 bis 10 Blättern exakt ohne Verstoß, Suchen bis 15 Blätter und bis 242 Blätter (viele kleine Umbauten) ohne Verstoß |
 | Satz 1 | J_S★ für jede Kirsche von S ⇒ ganze Vermutung | behauptet, Beweis wie Satz 1 in `../jede-kirsche/` mit vertauschten Rollen bei der Wahl der Kirsche, nicht gegengelesen |
-| Luft | Kirschen, die nur einer der Bäume hat, haben rund dreimal so viel Luft wie die knappsten Fälle von J★. Knapp sind nur **gemeinsame** Kirschen | Rechnung, Suche |
+| Luft | Kirschen, die nur einer der Bäume hat, haben rund dreimal so viel Luft wie die knappsten Fälle von J★. Knapp sind **gemeinsame** Kirschen, vor allem in Paaren, deren Kirschen alle gemeinsam sind | Rechnung, Suche |
 | J_S ohne Bereichsgrenze | jede Ordnung in w, ohne n + 2a ≥ 3k + 3 | **widerlegt durch Rechnung**, n = 22, zwei Programme |
 | J_S★ mit Bereich 3k + 2 | | **widerlegt durch Rechnung**, n = 10, k = 10. Bis n = 9 hält es |
 | Blockkirschen | Statt einzelner Blätter zwei größte gemeinsame Blöcke entfernen, die in S eine Kirsche bilden. Dann wird nie eine gemeinsame Kirsche entfernt | **widerlegt durch Rechnung**, n = 9, Block aus zwei Blättern plus ein Blatt, zwei Programme |
@@ -61,11 +61,11 @@ Bezeichnungen wie in `../jede-kirsche/BERICHT.md`: t = l(x,T), s = l(x,S), Δ(T,
 | Suche | Umfang | Verstöße | kleinster Gewinn durch Wert, Ordnung 1 / ab Ordnung 2 |
 |---|---|---|---|
 | Zufallspaare mit Abstieg, J_S★ (`ssearch.cpp`), n = 11, 13, 15 | 6,5, 3,8, 1,7 Mio. Paare | 0 | 0,14 / 0,16, 0,12 / 0,16, 0,11 / 0,17 |
-| dasselbe, n = 17 und 19 | siehe `ergebnisse/ssearch_17.txt`, `_19.txt` | siehe dort | |
+| dasselbe, n = 17 und 19, je 15 min | 2,0 und 0,4 Mio. Paare | 0 | 0,10 / 0,13, 0,09 / 0,14 |
 | dasselbe ohne Bereichsgrenze (e = 0), n = 9, 12, 15 | 6,0, 2,9, 1,0 Mio. Paare | 0 | Ordnung 1: 0,20, 0,13, 0,17. Bei n = 12 sinkt der Wert mit der Ordnung bis 0,06 (Ordnung 40) |
 | viele kleine Umbauten in einem gemeinsamen Baum, n bis 242 (`scomposite.cpp`) | 5,9 Mio. Paare, 400 Mio. Tests | 0 | bei k = 2 fällt der Wert etwa wie 2/n (0,0085 bei n = 242), wie bei J★ |
 
-In Ordnung 0 (k = 1) fällt der kleinste Gewinn mit n (0,077, 0,048, 0,032 bei n = 11, 13, 15). Für k = 1 ist die Vermutung ohnehin bekannt.
+In Ordnung 0 (k = 1) fällt der kleinste Gewinn mit n (0,077, 0,048, 0,032, 0,023, 0,018 bei n = 11 bis 19), in Ordnung 1 langsamer (0,14 bis 0,09). Beides liegt bei großem n weit weg vom Rand, wo e groß ist. Für k = 1 ist die Vermutung ohnehin bekannt.
 
 ## 4. Vergleich mit J★: wo es knapp wird
 
@@ -73,6 +73,9 @@ In Ordnung 0 (k = 1) fällt der kleinste Gewinn mit n (0,077, 0,048, 0,032 bei n
 - Mit derselben Suche für Kirschen von T, **die S nicht hat** (`ssearch.cpp`, sechster Parameter 1), liegt der kleinste Gewinn bei n = 13 bei 0,13 in Ordnung 1 und 0,16 bis 0,18 ab Ordnung 2, also wie bei den Kirschen von S. Auch bei 3k + 2 gibt es dafür bei n = 9 keinen Verstoß.
 - **Folgerung (Deutung, kein Satz):** Der Vorteil kommt nicht von S statt T, sondern davon, keine gemeinsame Kirsche zu entfernen. Schwer ist der Kirschenschritt vor allem dort, wo T und S an der Kirsche übereinstimmen. Ein Beweis könnte also mit Kirschen beginnen, die nur einer der Bäume hat, und gemeinsame Kirschen gesondert behandeln.
 - Der Versuch, gemeinsame Kirschen ganz zu vermeiden (Blockkirschen, Abschnitt 5), scheitert aber an Blöcken mit ungerader Blattzahl.
+- **Regel „gemeinsame Kirschen nur notfalls“** (`ssearch.cpp`, sechster Parameter 2): Man nimmt jede Kirsche von T oder S, die der andere Baum nicht hat und für die T − ij ≠ S − ij ist. Nur wenn es keine gibt, nimmt man gemeinsame Kirschen außerhalb gemeinsamer Blöcke mit drei oder mehr Blättern. Je 7 Minuten Suche bei n = 13, 15, 17 (2,1, 1,3, 0,5 Mio. Paare): kein Verstoß, aber die Suche landet immer bei Paaren, die die Notlösung brauchen, weil **alle** Kirschen beider Bäume gemeinsam sind. Dort ist der kleinste Gewinn in den ungeraden Ordnungen 0,06 bis 0,08 (n = 13, 15), also so knapp wie bei J★. Beispiel n = 13 mit den gemeinsamen Kirschen {1,9}, {3,6}, {5,12}, {0,11}:
+  T = (0,((((((((1,9),4),2),(3,6)),8),7),((5,12),10)),11)), S = (0,(((5,12),(((((((1,9),2),4),(3,6)),10),8),7)),11)).
+- **Folgerung:** Die Wahl der Kirsche verschiebt die Schwierigkeit, beseitigt sie nicht. Übrig bleiben Paare, in denen beide Bäume dieselben Kirschen haben und sich nur weiter innen unterscheiden.
 
 ## 5. Gefallene Ideen
 
@@ -104,7 +107,7 @@ S° = S − ij, T° = T − ij, y eine Färbung der übrigen Blätter, s°(y) = 
 ## 7. Empfehlung
 
 1. **Gegenspieler für J_S★**, am besten vollständig n = 11 und gezielt n = 12 bis 21 am Rand. Wie bei J★ ist es leicht zu widerlegen, wenn es falsch ist.
-2. Für einen Beweis des Kirschenschritts lohnt die Trennung: Kirschen, die nur einer der Bäume hat (mehr Luft), gegen gemeinsame Kirschen (knapp). Offen ist, ob jedes Paar mit mindestens neun Blöcken eine Kirsche von T oder S hat, die der andere Baum nicht hat und für die T − ij ≠ S − ij ist. Dann bräuchte man J★ für gemeinsame Kirschen gar nicht. Gegenbeispiele sind Paare, bei denen alle Kirschen beider Bäume gemeinsam sind.
+2. Für einen Beweis des Kirschenschritts lohnt die Trennung: Kirschen, die nur einer der Bäume hat (mehr Luft), gegen Paare, deren Kirschen alle gemeinsam sind (knapp, Abschnitt 4). Für die zweite Gruppe bräuchte man einen anderen Schritt als das Entfernen einer Kirsche. Gemeinsame Kirschen als Blöcke zu behandeln scheitert an ungeraden Blockgrößen (Abschnitt 5, Punkt 3).
 3. Satz 1 hier ist kurz und eignet sich wie Satz 1 in `../jede-kirsche/` für Lean als Wenn-dann-Satz, am besten zusammen damit.
 
 ## 8. Wiederholen
@@ -114,7 +117,7 @@ cd kirsche-von-s                      # g++, Python 3 mit numpy
 g++ -O3 -march=native -std=c++17 -o /tmp/skirsche skirsche.cpp     # ebenso skirsche_w, ssearch, scomposite, blockkirsche, low
 /tmp/skirsche 9 8 3 3 1               # n kmax c extra nurNichtInT [useT]; n = 10 etwa 6 min, c < 3 ist die Gegenprobe
 /tmp/skirsche_w 10 12 3 3 1           # ohne Bereichsgrenze, Ordnungen bis 12 (die Parameter 3 und 4 werden ignoriert)
-/tmp/ssearch 15 240 15 1 3            # n Sekunden Startwert every c [1 = Kirschen von T, die S nicht hat]
+/tmp/ssearch 15 240 15 1 3            # n Sekunden Startwert every c [1 = Kirschen von T, die S nicht hat; 2 = Regel aus Abschnitt 4]
 /tmp/scomposite 300 7 240             # Sekunden Startwert nmax
 /tmp/blockkirsche 9 12 3 0            # n JM c [1 = Blockkirschen von T]
 /tmp/low 3 check < ergebnisse/bekannte_paare.txt ; python3 zweiter_weg.py

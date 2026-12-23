@@ -1,6 +1,7 @@
 #include "../jede-kirsche/trees.h"
 int CSH = 3;
-int MODE_T = 0;  // 1: cherries of T that S does not have (J* restricted), for comparison
+int MODE_T = 0;  // 1: cherries of T that S does not have (J* restricted), for comparison; 2: rule, see below
+bool fallback = false; long nfb = 0; double bestfb = 1e300; string whofb;
 // J_S* (cherry of S, not of T) for random pairs; adapted from ../jede-kirsche/search.cpp
 // J* for random pairs, annealing towards a small gain, orders j = k-1 <= 40, floating point.
 // usage: search n seconds seed      (seconds 0: read pairs "T | S" from stdin)
@@ -57,14 +58,27 @@ int main(int a, char** b) {
     cnt++;
     auto c = cvec(ev.D(T, S), n, n);
     double r = 1e9;
-    set<pair<int,int>> tch; for (auto& c0 : cherries(MODE_T ? S : T)) tch.insert({c0.i, c0.j});
-    for (auto& x : cherries(MODE_T ? T : S)) { if (tch.count({x.i, x.j})) continue;
+    set<pair<int,int>> tch; for (auto& c0 : cherries(MODE_T == 1 ? S : T)) tch.insert({c0.i, c0.j});
+    vector<End> cand;
+    if (MODE_T == 2) {  // rule: every non-common cherry of T or S with T-ij != S-ij; if there is none, the common cherries outside common blocks with >= 3 leaves (cherries inside such blocks: gain 2wF(d-3), PR 140)
+      set<pair<int,int>> sch; for (auto& c0 : cherries(S)) sch.insert({c0.i, c0.j});
+      vector<End> com;
+      set<pair<int,int>> fr; for (auto& x : freech(T, S)) fr.insert({x.i, x.j});  // not inside a common block with >= 3 leaves
+      for (auto& x : cherries(T)) { if (sch.count({x.i, x.j})) { if (fr.count({x.i, x.j}) && norm(removeL(T, {x.i, x.j})) != norm(removeL(S, {x.i, x.j}))) com.push_back(x); continue; }
+        if (norm(removeL(T, {x.i, x.j})) != norm(removeL(S, {x.i, x.j}))) cand.push_back(x); }
+      for (auto& x : cherries(S)) { if (tch.count({x.i, x.j})) continue;
+        if (norm(removeL(T, {x.i, x.j})) != norm(removeL(S, {x.i, x.j}))) cand.push_back(x); }
+      fallback = cand.empty();
+      if (fallback) cand = com;
+    } else for (auto& x : cherries(MODE_T ? T : S)) if (!tch.count({x.i, x.j})) cand.push_back(x);
+    for (auto& x : cand) {
       Tree A = removeL(T, {x.i, x.j}), B = removeL(S, {x.i, x.j});
       auto c2 = norm(A) == norm(B) ? vector<double>(JM + 1, 0.) : cvec(ev.D(A, B), n - 2, n);
       for (int j = 0; j <= JM; j++) {
         double q = (c[j] - c2[j]) / max(c[j], 1e-9);
         if (q < mj[j]) mj[j] = q;
         if (q < r) r = q;
+        if (fallback && q < bestfb) { bestfb = q; whofb = "j=" + to_string(j) + " ch" + to_string(x.i) + "," + to_string(x.j) + " " + str(T) + " | " + str(S); }
         if (q < best) {
           best = q;
           who = "j=" + to_string(j) + " ch" + to_string(x.i) + "," + to_string(x.j) + " " + str(T) + " | " + str(S);
@@ -116,4 +130,5 @@ int main(int a, char** b) {
   printf("n=%d pairs %ld min gain/F %.5f %s\n  by j:", n, cnt, best, who.c_str());
   for (int j = 0; j <= JM; j += (j < 8 ? 1 : 8)) printf(" %d:%.3f", j, mj[j]);
   puts("");
+  if (MODE_T == 2) printf("  pairs that needed a common cherry: min gain/F %.5f %s\n", bestfb, whofb.c_str());
 }
