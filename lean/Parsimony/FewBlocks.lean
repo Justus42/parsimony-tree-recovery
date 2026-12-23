@@ -8,8 +8,8 @@ public import Parsimony.Blocks
 
 From the computation to real trees. `pairs m` lists all pairs of different trees with `m` leaves and without a common
 cherry. If one evaluation of `check` is `true`, P* holds for all pairs of trees on `m` common subtrees of any sizes
-(`pStar_of_check`). `totalScore_lt_of_pStar` is Theorem 1 of `kleine-bloecke/BEWEIS.md`: P* for common subtrees with at
-most three leaves implies the conjecture.
+(`pStar_of_check`). Contracting common cherries leads from any pair to one without a common cherry
+(`exists_noCommonCherry`).
 -/
 
 @[expose] public section

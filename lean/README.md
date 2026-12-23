@@ -51,11 +51,24 @@ The acceptance check is taken from
 | `Parsimony/GrowthTablesA.lean`, `B` | the 6 tables for the exceptions, tested by the kernel |
 | `Parsimony/Cells.lean` | the 33 cells for the three lines, tested by the kernel |
 | `Parsimony/BelowFour.lean` | Fischer's Conjecture 2 for `2n ≥ 7k + 400`, `4n ≥ 15k + 520` and `4n ≥ 13k + 2080` |
+| `Parsimony/Sequences.lean` | the recursion of the polynomials in the size of a subtree |
+| `Parsimony/Blocks.lean` | common rooted subtrees of two trees (`CommonSubtree`, `ComposedOf`); contracting a common cherry keeps them |
+| `Parsimony/BlockSum.lean` | the difference of two scores as a polynomial (`excess`), where a leaf may stand for a subtree |
+| `Parsimony/SmallTrees.lean` | a list that contains all trees with few leaves |
+| `Parsimony/Smoothed.lean` | the sharpened claim P*, and why common subtrees with at most three leaves suffice for it |
+| `Parsimony/Differences.lean` | a polynomial is positive if its iterated differences are |
+| `Parsimony/FixedPair.lean` | P* for one polynomial as finitely many linear conditions |
+| `Parsimony/Packing.lean` | many integers in one large integer |
+| `Parsimony/PackedTest.lean`, `SizeTable.lean`, `StartTable.lean` | the test of P* for many pairs of trees and all sizes, and why it is right |
+| `Parsimony/FewBlocks.lean` | from the test to all pairs of trees without a common cherry |
+| `Parsimony/SmallBlocks.lean` | Theorem 1 of `kleine-bloecke/BEWEIS.md`; the conjecture for at most six common subtrees; the kernel computes |
+| `Parsimony/SmallBlocksExample.lean` | two trees with 9 leaves and six common subtrees that meet the hypotheses for `k = 2` |
 | `controls/Controls/` | deliberately inadmissible proofs that the check must reject after building them |
 | `controls/scan/` | texts that must be rejected before anything is built |
 | `scripts/check.sh` | the acceptance check run by GitHub Actions |
 | `scripts/source_check.py` | source check, runs before anything is built |
 | `scripts/AxiomAudit.lean` | lists the axioms behind every declaration and rejects all but the three standard ones |
+| `scripts/make_pairs.py` | prints the lists of pairs in `Parsimony/SmallBlocks.lean`; nobody has to trust it |
 | `scripts/compare.sh` | `lake comparator`, once `Challenge.lean`, `Solution.lean` and `comparator.json` exist |
 
 ```sh
@@ -209,6 +222,35 @@ separate two trees. The tables for the flow and for the exceptions have the numb
 
 Recolouring single leaves, the bound (D) and charges on recolourings go back to The-Anh Vu-Le, as above; no Lean code is
 taken from there.
+
+## The theorem for few common subtrees
+
+`PhyloTree.totalScore_lt_of_composedOf_six` in `Parsimony/SmallBlocks.lean`: let `T` and `S` be different binary phylogenetic
+trees with the same `n` leaves that are composed of at most six common rooted subtrees. Then `T` has a smaller score on
+`A_k(T)` than `S`, for all `k ≥ 1` with `n ≥ 3k + 3`. Nothing else is assumed; the subtrees may have any size. This is the whole
+range of the conjecture, but only for such pairs. The conjecture itself asks for all trees `S`.
+
+| Paper | Lean |
+|---|---|
+| common rooted subtree (*Block*) with the leaf set `B` | `CommonSubtree T S B`: an edge of `T` and an edge of `S` each cut off a part with exactly the leaves in `B`, and a bijection between the parts keeps edges, root and leaf labels |
+| `T` and `S` are composed of at most `m` of them | `ComposedOf T S m`: the leaves get numbers below `m`, and the leaves with the same number are always the leaf set of a common rooted subtree |
+| `Δ(z)`, where the leaves of the smaller trees stand for blocks | `excess T S t`; the leaf `y` stands for a subtree with `t y + 1` leaves (`coeff_excess_zero`, `excess_contract`) |
+| P\*, for all `a ≥ 0`, `k ≥ 1` with `n + 2a ≥ 3k + 3` | `PStar p n` |
+| Theorem 1, first part: blocks with at most three leaves suffice | `pStar_of_small` |
+| Theorem 1: the conjecture for all pairs | `totalScore_lt_of_pStar` |
+| Theorem 3 for up to six blocks (the paper has nine) | `pStar_four`, `pStarFor_five`, `pStarFor_six` |
+
+`totalScore_lt_of_pStar` is a reduction, not a proof of the conjecture: its hypothesis, P\* for every number `m ≥ 5` of blocks with
+at most three leaves (`PStarFor m`), is open. In `PStarFor` a block enters through its number of leaves only, because its shape
+does not change `Δ`. `PStarFor` is about pairs without a common cherry of blocks. The paper contracts such cherries too, but
+the first sentence of its Theorem 1 does not say so.
+
+Differences from the paper proof: the exceptional pair with four blocks of two leaves each is settled with the known case
+`k = 1`. The tail of P\* for large `k` is tested with sums of iterated differences as in the paper, but for all pairs of trees at once, packed
+into one large number. The kernel evaluates this test (`check_four`, `check_five`, `check_six`); this takes about 40 seconds and 3.5 GB of memory.
+
+The recursion of the numbers of characters goes back to the sources named in `nachbarweg/BEWEIS.md`; no Lean code is taken
+from there.
 
 ## What a green check means
 

@@ -6,8 +6,8 @@ public import Parsimony.SmallTrees
 /-!
 # The start of the computation
 
-For two trees with `m` leaves the polynomial `excess` is a function of the `m` sizes `t`. `total` computes its values at
-sizes 0 and 1 (`pStar_of_allSizes_total`), and `startTable` does the same for all pairs of trees in a list with packed
+For two trees with `m` leaves the polynomial `excess` is a function of the `m` sizes `t`. `tableTotal` computes its values at
+sizes 0 and 1 (`pStar_of_allSizes_tableTotal`), and `startTable` does the same for all pairs of trees in a list with packed
 numbers (`rep_startTable`). `allSizes_of_check` puts everything together: one evaluation of `check` proves P* for all
 pairs in the list and all sizes up to `M + 1`.
 -/
@@ -23,34 +23,34 @@ open Polynomial Finset
 /-! ## The table of a function of the messages -/
 
 /-- The table of `t ↦ ∑ σ, h σ * ∏ i, msgWeight (t i) (σ i)`. -/
-noncomputable def total : (f : ℕ) → (List (Option Bool) → ℤ[X]) → Table ℤ[X] f
+noncomputable def tableTotal : (f : ℕ) → (List (Option Bool) → ℤ[X]) → SizeTable ℤ[X] f
   | 0, h => h []
   | f + 1, h =>
-    (total f (fun l => h (some false :: l)) + total f (fun l => h (some true :: l)),
-      total f (fun l => h (some false :: l)) + total f (fun l => h (some true :: l)) +
-        (2 * (X : ℤ[X])) • total f fun l => h (none :: l))
+    (tableTotal f (fun l => h (some false :: l)) + tableTotal f (fun l => h (some true :: l)),
+      tableTotal f (fun l => h (some false :: l)) + tableTotal f (fun l => h (some true :: l)) +
+        (2 * (X : ℤ[X])) • tableTotal f fun l => h (none :: l))
 
-theorem total_add : ∀ (f : ℕ) (h h' : List (Option Bool) → ℤ[X]), total f (fun l => h l + h' l) = total f h + total f h'
+theorem total_add : ∀ (f : ℕ) (h h' : List (Option Bool) → ℤ[X]), tableTotal f (fun l => h l + h' l) = tableTotal f h + tableTotal f h'
   | 0, _, _ => rfl
   | f + 1, h, h' => by
-    simp only [total]
+    simp only [tableTotal]
     rw [total_add f (fun l => h (some false :: l)) fun l => h' (some false :: l),
       total_add f (fun l => h (some true :: l)) fun l => h' (some true :: l),
       total_add f (fun l => h (none :: l)) fun l => h' (none :: l)]
     exact congrArg₂ Prod.mk (by module) (by module)
 
-theorem total_mul (p : ℤ[X]) : ∀ (f : ℕ) (h : List (Option Bool) → ℤ[X]), total f (fun l => p * h l) = p • total f h
+theorem total_mul (p : ℤ[X]) : ∀ (f : ℕ) (h : List (Option Bool) → ℤ[X]), tableTotal f (fun l => p * h l) = p • tableTotal f h
   | 0, _ => rfl
   | f + 1, h => by
-    simp only [total]
+    simp only [tableTotal]
     rw [total_mul p f fun l => h (some false :: l), total_mul p f fun l => h (some true :: l),
       total_mul p f fun l => h (none :: l)]
     exact congrArg₂ Prod.mk (by module) (by module)
 
 /-- Fixing the first size. -/
-theorem seq_total (f : ℕ) (h : List (Option Bool) → ℤ[X]) (t : ℕ) :
-    seq (X : ℤ[X]) (total (f + 1) h).1 (total (f + 1) h).2 t =
-      total f fun l => ∑ s : Option Bool, msgWeight t s * h (s :: l) := by
+theorem seq_tableTotal (f : ℕ) (h : List (Option Bool) → ℤ[X]) (t : ℕ) :
+    seq (X : ℤ[X]) (tableTotal (f + 1) h).1 (tableTotal (f + 1) h).2 t =
+      tableTotal f fun l => ∑ s : Option Bool, msgWeight t s * h (s :: l) := by
   induction t using Nat.twoStepInduction with
   | zero =>
     simp only [Fintype.sum_option, Fintype.sum_bool, msgWeight_zero, ite_true, reduceCtorEq, ite_false, zero_mul, one_mul,
@@ -59,7 +59,7 @@ theorem seq_total (f : ℕ) (h : List (Option Bool) → ℤ[X]) (t : ℕ) :
   | one =>
     simp only [Fintype.sum_option, Fintype.sum_bool, msgWeight_one, ite_true, reduceCtorEq, ite_false, one_mul]
     rw [total_add, total_add, total_mul]
-    simp only [seq_one, total]
+    simp only [seq_one, tableTotal]
     module
   | more t h1 h2 =>
     have : (fun l => ∑ s : Option Bool, msgWeight (t + 2) s * h (s :: l)) = fun l =>
@@ -69,16 +69,16 @@ theorem seq_total (f : ℕ) (h : List (Option Bool) → ℤ[X]) (t : ℕ) :
       exact Finset.sum_congr rfl fun s _ => by rw [msgWeight_add_two]; ring
     rw [this, total_add, total_mul, ← h1, ← h2, seq_add_two]
 
-theorem pStar_of_allSizes_total {M : ℕ} : ∀ (f : ℕ) (E : List ℕ → Bool) (h : List (Option Bool) → ℤ[X]) (n : ℕ),
-    AllSizes M f E (total f h) n → ∀ t : Fin f → ℕ, (∀ i, t i ≤ M) → E (List.ofFn t) = false →
+theorem pStar_of_allSizes_tableTotal {M : ℕ} : ∀ (f : ℕ) (E : List ℕ → Bool) (h : List (Option Bool) → ℤ[X]) (n : ℕ),
+    AllSizes M f E (tableTotal f h) n → ∀ t : Fin f → ℕ, (∀ i, t i ≤ M) → E (List.ofFn t) = false →
       (∑ σ : Fin f → Option Bool, h (List.ofFn σ) * ∏ i, msgWeight (t i) (σ i)).coeff 0 = 0 →
         PStar (∑ σ : Fin f → Option Bool, h (List.ofFn σ) * ∏ i, msgWeight (t i) (σ i)) (n + ∑ i, t i)
   | 0, E, h, n, hc, t, _, hE, h0 => by
-    have := hc (by simpa [total] using h0) (by simpa using hE)
-    simpa [total] using this
+    have := hc (by simpa [tableTotal] using h0) (by simpa using hE)
+    simpa [tableTotal] using this
   | f + 1, E, h, n, hc, t, ht, hE, h0 => by
     have h1 := hc (t 0) (ht 0)
-    rw [seq_total] at h1
+    rw [seq_tableTotal] at h1
     have e : ∑ σ : Fin (f + 1) → Option Bool, h (List.ofFn σ) * ∏ i, msgWeight (t i) (σ i) =
         ∑ σ : Fin f → Option Bool, (∑ s : Option Bool, msgWeight (t 0) s * h (s :: List.ofFn σ)) *
           ∏ i, msgWeight (t (Fin.succ i)) (σ i) := by
@@ -90,7 +90,7 @@ theorem pStar_of_allSizes_total {M : ℕ} : ∀ (f : ℕ) (E : List ℕ → Bool
       ring
     rw [e] at h0 ⊢
     rw [Fin.sum_univ_succ, ← add_assoc]
-    exact pStar_of_allSizes_total f _ _ _ h1 (fun i => t i.succ) (fun i => ht _) (by rwa [List.ofFn_succ] at hE) h0
+    exact pStar_of_allSizes_tableTotal f _ _ _ h1 (fun i => t i.succ) (fun i => ht _) (by rwa [List.ofFn_succ] at hE) h0
 
 /-! ## Two trees -/
 
@@ -109,7 +109,7 @@ theorem PhyloTree.pStar_excess {m M : ℕ} {E : List ℕ → Bool} {Y : Type u} 
     (ν : Fin m ≃ Y) {p : RTree ℕ × RTree ℕ}
     (hp : ∀ σ : ℕ → Option Bool, ∀ τ : Y → Option Bool, (∀ i : Fin m, τ (ν i) = σ i) →
       T.partialScore τ = p.1.cost (σ 0) σ ∧ S.partialScore τ = p.2.cost (σ 0) σ)
-    (hc : AllSizes M m E (total m (pairTerm p)) m) (t : Y → ℕ) (ht : ∀ y, t y ≤ M)
+    (hc : AllSizes M m E (tableTotal m (pairTerm p)) m) (t : Y → ℕ) (ht : ∀ y, t y ≤ M)
     (hE : E (List.ofFn fun i => t (ν i)) = false) : PStar (T.excess S t) (∑ y, (t y + 1)) := by
   have hm : ∑ y, (t y + 1) = m + ∑ i, t (ν i) := by
     rw [← ν.sum_comp, Finset.sum_add_distrib]; simp [add_comm]
@@ -124,7 +124,7 @@ theorem PhyloTree.pStar_excess {m M : ℕ} {E : List ℕ → Bool} {Y : Type u} 
   have h0 := coeff_zero_excess T S t
   rw [e] at h0 ⊢
   rw [hm]
-  exact pStar_of_allSizes_total m E _ m hc (fun i => t (ν i)) (fun i => ht _) hE h0
+  exact pStar_of_allSizes_tableTotal m E _ m hc (fun i => t (ν i)) (fun i => ht _) hE h0
 
 /-! ## The packed table -/
 
@@ -155,11 +155,11 @@ def packedTerm (B Z Q : ℕ) (J : List (RTree ℕ × RTree ℕ)) (l : List (Opti
     (Nat.mul B r)) 0
 
 /-- The table of all pairs, packed. -/
-def startTable (Q c : ℕ) : (f : ℕ) → (List (Option Bool) → ℕ) → Table ℕ f
+def startTable (Q c : ℕ) : (f : ℕ) → (List (Option Bool) → ℕ) → SizeTable ℕ f
   | 0, h => h []
   | f + 1, h =>
-    let a := comb Q 1 f (startTable Q c f fun l => h (some false :: l)) (startTable Q c f fun l => h (some true :: l))
-    (a, comb Q c f a (startTable Q c f fun l => h (none :: l)))
+    let a := tableComb Q 1 f (startTable Q c f fun l => h (some false :: l)) (startTable Q c f fun l => h (some true :: l))
+    (a, tableComb Q c f a (startTable Q c f fun l => h (none :: l)))
 
 section
 
@@ -167,14 +167,14 @@ variable {ι : Type*} {J : List ι} {w D : ℕ}
 
 theorem rep_startTable : ∀ (f : ℕ) {g : ι → List (Option Bool) → ℤ[X]} {h : List (Option Bool) → ℕ} {d b : ℕ},
     (∀ l, Rep₀ J w D (fun j => g j l) (h l) d b) →
-    Rep J w D f (fun j => total f (g j)) (startTable (base w J.length ^ D) (2 * base w J.length) f h) (d + f) (b * 4 ^ f)
+    Rep J w D f (fun j => tableTotal f (g j)) (startTable (base w J.length ^ D) (2 * base w J.length) f h) (d + f) (b * 4 ^ f)
   | 0, _, _, _, _, hr => by
     rw [Nat.add_zero, pow_zero, Nat.mul_one]; exact hr []
   | f + 1, g, h, d, b, hr => by
     have h1 := rep_startTable f fun l => hr (some false :: l)
     have h2 := rep_startTable f fun l => hr (some true :: l)
     have h3 := rep_startTable f fun l => hr (none :: l)
-    have h4 := Rep.comb f (s := 0) (k := 1) (c := 1) (d := d + f) (b := b * 4 ^ f + b * 4 ^ f) h1 h2 le_rfl le_rfl
+    have h4 := Rep.tableComb f (s := 0) (k := 1) (c := 1) (d := d + f) (b := b * 4 ^ f + b * 4 ^ f) h1 h2 le_rfl le_rfl
       (by simp) (by simp)
     simp only [C_1, pow_zero, one_mul, one_smul] at h4
     have h5 := Rep.next h3 h4 (by omega)
@@ -255,11 +255,11 @@ theorem Rep₀.trim {g : ι → ℤ[X]} {x d b e : ℕ} (h : Rep₀ J w D g x d 
   have h5 := List.map_inj_left.1 (packInt_inj _ _ (by simp) (bd h.2.1) (bd h0.2.1) h4) j hj
   simpa using h5
 
-def trimOk (w n D d : ℕ) : (f : ℕ) → Table ℕ f → Bool
+def trimOk (w n D d : ℕ) : (f : ℕ) → SizeTable ℕ f → Bool
   | 0, x => trimOk₀ w n D d x
   | f + 1, x => trimOk w n D d f x.1 && trimOk w n D d f x.2
 
-theorem Rep.trim : ∀ (f : ℕ) {g : ι → Table ℤ[X] f} {x : Table ℕ f} {d b e : ℕ}, Rep J w D f g x d b → d < D →
+theorem Rep.trim : ∀ (f : ℕ) {g : ι → SizeTable ℤ[X] f} {x : SizeTable ℕ f} {d b e : ℕ}, Rep J w D f g x d b → d < D →
     b < 2 ^ w → trimOk w J.length D (e + 1) f x = true → Rep J w D f g x e b
   | 0, _, _, _, _, _, h, hd, hb, ht => Rep₀.trim h hd hb ht
   | f + 1, _, _, _, _, _, h, hd, hb, ht => by
@@ -316,7 +316,7 @@ def check (w n D L M m d : ℕ) (E : List ℕ → Bool) (J : List (RTree ℕ × 
        trimOk w n D (d + 1) m F && sizesOk w n D L M ns m E F m d (m * 4 ^ m))
 
 theorem allSizes_of_check {w n D L M m d : ℕ} {E : List ℕ → Bool} {J : List (RTree ℕ × RTree ℕ)} {ns : List ℕ}
-    (h : check w n D L M m d E J ns = true) : ∀ p ∈ J, AllSizes M m E (total m (pairTerm p)) m := by
+    (h : check w n D L M m d E J ns = true) : ∀ p ∈ J, AllSizes M m E (tableTotal m (pairTerm p)) m := by
   simp only [check, Bool.and_eq_true, List.all_eq_true, Nat.ble_eq, Nat.blt_eq] at h
   obtain ⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6, h7⟩ := h
   obtain rfl := Nat.eq_of_beq_eq_true h1

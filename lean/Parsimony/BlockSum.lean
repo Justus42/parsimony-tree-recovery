@@ -90,7 +90,7 @@ noncomputable def excess (T S : PhyloTree X₀) (t : X₀ → ℕ) : ℤ[X] :=
 /-- The sizes after contracting the cherry `x`, `y`. -/
 def addSize (t : X₀ → ℕ) (x y : X₀) (z : {z : X₀ // z ≠ y}) : ℕ := if z.1 = x then t x + t y + 1 else t z.1
 
-theorem prod_split {M : Type*} [CommMonoid M] {x y : X₀} (hne : x ≠ y) (g : X₀ → M) :
+theorem prod_univ_split {M : Type*} [CommMonoid M] {x y : X₀} (hne : x ≠ y) (g : X₀ → M) :
     ∏ z, g z = g x * g y * ∏ z ∈ (univ : Finset {z : X₀ // z ≠ y}).erase ⟨x, hne⟩, g z.1 := by
   rw [← Fintype.prod_subtype_mul_prod_subtype (fun z => z ≠ y) g,
     ← mul_prod_erase (univ : Finset {z : X₀ // z ≠ y}) (fun z => g z.1) (mem_univ ⟨x, hne⟩)]
@@ -104,7 +104,7 @@ theorem prod_split {M : Type*} [CommMonoid M] {x y : X₀} (hne : x ≠ y) (g : 
 theorem sum_addSize {x y : X₀} (hne : x ≠ y) (t : X₀ → ℕ) : ∑ z, (addSize t x y z + 1) = ∑ z, (t z + 1) := by
   have e1 : ∑ x, (t x + 1) = (t x + 1) + (t y + 1) +
       ∑ z ∈ (univ : Finset {z : X₀ // z ≠ y}).erase ⟨x, hne⟩, (t z.1 + 1) :=
-    prod_split (M := Multiplicative ℕ) hne fun z => t z + 1
+    prod_univ_split (M := Multiplicative ℕ) hne fun z => t z + 1
   rw [e1, ← add_sum_erase _ _ (mem_univ (⟨x, hne⟩ : {z : X₀ // z ≠ y}))]
   congr 1
   · simp [addSize]; ring
@@ -138,7 +138,7 @@ theorem excess_contract {T S : PhyloTree X₀} {x y : X₀} {p : T.V} {p' : S.V}
       refine prod_congr rfl fun z hz => ?_
       have : z.1 ≠ x := fun e => (mem_erase.1 hz).1 (Subtype.ext e)
       rw [← hσ, joinAt, ite_eq_right this]
-    rw [prod_split hne, hr, partialScore_contract h σ, partialScore_contract h' σ, hσ, pow_add]
+    rw [prod_univ_split hne, hr, partialScore_contract h σ, partialScore_contract h' σ, hσ, pow_add]
     push_cast
     ring
   rw [sum_congr rfl hval, ← mul_sum, hR, ← cherrySum_eq]

@@ -11,7 +11,7 @@ public import Mathlib.Tactic.LinearCombination
 
 If a leaf stands for a rooted subtree with `t + 1` leaves, the polynomials that count characters satisfy
 `g (t + 2) = g (t + 1) + 2 z g t` (`seq`). A function of `f` sizes that satisfies this in every size is given by its
-`2 ^ f` values at sizes 0 and 1 (`Table`).
+`2 ^ f` values at sizes 0 and 1 (`SizeTable`).
 -/
 
 @[expose] public section
@@ -102,32 +102,32 @@ end Seq
 /-! ## Tables -/
 
 /-- The values of a function of `f` sizes at sizes 0 and 1; the first component belongs to `t₁ = 0`. -/
-def Table (R : Type*) : ℕ → Type _
+def SizeTable (R : Type*) : ℕ → Type _
   | 0 => R
-  | f + 1 => Table R f × Table R f
+  | f + 1 => SizeTable R f × SizeTable R f
 
-namespace Table
+namespace SizeTable
 
-instance instAddCommGroup (R : Type*) [CommRing R] : ∀ f, AddCommGroup (Table R f)
+instance instAddCommGroup (R : Type*) [CommRing R] : ∀ f, AddCommGroup (SizeTable R f)
   | 0 => inferInstanceAs (AddCommGroup R)
   | f + 1 =>
     letI := instAddCommGroup R f
-    inferInstanceAs (AddCommGroup (Table R f × Table R f))
+    inferInstanceAs (AddCommGroup (SizeTable R f × SizeTable R f))
 
-instance instModule (R : Type*) [CommRing R] : ∀ f, Module R (Table R f)
+instance instModule (R : Type*) [CommRing R] : ∀ f, Module R (SizeTable R f)
   | 0 => inferInstanceAs (Module R R)
   | f + 1 =>
     letI := instModule R f
-    inferInstanceAs (Module R (Table R f × Table R f))
+    inferInstanceAs (Module R (SizeTable R f × SizeTable R f))
 
 /-- Sequences of tables are taken in both halves. -/
-theorem seq_succ {R : Type*} [CommRing R] (z : R) {f : ℕ} (F G : Table R (f + 1)) (t : ℕ) :
-    seq z F G t = ((seq z F.1 G.1 t, seq z F.2 G.2 t) : Table R f × Table R f) := by
+theorem seq_succ {R : Type*} [CommRing R] (z : R) {f : ℕ} (F G : SizeTable R (f + 1)) (t : ℕ) :
+    seq z F G t = ((seq z F.1 G.1 t, seq z F.2 G.2 t) : SizeTable R f × SizeTable R f) := by
   induction t using Nat.twoStepInduction with
   | zero => rfl
   | one => rfl
   | more t h1 h2 => rw [seq_add_two, h1, h2]; rfl
 
-end Table
+end SizeTable
 
 end Parsimony

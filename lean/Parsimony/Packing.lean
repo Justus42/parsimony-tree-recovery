@@ -15,9 +15,8 @@ public import Mathlib.Tactic.GCongr
 # Many small numbers in one large number
 
 The kernel is fast with large integers. So many integers `v₀, v₁, …` are packed into `v₀ + B v₁ + B² v₂ + ⋯`
-(`packInt`), and many polynomials in the same way (`packPoly`). This file says how to get information back: a polynomial
-with small coefficients is known from its value at a large number (`eval_inj`), and one bitwise operation tests whether
-all packed integers are nonnegative (`nonneg_of_test`).
+(`packInt`), and many polynomials in the same way (`packPoly`). One bitwise operation tests whether all packed integers
+are nonnegative (`nonneg_of_land`).
 -/
 
 @[expose] public section

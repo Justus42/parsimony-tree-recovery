@@ -10,7 +10,7 @@ public import Parsimony.OneChange
   whose leaves stand for common rooted subtrees with at most three leaves (`PStarFor`). At least five subtrees and no
   common cherry may be assumed.
 * `totalScore_lt_of_composedOf_six`: the conjecture for every tree that is composed of the same at most six rooted
-  subtrees as `T` in a different way. No `native_decide`: the kernel evaluates `check`.
+  subtrees as `T` in a different way. The kernel evaluates `check`.
 -/
 
 @[expose] public section
@@ -26,7 +26,8 @@ def allOne (l : List ℕ) : Bool := l.all fun v => Nat.beq v 1
 
 /-- One pair of trees with 4 leaves of each orbit. -/
 def pairsFour : List (RTree ℕ × RTree ℕ) := [
-  (.node (.leaf 1) (.node (.leaf 2) (.leaf 3)), .node (.node (.leaf 1) (.leaf 3)) (.leaf 2))]
+  (.node (.leaf 1) (.node (.leaf 2) (.leaf 3)),
+    .node (.node (.leaf 1) (.leaf 3)) (.leaf 2))]
 
 /-- For each pair in `pairs 4` the numbering that leads to a pair in `pairsFour`. -/
 def movesFour : List (List ℕ × ℕ) := [
@@ -108,14 +109,16 @@ theorem totalScore_lt_of_composedOf {m : ℕ} (hm : 4 ≤ m) (H : ∀ m', 5 ≤ 
 
 /-- One pair of trees with 5 leaves of each orbit. -/
 def pairsFive : List (RTree ℕ × RTree ℕ) := [
-
-  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.leaf 4))), .node (.node (.node (.leaf 1) (.leaf 4)) (.leaf 3)) (.leaf 2)),
-  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.leaf 4))), .node (.node (.node (.leaf 1) (.leaf 4)) (.leaf 2)) (.leaf 3))]
+  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.leaf 4))),
+    .node (.node (.node (.leaf 1) (.leaf 4)) (.leaf 3)) (.leaf 2)),
+  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.leaf 4))),
+    .node (.node (.node (.leaf 1) (.leaf 4)) (.leaf 2)) (.leaf 3))]
 
 /-- For each pair in `pairs 5` the numbering that leads to a pair in `pairsFive`. -/
 def movesFive : List (List ℕ × ℕ) := [
-  ([0, 1, 2, 3, 4], 0), ([0, 1, 2, 4, 3], 0), ([0, 1, 2, 3, 4], 1), ([1, 0, 2, 4, 3], 0), ([4, 3, 2, 1, 0], 0),
-  ([3, 4, 2, 0, 1], 0), ([0, 1, 2, 4, 3], 1), ([1, 0, 2, 3, 4], 0), ([4, 3, 2, 0, 1], 0), ([3, 4, 2, 1, 0], 0)]
+  ([0, 1, 2, 3, 4], 0), ([0, 1, 2, 4, 3], 0), ([0, 1, 2, 3, 4], 1), ([1, 0, 2, 4, 3], 0),
+  ([4, 3, 2, 1, 0], 0), ([3, 4, 2, 0, 1], 0), ([0, 1, 2, 4, 3], 1), ([1, 0, 2, 3, 4], 0),
+  ([4, 3, 2, 0, 1], 0), ([3, 4, 2, 1, 0], 0)]
 
 theorem coverOk_five : coverOk 5 pairsFive (pairs 5) movesFive = true := by decide +kernel
 
@@ -128,24 +131,42 @@ theorem pStarFor_five : PStarFor.{u} 5 := fun Y _ _ T S t hY hcc hne _ => by
 
 /-- One pair of trees with 6 leaves of each orbit. -/
 def pairsSix : List (RTree ℕ × RTree ℕ) := [
-  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))), .node (.node (.node (.node (.leaf 1) (.leaf 5)) (.leaf 4)) (.leaf 3)) (.leaf 2)),
-  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))), .node (.node (.node (.node (.leaf 1) (.leaf 5)) (.leaf 3)) (.leaf 4)) (.leaf 2)),
-  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))), .node (.node (.node (.node (.leaf 1) (.leaf 3)) (.leaf 5)) (.leaf 4)) (.leaf 2)),
-  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))), .node (.node (.node (.leaf 1) (.node (.leaf 3) (.leaf 5))) (.leaf 4)) (.leaf 2)),
-  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))), .node (.node (.node (.leaf 1) (.leaf 5)) (.node (.leaf 3) (.leaf 4))) (.leaf 2)),
-  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))), .node (.node (.leaf 1) (.node (.node (.leaf 3) (.leaf 5)) (.leaf 4))) (.leaf 2)),
-  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))), .node (.node (.node (.node (.leaf 1) (.leaf 5)) (.leaf 4)) (.leaf 2)) (.leaf 3)),
-  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))), .node (.node (.node (.node (.leaf 1) (.leaf 5)) (.leaf 2)) (.leaf 4)) (.leaf 3)),
-  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))), .node (.node (.node (.leaf 1) (.node (.leaf 2) (.leaf 5))) (.leaf 4)) (.leaf 3)),
-  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))), .node (.node (.node (.leaf 1) (.leaf 5)) (.node (.leaf 2) (.leaf 4))) (.leaf 3)),
-  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))), .node (.node (.leaf 1) (.node (.node (.leaf 2) (.leaf 5)) (.leaf 4))) (.leaf 3)),
-  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))), .node (.node (.node (.leaf 1) (.leaf 5)) (.leaf 4)) (.node (.leaf 2) (.leaf 3))),
-  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))), .node (.node (.node (.node (.leaf 1) (.leaf 5)) (.leaf 3)) (.leaf 2)) (.leaf 4)),
-  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))), .node (.node (.node (.leaf 1) (.leaf 5)) (.node (.leaf 2) (.leaf 3))) (.leaf 4)),
-  (.node (.leaf 1) (.node (.node (.leaf 2) (.leaf 3)) (.node (.leaf 4) (.leaf 5))), .node (.node (.node (.node (.leaf 1) (.leaf 5)) (.leaf 4)) (.leaf 3)) (.leaf 2)),
-  (.node (.leaf 1) (.node (.node (.leaf 2) (.leaf 3)) (.node (.leaf 4) (.leaf 5))), .node (.node (.node (.node (.leaf 1) (.leaf 5)) (.leaf 3)) (.leaf 4)) (.leaf 2)),
-  (.node (.leaf 1) (.node (.node (.leaf 2) (.leaf 3)) (.node (.leaf 4) (.leaf 5))), .node (.node (.node (.node (.leaf 1) (.leaf 3)) (.leaf 5)) (.leaf 4)) (.leaf 2)),
-  (.node (.leaf 1) (.node (.node (.leaf 2) (.leaf 3)) (.node (.leaf 4) (.leaf 5))), .node (.node (.node (.leaf 1) (.leaf 5)) (.node (.leaf 3) (.leaf 4))) (.leaf 2))]
+  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))),
+    .node (.node (.node (.node (.leaf 1) (.leaf 5)) (.leaf 4)) (.leaf 3)) (.leaf 2)),
+  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))),
+    .node (.node (.node (.node (.leaf 1) (.leaf 5)) (.leaf 3)) (.leaf 4)) (.leaf 2)),
+  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))),
+    .node (.node (.node (.node (.leaf 1) (.leaf 3)) (.leaf 5)) (.leaf 4)) (.leaf 2)),
+  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))),
+    .node (.node (.node (.leaf 1) (.node (.leaf 3) (.leaf 5))) (.leaf 4)) (.leaf 2)),
+  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))),
+    .node (.node (.node (.leaf 1) (.leaf 5)) (.node (.leaf 3) (.leaf 4))) (.leaf 2)),
+  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))),
+    .node (.node (.leaf 1) (.node (.node (.leaf 3) (.leaf 5)) (.leaf 4))) (.leaf 2)),
+  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))),
+    .node (.node (.node (.node (.leaf 1) (.leaf 5)) (.leaf 4)) (.leaf 2)) (.leaf 3)),
+  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))),
+    .node (.node (.node (.node (.leaf 1) (.leaf 5)) (.leaf 2)) (.leaf 4)) (.leaf 3)),
+  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))),
+    .node (.node (.node (.leaf 1) (.node (.leaf 2) (.leaf 5))) (.leaf 4)) (.leaf 3)),
+  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))),
+    .node (.node (.node (.leaf 1) (.leaf 5)) (.node (.leaf 2) (.leaf 4))) (.leaf 3)),
+  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))),
+    .node (.node (.leaf 1) (.node (.node (.leaf 2) (.leaf 5)) (.leaf 4))) (.leaf 3)),
+  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))),
+    .node (.node (.node (.leaf 1) (.leaf 5)) (.leaf 4)) (.node (.leaf 2) (.leaf 3))),
+  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))),
+    .node (.node (.node (.node (.leaf 1) (.leaf 5)) (.leaf 3)) (.leaf 2)) (.leaf 4)),
+  (.node (.leaf 1) (.node (.leaf 2) (.node (.leaf 3) (.node (.leaf 4) (.leaf 5)))),
+    .node (.node (.node (.leaf 1) (.leaf 5)) (.node (.leaf 2) (.leaf 3))) (.leaf 4)),
+  (.node (.leaf 1) (.node (.node (.leaf 2) (.leaf 3)) (.node (.leaf 4) (.leaf 5))),
+    .node (.node (.node (.node (.leaf 1) (.leaf 5)) (.leaf 4)) (.leaf 3)) (.leaf 2)),
+  (.node (.leaf 1) (.node (.node (.leaf 2) (.leaf 3)) (.node (.leaf 4) (.leaf 5))),
+    .node (.node (.node (.node (.leaf 1) (.leaf 5)) (.leaf 3)) (.leaf 4)) (.leaf 2)),
+  (.node (.leaf 1) (.node (.node (.leaf 2) (.leaf 3)) (.node (.leaf 4) (.leaf 5))),
+    .node (.node (.node (.node (.leaf 1) (.leaf 3)) (.leaf 5)) (.leaf 4)) (.leaf 2)),
+  (.node (.leaf 1) (.node (.node (.leaf 2) (.leaf 3)) (.node (.leaf 4) (.leaf 5))),
+    .node (.node (.node (.leaf 1) (.leaf 5)) (.node (.leaf 3) (.leaf 4))) (.leaf 2))]
 
 /-- For each pair in `pairs 6` the numbering that leads to a pair in `pairsSix`. -/
 def movesSix : List (List ℕ × ℕ) := [

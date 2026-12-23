@@ -48,3 +48,17 @@ public import Parsimony.GrowthTablesA
 public import Parsimony.GrowthTablesB
 public import Parsimony.Cells
 public import Parsimony.BelowFour
+public import Parsimony.Sequences
+public import Parsimony.Blocks
+public import Parsimony.BlockSum
+public import Parsimony.SmallTrees
+public import Parsimony.Smoothed
+public import Parsimony.Differences
+public import Parsimony.FixedPair
+public import Parsimony.Packing
+public import Parsimony.PackedTest
+public import Parsimony.SizeTable
+public import Parsimony.StartTable
+public import Parsimony.FewBlocks
+public import Parsimony.SmallBlocks
+public import Parsimony.SmallBlocksExample
