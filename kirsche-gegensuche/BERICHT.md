@@ -8,7 +8,7 @@ Stand 23.12.2026, Claude Opus 5.6, Gegenspieler in Runde 7. Ziel war, die Vermut
 |---|---|---|
 | Gegenbeispiel zu J∃? | **keins gefunden** | Rechnung |
 | Alle Paare aus einzelnen Blättern, n = 9 bis 12, Ordnungen 0 bis 36 | J∃ hält, dort sogar J für **jede** passende Kirsche | vollständig, Gleitkomma |
-| @@KURZ@@ | J∃ hält | vollständig, Gleitkomma |
+| n = 13 für T mit zwei Kirschen und jedes S; n = 13 und 14 für jedes T, wenn S alle Kirschen von T hat | J∃ hält | vollständig, Gleitkomma |
 | Gezielte Suche n = 13 bis 40 | J∃ hält | Stichprobe |
 | Rettet es J für jede Kirsche, wenn T nur zwei Kirschen hat? | **nein**, falsch bei n = 18 | exakt gezählt |
 | Hält J für jede Kirsche, die S **nicht** hat? | **nein**, falsch bei n = 22 | exakt gezählt |
@@ -25,11 +25,12 @@ Stand 23.12.2026, Claude Opus 5.6, Gegenspieler in Runde 7. Ziel war, die Vermut
 |---|---|---|---|
 | n = 9, 10, 11, alle T, alle S | 80.524.230 | 0 | 6, 4, 4 |
 | n = 12, alle T, alle S | 2.546.715.600 | 0 | 4 |
-| n = 13, alle T, S hat alle Kirschen von T | 54.579.420 | 0 | siehe `ergebnisse/exhaust.txt` |
-@@ROWS@@
+| n = 13, alle T, S hat alle Kirschen von T | 54.579.420 | 0 | 2 (über alle Paare, auch mit weniger Blöcken) |
+| n = 13, T mit genau zwei Kirschen, alle S | 3.812.834.025 | 0 | 2 |
+| n = 14, alle T, S hat alle Kirschen von T | 1.094.169.195 | 0 | 2 |
 | Ordnung 1 allein: 7, 8 oder 9 beliebige Blätter und dazu eine gemeinsame Kette aus 24 Blättern an jeder Stelle, n = 31 bis 33 | 192.931.200 | 0 | 2 |
 
-Die Werte in der letzten Spalte gelten für n ≤ 12 über Paare mit mindestens neun Blöcken, in der Kettenzeile über alle Paare (die 2 kommt dort von einfachen Nachbartauschen mit wenigen Blöcken).
+Die Werte in der letzten Spalte gelten, wo nichts anderes steht, für Paare mit mindestens neun Blöcken, in der Kettenzeile für alle Paare. Die 2 kommt von einzelnen Nachbartauschen.
 
 **Stichproben** (simuliertes Abkühlen, je Lauf unter einer Minute):
 
@@ -103,10 +104,10 @@ $G -DMAX_LEAVES=40 -o /tmp/low low.cpp && /tmp/low 26 2 2 45 1 60000 0 0 1
 $G -DMAX_LEAVES=40 -o /tmp/low_any low_any.cpp && /tmp/low_any 24 2 2 40 1 40000 0 0 1
 $G -DMAX_LEAVES=40 -o /tmp/chain_all chain_all.cpp && /tmp/chain_all 8 24 0 1
 ```
-Zeiten: n = 12 vollständig etwa 19 Minuten auf 4 Kernen, neben anderer Last. @@ZEIT@@ Ausgaben in `ergebnisse/`.
+Zeiten: n = 12 vollständig etwa 19 Minuten auf 4 Kernen, neben anderer Last. n = 13 mit zwei Kirschen 24 Minuten, n = 14 vier Minuten. Ausgaben in `ergebnisse/`.
 
 ## 7. Was ein Prüfer besonders ansehen sollte
 
-1. `exhaust.cpp`: ob das Weglassen vertauschter Kirschenblätter kein S verliert. Bei n = 9 stimmen die Kleinstwerte mit dem Lauf ohne Weglassen überein (`NOSYM=1`).
+1. `exhaust.cpp`: ob das Weglassen vertauschter Kirschenblätter kein S verliert. Bei n = 9 stimmen die Kleinstwerte mit dem Lauf ohne Weglassen überein (`NOSYM=1`). Manche S werden doppelt gezählt, die Paarzahlen sind also leicht zu hoch.
 2. `engine.h`: die Verdopplung D[2] = D[1] + 2z·D[0] für gemeinsame Kirschen.
 3. Der kurze Beweis zu J_Σ in Abschnitt 4.
