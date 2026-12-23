@@ -1,0 +1,1 @@
+shapes 4, pairs with R = 1: 2, of these not four common cherries: 0

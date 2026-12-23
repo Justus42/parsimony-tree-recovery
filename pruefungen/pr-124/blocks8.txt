@@ -1,0 +1,24 @@
+J  m = 4: 3 sized trees T, 6 cases, 3 polynomials, zero 0, smaller pair equal 6, NOT PROVED 0 
+L  m = 4: 6 sized trees T, 12 cases, 4 polynomials, zero 0, smaller pair equal 12, NOT PROVED 0 
+P+ m = 4: 6 sized trees T, 12 cases, 5 polynomials, zero 0, smaller pair equal 0, NOT PROVED 1 [(8, (1,), (2, 2, 2, 2))]
+   (0 s)
+J  m = 5: 6 sized trees T, 84 cases, 15 polynomials, zero 0, smaller pair equal 84, NOT PROVED 0 
+L  m = 5: 18 sized trees T, 252 cases, 25 polynomials, zero 12, smaller pair equal 72, NOT PROVED 0 
+P+ m = 5: 12 sized trees T, 168 cases, 23 polynomials, zero 0, smaller pair equal 0, NOT PROVED 1 [(8, (1,), (1, 2, 2, 2, 1))]
+   (0 s)
+J  m = 6: 18 sized trees T, 1872 cases, 131 polynomials, zero 12, smaller pair equal 612, NOT PROVED 0 
+L  m = 6: 54 sized trees T, 5616 cases, 226 polynomials, zero 72, smaller pair equal 324, NOT PROVED 0 
+P+ m = 6: 31 sized trees T, 3224 cases, 199 polynomials, zero 0, smaller pair equal 0, NOT PROVED 1 [(8, (1,), (1, 1, 1, 2, 2, 1))]
+   (0 s)
+J  m = 7: 54 sized trees T, 50976 cases, 1972 polynomials, zero 72, smaller pair equal 3348, NOT PROVED 0 
+L  m = 7: 183 sized trees T, 172752 cases, 4434 polynomials, zero 324, smaller pair equal 1464, NOT PROVED 0 
+P+ m = 7: 78 sized trees T, 73632 cases, 3450 polynomials, zero 0, smaller pair equal 0, NOT PROVED 1 [(8, (1,), (1, 1, 1, 1, 2, 1, 1))]
+   (1 s)
+J  m = 8: 183 sized trees T, 1902102 cases, 70347 polynomials, zero 324, smaller pair equal 17934, NOT PROVED 0 
+L  m = 8: 636 sized trees T, 6610584 cases, 211009 polynomials, zero 1464, smaller pair equal 6360, NOT PROVED 0 
+P+ m = 8: 234 sized trees T, 2432196 cases, 142117 polynomials, zero 0, smaller pair equal 0, NOT PROVED 1 [(8, (1,), (1, 1, 1, 1, 1, 1, 1, 1))]
+   (56 s)
+
+real	0m57.567s
+user	0m56.936s
+sys	0m0.550s

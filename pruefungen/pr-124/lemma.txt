@@ -1,0 +1,9 @@
+n = 8: 4 shapes of T, 10395 trees S
+  pairs T != S: 41576, all cherries give equal trees (violates Lemma 1): 2
+  pairs with >= 9 blocks: 0, some T-ij,S-ij = (2,2,2,2): 0, no suitable cherry (violates Satz 1a): 0
+n = 9: 6 shapes of T, 135135 trees S
+  pairs T != S: 810804, all cherries give equal trees (violates Lemma 1): 0
+  pairs with >= 9 blocks: 632970, some T-ij,S-ij = (2,2,2,2): 0, no suitable cherry (violates Satz 1a): 0
+n = 10: 11 shapes of T, 2027025 trees S
+  pairs T != S: 22297264, all cherries give equal trees (violates Lemma 1): 0
+  pairs with >= 9 blocks: 21672570, some T-ij,S-ij = (2,2,2,2): 48, no suitable cherry (violates Satz 1a): 0

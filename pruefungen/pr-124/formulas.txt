@@ -1,0 +1,7 @@
+A Satz 2: 200 random pairs, n = 5..9, equal   B common end: 200, Br = 0
+C D_k identity: 200 cases (n, k)   D rule for a common cherry: 40 pairs
+E cherry inside a common block of 3..6 leaves: 40 pairs
+F n = 15, cherry [0, 3]: 6, 19, 97, 250, 3529/4
+F n = 15, cherry [2, 14]: 6, 19, 97, 250, 3529/4
+F n = 15, cherry [5, 13]: 8, 25, 100, 258, 911
+F n = 15, cherry [10, 11]: 7, -1, 147/2, 172, 4625/8
