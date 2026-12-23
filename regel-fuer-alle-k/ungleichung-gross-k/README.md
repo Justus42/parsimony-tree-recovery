@@ -11,13 +11,14 @@ gelesen, nichts steht in Lean. Für kein neues Paar (n, k) ist die Vermutung dam
 ## 0. Kurz
 
 1. **Der Angriff auf die Ungleichung mit Blattpaaren ist gescheitert.** Gesucht war für große k eine Mischung mit gleichen Paarzahlen und E ≤ 0.
-   Keine gefunden: weder exakt mit zwei Merkmalen (alle Formen bei n = 15 und 18, Stichproben bei 21 und 24) noch im vollen linearen Programm an
-   gleichmäßigen Formen bis n = 24, k = 7. Dort bleibt (k − 1)·E/c zwischen 0,95 und 1,65. Der knappste Nachbarbaum hat 1. Ein Einbruch mit
+   Keine gefunden: weder exakt mit zwei Merkmalen (alle Formen bei n = 15 und 18, Stichproben bei 21 und 24) noch mit linearen Programmen an
+   gleichmäßigen Formen bis n = 24, k = 7 (ab n = 21 nur in der engen Fassung |σ − t| ≤ 1). Ab n = 18 bleibt (k − 1)·E/c dort zwischen 0,95 und 1,65. Der knappste Nachbarbaum hat 1. Ein Einbruch mit
    wachsendem k ist nicht zu sehen. **Die Ungleichung mit Blattpaaren ist damit weder bewiesen noch widerlegt.**
 2. **Submodularität beseitigt die bekannten Hindernisse, schon ohne Blattpaare.** An den neun Formen aus Satz 1 (n = 15, k = 4) steigt der
    kleinste Wert von E/c von −1 auf 1/3 = 1/(k − 1) (acht Formen) bzw. 0,52, nur mit Nachbarn. Das ist der Wert des knappsten Nachbarbaums, also
    bestmöglich. Ebenso bei den Formen aus Satz 2 (n = 18: von −1 auf 1/4, n = 21: von −0,17 auf 0,20). Bei (12, 3) sind alle 37 Formen positiv,
-   und an gleichmäßigen Formen bis n = 24 bleibt der Wert mit Submodularität und nur Nachbarn positiv.
+   und an gleichmäßigen Formen bis n = 24 bleibt der Wert mit Submodularität und nur Nachbarn positiv. Bei den Formen aus Satz 2 und den
+   gleichmäßigen Formen ist das nur in der engen Fassung gerechnet, also eine obere Schranke. Ein kleinerer Wert ist dort nicht ausgeschlossen.
 3. **Ganz ohne w geht es auch mit Submodularität nicht.** Bei (24, 7), drei Äste mit je 8 Blättern, fällt der Wert auf −0,054, wenn die Paarzahlen
    nicht nach w getrennt werden. Mit der **Änderung** von w allein bleibt er positiv (0,176).
 4. **Einen Beweis der Ungleichung für alle k habe ich nicht.** Abschnitt 6 nennt die einfachste Fassung, die alle Rechnungen überstanden hat, und
@@ -157,7 +158,7 @@ Die Änderung von w genügt bisher. Zur Probe ohne Submodularität und ohne w be
 
 - **Schritt 1 des Vorschlags (angreifen) ist gescheitert**, im Sinn von: kein Gegenbeleg gefunden. Die Bilanz mit Blattpaaren ist für große k nicht
   erledigt, aber auch nicht widerlegt.
-- **Schritt 2 (Submodularität) hat gewirkt.** Alle bekannten Hindernisse für die Bilanz ohne Blattpaare (Satz 1, Satz 2) verschwinden. An den neun Formen
+- **Schritt 2 (Submodularität) hat gewirkt.** Alle bekannten Hindernisse für die Bilanz ohne Blattpaare (Satz 1, Satz 2) verschwinden, die aus Satz 2 nur in der engen Fassung gerechnet. An den neun Formen
   wird der bestmögliche Wert 1/(k − 1) erreicht. Damit lohnt es sich, die Bilanz **mit Submodularität und nur Nachbarn** weiterzuverfolgen. Sie ist
   kleiner als die mit Blattpaaren: Die Tabelle hat nur φ und θ, dazu Gewichte auf Vierecken, die sich mit Minimalschnitten verrechnen lassen.
 - Ganz ohne w geht es nicht. Eine Formel für alle k müsste also mindestens von der Änderung von w abhängen.

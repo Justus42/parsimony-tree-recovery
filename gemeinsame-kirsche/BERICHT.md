@@ -1,6 +1,7 @@
 # Ein gemeinsamer Induktionsschritt für T und S: Kirsche von T aus beiden Bäumen entfernen
 
-Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 7. **P⁺ und die Vermutung sind damit für kein neues Paar bewiesen.** Kein Mathematiker hat geprüft, nichts steht in Lean, niemand hat gegengelesen.
+Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 7. **P⁺ und die Vermutung sind damit für kein neues Paar bewiesen.** Kein Mathematiker hat geprüft, nichts steht in Lean.
+Lemma 1, Satz 1, 1a und 2, „Ohne Potenzreihen“ und die Rechnung bis acht Blöcke hat eine frische Sitzung gegengelesen und nachgerechnet, keine Lücke gefunden (`../pruefungen/pr-124.md`). Ihre drei Ergänzungen sind eingearbeitet. Der Rest ist nicht gegengelesen. J∃ selbst ist vermutet.
 Auftrag: P⁺ (`../viele-tausche/BEWEIS.md`) für beliebige Paare, ohne Zerlegung in Umbaustellen und ohne gemeinsame Kante.
 
 ## 0. Kurz
@@ -9,8 +10,8 @@ Auftrag: P⁺ (`../viele-tausche/BEWEIS.md`) für beliebige Paare, ohne Zerlegun
 |---|---|---|
 | J für **jede** Kirsche | Entfernt man eine beliebige Kirsche von T aus T **und** S, dann wird kein Koeffizient von F größer | stimmt exakt für alle Paare mit höchstens 8 gemeinsamen Blöcken, **falsch bei n = 15** (widerlegt durch Rechnung) |
 | **Vermutung J∃** | Dasselbe für **mindestens eine** passende Kirsche von T | vermutet, **offen**, kein Gegenbeispiel in der Suche (n = 11 bis 17, bis n = 26 nur die Ordnung 1) |
-| Satz 1 | Aus J∃ folgen P⁺ und die ganze Vermutung für alle k | behauptet (Handbeweis, stützt sich auf `../viele-tausche/`) |
-| Satz 2 | Exakte Zerlegung: Vorsprung = zwei kleinere Vorsprünge + Rest, und im Rest kommt der Vorsprung nicht mehr vor | behauptet (Handbeweis) |
+| Satz 1 | Aus J∃ folgen P⁺ und die ganze Vermutung für alle k | behauptet, gegengelesen (Handbeweis, stützt sich auf `../viele-tausche/`) |
+| Satz 2 | Exakte Zerlegung: Vorsprung = zwei kleinere Vorsprünge + Rest, und im Rest kommt der Vorsprung nicht mehr vor | behauptet, gegengelesen (Handbeweis) |
 | „An mindestens einem Ende von T ist der Rest ≥ 0“ | stimmt für alle Paare aus 7 oder 8 einzelnen Blättern, **falsch bei n = 11** | widerlegt durch Rechnung |
 | Beweis von J∃ | nicht gelungen, Gründe in Abschnitt 5 | offen |
 
@@ -50,7 +51,7 @@ Diese Form allein reicht für eine Induktion nicht, denn n − 2 ≥ 3k + 3 ist 
 
 > **Satz 1.** Gilt J∃, dann gilt P⁺ für alle Paare T ≠ S außer (2,2,2,2) und damit die Vermutung für alle k.
 
-*Beweis.* Induktion nach n. Paare mit höchstens acht gemeinsamen Blöcken sind in `../viele-tausche/` erledigt (behauptet, gegengelesen). Sonst wähle {i,j} nach J∃. F(T−ij, S−ij) hat nach Annahme nur positive Koeffizienten, also auch F(T,S). Der Schluss auf die Vermutung ist Satz 1 aus `../viele-tausche/`. ∎
+*Beweis.* Induktion nach n. Paare mit höchstens acht gemeinsamen Blöcken sind in `../viele-tausche/` erledigt (behauptet, gegengelesen). Gerechnet ist dort für Blöcke mit einem oder zwei Blättern. Größere Blöcke führt die Rekursion F(d) = F(d−2) + 2wF(d−3) darauf zurück, und dabei wächst die Zahl der Blöcke nie: d → d−2 lässt sie gleich, ein fehlender Block macht sie kleiner. Sonst wähle {i,j} nach J∃. F(T−ij, S−ij) hat nach Annahme nur positive Koeffizienten, also auch F(T,S). Der Schluss auf die Vermutung ist Satz 1 aus `../viele-tausche/`. ∎
 
 Passende Kirschen gibt es immer, J∃ scheitert also nicht schon daran:
 
@@ -60,7 +61,7 @@ Passende Kirschen gibt es immer, J∃ scheitert also nicht schon daran:
 
 *Beweis von Lemma 1.* Nimm an, bei jeder Kirsche seien die Restbäume gleich. Wähle zwei disjunkte Kirschen {i,j}, {k,l} von T, Z sei die Menge der übrigen Blätter, |Z| ≥ 5. Es ist T|Z = S|Z.
 In S−kl = T−kl ist {i,j} eine Kirsche, in S−ij = T−ij ist es {k,l}. Hingen beide in T an verschiedenen Kanten von T|Z, so wäre S an beiden Stellen festgelegt, also S = T. Also hängen alle vier Blätter in T und in S an derselben Kante e von T|Z, und T, S unterscheiden sich nur in der Anordnung von i, j, k, l an e.
-T|Z hat zwei disjunkte Kirschen C₁, C₂. Nenne C schlecht, wenn e eine der beiden Kanten zu den Blättern von C oder die Kante über C ist. Wegen |Z| ≥ 5 haben C₁ und C₂ keine dieser Kanten gemeinsam, also ist eine der beiden nicht schlecht, etwa C = {g,h}. Dann ist {g,h} auch eine Kirsche von T, und nach dem Entfernen von g, h bleiben auf beiden Seiten von e Blätter von Z übrig. Die Anordnung an e bleibt damit in beiden Bäumen ablesbar, also T−gh ≠ S−gh. Widerspruch. ∎
+T|Z hat zwei disjunkte Kirschen C₁, C₂. Nenne C schlecht, wenn e eine der beiden Kanten zu den Blättern von C oder die Kante über C ist. Wegen |Z| ≥ 5 haben C₁ und C₂ keine dieser Kanten gemeinsam, also ist eine der beiden nicht schlecht, etwa C = {g,h}. Dann ist {g,h} auch eine Kirsche von T, und nach dem Entfernen von g, h bleiben auf beiden Seiten von e Blätter von Z übrig. Dabei kann e mit einer Nachbarkante verschmelzen. Das schadet nicht, denn an der Nachbarkante hängt keines der vier Blätter. Die Anordnung an e bleibt damit in beiden Bäumen ablesbar, also T−gh ≠ S−gh. Widerspruch. ∎
 (Bei n = 8 ist das Lemma falsch, bei n = 9 und 10 für alle Formen nachgezählt, `check.py`, Punkt 6.)
 
 *Beweis von Satz 1a.* Es ist n ≥ 9. Wähle {i,j} nach Lemma 1. Ist (T−ij, S−ij) nicht (2,2,2,2), ist nichts zu tun. Sonst seien c₁, …, c₄ die vier gemeinsamen Kirschen des kleineren Paars, n = 10. {i,j} hängt in T an einer Stelle, i und j in S an je einer. Jede dieser drei Stellen zerlegt höchstens eines der c_a in zwei einzelne Blätter.
@@ -83,6 +84,7 @@ Für Enden aus zwei benachbarten Kirschen ((i,j),(l,m)) definiert man Br ebenso,
 ## 4. Rechnung
 
 **Exakt, alle Ordnungen in w** (`step.py`, benutzt `../viele-tausche/nonneg.py`): J(i,j) gilt für **jede** Kirsche und alle Paare mit höchstens **acht** gemeinsamen Blöcken beliebiger Größe, L ebenso. Bei acht Blöcken sind das 1.902.102 Fälle für J und 6.610.584 für L, kein Verstoß.
+Liegt {i,j} in einem größeren gemeinsamen Block mit d ≥ 3 Blättern, erfassen J und L das nicht. Auch dann stimmt es: Die Differenz ist 2w·F(d−3), und das ist ⪰ 0 nach P⁺ bis acht Blöcke, oder 0. Satz 1 braucht diesen Fall nicht.
 *Warum Blöcke mit 1 und 2 Blättern genügen:* F(T,S) und F(T−ij, S−ij) sind linear in jedem anderen Block, beide erfüllen F(d) = F(d−2) + 2wF(d−3) ab d = 3, also auch ihre Differenz. Bei d − 3 = 0 fehlt der Block, und man hat einen Fall mit weniger Blöcken (oder T = S, dann ist alles 0).
 
 Für P⁺ selbst ist das nichts Neues, dort waren acht Blöcke schon gerechnet.

@@ -1,6 +1,6 @@
 # Gegensuche zu J∃: kein Gegenbeispiel
 
-Stand 23.12.2026, Claude Opus 5.6, Gegenspieler in Runde 7. Ziel war, die Vermutung J∃ aus `../gemeinsame-kirsche/BERICHT.md`, Abschnitt 1, zu widerlegen. **Das ist nicht gelungen. J∃ bleibt vermutet, bewiesen ist hier nichts.** Kein Mathematiker hat geprüft, nichts steht in Lean, niemand hat gegengelesen. Alle Programme sind neu geschrieben, aus `../gemeinsame-kirsche/` ist nur das bekannte Paar mit n = 15 als Kontrolle übernommen.
+Stand 23.12.2026, Claude Opus 5.6, Gegenspieler in Runde 7. Ziel war, die Vermutung J∃ aus `../gemeinsame-kirsche/BERICHT.md`, Abschnitt 1, zu widerlegen. **Das ist nicht gelungen. J∃ bleibt vermutet, bewiesen ist hier nichts.** Kein Mathematiker hat geprüft, nichts steht in Lean. Nur Abschnitt 4 (J_Σ genügt) hat eine frische Sitzung gegengelesen, keine Lücke gefunden (`../pruefungen/pr-127.md`). Alle Programme sind neu geschrieben, aus `../gemeinsame-kirsche/` ist nur das bekannte Paar mit n = 15 als Kontrolle übernommen.
 
 ## 0. Kurz
 
@@ -75,7 +75,7 @@ Damit fällt auch die naheliegende Regel „nimm eine Kirsche, die S nicht hat�
 
 > **J_Σ (vermutet).** Hat das Paar T ≠ S mindestens neun gemeinsame Blöcke, dann ist Σ (F(T,S) − F(T−ij, S−ij)) ⪰ 0, summiert über alle passenden Kirschen {i,j} von T.
 
-**J_Σ genügt** für P⁺ und die ganze Vermutung (behauptet, Handbeweis, stützt sich auf Satz 1 und 1a aus `../gemeinsame-kirsche/`). *Beweis.* Induktion nach n wie in Satz 1. Sei p die Zahl der passenden Kirschen, p ≥ 1 nach Satz 1a. J_Σ sagt p·F(T,S) ⪰ Σ F(T−ij, S−ij). Rechts hat jeder Summand nach Annahme nur positive Koeffizienten, also auch F(T,S). ∎
+**J_Σ genügt** für P⁺ bei allen Paaren T ≠ S außer (2,2,2,2) und für die ganze Vermutung (behauptet, gegengelesen, Handbeweis, stützt sich auf Satz 1 und 1a aus `../gemeinsame-kirsche/`). *Beweis.* Induktion nach n wie in Satz 1. Sei p die Zahl der passenden Kirschen, p ≥ 1 nach Satz 1a. J_Σ sagt p·F(T,S) ⪰ Σ F(T−ij, S−ij). Rechts hat jeder Summand nach Annahme nur positive Koeffizienten, also auch F(T,S). ∎
 
 Aus demselben Grund genügt „für jede Ordnung irgendeine passende Kirsche“, auch wenn es für verschiedene Ordnungen verschiedene sind. Das folgt sowohl aus J∃ als auch aus J_Σ und ist die schwächste der drei Aussagen.
 
