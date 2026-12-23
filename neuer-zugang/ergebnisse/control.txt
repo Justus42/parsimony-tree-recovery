@@ -1,0 +1,2 @@
+facts (a)-(e),(m): 300 random tree pairs with 9 leaves, no violation
+n=8 k=2, four cherries: a real S reaches D = -2 , LP values without (e): mean -3.0714 levels -2.0000 edges -2.0000

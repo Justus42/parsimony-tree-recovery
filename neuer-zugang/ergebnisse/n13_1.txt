@@ -1,0 +1,1 @@
+n=13 k=3 part 1/2: shapes 66, proved by {'mean': 26, 'levels': 7}, open 0, smallest exact bound 0.2594, 34 s

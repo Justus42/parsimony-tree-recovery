@@ -6,13 +6,15 @@ For a fixed tree shape T and k we bound  D(s) = sum over x with t(x)=k of (s(x)-
   (b) s submodular on squares: s(+-)+s(-+) >= s(++)+s(--) in any two leaf coordinates, the others fixed,
   (c) s has the same number of characters on every level as t = l(.,T),
   (d) [method "edges" only] for every leaf i and j: as many x with min(s(x), s(x with leaf i flipped)) = j as t has,
+  (m) [method "mmi" only] s(AB)+s(AC)+s(AD) >= s(A)+s(B)+s(C)+s(D) for every split of the leaves into 4 parts,
   (e) sum_x t(x)(t(x)-s(x)) >= 2      (true for S != T: the sum is half of sum (s-t)^2, see BERICHT.md).
-Methods, weakest facts first:  mean  = (a),(b),(e) and only the MEAN of s;  levels = (a),(b),(c),(e);  edges = all.
+Methods, weakest facts first:  mean  = (a),(b),(e) and only the MEAN of s;  levels = (a),(b),(c),(e);
+edges = (a)-(e);  mmi = all.
 The LP is solved in floating point, its dual is rounded to multiples of 2^-SCALE and weak duality is then evaluated
 with integers only.  A printed bound > 0 therefore proves D > 0 (D is an even integer), up to the correctness of this code.
 
 usage: certify.py N K [part of]     all shapes of T with N leaves
-       certify.py --control          positive control n=8, k=2, and test of (a)-(e) on real tree pairs
+       certify.py --control          positive control n=8, k=2, and test of the facts on real tree pairs
 """
 import sys, time, random
 from math import comb
@@ -203,10 +205,29 @@ def lp_edges(S, k, strict=True):
     if strict: P.rows(1, 0 * ox, np.arange(nY), w[ox] * t[ox] * lev, int((w * t * t).sum()) - 2, False)
     P.c[:nY] = np.where(t[ox] == k, w[ox] * lev, 0); P.c0 = -k * int(w[t == k].sum()); return P
 
-def prove(tree, k, limit=600, methods=('mean', 'levels', 'edges')):
+def four_parts(S):
+    """rows (A,B,C,D,AB,AC,AD) of orbits, one leaf fixed in A"""
+    n, o, m = S.n, S.o, S.m; full = (1 << n) - 1; seen = np.zeros(0, np.int64); assert m**7 < 2**63
+    for st in range(0, 4**(n - 1), 1 << 20):
+        c = np.arange(st, min(4**(n - 1), st + (1 << 20)), dtype=np.int64); b0 = np.zeros(len(c), np.int64); b1 = b0.copy()
+        for i in range(n): b0 |= ((c >> (2 * i)) & 1) << i; b1 |= ((c >> (2 * i + 1)) & 1) << i
+        A, B, C, D = full & ~(b0 | b1), b0 & ~b1, b1 & ~b0, b0 & b1; ok = (A > 0) & (B > 0) & (C > 0) & (D > 0); A, B, C, D = A[ok], B[ok], C[ok], D[ok]
+        r = np.concatenate([np.sort(np.stack([o[A], o[B], o[C], o[D]], 1), 1), np.sort(np.stack([o[A | B], o[A | C], o[A | D]], 1), 1)], 1); key = np.zeros(len(r), np.int64)
+        for j in range(7): key = key * m + r[:, j]
+        seen = np.union1d(seen, key)
+    return np.stack([seen // m**(6 - j) % m for j in range(7)], 1)
+def lp_mmi(S, k, strict=True):
+    P = lp_edges(S, k, strict); M = four_parts(S); yo = np.concatenate([[0], np.cumsum(S.cap - S.low + 1)]); R, C, V = [], [], []
+    assert (S.t[M[:, :4]].sum(1) <= S.t[M[:, 4:]].sum(1)).all()
+    for j in range(7):
+        o = M[:, j]
+        for v in range(1, S.n // 2 + 1): g = np.nonzero((S.low[o] <= v) & (v <= S.cap[o]))[0]; R.append(g); C.append(yo[o[g]] + v - S.low[o[g]]); V.append(np.full(len(g), v if j < 4 else -v))
+    P.rows(len(M), np.concatenate(R), np.concatenate(C), np.concatenate(V), 0, False); return P
+
+def prove(tree, k, limit=600, methods=('mean', 'levels', 'edges', 'mmi')):
     S = Shape(tree); q = S.squares(); log = []
     for name in methods:
-        P = lp_mean(S, k, q) if name == 'mean' else lp_levels(S, k, q) if name == 'levels' else lp_edges(S, k)
+        P = lp_mean(S, k, q) if name == 'mean' else lp_levels(S, k, q) if name == 'levels' else lp_edges(S, k) if name == 'edges' else lp_mmi(S, k)
         val, bound = P.solve(limit); log.append((name, val, bound))
         if bound is not None and bound > 0: return True, S, log
     return False, S, log
@@ -226,8 +247,11 @@ def control():
             m = np.minimum(s, s[X ^ (1 << i)]); assert [int((m == j).sum()) for j in range(len(N1))] == [2 * a for a in N1]
             for l in range(i):
                 x = X[((X >> i) & 1) == ((X >> l) & 1)]; assert (s[x] + s[x ^ (1 << i) ^ (1 << l)] <= s[x ^ (1 << i)] + s[x ^ (1 << l)]).all()
+        for _ in range(200):
+            c = np.array([g.randrange(4) for _ in range(nn)]); A, B, C, D = (sum(1 << i for i in range(nn) if c[i] == j) for j in range(4))
+            assert s[A | B] + s[A | C] + s[A | D] >= s[A] + s[B] + s[C] + s[D]
         assert (t == s).all() or int((t * (t - s)).sum()) * 2 == int(((s - t)**2).sum()) >= 4
-    print('facts (a)-(e): 300 random tree pairs with 9 leaves, no violation')
+    print('facts (a)-(e),(m): 300 random tree pairs with 9 leaves, no violation')
     T = (((0, 1), (2, 3)), ((4, 5), (6, 7))); S = Shape(T)
     U = (((0, 1), (4, 5)), ((2, 3), (6, 7))); t, u = lengths(8, T), lengths(8, U)
     print('n=8 k=2, four cherries: a real S reaches D =', int((u[t == 2] - 2).sum()), ', LP values without (e):',
@@ -241,5 +265,5 @@ if __name__ == '__main__':
         ok, S, log = prove(tr, k); m, v, b = log[-1]
         if ok: used[m] = used.get(m, 0) + 1; low = min(low, b)
         else: bad += 1
-        if not ok or m == 'edges' or '-v' in sys.argv: print('  ', 'proved' if ok else 'OPEN', tr, 'orbits', S.m, *(f'{a}: LP {x:.4f} exact bound {"-" if y is None else round(y, 4)};' for a, x, y in log), flush=True)
+        if not ok or m in ('edges', 'mmi') or '-v' in sys.argv: print('  ', 'proved' if ok else 'OPEN', tr, 'orbits', S.m, *(f'{a}: LP {x:.4f} exact bound {"-" if y is None else round(y, 4)};' for a, x, y in log), flush=True)
     print(f'n={n} k={k} part {part}/{of}: shapes {len(all_)}, proved by {used}, open {bad}, smallest exact bound {low:.4f}, {time.time() - t0:.0f} s', flush=True)

@@ -1,0 +1,1 @@
+n=14 k=3 part 0/4: shapes 135, proved by {'mean': 32, 'levels': 2}, open 0, smallest exact bound 0.1289, 52 s

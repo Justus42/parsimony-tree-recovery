@@ -1,0 +1,1 @@
+n=14 k=3 part 2/4: shapes 135, proved by {'mean': 34}, open 0, smallest exact bound 0.1309, 45 s
