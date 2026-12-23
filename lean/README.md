@@ -332,7 +332,7 @@ the pair (2,2,2,2), then there are 10 leaves and four disjoint common cherries (
 blocks are left. The pair (2,2,2,2) itself is settled with the known case `k = 1`.
 
 Positive control: J\* holds for all trees with 4 or 5 leaves (`cherryStep_of_card_le_five`), and `Examples.quartet_cherryStep` is a concrete instance.
-That J\* holds for larger trees is only known from computations (`jede-kirsche/`, `jede-kirsche-gegensuche/`), not from Lean.
+For larger trees there are only computations without a counterexample (`jede-kirsche/`, `jede-kirsche-gegensuche/`), nothing in Lean; J\* is open.
 
 ## What a green check means
 
