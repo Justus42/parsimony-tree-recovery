@@ -1,0 +1,5 @@
+n=12 k=3 r=1 mono=0 kind=0: saturated 60 of 60, sources without partner 0, worst share 1.0000 
+n=12 k=3 r=2 mono=0 kind=0: saturated 60 of 60, sources without partner 0, worst share 1.0000 
+n=12 k=2 r=2 mono=0 kind=0: saturated 40 of 40, sources without partner 0, worst share 1.0000 
+n=15 k=4 r=2 mono=0 kind=0: saturated 6 of 6, sources without partner 0, worst share 1.0000 
+n=15 k=3 r=2 mono=0 kind=0: saturated 4 of 4, sources without partner 0, worst share 1.0000 

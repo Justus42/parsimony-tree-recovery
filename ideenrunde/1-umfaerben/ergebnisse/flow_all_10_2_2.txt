@@ -1,0 +1,1 @@
+n=10 k=2 r=2 shapes 11 pairs 22297264: flow missing for 0, of these 0 because R_k < R_{k-1}
