@@ -6,6 +6,8 @@ Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 6. Gehört zu `../verzweigt
 
 **Was für die Aussage spricht.** In einer gezielten Suche in alle Richtungen blieben alle erreichten Zustände beschränkt (p_(1,−1) und p_(1,0) höchstens etwa 2/9). Das Konto a wurde nie negativ. Die Störung I an einer Kante lag nie unter −0,063, egal wie groß die Seiten waren (bis 3.000 Blätter), und nie unter −0,18·(a + a').
 
+**Hinweis vom 23.12.2026.** „Alle erreichten Zustände beschränkt“ gilt nur für diese Suche. Nach Pull Request 107, Satz 4 (behauptet, nicht gegengelesen), ist die Störung allgemein unbeschränkt, schon bei einfachen Nachbartauschen. Sie wächst nur sehr langsam, etwa wie der Logarithmus der Blattzahl, deshalb sieht man es mit einigen tausend Blättern kaum. Stimmt das, gibt es keinen beschränkten Bereich für den Zustand x allein, der auch das Zusammenführen umgebauter Äste erträgt. Man müsste ihn an das Konto a koppeln. Die Sätze in `../verzweigt/` sind nicht betroffen, denn sie verlangen Abstand zwischen den Verzweigungen.
+
 **Woran die Suche nach dem Bereich scheitert.**
 - *Einfacher Kasten mit nachgezogenen Seiten:* wächst nach wenigen Runden über alle Grenzen.
 - *Erreichte Zustände plus gleichmäßiger Puffer:* Der Puffer wird beim Zusammenführen nicht kleiner. Nahe am ungestörten Zustand wächst x bei jeder Verdopplung um etwa 4/3 (zwei Äste, jeder um 2/3 gedämpft). Am Weg schrumpft es dagegen, deshalb geht es dort.
