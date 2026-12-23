@@ -1,0 +1,2 @@
+vars 15492 orbits 923 gens 12 status 0
+T12x2 n 24 k 7 P  min -31942.95331633836 20s

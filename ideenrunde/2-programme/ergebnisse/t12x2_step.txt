@@ -1,0 +1,3 @@
+T12x2 ['step=0']
+vars 959406 rows 1228334 words 6260 edges 34965 faces 27253 build 23s
+(abgebrochen, zu gross)

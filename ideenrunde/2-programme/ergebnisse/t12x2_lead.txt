@@ -1,0 +1,3 @@
+T12x2 []
+vars 114344 rows 146106 words 923 edges 4158 faces 3255 build 13s
+n 24 k 7 a 0 min 0.0003175660967826843 exact lower bound -0.0029897354543209076 scale 98304 146s
