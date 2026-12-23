@@ -1,0 +1,24 @@
+n = 9, 6 shapes of T, 243376 pairs
+order  0: min F/r = 1         min over pairs, best cherry: F/F' = 1.000, (F/r)/(F'/r') = 0.889
+order  1: min F/r = 1         min over pairs, best cherry: F/F' = 1.000, (F/r)/(F'/r') = 0.900
+order  2: min F/r = 2.5       min over pairs, best cherry: F/F' = 1.000, (F/r)/(F'/r') = 0.864
+order  3: min F/r = 8         min over pairs, best cherry: F/F' = 1.000, (F/r)/(F'/r') = 0.851
+order  4: min F/r = 28.88     min over pairs, best cherry: F/F' = 1.000, (F/r)/(F'/r') = 0.844
+order  5: min F/r = 112       min over pairs, best cherry: F/F' = 1.000, (F/r)/(F'/r') = 0.840
+order  6: min F/r = 455.8     min over pairs, best cherry: F/F' = 1.000, (F/r)/(F'/r') = 0.837
+order  8: min F/r = 8300      min over pairs, best cherry: F/F' = 1.000, (F/r)/(F'/r') = 0.830
+order 12: min F/r = 3.424e+06 min over pairs, best cherry: F/F' = 1.000, (F/r)/(F'/r') = 0.820
+order 20: min F/r = 8.734e+11 min over pairs, best cherry: F/F' = 1.000, (F/r)/(F'/r') = 0.812
+order 39: min F/r = 1.302e+25 min over pairs, best cherry: F/F' = 1.000, (F/r)/(F'/r') = 0.806
+n = 10, 11 shapes of T, 222992 pairs
+order  0: min F/r = 1         min over pairs, best cherry: F/F' = 1.000, (F/r)/(F'/r') = 0.938
+order  1: min F/r = 2.333     min over pairs, best cherry: F/F' = 1.267, (F/r)/(F'/r') = 0.950
+order  2: min F/r = 6.333     min over pairs, best cherry: F/F' = 1.300, (F/r)/(F'/r') = 0.964
+order  3: min F/r = 21.83     min over pairs, best cherry: F/F' = 1.238, (F/r)/(F'/r') = 0.891
+order  4: min F/r = 82.67     min over pairs, best cherry: F/F' = 1.200, (F/r)/(F'/r') = 0.868
+order  5: min F/r = 331.4     min over pairs, best cherry: F/F' = 1.179, (F/r)/(F'/r') = 0.853
+order  6: min F/r = 1381      min over pairs, best cherry: F/F' = 1.167, (F/r)/(F'/r') = 0.843
+order  8: min F/r = 2.598e+04 min over pairs, best cherry: F/F' = 1.152, (F/r)/(F'/r') = 0.829
+order 12: min F/r = 1.111e+07 min over pairs, best cherry: F/F' = 1.137, (F/r)/(F'/r') = 0.815
+order 20: min F/r = 2.924e+12 min over pairs, best cherry: F/F' = 1.126, (F/r)/(F'/r') = 0.802
+order 39: min F/r = 4.468e+25 min over pairs, best cherry: F/F' = 1.119, (F/r)/(F'/r') = 0.792
