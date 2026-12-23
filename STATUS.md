@@ -39,7 +39,7 @@ Die Vermutung: Ist n ≥ 3k + 3, dann gewinnt der richtige Baum T gegen jeden an
 
 ## Nächster Schritt
 
-- **Runde 10 läuft** seit 23.12.2026, 18:15 Uhr, spätestens bis 00:15 Uhr. Fünf Aufträge bisher: ein Beweisversuch zu J★ mit Opus 5.5, drei Moonshots (Methoden aus anderen Gebieten, die Frage neu denken, unkonventionelle Wege) und eine Lageanalyse. So hat Justus es am 23.12.2026 um 18:12 Uhr entschieden: mit J★ weitermachen, dazu mehrere Moonshots.
+- **Runde 10 läuft** seit 23.12.2026, 18:15 Uhr, spätestens bis 00:15 Uhr. Sechs Aufträge bisher. Fertig: ein dritter Beweisversuch zu J★ (nicht gelungen), die Suche nach Methoden aus anderen Gebieten (keine passt) und eine Lageanalyse (es fehlt eine Idee, keine Rechenarbeit). Es laufen: „Frage neu denken“, unkonventionelle Wege und ein Beweisversuch zu J∞, einem einfacheren Teil von J★, in dem k nicht mehr vorkommt. So hat Justus es am 23.12.2026 um 18:12 Uhr entschieden: mit J★ weitermachen, dazu mehrere Moonshots.
 - **Was von den Wegen übrig ist:** J★ und J_S★ sind offen. V, N und K (wie aufgeschrieben) sind gefallen. M und M★ sind nicht bewiesen.
 - Runde 9 dauerte am 23.12.2026 von 16:42 bis 17:58 Uhr, acht Aufträge. Zweimal stoppte ein Sicherheitsfilter die Arbeit, beide Male übernahm Opus 5.5 mit unverändertem Auftrag.
 - Vorgabe von Justus vom 23.12.2026: weiter an der ganzen Vermutung, auch auf unwahrscheinlichen Wegen, aber keine Sonderfälle mehr ohne erkennbaren Nutzen für alle k. Eine Runde hat höchstens 10 Aufträge oder 6 Stunden.
