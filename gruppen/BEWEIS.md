@@ -1,6 +1,6 @@
 # Dicht liegende Tausche und beliebige Umbauten in Gruppen
 
-**Status: behauptet, nicht geprüft.** Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 6. Satz 4 und Lemma 5 sind Handbeweise, Satz C und D sind rechnergestützt (exakt, mit ganzen Zahlen). Nicht in Lean. Kein Mathematiker hat geprüft.
+**Status: behauptet.** Von einer frischen Sitzung gegengelesen und nachgerechnet, keine Lücke gefunden (`../pruefungen/pr-094.md`), ohne Lean. Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 6. Satz 4 und Lemma 5 sind Handbeweise, Satz C und D sind rechnergestützt (exakt, mit ganzen Zahlen). Nicht in Lean. Kein Mathematiker hat geprüft.
 **Die ganze Vermutung ist nicht bewiesen.** Satz C und D verlangen weiterhin gemeinsame Ecken zwischen den Umbauten.
 
 Baut auf `../viele-tausche/BEWEIS.md` auf (kurz **VT**, Prüfung in `../pruefungen/pr-088.md`). Bezeichnungen wie dort: Block, X_d, Y_d, z = wu³, u² = 1 + 2z, Δ = 2z(1 − z)R, F = R·u^{8−n}, Zustand (x, y, q, a, b), P = X_n − (q + a), „nichtnegativ“ = alle Koeffizienten in w sind ≥ 0. K ist die Kugel aus VT, Abschnitt 5, und λK dieselbe mit λ-fachen Konstanten.
@@ -32,7 +32,8 @@ Statt 79 genügt das größere der beiden G(m) der Ereignisse, m = Zahl der Arme
 **Satz D (dicht entlang eines Weges).** Satz A aus VT gilt schon, wenn zwischen den belegten Ecken zweier Tausche je mindestens **eine** freie Ecke liegt (dort zwei).
 
 **Satz E (bedingt, für jedes m).** P⁺ gelte für alle Paare T ≠ S mit höchstens m gemeinsamen Blöcken außer (2,2,2,2), und dabei sei auch die Ableitung von F nach u an der Stelle u = √3 positiv. Dann gibt es eine Zahl G, sodass Satz C mit m statt acht und G statt 79 gilt.
-Die Voraussetzung ist für jedes m eine endliche Rechnung. Für m ≤ 8 ist sie erledigt, das ist Satz C.
+Die Bedingung an die Ableitung ist eine echte Verschärfung: Aus P⁺ allein folgt nur ≥ 0, und bei 0 genügt in diesem Beweis kein λ > 0.
+Die Voraussetzung ist für jedes m eine endliche Rechnung (Begründung für die Ableitung in Abschnitt 7). Für m ≤ 8 ist sie erledigt, das ist Satz C.
 
 **Was neu ist.** In VT waren nur einzelne Nachbartausche erlaubt. Eine Gruppe darf jetzt ein beliebiger Umbau sein, zum Beispiel drei direkt aufeinanderfolgende Nachbartausche (je Tausch und je Verbindung eine innere Kante, zusammen fünf, also acht Arme) oder das Umhängen eines Astes über mehrere Kanten. Die Zahl der Gruppen und Blöcke ist unbegrenzt.
 
@@ -162,6 +163,10 @@ Ist j einfach, so ist F_j = X̂X̂X̂·P̂(U_j) ≥ 0. Ist j eine andere Gruppe,
 
 *Satz E.* Abschnitt 4 gilt für jedes m und jedes λ ≤ 1/22 mit einer Zahl G(m, λ), weil K sich mit jedem Achterschritt um 9/25 verkleinert. Zu zeigen bleibt (1) für ein λ > 0. Es gibt nur endlich viele Fälle (Größen 1, 2 und n = 5, 6, 7). In jedem hat der erste Summand nach P⁺ positive Koeffizienten. Die Koeffizienten eines Laurent-Polynoms G(u) wachsen wie c·G'(√3)·k^{−3/2}·3^{3k/2} mit festem c > 0. Weil die Ableitung des ersten Summanden bei √3 positiv ist, ist das Verhältnis zum zweiten nach unten durch eine Zahl > 0 beschränkt. ∎
 
+*Zwei Ergänzungen des Prüfers zu Satz E.*
+- **Warum die Ableitung eine endliche Rechnung ist.** Bei u = √3 ist dw/du = 0. Leitet man F(d) = F(d−2) + 2w·F(d−3) (VT, (4)) dort nach u ab, bleibt F′(d) = F′(d−2) + 2w·F′(d−3). Also genügen auch für die Ableitung die Größen 1 und 2. Aus der Ausnahme (2,2,2,2) mit F′ = 0 wird bei (2,2,2,4) F′ = 2w > 0.
+- **Warum die Koeffizienten so wachsen.** Auf dem Konvergenzkreis liegt neben w = 3^{−3/2} auch w = −3^{−3/2} (zu u = −√3). Dort ist die Reihe u aber nicht singulär: Ihr Zweig hat dort den Wert √3/2, eine einfache Lösung von u² = 1 + 2wu³. Das Wachstum kommt also allein von u = √3.
+
 ## 8. Gegenproben (`selftest.py`, 45 Sekunden)
 
 - Satz 4 für 60 zufällige Baumpaare aus ein bis drei Gruppen (vier bis sechs Arme, bis 13 Blätter), alle Merkmale ausgezählt.
@@ -171,7 +176,9 @@ Ist j einfach, so ist F_j = X̂X̂X̂·P̂(U_j) ≥ 0. Ist j eine andere Gruppe,
 - Außerhalb der Sätze: 60 Ketten aus zwei bis fünf Gruppen mit nur 0 bis 3 freien Ecken, 428 Werte im Bereich n ≥ 3k + 3, alle positiv.
 - Abklingen: Nach 12 zufälligen Gruppen und G(m) Blöcken lag der Zustand in 10^{−10}·K. G(m) ist also viel zu vorsichtig.
 
-Alle Programme sind in derselben Sitzung entstanden. Sie benutzen `nonneg.py` und `certify.py` aus `../viele-tausche/`.
+Alle Programme sind in derselben Sitzung entstanden. Sie benutzen `nonneg.py` und `certify.py` aus `../viele-tausche/`. Eine unabhängige Fassung hat der Prüfer geschrieben (`../pruefungen/pr-094/`), sie bestätigt alle Ungleichungen und alle 20.976 Belege. Die Belege selbst liegen nicht im Repo, sie werden bei jedem Lauf neu gesucht.
+
+Bei Abstand 1 ist P̂ nur nichtnegativ, nicht positiv: Der Prüfer hat ein Beispiel mit 10 Blättern, in dem der Koeffizient bei w³ genau 0 ist. Der Beweis braucht nur ≥ 0, Reserve gibt es dort nicht.
 
 ## 9. Was fehlt
 

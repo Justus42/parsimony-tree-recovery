@@ -1,7 +1,7 @@
 # Große k: Glattheit wird nicht gebraucht, und getrennte Umbaustellen lassen sich einzeln abschätzen
 
-**Status: behauptet, nicht geprüft.** Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 6. Handbeweis, nicht in Lean, von niemandem gegengelesen. Kein Mathematiker hat geprüft.
-**Die ganze Vermutung ist nicht bewiesen.** Alles hier gilt erst ab einer nicht bezifferten, riesigen Schranke K für k. Für ein festes k, etwa k = 4, folgt nichts. Die Beweise stützen sich auf Pull Request 91 (`stark-verschieden/BEWEIS.md`, behauptet, in Prüfung). Fällt dort Lemma 1, 2, 4 oder 5, fällt der entsprechende Teil hier.
+**Status: behauptet.** Von einer frischen Sitzung gegengelesen, keine Lücke gefunden (`../pruefungen/pr-093.md`), nicht in Lean. Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 6. Handbeweis, der sich über `../grosse-k-aus-m/` auf eine Rechnung stützt (Lemma 5 in `../stichproben/`, 1.415.075 Fälle). Kein Mathematiker hat geprüft.
+**Die ganze Vermutung ist nicht bewiesen.** Alles hier gilt erst ab einer nicht bezifferten, riesigen Schranke K für k. Für ein festes k, etwa k = 4, folgt nichts. Die Beweise stützen sich auf Pull Request 91 (`stark-verschieden/BEWEIS.md`, behauptet, gegengelesen in `../pruefungen/pr-091.md`). Fällt dort eines von Lemma 1 bis 5, fällt der entsprechende Teil hier, für (β) in Satz C auch bei Lemma 6. Satz B braucht dort Lemma 1 und 4 (ii) nicht.
 
 ## 1. Aussagen
 
@@ -17,7 +17,7 @@ E[(t − E t)²·W] ≤ (17/18 − δ)·E W² (bis auf O(2^{−n})E W²).
 
 > **Satz B (ohne jede Voraussetzung).** Zu c > 0 gibt es K, so dass T für alle k ≥ K und n ≥ 3k + c√k gegen **jedes** S ≠ T gewinnt. Also gibt es eine feste Zahl C, so dass T für **alle** k ≥ 1 und n ≥ 3k + C√k gegen jedes S ≠ T gewinnt.
 
-Der zweite Satz folgt aus dem ersten mit c = 1 und der geprüften Schranke n ≥ 5k+3 für k < K (C = 2√K + 3). Bekannt und geprüft war (3+ε)k für k ≥ K(ε) (Satz A in `../schranke-3k-eps/BEWEIS.md`).
+Der zweite Satz folgt aus dem ersten mit c = 1 und der geprüften Schranke n ≥ 5k+3 für k < K (C = 2√K + 3). Unterhalb von K wiederholt er also nur 5k+3. „Ohne jede Voraussetzung“ heißt: ohne Voraussetzung an das Paar. Bekannt und geprüft war (3+ε)k für k ≥ K(ε) (Satz A in `../schranke-3k-eps/BEWEIS.md`).
 
 **Satz C, getrennte Umbaustellen.** Ein *Bauplan mit Umbaustellen* (Größe ≤ G, Abstand ≥ D) besteht aus *Stellen* j = 1, …, r und gewöhnlichen Verzweigungen (Ecken vom Grad 3), verbunden durch *Ketten*: Wege, an denen mindestens D gemeinsame Blöcke hängen. Jede Stelle hat höchstens G *Beine*. Ein Bein ist ein gemeinsamer Block oder der Anfang einer Kette. Im Innern einer Stelle steht in T ein Baum T_j auf den Beinen, in S irgendein anderer Baum S_j ≠ T_j auf denselben Beinen. Ketten, Verzweigungen und Blöcke sind in T und S gleich.
 T^{(j)} sei T, wenn man nur Stelle j umbaut. Das Paar (T, T^{(j)}) hat also höchstens G gemeinsame Blöcke.
@@ -26,7 +26,7 @@ T^{(j)} sei T, wenn man nur Stelle j umbaut. Das Paar (T, T^{(j)}) hat also höc
 
 Die Voraussetzung an die einzelne Stelle ist in zwei Fällen schon da, man darf sie mischen:
 - **(α)** Die Stelle hat höchstens **9 Beine**, sonst beliebig (Satz 3 in `../kleine-bloecke/BEWEIS.md`, behauptet, e ≥ 2/15 ab 9 Blättern).
-- **(β)** Die Stelle ist groß und dicht umgebaut: In (T_j, S_j), jedes Bein mit mehr als 3 Blättern beliebig durch 1, 2 oder 3 Blätter ersetzt, liegen genügend viele Blätter, und die Überlappung ist q ≤ q₀ (Beweis von Satz 2 in Pull Request 91, dort e ≥ 1/2).
+- **(β)** Die Stelle ist groß und dicht umgebaut: In (T_j, S_j), jedes Bein mit mehr als 3 Blättern beliebig durch 1, 2 oder 3 Blätter ersetzt, liegen genügend viele Blätter, und die Überlappung ist q ≤ q₀ (Beweis von Satz 2 in Pull Request 91, dort e ≥ 1/2). Das ist eng: Zwei Blätter einer gemeinsamen Kirsche sind in beiden Bäumen nah, also dürfen nur etwa 1,5·q₀ aller Blätter in Beinen mit zwei oder mehr Blättern liegen, Ketten eingeschlossen. Fast alle Beine müssen einzelne Blätter sein (Hinweis des Prüfers).
 
 > **Folgerung (ohne offene Voraussetzung).** Zu G gibt es D und K: T gewinnt für k ≥ K, n ≥ 3k+3 gegen jedes S, das aus T durch beliebig viele Umbaustellen der Art (α) oder (β) mit Größe ≤ G und Abstand ≥ D entsteht. Sind alle von der Art (α), sind D und K feste Zahlen.
 
