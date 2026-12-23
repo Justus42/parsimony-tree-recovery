@@ -1,0 +1,2 @@
+n=11 pairs 207036 mono viol 0/2277396 
+ regraft viol 0 / 1338888 both neg same k 0 sum neg 0 

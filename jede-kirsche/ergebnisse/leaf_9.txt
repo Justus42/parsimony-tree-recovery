@@ -1,0 +1,2 @@
+n=9 pairs 309996 mono viol 0/2789964 
+ regraft viol 0 / 1716474 both neg same k 0 sum neg 0 

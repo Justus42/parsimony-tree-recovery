@@ -1,0 +1,1 @@
+n=9 (pair,cherry) 436389 | second cherry: 38416 of 832364 fail, none works 3741 1,3 (0,((((1,3),6),((2,8),4)),(5,7))) | (0,((((1,(2,5)),4),7),((3,6),8))) | extra leaf: 150539 of 3054723 fail, none works 0  | neither 0

@@ -1,0 +1,2 @@
+n=7 pairs 429549 mono viol 0/3006843 
+ regraft viol 0 / 2003604 both neg same k 0 sum neg 0 

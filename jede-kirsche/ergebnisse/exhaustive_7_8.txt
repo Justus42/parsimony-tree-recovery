@@ -1,0 +1,2 @@
+n=7 part 0 pairs 1888 pair-cherries 4720 kmax 40 range n+2a>=3k+3 violations 0 zeros 514
+n=8 part 0 pairs 41576 pair-cherries 124728 kmax 40 range n+2a>=3k+3 violations 0 zeros 1782
