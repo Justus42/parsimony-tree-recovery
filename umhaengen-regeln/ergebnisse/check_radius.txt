@@ -1,0 +1,12 @@
+radius 0: n=12 k=3 |A_k|=1120  E(S)=98
+   best gain by distance: {0: -2, 1: 14, 2: 0, 3: 0, 4: 0}
+   edges inside blocks  : {1: -36, 2: -56, 3: -56, 4: -92, 5: -50}
+   any single block, any place: 16
+radius 1: n=15 k=4 |A_k|=8640  E(S)=528
+   best gain by distance: {0: -8, 1: 0, 2: 8, 3: 0, 4: -6, 5: 12}
+   edges inside blocks  : {1: -218, 2: -206, 3: -224, 4: -266, 5: -258, 6: -270}
+   any single block, any place: 32
+radius 5: n=18 k=5 |A_k|=66528  E(S)=2736
+   best gain by distance: {0: -40, 1: -40, 2: 0, 3: -108, 4: 0, 5: -84, 6: 64}
+   edges inside blocks  : {1: -1388, 2: -1538, 3: -1658, 4: -1738, 5: -1768, 6: -1770, 7: -1668}
+   any single block, any place: 64
