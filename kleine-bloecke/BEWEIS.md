@@ -2,6 +2,7 @@
 
 **Status: behauptet, nicht geprüft.** Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 6. Satz 1 und 2 sind kurze Handbeweise, Satz 3 ist rechnergestützt. Nicht in Lean. Kein Mathematiker hat geprüft.
 Eine frische, unbeteiligte Sitzung hat Text und Rechnung geprüft und keine Lücke gefunden (`../pruefungen/pr-078.md`). Ihre drei kleinen Befunde sind unten eingearbeitet.
+Nachträglich berichtigt ist die Voraussetzung von Satz 1. Vorher stand dort „in Blöcke mit höchstens drei Blättern zerlegen lässt“, und das trifft wörtlich auf jedes Paar zu. Am Beweis ändert es nichts.
 **Die ganze Vermutung ist nicht bewiesen.** Satz 1 führt sie auf eine verschärfte Aussage über kleinere Bausteine zurück, und die ist offen (Abschnitt 6).
 
 *Block* heißt ein gewurzelter Teilbaum, den T und S gemeinsam haben. Es sei t = l(x,T), s = l(x,S), Δ(z) = Σ_x z^t(s − t). Die Vermutung für S sagt [z^k]Δ > 0 für k ≥ 1, n ≥ 3k + 3.
@@ -12,7 +13,7 @@ Eine frische, unbeteiligte Sitzung hat Text und Rechnung geprüft und keine Lüc
 
 a = 0 ist die Vermutung für dieses Paar. a > 0 ist eine Glättung: Statt nur A_k(T) werden A_k(T), A_{k−1}(T), … gemischt, und der Bereich wächst passend mit.
 
-> **Satz 1 (Rückführung).** Gilt P\* für alle Paare T ≠ S, deren Blattmenge sich in gemeinsame Blöcke mit höchstens **drei** Blättern zerlegen lässt, außer für Nachbarbäume mit Größen (2,2,2,2), dann gilt P\* für alle übrigen Paare. Die Vermutung gilt dann für **alle** Paare.
+> **Satz 1 (Rückführung).** Gilt P\* für alle Paare T ≠ S, deren **größte** gemeinsame Blöcke höchstens **drei** Blätter haben (Baupläne ohne gemeinsame Kirsche mit Blockgrößen aus {1, 2, 3}), außer für Nachbarbäume mit Größen (2,2,2,2), dann gilt P\* für alle übrigen Paare. Die Vermutung gilt dann für **alle** Paare.
 > Dasselbe gilt für jeden festen Bauplan: Sind T' ≠ S' zwei Bäume auf m Blöcken ohne gemeinsame Kirsche (sonst fasst man die Kirsche zu einem Block zusammen), genügen für alle Blockgrößen zusammen die höchstens 3^m Größen aus {1, 2, 3}^m.
 
 Für (2,2,2,2) ist n = 8 und nur k = 1 im Bereich der Vermutung, dort gilt sie (Δ = 2z − 2z²). P\* ist dort falsch, zum Beispiel ist [z³](1+2z)²Δ = 0.
@@ -56,7 +57,7 @@ Aus (1) folgt H(d) = (1+2z)H(d−2) + 2zH(d−3). Bei z = 1 ist H(d) = 3H(d−2)
 
 Es ist H(1) = ½Σ_x(s − t)² > 0. Also ist e(d) das Mittel von e(d−2) und e(d−3) mit Gewichten 3H(d−2)(1) und 2H(d−3)(1). ∎
 
-**Folge für große k.** Die offene Voraussetzung (S_δ) in `../grosse-k-aus-m/BEWEIS.md` und Vermutung M müssen nur noch für Paare aus Blöcken mit höchstens drei Blättern gezeigt werden. (Bei einem Mindestabstand δ > 0 ab n ≥ 9 kommen die endlich vielen Paare mit 9 ≤ n ≤ 11 dazu.)
+**Folge für große k.** Die offene Voraussetzung (S_δ) in `../grosse-k-aus-m/BEWEIS.md` und Vermutung M müssen nur noch für Paare gezeigt werden, deren größte gemeinsame Blöcke höchstens drei Blätter haben. (Bei einem Mindestabstand δ > 0 ab n ≥ 9 kommen die endlich vielen Paare mit 9 ≤ n ≤ 11 dazu.)
 
 ## 4. Beweis von Satz 3
 
@@ -93,7 +94,7 @@ Alles sind Linearformen in den h_i, die nur von n und L abhängen (`rows.py`). D
 
 ## 6. Was fehlt: P\* für beliebig viele kleine Blöcke
 
-Offen ist P\* für alle Paare aus Blöcken mit höchstens drei Blättern, vor allem für Paare aus lauter einzelnen Blättern. Satz 1 sagt nichts über die **Zahl** der Blöcke.
+Offen ist P\* für alle Paare, deren größte gemeinsame Blöcke höchstens drei Blätter haben, vor allem für Paare aus lauter einzelnen Blättern. Satz 1 sagt nichts über die **Zahl** der Blöcke.
 
 - **Suche.** `search.cpp` baut Paare aus vielen kleinen Umbauten bis 42 Blätter und prüft für jedes P\* für alle a und k auf einmal. 16 Millionen Paare, kein Gegenbeispiel ab n = 9. Mit dem falschen Bereich n + 2a ≥ 3k + 2 findet sie auf jeder Stufe welche. Gleitkomma, Stichprobe, nur ein Hinweis.
 - **P\* steht zwischen zwei bekannten offenen Aussagen:** a = 0 ist die Vermutung, a → ∞ erzwingt Überschuss ≥ 0, also M. P\* verlangt damit mehr als die Vermutung. Fällt M, fällt P\*, die Vermutung aber nicht unbedingt.
