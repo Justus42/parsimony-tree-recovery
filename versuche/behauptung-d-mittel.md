@@ -5,10 +5,10 @@ E(S) = Σ s − t über A_k(T), t = l(x,T), s = l(x,S). *Block*: größter gemei
 
 | Aussage | Status |
 |---|---|
-| Aus D folgt die ganze Vermutung (Abschnitt 1) | behauptet, ein Zweizeiler |
+| Aus D folgt die ganze Vermutung (Abschnitt 1) | geprüft in Lean als Wenn-dann-Satz (`pruefungen/pr-080.md`), D selbst ist offen |
 | Feste Gewichte je Zugart, über die man mittelt (2a, 2b) | **widerlegt durch Rechnung**, exakt nachgerechnet |
 | „Ein Block an seinen richtigen Platz oder höchstens einen Knoten daneben“ (3) | **widerlegt durch Rechnung** für k = 4 und 5, zweifach gezählt |
-| Dieselbe Regel **ab k = 6** | vermutet, nur Suche |
+| Dieselbe Regel **ab k = 6** (Vermutung D₁) | **inzwischen widerlegt durch Rechnung**, siehe `d1-widerlegt.md` |
 | Kirschen-Umhängen bei „höchstens k“ statt „genau k“ Änderungen (4) | vermutet, nur Suche. Teilfall Lemma F behauptet |
 | Formel für zwei Blätter (5) | behauptet |
 
@@ -48,7 +48,7 @@ Gegenbeispiele, alle Blöcke haben 1 oder 2 Blätter. `check_radius.py` zählt a
 - **r = 1 hielt ab k = 6** in allen Suchen (8 bis 11 Blöcke, k = 6 bis 14), kleinster normierter Gewinn 0,023 bis 0,044. Zum Vergleich: Der knappste Nachbarbaum hat im Grenzfall 0,031. Die Gegenbeispiele oben verschwinden, sobald ein Block groß wird.
   Bei 10 und 11 Blöcken ist die Suche dünn (einige Tausend Paare).
 
-> **Vermutung D₁.** Für k ≥ 6, n ≥ 3k + 3 und S ≠ T gibt es einen Block, den man an seinen richtigen Platz oder einen Knoten daneben hängen kann, so dass E echt sinkt.
+> **Vermutung D₁ (inzwischen widerlegt, siehe `d1-widerlegt.md`).** Für k ≥ 6, n ≥ 3k + 3 und S ≠ T gibt es einen Block, den man an seinen richtigen Platz oder einen Knoten daneben hängen kann, so dass E echt sinkt.
 
 D₁ ist schärfer als D und nennt höchstens etwa zehn Stellen je Block statt aller. Offen blieben dann k = 4 und 5 unterhalb der geprüften Schranke (`STATUS.md`), das sind endlich viele n. Welcher Block es ist, sagt D₁ nicht, und Abschnitt 2 zeigt, dass Mitteln mit einfachen Gewichten das nicht ersetzt.
 
@@ -84,7 +84,7 @@ Damit fällt jedes Argument, das nur „die Blätter ziehen sich an“ benutzt (
 
 ## 6. Was brauchbar bleibt
 
-1. Vermutung D₁ als neues, engeres Ziel. Sinnvoller nächster Schritt wäre ein Gegenspieler für D₁ bei k = 6 bis 8 mit 11 bis 13 Blöcken aus je zwei Blättern, denn dort lagen die Gegenbeispiele für kleinere k.
+1. *Erledigt, D₁ ist widerlegt (`d1-widerlegt.md`).* Vermutung D₁ als neues, engeres Ziel. Sinnvoller nächster Schritt wäre ein Gegenspieler für D₁ bei k = 6 bis 8 mit 11 bis 13 Blöcken aus je zwei Blättern, denn dort lagen die Gegenbeispiele für kleinere k.
 2. Vermutung K. Ein Beweis gäbe eine Kette S → … → T, auf der alle Koeffizienten von H fallen, vorerst nur, solange die Kirschen aus einzelnen Blättern bestehen.
 3. Die exakten Mischungen aus Abschnitt 2 als schneller Test für neue Mittelungsregeln.
 
