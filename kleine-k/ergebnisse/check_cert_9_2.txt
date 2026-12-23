@@ -1,0 +1,4 @@
+n = 9: 6 shapes, complete (sum n!/|Aut| = (2n-5)!!)
+tabellen/n9/e17e6c30d8.txt: k=2  6 x 6 pairs, covered 36, min A = 0, min B = -148, eps = 100000 (unit 1/10000000)
+n = 9, k = 2: covered 36 of 36 shape pairs
+ALL PAIRS COVERED

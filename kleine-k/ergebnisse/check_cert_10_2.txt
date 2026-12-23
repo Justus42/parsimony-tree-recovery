@@ -1,0 +1,13 @@
+n = 10: 11 shapes, complete (sum n!/|Aut| = (2n-5)!!)
+tabellen/n10/0c76e52919.txt: k=2  5 x 5 pairs, covered 25, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+tabellen/n10/1a3b0739d8.txt: k=2  3 x 2 pairs, covered 6, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+tabellen/n10/3e25262e1f.txt: k=2  1 x 10 pairs, covered 10, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+tabellen/n10/46cc139124.txt: k=2  5 x 5 pairs, covered 25, min A = -508, min B = 0, eps = 100000 (unit 1/10000000)
+tabellen/n10/58b56fbf88.txt: k=2  2 x 3 pairs, covered 6, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+tabellen/n10/680d0e63b2.txt: k=2  1 x 1 pairs, covered 1, min A = -123, min B = 0, eps = 100000 (unit 1/10000000)
+tabellen/n10/8aa000a762.txt: k=2  2 x 2 pairs, covered 4, min A = 0, min B = -398, eps = 100000 (unit 1/10000000)
+tabellen/n10/9db5934e22.txt: k=2  5 x 5 pairs, covered 25, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+tabellen/n10/b15515c76e.txt: k=2  10 x 1 pairs, covered 10, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+tabellen/n10/c01d18a452.txt: k=2  3 x 3 pairs, covered 9, min A = 0, min B = -285, eps = 100000 (unit 1/10000000)
+n = 10, k = 2: covered 121 of 121 shape pairs
+ALL PAIRS COVERED

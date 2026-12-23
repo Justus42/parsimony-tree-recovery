@@ -1,0 +1,9 @@
+n = 12: 37 shapes, complete (sum n!/|Aut| = (2n-5)!!)
+tabellen/n12/51062c144b.txt: k=3  25 x 25 pairs, covered 625, min A = -99, min B = -222, eps = 100000 (unit 1/10000000)
+tabellen/n12/5e75c2928d.txt: k=3  2 x 2 pairs, covered 4, min A = 0, min B = -109, eps = 100000 (unit 1/10000000)
+tabellen/n12/90c13cafbc.txt: k=3  10 x 27 pairs, covered 270, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+tabellen/n12/c859c560a5.txt: k=3  10 x 10 pairs, covered 100, min A = 0, min B = -580, eps = 100000 (unit 1/10000000)
+tabellen/n12/cdc183c2e0.txt: k=3  25 x 12 pairs, covered 300, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+tabellen/n12/e9420d8cdf.txt: k=3  2 x 35 pairs, covered 70, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+n = 12, k = 3: covered 1369 of 1369 shape pairs
+ALL PAIRS COVERED

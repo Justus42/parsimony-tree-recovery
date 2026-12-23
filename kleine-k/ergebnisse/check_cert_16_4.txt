@@ -1,0 +1,16 @@
+n = 16: 552 shapes, complete (sum n!/|Aut| = (2n-5)!!)
+e16/au16_049d1a9412.txt: k=4  52 x 52 pairs, covered 2704, min A = -24890, min B = 0, eps = 100000 (unit 1/10000000)
+e16/au16_2456b8bb75.txt: k=4  183 x 183 pairs, covered 33489, min A = 0, min B = -20570, eps = 100000 (unit 1/10000000)
+e16/au16_357a696a91.txt: k=4  4 x 548 pairs, covered 2192, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+e16/au16_44a62462e7.txt: k=4  107 x 445 pairs, covered 47615, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+e16/au16_8bd303e2e0.txt: k=4  107 x 107 pairs, covered 11449, min A = -31631, min B = 0, eps = 100000 (unit 1/10000000)
+e16/au16_9ff29cf410.txt: k=4  52 x 500 pairs, covered 26000, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+e16/au16_e143c5f398.txt: k=4  183 x 369 pairs, covered 67527, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+e16/au16_e492e07bf7.txt: k=4  4 x 4 pairs, covered 16, min A = -1067, min B = 0, eps = 100000 (unit 1/10000000)
+e16/au16_e9e30d2303.txt: k=4  206 x 206 pairs, covered 42436, min A = 0, min B = -9130, eps = 100000 (unit 1/10000000)
+n = 16, k = 4: covered 233428 of 304704 shape pairs
+NOT COMPLETE
+n = 16: 552 shapes, complete (sum n!/|Aut| = (2n-5)!!)
+e16/au16_98eca50836.txt: k=4  206 x 346 pairs, covered 71276, min A = 0, min B = 0, eps = 100000 (unit 1/10000000)
+n = 16, k = 4: covered 71276 of 304704 shape pairs
+NOT COMPLETE
