@@ -1,13 +1,15 @@
-"""Extended states and exact certificates for exchanges without any distance (BEWEIS.md, sections 2 to 4).
+"""States, functionals and exact certificates for exchanges without any distance (BEWEIS.md, sections 2 to 4).
 
 State of a rooted pair on n leaves: (x, y, q, a, b), see viele-tausche/model.py.  In addition the pair carries what
 the exchanges made so far contribute to R: if it is closed with a common block of e leaves, then
-    R = Phi(e),   F = R u^(8-n-e).
+    R = Phi(e),   F(e) = Phi(e) u^(8-n-e).
 Phi(e) is linear in the block, so F(d) = F(d-2) + 2w F(d-3) for d >= 3 (F(0): the block is missing).
 
-A *functional* V = (name, L, D) stands for   ( Phi(D) + L_x x + L_y y + L_q q + L_a a + L_b b ) u^(8-D-n) ,
-L = 5 polynomials in z, stored as integers in units of 1/DEN.  "V >= 0" means: only non-negative coefficients as a power series in w.
-If V is F(e) after a word of letters with d leaves in total, then D = d + e and L collects the contributions of the word.
+A *functional* V = (name, D, L) stands for
+    F(D) + (L_x x + L_y y + L_q q + L_a a + L_b b) u^(-n)        (without F(D) if D is None),
+L = five Laurent polynomials in u, each a pair (dict exponent -> integer, k) meaning dict / 2^k.
+"V >= 0" means: only non-negative coefficients as a power series in w.
+F(e) after a word of letters with d leaves has D = d + e, and L collects the contributions of the word.
 A *letter* is a common block of size 1, 2 or an exchange (kinds A, B, C, N of viele-tausche/tasks.py).
 """
 import math
@@ -27,11 +29,8 @@ from tasks import exchanges                                                     
 
 N0 = 3                                  # smallest number of leaves of a pair with an exchange
 SQ3 = 3 ** .5
-DEN = 64
-
-
-def neg(p):
-    return [-c for c in p]
+ZERO = ({}, 0)
+INFLATION = 80                          # units of 1/64
 
 
 def product(sizes):
@@ -43,14 +42,14 @@ def product(sizes):
 
 # ---------- letters and functionals ----------
 def letters():
-    """(name, 5x5 matrix, leaves, kind or None)"""
-    out, seen = [('%d' % g, join_block(g), g, None) for g in (1, 2)], set()
-    for name, M, d in exchanges():
-        s = sorted(int(c) for c in name[1:])
-        key = str((M, product(s), name[0] == 'N'))
+    """(name, 5x5 matrix of Laurent polynomials including u^-d, leaves d, kind or None)"""
+    out, seen = [], set()
+    for name, M, d in [('%d' % g, join_block(g), g) for g in (1, 2)] + exchanges():
+        kind = (name[0], sorted(int(c) for c in name[1:])) if len(name) > 1 else None
+        key = str((M, kind and (product(kind[1]), name[0] == 'N')))
         if key not in seen:             # exchanges with the same effect only once
             seen.add(key)
-            out.append((name, M, d, (name[0], s)))
+            out.append((name, [[laurent(p, -d) for p in row] for row in M], d, kind))
     return out
 
 
@@ -58,47 +57,52 @@ LETTERS = letters()
 
 
 def contribution(kind, e):
-    """DEN * X_a X_b X_c P(U) of an exchange as 5 polynomials on (x, y, q, a, b); e = leaves of the onward arm"""
+    """X_a X_b X_c P(U) u^(8-e) of an exchange, on (x, y, q, a, b); e = leaves of the onward arm"""
     name, sizes = kind
-    A, B = ([DEN * c for c in mul(product(sizes), p)] for p in (X(e), Y(e)))
+    A, B = (laurent(mul(product(sizes), p), 8 - e) for p in (X(e), Y(e)))
+    m = lambda p: ({i: -v for i, v in p[0].items()}, p[1])
     if name != 'N':
-        return [A, [], neg(A), neg(A), []]                           # onward arm is one of the three common arms
-    S = add(A, B)                                                    # onward arm belongs to U
-    return [S, A, neg(S), neg(B), neg(A)]
+        return [A, ZERO, m(A), m(A), ZERO]                           # onward arm is one of the three common arms
+    S = ladd(A, B)                                                   # onward arm belongs to U
+    return [S, A, m(S), m(B), m(A)]
 
 
 def pull(V, letter):
     """V after the letter, as a functional of the state before it"""
-    (vname, L, D), (name, M, d, kind) = V, letter
-    new = [[] for _ in range(5)]
+    (vname, D, L), (name, M, d, kind) = V, letter
+    new = [ZERO] * 5
     for i in range(5):
         for j in range(5):
-            new[j] = add(new[j], mul(L[i], M[i][j]))
-    if kind:
-        new = [add(p, q) for p, q in zip(new, contribution(kind, D))]
-    return (name + ' ' + vname, new, D + d)
+            if L[i][0] and M[i][j][0]:
+                new[j] = ladd(new[j], lmul(L[i], M[i][j]))
+    if D is None:
+        return (name + ' ' + vname, None, new)
+    if kind:                                                         # contribution() refers to n + d leaves: u^-d
+        new = [ladd(p, ({e - d: v for e, v in q[0].items()}, q[1])) for p, q in zip(new, contribution(kind, D))]
+    return (name + ' ' + vname, D + d, new)
 
 
-F = [('F%d' % e, [[] for _ in range(5)], e) for e in (0, 1, 2)]
+F = [('F%d' % e, e, [ZERO] * 5) for e in (0, 1, 2)]
 
 
-def inflate(V, theta):
-    """the disturbance q, a, b enters theta times as strongly; a stronger condition than V >= 0 (never used unproved)"""
-    return ('[%s]' % V[0], V[1][:2] + [[round(theta * c) for c in p] for p in V[1][2:]], V[2])
+def inflate(V, num, bits=6):
+    """the disturbance q, a, b enters num/2^bits times as strongly (a new, stronger condition; never used unproved)"""
+    return ('[%s]' % V[0], V[1], V[2][:2] + [({e: v * num for e, v in p.items()}, k + bits) for p, k in V[2][2:]])
 
 
-def from_word(word):
-    """'A11 2 F1' = F(1) after the exchange A11 and then the block 2"""
-    *names, last = word.split()
-    V = next(f for f in F if f[0] == last)
-    for name in reversed(names):
-        V = pull(V, next(x for x in LETTERS if x[0] == name))
-    return V
+def key(V):
+    """equal keys = equal functionals"""
+    out = [V[1]]
+    for p, k in V[2]:
+        p = {e: v for e, v in p.items() if v}
+        s = min([k] + [(v & -v).bit_length() - 1 for v in p.values()]) if p else k
+        out.append((k - s, tuple(sorted((e, v >> s) for e, v in p.items()))))
+    return tuple(out)
 
 
 def trivial(V):
     """no exchange involved: V = F(D), a non-negative combination of F(0), F(1), F(2)"""
-    return not any(any(p) for p in V[1])
+    return not any(p for p, _ in V[2])
 
 
 @lru_cache(None)
@@ -109,125 +113,134 @@ def reduce_block(D):
     return tuple(tuple(add(list(p), [0] + [2 * c for c in q])) for p, q in zip(reduce_block(D - 2), reduce_block(D - 3)))
 
 
-def ball(constants):
-    """bounds (C/1024 Y_n -+ s) u^(W-n) >= 0 as (letter index, sign, W, C); order: W = 1, 2; q, a, b; +, -"""
-    it = iter(constants)
-    return [(j, g, W, next(it)) for W in (1, 2) for j in (2, 3, 4) for g in (1, -1)]
+def bound(letter, sign, W, C, bits=10):
+    """( C(u) Y_n - sign * letter ) u^(W-n) >= 0,  C = {exponent: integer} in units of 2^-bits"""
+    L = [ZERO] * 5
+    L[1] = ({e + W: c for e, c in C.items() if c}, bits)
+    L['xyqab'.index(letter)] = ({W: -sign}, 0)
+    return ('%s%s@%d' % (letter, '+-'[sign < 0], W), None, L)
 
 
-STARTS = []                                                          # (state, Phi as function of e, n)
-for _a in (1, 2):
-    for _b in (1, 2):
-        for _c in (1, 2):
-            STARTS.append((triple(_a, _b, _c), (_a, _b, _c), _a + _b + _c))
+STARTS = [(triple(a, b, c), (a, b, c), a + b + c) for a in (1, 2) for b in (1, 2) for c in (1, 2)]
+
+
+def main_part(V, n):
+    """(L_x X_n + L_y Y_n) u^-n"""
+    r = ZERO
+    for L, p in zip(V[2], (X(n), Y(n))):
+        if L[0]:
+            r = ladd(r, lmul(L, laurent(p, -n)))
+    return r
 
 
 def holds_on_start(V, start):
     """exact; the first exchange contributes X_a X_b X_c X_e"""
     v, sizes, n = start
-    p = [DEN * c for c in mul(product(sizes), X(V[2]))]
-    for r, s in zip(V[1], v):
-        p = add(p, mul(r, s))
-    return prove(laurent(p, 8 - V[2] - n)[0]) is not None
+    r = laurent(mul(product(sizes), X(V[1])), 8 - V[1] - n) if V[1] is not None else ZERO
+    for L, p in zip(V[2], v):
+        if L[0] and p:
+            r = ladd(r, lmul(L, laurent(p, -n)))
+    return prove(r[0]) is not None
 
 
 # ---------- floating point: proposals for certificates ----------
-ROWS = list(range(14)) + [16, 19, 23, 28, 35, 45, 60, 90]
+ROWS = list(range(33)) + [35, 38, 42, 47, 53, 60, 70, 82, 97, 120, 150, 200, 300]
 NR = len(ROWS) + 1
+COARSE = [i for i, k in enumerate(ROWS) if k < 14 or k in (16, 19, 23, 28, 35, 47, 60, 97)] + [NR - 1]
+FINE = list(range(NR))
+LOW, HIGH = -160, 80
+FU = np.array([[_late(k, e) for k in ROWS] + [e * SQ3 ** (e - 1)] for e in range(LOW, HIGH)]).T   # u^e: damped
+# coefficients, then the slope at u = sqrt(3) (sign of the late coefficients)
+
+
+def _coef(L, shift=0):
+    if not L[0]:
+        return np.zeros(NR)
+    e = np.fromiter(L[0], dtype=int, count=len(L[0]))
+    return FU[:, e + shift - LOW] @ np.array([math.ldexp(v, -L[1]) for v in L[0].values()])
 
 
 @lru_cache(None)
-def _fu(e):
-    """damped coefficients of u^e, then the slope at u = sqrt(3) (sign of the late coefficients)"""
-    return np.array([_late(k, e) for k in ROWS] + [e * SQ3 ** (e - 1)])
+def _wpow(s):
+    return laurent([0] * s + [1], -3 * s)
 
 
-@lru_cache(None)
-def _binom(j):
-    return [math.comb(j, i) * (-1.) ** (j - i) / 2. ** j for i in range(j + 1)]
+@lru_cache(100000)
+def _cached(key):
+    V, n = _cached.table[key[0]], key[1]
+    return main_part(V, n)
 
 
-def _laur(p, e):
-    r = {}
-    for j, c in enumerate(p):
-        if c:
-            for i, b in enumerate(_binom(j)):
-                r[2 * i + e] = r.get(2 * i + e, 0) + c * b
-    return r
-
-
-def _coef(p, e):
-    return sum((v * _fu(g) for g, v in _laur(p, e).items()), np.zeros(NR))
+_cached.table = {}
 
 
 def _main(V, n):
-    return add(mul(V[1][0], X(n)), mul(V[1][1], Y(n)))
+    if V[0] not in _cached.table:
+        _cached.table[V[0]] = V
+    return _cached((V[0], n)) if _cached.table[V[0]] == V else main_part(V, n)
 
 
-def _program(t, H, B, ext, delta):
+def _program(t, H, B, ext, delta, rows, n0):
     """t = sum_h c_h(w) h + sum_e c_e(w) F(e) + sum_b m_b(u) b + residual(X_n, Y_n)"""
-    W, D = 8 - t[2], t[2]
-    var = [(i, s) for i, h in enumerate(H) for s in range(D // 2 + 1)
-           if all(len(p) + s <= len(q) for p, q in zip(reduce_block(h[2]), reduce_block(D)) if p)]
-    # w^s = z^s u^(-3s)
-    tl = [_laur([c / DEN for c in p], W) for p in t[1][2:]]
-    hl = [[_laur([0] * s + [c / DEN for c in p], 8 - H[i][2] - 3 * s) for p in H[i][1][2:]] for i, s in var]
-    every = [e for q in tl for e in q] + [e for h in hl for q in h for e in q]
+    D, var = t[1], []
+    if D is not None:
+        var = [(i, s) for i, h in enumerate(H) for s in range(D // 2 + 1)
+               if all(len(p) + s <= len(q) for p, q in zip(reduce_block(h[1]), reduce_block(D)) if p)]
+    hl = [[lmul(p, _wpow(s)) if p[0] and s else p for p in H[i][2]] for i, s in var]
+    every = [e for L in [t[2]] + hl for p in L[2:] for e in p[0]]
     lo, hi = (min(every), max(every)) if every else (0, 0)
-    bvar = [(i, e) for i, b in enumerate(B) for e in range(lo - ext - b[2], hi + 1 - b[2])]
+    bl = [[(j, e, math.ldexp(v, -b[2][j][1])) for j in (2, 3, 4) for e, v in b[2][j][0].items()] for b in B]
+    bvar = []
+    for i, terms in enumerate(bl):
+        low, high = min(e for _, e, _ in terms), max(e for _, e, _ in terms)
+        bvar += [(i, e) for e in range(lo - ext - low, max(hi + 1 - high, lo - low + 3))]
     nv, nb = len(var), len(bvar)
-    N = nv + 2 * nb
-    index = {}
-    eq = [[], [], []]
-    for c, h in enumerate(hl):
-        for j in range(3):
-            for g, v in h[j].items():
-                eq[0].append(index.setdefault((j, g), len(index)))
-                eq[1].append(c)
-                eq[2].append(v)
+    N, index, eq = nv + 2 * nb, {}, []
+    for c, L in enumerate(hl):
+        for j in (2, 3, 4):
+            for g, v in L[j][0].items():
+                eq.append((index.setdefault((j, g), len(index)), c, math.ldexp(v, -L[j][1])))
     for c, (i, e) in enumerate(bvar):
-        j, g, w, C = B[i]
-        for k, sg in ((0, 1), (nb, -1)):
-            eq[0].append(index.setdefault((j - 2, e + w), len(index)))
-            eq[1].append(nv + c + k)
-            eq[2].append(-g * sg)
-    beq = {}
-    for j in range(3):
-        for g, v in tl[j].items():
-            beq[index.setdefault((j, g), len(index))] = v
+        for j, g, v in bl[i]:
+            k = index.setdefault((j, e + g), len(index))
+            eq += [(k, nv + c, v), (k, nv + nb + c, -v)]
+    rhs = [(index.setdefault((j, g), len(index)), math.ldexp(v, -t[2][j][1])) for j in (2, 3, 4) for g, v in t[2][j][0].items()]
     Aeq, be = np.zeros((len(index), N)), np.zeros(len(index))
-    np.add.at(Aeq, (eq[0], eq[1]), eq[2])
-    for k, v in beq.items():
-        be[k] = v
+    for r, c, v in eq:
+        Aeq[r, c] += v
+    for r, v in rhs:
+        be[r] = v
     A, b = [], []
-    for e in range(3):                                               # coefficients of the multipliers of F(e)
-        q = reduce_block(D)[e]
-        M = np.zeros((len(q), N))
-        for c, (i, s) in enumerate(var):
-            for k, v in enumerate(reduce_block(H[i][2])[e]):
-                M[k + s, c] += v
-        A.append(M)
-        b.append(np.array(q, dtype=float))
-    for i in range(len(B)):                                          # multipliers of the ball
+    if D is not None:                                                # coefficients of the multipliers of F(e)
+        for e in range(3):
+            q = reduce_block(D)[e]
+            M = np.zeros((len(q), N))
+            for c, (i, s) in enumerate(var):
+                for k, v in enumerate(reduce_block(H[i][1])[e]):
+                    M[k + s, c] += v
+            A.append(M)
+            b.append(np.array(q, dtype=float))
+    be_ = np.array([e for _, e in bvar], dtype=int)
+    bi = np.array([i for i, _ in bvar], dtype=int)
+    for i in range(len(B)):                                          # multipliers of the bounds
+        M, c = np.zeros((NR, N)), np.flatnonzero(bi == i)
+        M[:, nv + c], M[:, nv + nb + c] = -FU[:, be_[c] - LOW], FU[:, be_[c] - LOW]
+        A.append(M[rows])
+        b.append(np.full(len(rows), -delta))
+    for n in (n0, n0 + 1, n0 + 2):                                   # residual
         M = np.zeros((NR, N))
-        for c, (k, e) in enumerate(bvar):
-            if k == i:
-                M[:, nv + c], M[:, nv + nb + c] = -_fu(e), _fu(e)
-        A.append(M)
-        b.append(np.full(NR, -delta))
-    for n in (N0, N0 + 1, N0 + 2):                                   # residual
-        M = np.zeros((NR, N))
         for c, (i, s) in enumerate(var):
-            M[:, c] = _coef([0] * s + [v / DEN for v in _main(H[i], n)], 8 - H[i][2] - n - 3 * s)
-        yl = _laur(Y(n), -n)
+            p = _main(H[i], n)
+            M[:, c] = _coef(lmul(p, _wpow(s)) if s and p[0] else p)
+        mains = [_main(x, n) for x in B]
         for c, (i, e) in enumerate(bvar):
-            v = sum(x * _fu(g + e + B[i][2]) for g, x in yl.items()) * B[i][3] / 1024
+            v = _coef(mains[i], e)
             M[:, nv + c], M[:, nv + nb + c] = v, -v
-        A.append(M)
-        b.append(_coef([v / DEN for v in _main(t, n)], W - n) - delta)
-    cost = np.r_[np.full(nv, 1e-3), np.ones(2 * nb)]
-    r = linprog(cost, A_ub=np.vstack(A), b_ub=np.concatenate(b), A_eq=Aeq, b_eq=be, bounds=(0, None), method='highs',
-                options={'time_limit': 20.})
+        use = rows if D is not None else rows[1:]                    # Y_n has no constant term
+        A.append(M[use])
+        b.append(_coef(main_part(t, n))[use] - delta)
+    r = linprog(np.r_[np.full(nv, 1e-3), np.ones(2 * nb)], A_ub=np.vstack(A), b_ub=np.concatenate(b), A_eq=Aeq, b_eq=be,
+                bounds=(0, None), method='highs', options={'time_limit': 20.})
     if r.status:
         return None
     m = [{} for _ in B]
@@ -242,56 +255,59 @@ def _program(t, H, B, ext, delta):
 BITS = 40
 
 
-def verify(t, B, hyps, m):
-    """Exact.  hyps = [(h, s, c)]: c / 2^BITS * w^s times h with c >= 0; m = ball multipliers {exponent: integer} / 2^BITS (everything but the Phi part in units of 1/DEN);
-    for each letter q, a, b the multiplier of the first bound is recomputed from the identity."""
-    D, W = t[2], 8 - t[2]
-    if any(c < 0 for _, _, c in hyps):
+def verify(t, B, hyps, m, n0=N0):
+    """Exact.  hyps = [(h, s, c)]: c / 2^BITS * w^s times h, c >= 0; m = multipliers of the bounds, {exponent: integer}
+    / 2^BITS; B may contain any functionals without F, but for each of q, a, b also a bound on this letter
+    alone; the multiplier of the first such bound is recomputed from the identity."""
+    D = t[1]
+    if any(c < 0 for _, _, c in hyps) or (D is None and hyps):
         return False
-    for e in range(3):                                               # Phi part: multipliers of F(e), polynomials in w
+    for e in range(3 if D is not None else 0):                       # multipliers of F(e), polynomials in w
         rest = [c << BITS for c in reduce_block(D)[e]]
         for h, s, c in hyps:
-            rest = add(rest, [0] * s + [c * v for v in reduce_block(h[2])[e]], -1)
+            rest = add(rest, [0] * s + [c * v for v in reduce_block(h[1])[e]], -1)
         if any(c < 0 for c in rest):
             return False
-
-    def part(p, h, s, c, n=0):
-        """c w^s p(z) u^(8-D_h-n)"""
-        q, k = laurent([0] * s + [c * v for v in p], 8 - h[2] - n - 3 * s)
-        return q, k + BITS
+    factor = [({e: v * c for e, v in _wpow(s)[0].items()}, _wpow(s)[1] + BITS) for _, s, c in hyps]
     m = [(dict(x), BITS) for x in m]
     for j in (2, 3, 4):
-        rest = laurent(t[1][j], W)
-        for h, s, c in hyps:
-            if h[1][j]:
-                rest = ladd(rest, part(h[1][j], h, s, c), -1)
-        idx = [i for i, b in enumerate(B) if b[0] == j]
-        for i in idx[1:]:                                            # the bound contains -g * letter * u^W_b
-            rest = ladd(rest, ({e + B[i][2]: v for e, v in m[i][0].items()}, m[i][1]), B[i][1])
-        i = idx[0]
-        m[i] = ({e - B[i][2]: -B[i][1] * v for e, v in rest[0].items()}, rest[1])
+        first = next(i for i, b in enumerate(B) if [k for k in (2, 3, 4) if b[2][k][0]] == [j] and len(b[2][j][0]) == 1)
+        rest = t[2][j]
+        for (h, _, _), f in zip(hyps, factor):
+            if h[2][j][0]:
+                rest = ladd(rest, lmul(f, h[2][j]), -1)
+        for i, b in enumerate(B):
+            if i != first and m[i][0] and b[2][j][0]:
+                rest = ladd(rest, lmul(m[i], b[2][j]), -1)
+        (W, c), = B[first][2][j][0].items()                          # this bound contains c * letter * u^W, c = +-1
+        assert c in (1, -1) and B[first][2][j][1] == 0
+        m[first] = ({e - W: c * v for e, v in rest[0].items()}, rest[1])
     if any(prove(x[0]) is None for x in m):
         return False
-    for n in (N0, N0 + 1, N0 + 2):
-        res = laurent(_main(t, n), W - n)
-        for h, s, c in hyps:
-            res = ladd(res, part(_main(h, n), h, s, c, n), -1)
+    for n in (n0, n0 + 1, n0 + 2):
+        res = main_part(t, n)
+        for (h, _, _), f in zip(hyps, factor):
+            p = main_part(h, n)
+            if p[0]:
+                res = ladd(res, lmul(f, p), -1)
         for b, x in zip(B, m):
-            y = laurent([b[3] * c for c in Y(n)], b[2] - n)
-            res = ladd(res, lmul(x, (y[0], y[1] + 10)), -1)
+            if x[0]:
+                res = ladd(res, lmul(x, main_part(b, n)), -1)
         if prove(res[0]) is None:
             return False
     return True
 
 
-def certify(t, H, B, deltas=(1e-4, 1e-6)):
-    """(True, names of the functionals used) if 'ball, F(e) >= 0 and all h >= 0 imply t >= 0' has been proved exactly"""
+def certify(t, H, B, deltas=(1e-4, 1e-6), exts=(3, 5), n0=N0):
+    """(True, names of the functionals used) if 'bounds B, F(e) >= 0 and all h >= 0 imply t >= 0'
+    has been proved exactly for all states with at least n0 leaves"""
     for delta in deltas:
-        for ext in (3, 5):
-            r = _program(t, H, B, ext, delta)
-            if r is None:
-                continue
-            hyps = [(h, s, math.floor(c * 2 ** BITS)) for h, s, c in r[0]]
-            if verify(t, B, hyps, [{e: round(v * DEN * 2 ** BITS) for e, v in x.items()} for x in r[1]]):
-                return True, [h[0] for h, _, _ in hyps]
+        for ext in exts:
+            for rows in (COARSE, FINE):
+                r = _program(t, H, B, ext, delta, rows, n0)
+                if r is None:
+                    break
+                hyps = [(h, s, math.floor(c * 2 ** BITS)) for h, s, c in r[0]]
+                if verify(t, B, hyps, [{e: round(v * 2 ** BITS) for e, v in x.items()} for x in r[1]], n0):
+                    return True, [h[0] for h, _, _ in hyps]
     return False, []
