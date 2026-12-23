@@ -1,0 +1,64 @@
+== region.py
+arms2.json 5075 edges and rays, 5663 dependent choices, shortest edge parameter 1.15e-07
+  102 facets, 1644 vertices (exact, all edges closed), 286 rays, 0 degenerate
+  smallest a: 0.001845, x ranges [(-0.0, 0.0), (-0.0001, 0.2266), (-0.0, 0.0), (-0.2227, 0.1194), (-0.13, 0.2696)]
+region3.json 2133 edges and rays, 3902 dependent choices, shortest edge parameter 2.40e-11
+  70 facets, 858 vertices (exact, all edges closed), 0 rays, 6 degenerate
+== arms.py
+distinct links with at most 2 blocks: 30
+rebuilt arms with n <= 8: {3: 1, 4: 2, 5: 8, 6: 21, 7: 67, 8: 190} 289
+first states with n >= 9: 7834, all in B, smallest gap 3.00e-01
+largest p(1,-1) and |A(1,-1)| in listed arms: 0.0 0.0
+B -> B: 9180 inequalities, exact at 1644 vertices each, smallest gap -0.00e+00
+== branching.py
+Lemma 2: 100 random branchings, whole pair minus single arms equals Phi, exact
+kind 0: 7222633237 triples, smallest value 0.003644, rounding <= 1.8e-07, parity box <= 0.000308, F >= 0.003336   (3 s)
+kind 1: 7222633237 triples, smallest value 0.033549, rounding <= 1.0e-07, parity box <= 0.000881, F >= 0.032667   (3 s)
+kind 2: 7222633237 triples, smallest value 0.013641, rounding <= 1.4e-07, parity box <= 0.000420, F >= 0.013220   (3 s)
+kind 3: 7222633237 triples, smallest value 0.026164, rounding <= 1.2e-07, parity box <= 0.000661, F >= 0.025503   (3 s)
+== branching.py control (accounts set to 0)
+Lemma 2: 100 random branchings, whole pair minus single arms equals Phi, exact
+kind 0: 7222633237 triples, smallest value -0.081045, rounding <= 1.8e-07, parity box <= 0.000308, F >= -0.081353   (3 s)
+kind 1: 7222633237 triples, smallest value -0.058189, rounding <= 1.0e-07, parity box <= 0.000881, F >= -0.059071   (3 s)
+kind 2: 7222633237 triples, smallest value -0.073722, rounding <= 1.4e-07, parity box <= 0.000420, F >= -0.074142   (3 s)
+kind 3: 7222633237 triples, smallest value -0.063903, rounding <= 1.2e-07, parity box <= 0.000661, F >= -0.064564   (3 s)
+== contraction.py
+links: 1677 distinct maps: 657
+R -> R: smallest s - max = 2.053e-03 (proof needs 5e-8)
+rho = 5.00e-12 (Euclid), diameter of R = 0.760, kappa = 1 - 1.32e-11
+largest spectral radius of a single link: 0.7500
+random products of 2 to 4 links: rate at most 0.5739
+states with n <= 8: {1: 1, 2: 1, 3: 2, 4: 5, 5: 13, 6: 54, 7: 222, 8: 901}
+f >= (d = 1..5, times 1e4): [-3.182, -3.182, 5.529, 2.275, 4.476]  FIRST 12.044
+== misc.py
+Theorem 4: 60 random pairs with branchings and pieces with up to five arms, up to 97 leaves, exact
+block recursion F(d) = 3/4 F(d-2) + 1/4 F(d-3): exact for 20 pairs, d = 4..9
+one swap, no branching, blocks (2, 2, 2, 2) : e = 0.0000
+one swap, no branching, blocks (1, 1, 1, 1) : e = 1.3333
+one swap, no branching, blocks (2, 2, 2, 3) : e = 0.3333
+one swap, no branching, blocks (2, 2, 2, 60) : e = 0.2222
+balanced families with up to 62 branchings: smallest e = 0.2187, tips (2, 2, 2), between branchings 1 x free pieces with block 2, 62 branchings, n = 636
+== hunt.py
+60 random pairs with one or two branchings, up to 17 leaves: tables agree with direct counting, 0 s
+one branching, all triples of the 32 arms with at most 6 leaves: smallest e = 0.2411 at n = 18 (free vertex), 0 s
+one branching, all triples of the 285 arms with at most 8 leaves: smallest e = 0.2222 at n = 24 (free vertex), 4 s
+hill climbing,  1 branchings, at least  0 pieces between them: e = 0.2201 (n = 40, 3 groups)
+     (('j', 0, ('l', 1, ('l', 1, ('l', 1, ('l', 1, ('l', 34, ('b', 2)))))), ('l', 1, ('l', 1, ('l', 1, ('l', 34, ('b', 2)))))), ('l', 1, ('l', 1, ('l', 1, ('l', 1, ('l', 34, ('b', 2)))))))
+hill climbing,  1 branchings, at least  0 pieces between them: e = 0.6399 (n = 817, 195 groups)
+hill climbing,  2 branchings, at least  0 pieces between them: e = 0.2195 (n = 50, 4 groups)
+hill climbing,  2 branchings, at least  4 pieces between them: e = 0.3530 (n = 53, 5 groups)
+hill climbing,  2 branchings, at least 12 pieces between them: e = 0.5535 (n = 663, 165 groups)
+hill climbing,  3 branchings, at least  0 pieces between them: e = 0.2201 (n = 56, 5 groups)
+hill climbing,  3 branchings, at least  6 pieces between them: e = 0.6175 (n = 723, 170 groups)
+hill climbing,  5 branchings, at least  0 pieces between them: e = 0.6226 (n = 600, 147 groups)
+hill climbing,  5 branchings, at least  6 pieces between them: e = 0.6987 (n = 1113, 264 groups)
+hill climbing, 10 branchings, at least  0 pieces between them: e = 0.6124 (n = 722, 168 groups)
+hill climbing, 10 branchings, at least  4 pieces between them: e = 0.7492 (n = 1437, 353 groups)
+58 s
+== literal.py
+pairs by number of branchings: {0: 29024, 1: 3224, 2: 6}
+  0 branchings: smallest e = 0.6929 at n = 13
+  1 branchings: smallest e = 0.8320 at n = 13
+  2 branchings: smallest e = 1.1088 at n = 13
+== control: B shrunk by 3 percent must be rejected
+AssertionError: (9, (0, Fraction(57, 256), 0, Fraction(-39, 
