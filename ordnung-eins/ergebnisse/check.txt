@@ -1,0 +1,6 @@
+n = 5: 1 shapes of T, 15 trees S, smallest F_1 = 3
+n = 6: 2 shapes of T, 105 trees S, smallest F_1 = 2
+n = 7: 2 shapes of T, 945 trees S, smallest F_1 = 1
+formula for F_1 agrees with the definition on 30 random pairs
+pair (2,2,2,2): F_1 = 0
+9946 random pairs, every step holds; smallest F_1 by n: [(8, 0), (9, 1), (10, 2), (11, 3), (12, 4), (14, 6), (17, 9), (22, 14), (30, 22)]
