@@ -142,4 +142,4 @@ python3 huntb.py 4 30 3 40 5                                # zusammengesetzte B
 ```
 Ausgaben in `ergebnisse/`. Suchen laufen auf Zeit, ihre Zahlen schwanken. Die C++-Programme rechnen die Vorsprünge exakt, die Reihen in Gleitkomma (long double).
 
-**Quellen:** nur dieses Repo (`../jede-kirsche/`, `../gemeinsame-kirsche/`, `../viele-tausche/`, `../versuche/`). Ob Q oder der Dreierschritt in der Literatur stehen, wurde nicht gesucht. Aus fremden Repos ist nichts übernommen.
+**Quellen:** nur dieses Repo (`../jede-kirsche/`, `../gemeinsame-kirsche/`, `../viele-tausche/`, `../versuche/`). Ob Q oder der Dreierschritt in der Literatur stehen, wurde für diesen Bericht nicht gesucht. **Nachtrag vom 23.12.2026** (Literaturwache Runde 11, `../literatur/2026-12-23-literaturwache-runde-11.md`): In niedrigster Ordnung (z = 0) sind die Gewichte von Q genau viermal die Gewichte w_ext aus Waddell, „BME-like Quartet Weights for Phylogenetic Trees“ (arXiv 2609.00614, September 2026). Der Schriftführer hat das an 60 zufälligen Paaren mit 5 bis 10 Blättern exakt nachgerechnet. Für z ≠ 0 hat die Literaturwache keinen Vorläufer gefunden. Aus fremden Repos ist nichts übernommen.
