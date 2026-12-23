@@ -295,7 +295,7 @@ theorem exists_lead_eq {T' S' : PhyloTree {z : X // z ≠ i ∧ z ≠ j}} {p : T
       ext1 z; simp [pair, or_comm]
     intro t t' htt
     refine hL3 t t' htt ?_
-    fin_cases t <;> fin_cases t' <;> first | exact absurd rfl htt | skip
+    fin_cases t <;> fin_cases t' <;> try exact absurd rfl htt
     exacts [h01, by rw [sym]; exact h20, by rw [sym]; exact h01, by rw [sym]; exact h21, h20, h21]
   -- the sum for given states of `i` and `j`
   have part : ∀ a b : Bool, ∑ f : {z : X // z ≠ i ∧ z ≠ j} → Bool,
