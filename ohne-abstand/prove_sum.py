@@ -57,8 +57,11 @@ def job(V):
     if key(V) in MEMBERS:
         return 'member'
     near = sorted((h for h in CONDITIONS if h[1] <= V[1] + 2), key=lambda h: (h[1] > V[1], -h[1]))
-    for hyps in (near[:30], near):
+    for hyps in (near[:30], near, near[:15], near[:50]):
         if certify(V, hyps, INNER, deltas=(1e-4, 1e-6), exts=(3, 5))[0]:
+            return 'certificate'
+    for hyps in (near[:30], near, near[:15], near[:50]):                 # rarely needed
+        if certify(V, hyps, INNER, deltas=(1e-3, 1e-5, 1e-7), exts=(2, 3, 4))[0]:
             return 'certificate'
     return 'OPEN ' + V[0]
 

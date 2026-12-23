@@ -16,13 +16,13 @@ Eine Kante aus K *belegt* ihre Ecken auf W, bei (iii) die benachbarte Ecke von W
 
 Die Voraussetzungen sind die von Satz A aus VT, nur ohne den Mindestabstand (dort zwei freie Ecken, in GR, Satz D, eine). Auf W darf zum Beispiel jede zweite Kante getauscht werden, für beliebig lange Wege. Die Bäume, die an W hängen, sind beliebig groß und beliebig geformt.
 
-**Satz G (Ketten als Gruppen).** Satz C aus GR gilt auch, wenn unter den Gruppen beliebig lange *Ketten* sind. Eine Kette ist ein Stück eines Weges W mit Tauschen vom Typ (i) bis (iii), keine Ecke doppelt belegt, von dem aus **nur die beiden Enden** zu weiteren Umbauten führen. Alle anderen Gruppen haben höchstens acht Arme. Zwischen zwei benachbarten Ereignissen (Gruppen, Ketten, Verzweigungen) liegen mindestens G freie Ecken, G das größere der beiden G(m) aus GR, eine Kette zählt mit 46. 79 genügen immer.
+**Satz G (Ketten als Gruppen).** Satz C aus GR gilt auch, wenn unter den Gruppen beliebig lange *Ketten* sind. Eine Kette ist ein Stück eines Weges W mit Tauschen vom Typ (i) bis (iii), keine Ecke doppelt belegt, von dem aus **nur die beiden Enden** zu weiteren Umbauten führen. Alle anderen Gruppen haben höchstens acht Arme. Zwischen zwei benachbarten Ereignissen (Gruppen, Ketten, Verzweigungen) liegen mindestens **95** freie Ecken. Dann gilt [z^k]Δ > 0 für alle k ≥ 1 mit n ≥ 3k + 3.
 
-Einzelne Tausche mit kleinerem Abstand, die in GR eigens erlaubt waren, sind hier einfach eine Kette.
+Einzelne Tausche mit kleinerem Abstand, die in GR eigens erlaubt waren, sind hier einfach eine Kette. Die 95 ist nicht optimiert.
 
 ## 2. Warum man die Summe mitführen muss
 
-In VT und GR ist F eine Summe von Beiträgen, einer je Tausch, und jeder Beitrag war einzeln ≥ 0. Ohne Abstand ist das falsch: Von den 169 Wörtern aus zwei Tauschen, die auf den ersten Tausch zwischen drei Blättern folgen, haben 3 einen negativen Beitrag (`selftest.py`). Man muss ihn mit den Beiträgen davor verrechnen.
+In VT und GR ist F eine Summe von Beiträgen, einer je Tausch, und jeder Beitrag war einzeln ≥ 0. Ohne Abstand ist das falsch: Von den 169 Wörtern aus zwei Tauschen, die auf den ersten Tausch zwischen drei Blättern folgen, haben 3 einen negativen Beitrag (abgeschlossen mit zwei Blättern, `selftest.py`). Man muss ihn mit den Beiträgen davor verrechnen.
 
 **Erweiterter Zustand.** Ein gewurzeltes Paar (T', S') mit n Blättern sei aus T durch Tausche entlang W entstanden. Zusätzlich zu (x, y, q, a, b) merken wir uns
 
@@ -80,7 +80,20 @@ genannt OUTER, MIDDLE und INNER, nacheinander enger. Wichtig ist die Form von C(
 2. Sonst sucht man für jeden Buchstaben l' davor einen Beleg für „h nach l' und l“, und so weiter.
 3. Jedes Wort ohne Beleg kann auch die ganze Vorgeschichte sein. Dafür wird h auf allen acht Startzuständen exakt nachgerechnet.
 
-@BALLTABLE@
+Belege / Wörter ohne Beleg, die verlängert werden:
+
+| Länge | OUTER | MIDDLE | INNER |
+|---|---|---|---|
+| 1 | 100 / 80 | 99 / 81 | 103 / 77 |
+| 2 | 1.092 / 108 | 1.098 / 117 | 1.011 / 144 |
+| 3 | 1.597 / 23 | 1.713 / 42 | 2.118 / 42 |
+| 4 | 344 / 1 | 619 / 11 | 617 / 13 |
+| 5 | 15 / 0 | 163 / 2 | 189 / 6 |
+| 6 |  | 29 / 1 | 83 / 7 |
+| 7 |  | 15 / 0 | 104 / 1 |
+| 8 |  |  | 15 / 0 |
+
+Schritt 3 gelingt für alle 756 Wörter ohne Beleg, auf den Startzuständen und (für Satz G) auch aus K/169. ∎
 
 ## 5. Beweis von Satz F
 
@@ -90,7 +103,7 @@ genannt OUTER, MIDDLE und INNER, nacheinander enger. Wichtig ist die Form von C(
 - Auf den acht Startzuständen gelten alle 72 Bedingungen (exakt nachgerechnet).
 - Für jede der 72 Bedingungen h und jeden Buchstaben l ist „h nach l“ entweder selbst eine der 69, oder ein reines F(D), oder es gibt einen Beleg aus den 72 Bedingungen und INNER für den Zustand vor l.
 
-@SUMTABLE@
+Von den 1.080 Fällen (72 Bedingungen, 15 Buchstaben) sind 15 ein reines F(D), 44 stehen selbst in der Liste, für 1.021 gibt es einen Beleg. Offen bleibt keiner. ∎
 
 **Echt positiv.** Für n ≥ 3 hat X_nu^{2−n} positive Koeffizienten (VT, Abschnitt 4). Für e = 1, 2 und jeden der 13 Tausche l gibt es sogar einen Beleg für
 
@@ -100,7 +113,7 @@ Also hat F(e), e = 1, 2, nach jedem Wort, das mit einem Tausch endet, nur positi
 
 *Schluss.* Wähle ein Ende von W als Wurzel und gehe W entlang. Was hinter dem letzten Tausch kommt, ist ein gemeinsamer Block. Haben alle Blöcke Größe 1 oder 2, ist F(T,S) = F(e), e ∈ {1, 2}, nach einem Wort, das leer ist oder mit einem Tausch endet. Ist es leer, ist F = X̂_aX̂_bX̂_cX̂_e, positiv außer bei (2,2,2,2). Sonst ist F eben als positiv gezeigt. Größere Blöcke: wie im Beweis von Satz 2 in VT. In (1) hat der erste Summand (Größe d − 2 ≥ 1, alle Tausche bleiben wirksam) nach Induktion positive Koeffizienten, und der zweite ist ≥ 0. Gehört der erste zu (2,2,2,2), ist F = 1 + 2wu, auch positiv. Damit gilt P⁺ für alle Paare aus Satz F außer (2,2,2,2), und nach Satz 1 aus VT folgt [z^k]Δ > 0 für n ≥ 3k + 3. Bei (2,2,2,2) ist nur k = 1 im Bereich, [z¹]Δ = 2. ∎
 
-**Wie die Liste entstanden ist** (`conditions.py`, gehört nicht zum Beweis). Man beginnt mit F(0), F(1), F(2) ≥ 0 und nimmt jede Folgebedingung „h nach l“ hinzu, für die es noch keinen Beleg gibt. So wächst die Liste endlos. Zwei Dinge machen sie endlich: Nach jedem Tausch verlangt man etwas mehr, nämlich die Bedingung mit 5/4-facher Störung (q, a, b), dann folgen viele spätere von selbst. Und die Schranken INNER müssen bei w¹ fast genau sein. In der Datei steht zum Beispiel `2 [A22 [N222 F0]]` für: „F(0) nach N222, Störung mal 5/4, nach A22, Störung mal 5/4, nach Block 2“.
+**Wie die Liste entstanden ist** (`conditions.py`, gehört nicht zum Beweis). Man beginnt mit F(0), F(1), F(2) ≥ 0 und nimmt jede Folgebedingung „h nach l“ hinzu, für die es noch keinen Beleg gibt. So wächst die Liste endlos. Zwei Dinge machen sie endlich: Nach jedem Tausch verlangt man etwas mehr, nämlich die Bedingung mit 5/4-facher Störung (q, a, b), dann folgen viele spätere von selbst. Und die Schranken INNER müssen bei w¹ fast genau sein. In der Datei steht zum Beispiel `2 [A22 [N222 F0]]` für: „F(0) nach N222, Störung mal 5/4, nach A22, Störung mal 5/4, nach Block 2“. Auf dem Weg kommt also zuerst der Block, dann A22, dann N222.
 
 ## 6. Beweis von Satz G
 
@@ -110,11 +123,13 @@ Es gilt alles aus GR, Abschnitt 3 bis 7. Zu ergänzen sind drei Dinge über Kett
 
 F_j sei die Summe der Beiträge aller Tausche der Kette j. Der Rest hinter der Kette ist in U_j noch unverändert, also ein Block. Wird die Kette mit einem Zustand U betreten, ist F_j das F(e) aus Abschnitt 2, nur beginnt die Summe mit Φ = 0 im Zustand U statt mit einem Startzustand.
 - Ist U ein Block (erste Gruppe), ist das Satz F, F_j ist positiv.
-- Sonst liegt U hinter mindestens 46 freien Ecken in K/22 und hat mindestens fünf Blätter. Dann gelten alle 36 Schranken und alle 69 Bedingungen schon für U mit Φ = 0 (je ein Beleg aus K/22, `prove_ball.py` und `prove_gap.py`), und F(e) = 0 ≥ 0. Die Induktionen aus Abschnitt 4 und 5 laufen von da an gleich weiter. In Abschnitt 4 kommt in Schritt 3 für jedes Wort ohne Beleg ein Beleg aus K/22 dazu. Also ist F_j ≥ 0.
+- Sonst liegt U hinter mindestens 95 freien Ecken und hat mindestens fünf Blätter. Dann liegt U in K/169, siehe (b). Daraus folgen alle 36 Schranken und alle 69 Bedingungen schon für U mit Φ = 0 (je ein Beleg, `prove_ball.py` und `prove_gap.py`), und F(e) = 0 ≥ 0. Die Induktionen aus Abschnitt 4 und 5 laufen von da an gleich weiter. In Abschnitt 4 kommt in Schritt 3 für jedes Wort ohne Beleg ein Beleg aus K/169 dazu. Also ist F_j ≥ 0.
 
-**(b) Hinter einer Kette.** Der Zustand erfüllt INNER. Sechs Blöcke führen von dort in K (`prove_gap.py`, 336 Belege), vier Achterschritte dann in (9/25)⁴·K ⊂ K/22. Das sind 38 ≤ 46 Blöcke. Überzählige Blöcke fügt man vor den Achterschritten ein (2 oder 3 Blöcke führen K in sich, einen einzelnen nimmt man als 9 statt 8), alles nach VT.
+K/22 wie in GR genügt hier nicht: Vier der zwölf Schranken in OUTER verlangen bei w¹ fast genau 0, dafür ist K/22 zu groß.
 
-**(c) U_j.** Wie in GR, Abschnitt 7: In U_j fehlen höchstens ganze Gruppen oder Ketten, dann werden die Lücken nur länger. Alle Zustände, die in eine Gruppe, Kette oder Verzweigung hineinlaufen, liegen in K/22 oder sind Blöcke.
+**(b) Hinter 95 freien Ecken liegt der Zustand in K/169.** Nach einer Gruppe mit bis zu acht Armen oder einer Verzweigung führen 79 Blöcke in K/22 (GR, Abschnitt 4). Dort dürfen dafür alle veränderten Arme in K/22 liegen, also erst recht in K/169. Zwei Achterschritte mehr führen in (9/25)²·K/22 ⊂ K/169, zusammen 95. Nach einer Kette erfüllt der Zustand INNER. Sechs Blöcke führen von dort in K (`prove_gap.py`, 336 Belege), sechs Achterschritte dann in (9/25)⁶·K ⊂ K/169, zusammen 54. Überzählige Blöcke fügt man vor den Achterschritten ein (2 oder 3 Blöcke führen K in sich, einen einzelnen nimmt man als 9 statt 8), alles nach VT und GR.
+
+**(c) U_j.** Wie in GR, Abschnitt 7: In U_j fehlen höchstens ganze Gruppen oder Ketten, dann werden die Lücken nur länger. Alle Zustände, die in eine Gruppe, Kette oder Verzweigung hineinlaufen, liegen in K/169 oder sind Blöcke. Für die Gruppen mit höchstens acht Armen reicht nach GR sogar K/11.
 
 Die erste Gruppe trägt etwas echt Positives bei (P⁺ bis acht Blöcke oder Satz F), alle anderen ≥ 0. Ist die erste (2,2,2,2), gibt es keine weitere. ∎
 
@@ -141,8 +156,8 @@ Python 3 mit numpy und scipy (gerechnet mit numpy 2.5.3, scipy 1.18.1), 4 Kerne.
 cd ohne-abstand
 export OPENBLAS_NUM_THREADS=1
 python3 selftest.py
-python3 prove_ball.py        # Abschnitt 4, @TB@ (oder einzeln: prove_ball.py 1, 2, 3)
-python3 prove_sum.py         # Abschnitt 5, @TS@
+python3 prove_ball.py        # Abschnitt 4, 8 Minuten (oder einzeln: prove_ball.py 1, 2, 3)
+python3 prove_sum.py         # Abschnitt 5, 2 bis 3 Minuten
 python3 prove_gap.py         # Abschnitt 6, eine halbe Minute
 python3 conditions.py 1500   # sucht die Liste neu, gehört nicht zum Beweis, gut 5 Minuten
 ```

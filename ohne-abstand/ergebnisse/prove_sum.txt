@@ -1,1 +1,4 @@
 69 conditions, 15 letters; on the start states: ok
+conditions after one letter: 1080 cases, 15 trivial, 44 members, 1021 certificates, 0 open []
+strict form: 26 cases, 0 trivial, 0 members, 26 certificates, 0 open []
+ALL PROVED

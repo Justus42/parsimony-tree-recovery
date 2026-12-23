@@ -56,4 +56,4 @@ OUTER, MIDDLE, INNER = ([bound(*b) for b in ball] for ball in (OUTER, MIDDLE, IN
 with open(os.path.join(HERE, '..', 'viele-tausche', 'ergebnisse', 'constants.json')) as _f:
     _K = json.load(_f)                  # the ball K of viele-tausche/BEWEIS.md, section 5: (letter, sign, 'Y', W, C)
 K = [bound(s, g, W, {0: c}) for s, g, _, W, c in _K]
-K22 = [bound(s, g, W, {0: math.ceil(c * 1024 / 22)}, 20) for s, g, _, W, c in _K]      # contains K/22
+K_SMALL = [bound(s, g, W, {0: math.ceil(c * 1024 / 169)}, 20) for s, g, _, W, c in _K]      # contains K/169

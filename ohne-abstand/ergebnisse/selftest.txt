@@ -1,0 +1,8 @@
+60 pairs: sum formula against counting all colourings: ok
+the same pairs: F(e) pulled back through the letters: ok
+the same pairs: [z^k] Delta > 0 for n >= 3k+3 (129 values): ok
+control: 3 of 169 words of two exchanges have a negative single summand; 102 negative coefficients of the 60 pairs outside n >= 3k+3: ok
+150 long words of adjacent exchanges: 6000 coefficients of F(e), 0 not positive: ok
+control: a third of the bounds OUTER: 5 of 12 false on the start states, 107 of 180 steps rejected: ok
+control: P >= 0 after one letter: false for 1 letters, "proved" for none of these: ok
+ALL OK
