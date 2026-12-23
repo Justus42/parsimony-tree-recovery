@@ -68,7 +68,7 @@ Nach dem Satz von Darroch (Fassung in Tang, Tang, arXiv:1908.10024) gilt für ih
     X_a'(1)/X_a(1) = a/3 − 4/9 − ε_a,   ε_a = (a/3)·(−1)^a/(2^a − (−1)^a),
 
 also μ = n/3 − 8/9 − ε_a − ε_b. Wegen k ≤ n/3 − 1 genügt ε_a + ε_b ≤ 1/9.
-Es ist ε_1 = ε_3 = −1/9, ε_a < 0 für ungerade a, ε_2 = 2/9, ε_4 = 4/45, ε_6 = 2/63, und für gerade a ≥ 8 ist ε_a ≤ 8/765. Das genügt für alle a, b ≠ 2 außer (4,4) und (4,6). Dort ist μ > 1,6 bei k ≤ 1 und μ > 2,3 bei k ≤ 2, also auch μ ≥ k.
+Es ist ε_1 = ε_3 = −1/9, ε_a < 0 für ungerade a, ε_2 = 2/9, ε_4 = 4/45, ε_6 = 2/63, und für gerade a ≥ 8 ist ε_a ≤ 8/765. Das genügt für alle a, b ≠ 2 außer (4,4) und (4,6). Dort ist μ = 1,6 bei k ≤ 1 und μ > 2,3 bei k ≤ 2, also auch μ ≥ k.
 Sei a = 2, m = n − 2 = b ≥ 3k + 1. Dann ist c_k/c_{k−1} = 2(m−2k+1)(m−2k)/(k(m−k)). Größer als 1 heißt h(m) = 2m² − (9k−2)m + 9k² − 4k > 0. Es ist h(3k+1) = 5k + 4 > 0, und h wächst für m ≥ 3k + 1. ∎
 (Kontrolle: Formel für alle Baumformen mit 6 bis 13 Blättern, alle Äste und alle k exakt bestätigt, `ergebnisse/s_gleich_t.txt`. Den Wortlaut von Darrochs Satz kenne ich nur aus einer Suchzusammenfassung der genannten Übersicht, ein Prüfer sollte ihn nachlesen.)
 
@@ -98,7 +98,7 @@ Kleinster Überschuss, wenn man über S nur die genannten Eigenschaften benutzt.
 | n = 18, k = 5, `bal18` | −80,1 (früherer Bericht) | −6,06 | **+0,0026** |
 | n = 24, k = 7, drei Achterblöcke | −8082 | −483 | kein Ergebnis (nach 27 Minuten abgebrochen) |
 
-Die Werte für n = 18 stimmen mit dem früheren, geprüften Bericht überein, das ist die Kontrolle des neuen Programms. Es arbeitet nur mit Vertretern der Symmetrieklassen und kommt deshalb bis n = 24.
+Die Werte für n = 18 stimmen mit dem früheren, gegengelesenen Bericht überein, das ist die Kontrolle des neuen Programms. Es arbeitet nur mit Vertretern der Symmetrieklassen und kommt deshalb bis n = 24.
 Negative Zahlen heißen nur: Diese Eigenschaften reichen nicht. Es ist kein Gegenbeispiel zur Vermutung.
 Belegt ist damit: „Ein Blatt weglassen“ genügt bei n = 24 nicht. **Ob „zwei Blätter weglassen“ dort genügt, ist offen**, die Rechnung wurde nicht fertig.
 Eine Induktion innerhalb der Klasse müsste die Liste der Eigenschaften also mindestens so weit mitführen, wie es n verlangt. Ob die Liste mit n wirklich immer weiter wächst (Hauptsorge aus dem früheren Bericht), ist weder gezeigt noch widerlegt.
