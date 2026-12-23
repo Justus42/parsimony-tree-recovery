@@ -42,11 +42,27 @@ Sei r die Zahl der Kanten von T, die S nicht hat. Getestet ist die einfachste so
 
 Nötig wäre mindestens 1, in hohen Ordnungen sogar etwa 4/3, denn so wächst F dort je zwei Blätter. Ein Schritt kann also etwa ein Fünftel des Vorsprungs je Unterschied verlieren. Gerechnet mit Gleitkomma über alle Merkmale, T in jeder Form. Ausgeschlossen ist damit nur dieser Schritt mit diesem r, **nicht** die Ungleichung selbst: F_j/r war in allen Fällen positiv. Mit dem Faktor von n statt von n − 2 geht es auch in Ordnung 1 nicht: In der Familie „eine Kirsche an die andere gehängt“ (Pull Request 127, n = 12 bis 40) ist F_1 = 2F_0, der Vorsprung je Unterschied bleibt also beschränkt, während er bei einem Nachbartausch mit n wächst.
 
-## 3. Was bleibt
+## 3. Offener Ansatz: Gemittelt über die Blätter ist die Störung klein
 
-- Das wahre W ist im Mittel über die Blätter klein: in den 16 gerechneten Paaren positiv, aber höchstens 14 % des Vorsprungs, mal n genommen etwa das 0,4- bis 2-Fache. **Gemittelt** scheint die Störung also harmlos zu sein, anders als an einer einzelnen Stelle. Das sind 16 Paare, kein Beleg.
-- Wer hier weitermacht, braucht eine Schranke der Form Σ_y W_y ≤ C·(Vorsprung), die für S = T null ist. Lemma 1 und 2 geben sie nicht, und einen Weg dorthin habe ich nicht.
-- Auch mit so einer Schranke fehlte noch der Schritt von festem k auf die Koeffizienten von F. Am Rand führt das Weglassen eines Blatts aus dem Bereich n ≥ 3k + 3 hinaus.
+**Status: Beobachtung an 16 Paaren, weder bewiesen noch ein Beleg.** Je Zeile die vier Paare aus `level.txt` (ein Nachbartausch an zufälligem T und an einer Raupe, zufällig vertauschte Blätter bei zufälligem T und bei einer Raupe):
+
+| n, k | Startwert | W geteilt durch Vorsprung | dasselbe mal n |
+|---|---|---|---|
+| 12, 3 | 1 | 0,092 · 0,054 · 0,035 · 0,042 | 1,1 · 0,65 · 0,43 · 0,51 |
+| 12, 3 | 2 | 0,065 · 0,054 · 0,046 · 0,039 | 0,78 · 0,65 · 0,56 · 0,46 |
+| 15, 4 | 1 | 0,137 · 0,055 · 0,057 · 0,049 | 2,06 · 0,82 · 0,86 · 0,74 |
+| 18, 5 | 1 | 0,031 · 0,080 · 0,048 · 0,048 | 0,56 · 1,44 · 0,87 · 0,87 |
+
+W ist hier der Mittelwert von W_y über alle n Blätter. Er war immer positiv und höchstens 14 % des Vorsprungs, unter dem Viertel, das nach der Skizze bezahlbar wäre. An einer einzelnen Stelle kann die Störung dagegen beliebig groß werden (Satz 4 in `../zusammenfuegen/`). Die Zahlen lassen die Frage zu:
+
+> **Frage (offen).** Gibt es eine feste Zahl C mit Σ_y W_y ≤ C·(Vorsprung auf Stufe k) für alle Paare T ≠ S, alle n ≥ 3k + 3?
+
+**Was für eine echte Abschätzung fehlt:**
+
+1. *Eine Schranke, die für S = T null ist.* Lemma 1 und 2 sind das nicht. Man müsste die unentschiedenen Stellen von S und T miteinander vergleichen, nicht S mit dem schlimmsten Baum. Einen Weg dorthin habe ich nicht.
+2. *Mehr Daten, bevor man daran arbeitet.* Gerechnet sind nur n ≤ 18, nur der Rand n = 3k + 3 und nur zwei Arten von S. Eine gezielte Suche nach großem Σ_y W_y/Vorsprung gab es nicht. Der größte Wert, 2,06, stammt von einem gewöhnlichen Nachbartausch, die Schranke könnte also leicht fallen.
+3. *Der Schritt zu P⁺.* Gemessen ist die Störung bei festem k, nicht in den Koeffizienten von F. Am Rand führt das Weglassen eines Blatts aus dem Bereich n ≥ 3k + 3 hinaus, und für ein einzelnes Blatt ist kein Schritt F(T,S) ⪰ F(T−y,S−y) bekannt. Man bräuchte dieselbe Abschätzung für Br aus Satz 2, gemittelt über Kirschen, in jeder Ordnung.
+4. *Genug Blätter zum Mitteln.* Über Kirschen statt über Blätter gemittelt (J_Σ) kann der Vorteil verschwinden, denn T kann nur zwei Kirschen haben. Das ist nicht gerechnet.
 
 ## Wiederholen
 
