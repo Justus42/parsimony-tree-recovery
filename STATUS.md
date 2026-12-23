@@ -1,6 +1,6 @@
 # Status
 
-Eine Bildschirmseite, führt der Koordinator. Stand 23.12.2026, Stufe 3, Runde 9 von 15 ist zu Ende. Das Projekt wartet auf eine Entscheidung von Justus (siehe unten). Voraussetzungen, Belege und Urteile zu jedem Punkt: `STATUS-EINZELHEITEN.md`.
+Eine Bildschirmseite, führt der Koordinator. Stand 23.12.2026, Stufe 3, Runde 10 von 15 läuft. Voraussetzungen, Belege und Urteile zu jedem Punkt: `STATUS-EINZELHEITEN.md`.
 
 Die Vermutung: Ist n ≥ 3k + 3, dann gewinnt der richtige Baum T gegen jeden anderen Baum (n Blätter, Merkmale mit genau k Änderungen). **Sie ist im Ganzen offen.** Kein Mathematiker hat etwas hier geprüft.
 
@@ -39,8 +39,8 @@ Die Vermutung: Ist n ≥ 3k + 3, dann gewinnt der richtige Baum T gegen jeden an
 
 ## Nächster Schritt
 
-- **Das Projekt wartet auf Justus:** Runde 9 brachte als einzigen geprüften Baustein den Satz „aus J★ folgt die ganze Vermutung“. Das ist nur ein Wenn-dann-Satz, die Vermutung ist damit nicht bewiesen. Zählt er als geprüfter Fortschritt? Wenn nein, sind es 4 von 4 Runden ohne Fortschritt, und das Projekt hält nach Protokoll, Abschnitt 6, an. Wenn ja, kann Runde 10 beginnen. Bis zur Antwort beginnt keine neue Runde.
+- **Runde 10 läuft** seit 23.12.2026, 18:15 Uhr, spätestens bis 00:15 Uhr. Fünf Aufträge bisher: ein Beweisversuch zu J★ mit Opus 5.5, drei Moonshots (Methoden aus anderen Gebieten, die Frage neu denken, unkonventionelle Wege) und eine Lageanalyse. So hat Justus es am 23.12.2026 um 18:12 Uhr entschieden: mit J★ weitermachen, dazu mehrere Moonshots.
 - **Was von den Wegen übrig ist:** J★ und J_S★ sind offen. V, N und K (wie aufgeschrieben) sind gefallen. M und M★ sind nicht bewiesen.
 - Runde 9 dauerte am 23.12.2026 von 16:42 bis 17:58 Uhr, acht Aufträge. Zweimal stoppte ein Sicherheitsfilter die Arbeit, beide Male übernahm Opus 5.5 mit unverändertem Auftrag.
 - Vorgabe von Justus vom 23.12.2026: weiter an der ganzen Vermutung, auch auf unwahrscheinlichen Wegen, aber keine Sonderfälle mehr ohne erkennbaren Nutzen für alle k. Eine Runde hat höchstens 10 Aufträge oder 6 Stunden.
-- Runden ohne geprüften Fortschritt: **3 von höchstens 4,** ohne Runde 9. Ob Runde 9 dazukommt, hängt an der Antwort von Justus.
+- Runden ohne geprüften Fortschritt: **3 von höchstens 4.** Runde 9 zählt nach der Entscheidung von Justus als Fortschritt, wegen des geprüften Satzes „aus J★ folgt die ganze Vermutung“. Das ist nur ein Wenn-dann-Satz, die Vermutung ist damit nicht bewiesen.
