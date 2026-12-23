@@ -1,6 +1,7 @@
 # Der Kirschenschritt hält im gebrauchten Bereich für jede Kirsche
 
-Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 8. **Die Vermutung ist damit nicht bewiesen, auch für kein neues Paar.** Der neue Schritt J★ ist vermutet. Kein Mathematiker hat geprüft, nichts steht in Lean, niemand hat gegengelesen.
+Stand 23.12.2026, Claude Opus 5.6, Beweiser in Runde 8. **Die Vermutung ist damit nicht bewiesen, auch für kein neues Paar.** Der neue Schritt J★ ist vermutet. Kein Mathematiker hat geprüft, nichts steht in Lean.
+Satz 1, die Rückführungen in Abschnitt 1 und 2, Lemma 1 und Lemma 2 hat eine frische Sitzung gegengelesen und nachgerechnet, keine Lücke gefunden (`../pruefungen/pr-140.md`). Ihre drei Berichtigungen sind eingearbeitet. Der Rest ist nicht gegengelesen, J★ selbst bleibt vermutet.
 Auftrag: ein Beweisschritt für alle Ordnungen zugleich, aus dem P⁺ oder die ganze Vermutung folgt.
 
 ## 0. Kurz
@@ -32,7 +33,7 @@ Für a = 0 steht da
 
 In S dürfen i und j beliebig weit auseinander hängen, sie dürfen auch in einem gemeinsamen Block liegen.
 
-**In w.** Nach Formel (1) aus `../viele-tausche/` heißt J★: [w^j] (F(T,S) − F(T−ij, S−ij))·u^e ≥ 0 für j = k − 1 und e = n + 2a − 3k − 3 ≥ 0. Weil u^{e+2} = u^e(1 + 2wu³) ist und (e + 3, j − 1) wieder im Bereich liegt, genügt für jedes k das kleinste a.
+**In w.** Nach Formel (1) aus `../viele-tausche/` heißt J★: [w^j] (F(T,S) − F(T−ij, S−ij))·u^e ≥ 0 für j = k − 1 und e = n + 2a − 3k − 3 ≥ 0. Weil u^{e+2} = u^e(1 + 2wu³) ist und (e + 3, j − 1) wieder im Bereich liegt, genügt das kleinste a, **wenn man alle k zugleich betrachtet**: Gilt J★ mit dem kleinsten a bei k und bei allen kleineren k, dann bei k für alle a (Induktion nach k, denn (k − 1, a) ist dort meist nicht das kleinste a).
 Gilt J für {i,j}, also F(T,S) − F(T−ij, S−ij) ⪰ 0, dann gilt J★ für {i,j}, denn u^e ⪰ 0. Umgekehrt nicht.
 
 ## 2. Satz 1: J★ genügt
@@ -47,7 +48,7 @@ und (n − 2) + 2(a + 1) = n + 2a: **Der Bereich bleibt genau erhalten.** Indukt
 
 - Damit entfällt der Einwand in `../gemeinsame-kirsche/BERICHT.md`, Abschnitt 1: Die Form ohne Potenzreihen reichte dort nicht, weil n − 2 ≥ 3k + 3 am Rand verletzt ist. Der Parameter a fängt genau das auf.
 - Satz 1 braucht J★ nur für **eine** passende Kirsche je Paar, ab neun gemeinsamen Blöcken.
-- *Rückführung auf kleine Blöcke:* F(d) = F(d−2) + 2wF(d−3) für gemeinsame Blöcke mit d ≥ 3 Blättern. Liegt {i,j} nicht in diesem Block, gehen (n, k, a) in (n − 2, k, a + 1) und (n − 3, k − 1, a) über, beide im Bereich. Es genügen also Blöcke mit einem oder zwei Blättern. Liegt {i,j} in einem gemeinsamen Block mit d ≥ 3 Blättern, ist die Differenz 2w·F(d−3).
+- *Rückführung auf kleine Blöcke:* F(d) = F(d−2) + 2wF(d−3) für gemeinsame Blöcke mit d ≥ 3 Blättern. Liegt {i,j} nicht in diesem Block, gehen (n, k, a) in (n − 2, k, a + 1) und (n − 3, k − 1, a) über, beide im Bereich. Es genügen also Blöcke mit einem oder zwei Blättern. Liegt {i,j} in einem gemeinsamen Block mit d ≥ 3 Blättern, ist die Differenz 2w·F(d−3). Dass sie im Bereich ≥ 0 ist, ist P\* für ein kleineres Paar und keine reine Rechenregel. Man führt deshalb J★ und P\* in **einer** Induktion nach n. Bei (2,2,2,2) ist F = 1, bei gleichen Bäumen ist F = 0. Satz 1 braucht diesen Fall nicht.
 - Bis acht Blöcke folgt J★ aus der exakten Rechnung zu J (`../gemeinsame-kirsche/step.py`, alle Ordnungen).
 
 ## 3. Rechnung
@@ -128,7 +129,7 @@ Dann ist u² = 1 + 2z, z = wu³, und w ist **reell** und läuft von 1/(3√3) bi
 
 *Beweis.* D_k = 2[w^{k−1}]F·u^{n−3k−3} als Cauchy-Integral um 0, den Weg auf den Schnitt zusammenziehen. Verzweigen können die Lösungen von u² = 1 + 2wu³ nur bei u² = 3, also w = ±1/(3√3). Auf der negativen Achse läuft der Hauptzweig (u = 1 bei w = 0) glatt von 1 nach 0, dort ist kein Schnitt. Bei w = 1/(3√3) ist es eine Quadratwurzel, der Integrand bleibt beschränkt. Der große Kreis verschwindet: Es ist F·u^{n−3k−3} = R·u^{5−3k}. Für w → ∞ geht u → 0 wie w^{−1/3} und z → −½, also bleibt das Polynom R beschränkt, und der Integrand samt w^{−k} hat die Größe w^{k−5/3}·w^{−k} = w^{−5/3}. ∎ (`check.py`, Teil 6: fünf Paare, auf vier Nachkommastellen gleich.)
 
-Am Rand n = 3k + 3 steht dort Im F(φ). **Wäre Im F(φ) ≥ 0 für alle φ, wäre die Vermutung fertig.** Das ist es nicht:
+Am Rand n = 3k + 3 steht dort Im F(φ). **Wäre Im F(φ) ≥ 0 für alle φ, wäre die Vermutung für n = 3k + 3 fertig, aber nur dort.** Für n > 3k + 3 steht Im(F·u^{n−3k−3}) im Integral, und der zusätzliche Faktor dreht den Winkel weiter. Im F ist aber ohnehin nicht immer ≥ 0:
 - Für alle Paare mit n = 5 bis 9 ist Im F(φ) ≥ 0 bis 45° (`angle.cpp`, Raster 0,5°). Der erste negative Wert kommt bei 45,5° (n = 6 und 8), 47,5° (n = 9), 49,5° (n = 7).
 - Bei großen Bäumen mit vielen Umbauten wird Im F auch bei kleineren Winkeln negativ, etwa bei n = 3072 und 35° (Gleitkomma, Programm nicht im Repo). Das Gewicht dort ist winzig, aber eine einfache Betragsschranke reicht nicht.
 
