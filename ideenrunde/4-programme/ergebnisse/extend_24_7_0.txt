@@ -1,0 +1,2 @@
+RESULT n=24 k=7 pairs=0/0 evals=0 E<=0: 0 min r=9.000000 E=
+   min E=1152921504606846976 
