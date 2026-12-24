@@ -1,0 +1,13 @@
+T12, blocks of 1 leaves
+vars 114344 rows 146106 words 923 edges 4158 faces 3255 build 14s
+n 12 k 3 a 0 min 7.833730251149973e-06 exact lower bound -6.852063961559907e-06 scale 192 153s
+T12, blocks of 3 leaves
+vars 114344 rows 146106 words 923 edges 4158 faces 3255 build 15s
+n 36 k 11 a 0 min 0.6985549926757812 exact lower bound -4.831552058458328 scale 99090432 115s
+T12, blocks of 4 leaves
+vars 114344 rows 146106 words 923 edges 4158 faces 3255 build 15s
+n 48 k 15 a 0 min 403069.8125 exact lower bound -115857.61730957031 scale 405874409472 113s
+T12, blocks of 6 leaves
+vars 114344 rows 146106 words 923 edges 4158 faces 3255 build 15s
+n 72 k 23 a 0 min 3405916405760.0 exact lower bound -19392761553.368652 scale 5090434555349827584 140s
+T12, blocks of 2 leaves (HiPO solver): n 24 k 7 a 0 min 0.0319 exact lower bound -0.000456 scale 98304

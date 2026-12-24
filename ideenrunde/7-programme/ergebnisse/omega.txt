@@ -1,0 +1,20 @@
+levels 0 n=8 omega 1.062962  Var(w)/n 0.091797
+levels 5 n=256 omega 0.993507  Var(w)/n 0.085087
+levels 10 n=8192 omega 0.991845  Var(w)/n 0.084914
+levels 20 n=8388608 omega 0.991794  Var(w)/n 0.084908
+levels 4 n=96 omega 0.235008  Var(w)/n 0.003291
+levels 7 n=768 omega 0.220426  Var(w)/n 0.003247
+levels 10 n=6144 omega 0.213077  Var(w)/n 0.003233
+levels 14 n=98304 omega 0.210925  Var(w)/n 0.003229
+levels 20 n=6291456 omega 0.210711  Var(w)/n 0.003229
+levels 0 n=8 omega -0.000868  Var(w)/n 0.001953
+levels 5 n=256 omega 0.216278  Var(w)/n 0.002517
+levels 10 n=8192 omega 0.203385  Var(w)/n 0.002497
+levels 20 n=8388608 omega 0.201279  Var(w)/n 0.002495
+limit climb b=4 kind=0 levels=25 sizes=1 evals=515806 smallest omega 0.201276  ((2,(0,3)),1) ((3,(2,0)),1) 2,2,2,2
+limit climb b=5 kind=0 levels=25 sizes=1 evals=421437 smallest omega 0.200932  (0,(2,(3,(1,4)))) (0,(((4,3),1),2)) 2,2,2,2,2
+limit climb b=6 kind=0 levels=25 sizes=1 evals=282070 smallest omega 0.200932  ((5,0),(4,(1,(3,2)))) ((0,5),(4,(2,(3,1)))) 1,2,2,2,2,1
+limit climb b=7 kind=0 levels=25 sizes=1 evals=120877 smallest omega 0.203717  (((3,5),(4,(6,1))),(0,2)) ((((6,4),1),(3,5)),(2,0)) 2,2,2,1,2,1,2
+limit climb b=8 kind=0 levels=25 sizes=1 evals=51948 smallest omega 0.203533  (((4,(7,1)),5),(3,(6,(2,0)))) (((0,(6,2)),3),((7,(4,1)),5)) 2,2,2,2,2,6,2,2
+limit climb b=6 kind=1 levels=200 sizes=1 evals=74027 smallest omega 0.214546  (4,((((3,0),5),1),2)) (((((0,5),3),1),2),4) 2,2,2,2,2,2
+limit climb b=4 kind=2 levels=5 sizes=0 evals=14044 smallest omega 0.723439  (0,(1,(2,3))) (((1,0),3),2) 1,1,1,1
