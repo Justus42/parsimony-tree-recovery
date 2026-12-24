@@ -26,6 +26,6 @@ Kein Beweisansatz bekannt.
 | 1.024 | 3.072 | −0,00008 | 0,0040 |
 
 Der Abstand zu (5) schrumpfte zuletzt auf ein Drittel bis ein Sechstel je Verdopplung und wurde dann negativ. Der Abstand der offenen Aussage halbiert sich
-etwa, das entspricht rund 12/N. Er wird also auch beliebig klein, blieb aber bis N = 3.072 positiv. Gerechnet sind 4, 8, …, 1.024 Dreier, andere Trägerformen nicht.
+etwa, das entspricht rund 12/N. Setzt sich das fort, wird er beliebig klein; bis N = 3.072 blieb er positiv. Gerechnet sind 4, 8, …, 1.024 Dreier, andere Trägerformen nicht.
 
 **Lehre:** Ein Test bis 300 Kopien reicht nicht. Entscheidend ist, wie der Abstand bei jeder Verdopplung schrumpft (Sieb in `ideenrunde-auswahl.md`).
