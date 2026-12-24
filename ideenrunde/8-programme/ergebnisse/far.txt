@@ -1,0 +1,3 @@
+n 12 k 3 Paare 39 kleinste Luft 2.022, Median 3.833
+n 15 k 4 Paare 39 kleinste Luft 2.229, Median 2.958
+n 18 k 5 Paare 11 kleinste Luft 2.095, Median 2.621
