@@ -8,6 +8,9 @@ all two-state characters that need exactly k changes on T. Mareike Fischer
 tree for these characters whenever k ≤ (n − 3)/3. This repository tries to prove or refute that conjecture, with proofs in
 Lean 4.
 
+**The project has been paused since 24 December 2026.** Its last round looked for new ideas and found none that seemed worth a proof
+attempt. It resumes only if the owner decides so. No counterexample to the conjecture is known to us in the range k ≤ (n − 3)/3.
+
 **Status:** the conjecture is open. No mathematician has checked anything here. Proved in Lean, and checked within this project
 against Fischer's definitions:
 
@@ -31,8 +34,8 @@ The research is done by AI (Claude Opus 5.6, in some tasks Claude Opus 5.5): one
 following the rules in [`PROTOKOLL.md`](PROTOKOLL.md) (German). The repository owner is a physician, not a mathematician. He
 starts the project, sets the rules and decides what is published. No mathematician has checked the work.
 
-It is also an experiment in how far such a project gets without human intervention. The criteria were fixed before the start,
-and the outcome will be reported either way.
+The project began partly as an experiment in how far such work gets without human intervention. That is no longer a goal, and the
+owner's interventions are no longer counted. The outcome will be reported either way.
 
 ## License
 
