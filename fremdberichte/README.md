@@ -14,7 +14,7 @@ Veröffentlichungen Dritter. Diese Berichte hat Justus selbst in Auftrag gegeben
 | `2026-12-23-gemini-methodensuche.pdf` (19 Seiten) | Gemini, erhalten am 23.12.2026, „Bewiesene Sätze und Beweismethoden …“ | **Nichts.** Siehe Warnung |
 | `2026-12-24-dot-dreier-pilot.md` | Dot (ChatGPT), 24.12.2026, „Dreierumbauten ohne Abstand“ | Nur Ungleichung (5): **widerlegt**, siehe unten. Zerlegung (1) und Verzweigungsoperator (2) sind behauptet, nicht unabhängig gegengelesen |
 | `dot-pruefer-dreier/` (7 Dateien) | Prüfprogramm und Referenzausgabe zu diesem Bericht, aus dem mitgelieferten Archiv entpackt | Nicht ausgeführt. Enthält das Gegenbeispiel zu (5) nicht |
-| `2026-12-24-dot-display-graph-pilot.md` | Dot (ChatGPT), 24.12.2026, „randneutrale Viererblöcke“, Lesestand des Repos: Commit 727a637 | **Nichts.** Behauptet, nicht gegengelesen |
+| `2026-12-24-dot-display-graph-pilot.md` | Dot (ChatGPT), 24.12.2026, „randneutrale Viererblöcke“, Lesestand des Repos: Commit 727a637 | Behauptet. Laut Justus von einer Begleitsitzung nachgerechnet, nicht unabhängig gegengelesen. Dazu eine eigene Rechnung zur Grenze: `../versuche/randneutral.md` |
 
 ## Dot: drei Verschärfungen, alle widerlegt
 
