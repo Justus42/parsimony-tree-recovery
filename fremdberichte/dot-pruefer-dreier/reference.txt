@@ -1,0 +1,33 @@
+brute 6 2 [0, 4, 2, -6]
+brute 9 3 [0, 6, 36, 12, -54]
+brute 10 2 [0, 4, 36, 50, -62, -28]
+brute 12 4 [0, 8, 100, 300, 70, -390, -88]
+brute 15 5 [0, 10, 186, 1128, 2402, 464, -2862, -1328]
+brute 11 3 [0, 6, 64, 136, -62, -144]
+normalization W2: 11 [1, 17, 96, 196, 136, 16] w3= -2
+ratio shift1: [1, 13, 43, 45, 8] vs [1, 12, 40, 32, 0]
+differential C: 98/17 n=60 j=26
+all small shapes 1 3
+all small shapes 2 6
+all small shapes 3 18
+all small shapes 4 75
+all small shapes 5 333
+all small shapes 6 1620
+random 10..33: 240
+ratio shift2 and all permitted levels: 12 dense large cases
+chain 3 9 2 2
+balanced 3 9 2 2
+random 3 9 2 2
+chain 30 90 29 26
+balanced 30 90 29 26
+random 30 90 29 26
+chain 100 300 99 89
+balanced 100 300 99 89
+random 100 300 99 89
+chain 200 600 199 179
+balanced 200 600 199 179
+random 200 600 199 179
+chain 300 900 299 270
+balanced 300 900 299 270
+random 300 900 299 270
+mixed 20

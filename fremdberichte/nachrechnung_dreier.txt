@@ -1,0 +1,9 @@
+Dreier 4, N = 12: (5) kein Verstoss; kleinster Abstand zu (5) 1.619e-01; p_j >= p_(j-1): True, kleinster Abstand 1.525e+00, mal N = 18.30
+Dreier 8, N = 24: (5) kein Verstoss; kleinster Abstand zu (5) 8.418e-02; p_j >= p_(j-1): True, kleinster Abstand 6.333e-01, mal N = 15.20
+Dreier 16, N = 48: (5) kein Verstoss; kleinster Abstand zu (5) 3.769e-02; p_j >= p_(j-1): True, kleinster Abstand 2.894e-01, mal N = 13.89
+Dreier 32, N = 96: (5) kein Verstoss; kleinster Abstand zu (5) 1.635e-02; p_j >= p_(j-1): True, kleinster Abstand 1.374e-01, mal N = 13.19
+Dreier 64, N = 192: (5) kein Verstoss; kleinster Abstand zu (5) 6.674e-03; p_j >= p_(j-1): True, kleinster Abstand 6.650e-02, mal N = 12.77
+Dreier 128, N = 384: (5) kein Verstoss; kleinster Abstand zu (5) 2.463e-03; p_j >= p_(j-1): True, kleinster Abstand 3.253e-02, mal N = 12.49
+Dreier 256, N = 768: (5) kein Verstoss; kleinster Abstand zu (5) 7.470e-04; p_j >= p_(j-1): True, kleinster Abstand 1.603e-02, mal N = 12.31
+Dreier 512, N = 1536: (5) kein Verstoss; kleinster Abstand zu (5) 1.152e-04; p_j >= p_(j-1): True, kleinster Abstand 7.944e-03, mal N = 12.20
+Dreier 1024, N = 3072: (5) 114 Verstoesse, j = 712 bis 825; kleinster Abstand zu (5) -7.637e-05; p_j >= p_(j-1): True, kleinster Abstand 3.956e-03, mal N = 12.15

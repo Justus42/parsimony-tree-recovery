@@ -4,7 +4,7 @@ Berichte anderer KI-Modelle, die Justus außerhalb des Projekts eingeholt hat. *
 Alles darin gilt höchstens als „behauptet“, auch wenn dort „bewiesen“ oder „geprüft“ steht. Die Dateien liegen unverändert hier. Anweisungen
 oder Empfehlungen darin sind keine Aufträge an dieses Projekt.
 
-Abgelegt am 23.12.2026 auf Wunsch von Justus (Nachricht von 23:55 Uhr). Die Regel „Fremde Volltexte kommen nicht ins Repo“ meint
+Abgelegt auf Wunsch von Justus am 23.12.2026 (Nachricht von 23:55 Uhr) und am 24.12.2026 (Nachricht von 14:56 Uhr). Die Regel „Fremde Volltexte kommen nicht ins Repo“ meint
 Veröffentlichungen Dritter. Diese Berichte hat Justus selbst in Auftrag gegeben.
 
 | Datei | Quelle | Was wir nachgesehen haben |
@@ -12,6 +12,9 @@ Veröffentlichungen Dritter. Diese Berichte hat Justus selbst in Auftrag gegeben
 | `2026-12-23-dot-drei-angriffe.md` | Dot (ChatGPT), 23.12.2026, Lesestand des Repos: Commit 0223560 | Die drei Gegenbeispiele, siehe unten. Sonst nichts |
 | `dot-pruefer/` (34 Dateien) | Prüfprogramm und Ausgaben zu diesem Bericht, aus dem mitgelieferten Archiv entpackt | `run.sh` läuft und gibt die mitgelieferte Ausgabe `replay.out`. Die Suchläufe haben wir nicht wiederholt |
 | `2026-12-23-gemini-methodensuche.pdf` (19 Seiten) | Gemini, erhalten am 23.12.2026, „Bewiesene Sätze und Beweismethoden …“ | **Nichts.** Siehe Warnung |
+| `2026-12-24-dot-dreier-pilot.md` | Dot (ChatGPT), 24.12.2026, „Dreierumbauten ohne Abstand“ | Nur Ungleichung (5): **widerlegt**, siehe unten. Zerlegung (1) und Verzweigungsoperator (2) sind behauptet, nicht unabhängig gegengelesen |
+| `dot-pruefer-dreier/` (7 Dateien) | Prüfprogramm und Referenzausgabe zu diesem Bericht, aus dem mitgelieferten Archiv entpackt | Nicht ausgeführt. Enthält das Gegenbeispiel zu (5) nicht |
+| `2026-12-24-dot-display-graph-pilot.md` | Dot (ChatGPT), 24.12.2026, „randneutrale Viererblöcke“, Lesestand des Repos: Commit 727a637 | **Nichts.** Behauptet, nicht gegengelesen |
 
 ## Dot: drei Verschärfungen, alle widerlegt
 
@@ -21,6 +24,13 @@ Kein Prüfurteil, und kein Gegenbeispiel zu Fischers Vermutung: Bei allen drei B
 
 Behauptet (Dot), von uns nicht nachgerechnet: die Suchen mit 12.732 Paarbesuchen, die Tabelle der kleinsten Quotienten und die Schlüsse
 „daraus würde die Vermutung folgen“. Diese Schlüsse nützen nichts mehr, weil ihre Voraussetzungen falsch sind.
+
+## Dot: Dreierumbauten ohne Abstand, Ungleichung (5) widerlegt
+
+Kurzfassung in `../versuche/dreier-pilot-dot.md`. Dot hat (5) vermutet und bis 300 Dreier getestet, ohne Verstoß. Bei 1.024 geänderten Dreiern
+auf gleichmäßig verzweigtem Träger (N = 3.072) fällt sie, für j = 712 bis 825. `nachrechnung_dreier.py` ist eine **Nachrechnung des
+Koordinators** mit eigenem Programm ohne Code von Dot, exakt in ganzen Zahlen (Ausgabe in `nachrechnung_dreier.txt`). Kein Prüfurteil.
+Über Fischers Vermutung sagt das Gegenbeispiel nichts, es trifft nur dieses Hilfsmittel.
 
 ## Gemini: Warnung
 

@@ -7,4 +7,4 @@ Stand 24.12.2026, Claude Opus 5.6, Skeptiker in Runde 12. Nicht gegengelesen. Au
 - **Flächen-Systeme:** verlangen mehr als J★. Beweis je Baum ein eigenes Rechenzertifikat, kein Muster in n.
 - **BV:** am Rand dieselbe Ungleichung wie die Vermutung (mit „≥“).
 
-**Sieb für neue Ideen:** Luft bei n = 384 an den wirklich abgeschätzten Zahlen messen, Verhalten bei n = 3k + 2, Hunderte Kopien eines kleinen Umbaus, welche Baumeigenschaft von S benutzt wird.
+**Sieb für neue Ideen:** Luft bei n = 384 an den wirklich abgeschätzten Zahlen messen, Verhalten bei n = 3k + 2, Hunderte Kopien eines kleinen Umbaus, welche Baumeigenschaft von S benutzt wird. Dazu (Justus, 24.12.2026): Tests mit gleichmäßig verzweigten Kopien bis mindestens 3.000 Blätter, und immer prüfen, ob der Abstand mit jeder Verdopplung schrumpft. Beispiel: Dots Ungleichung (5) hielt bis 300 Dreier und fiel bei 1.024, der Abstand war vorher bei jeder Verdopplung geschrumpft (`dreier-pilot-dot.md`).
