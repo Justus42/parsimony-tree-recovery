@@ -1,6 +1,6 @@
 # Status
 
-Eine Bildschirmseite, führt der Koordinator. Stand 23.12.2026, Stufe 3, Runde 12 von 15 läuft. Voraussetzungen, Belege und Urteile zu jedem Punkt: `STATUS-EINZELHEITEN.md`.
+Eine Bildschirmseite, führt der Koordinator. Stand 24.12.2026, Stufe 3, nach Runde 12 von 15. **Das Projekt pausiert seit dem 24.12.2026.** Voraussetzungen, Belege und Urteile zu jedem Punkt: `STATUS-EINZELHEITEN.md`.
 
 Die Vermutung: Ist n ≥ 3k + 3, dann gewinnt der richtige Baum T gegen jeden anderen Baum (n Blätter, Merkmale mit genau k Änderungen). **Sie ist im Ganzen offen.** Kein Mathematiker hat etwas hier geprüft.
 
@@ -36,12 +36,13 @@ Die Vermutung: Ist n ≥ 3k + 3, dann gewinnt der richtige Baum T gegen jeden an
 - **JQ und die Q-Aussage** (165). Q zählt mit Gewichten, wie viele Vierergruppen von Blättern S falsch gruppiert. JQ sagt: Entfernt man eine Kirsche, sinkt der Vorsprung von T mindestens um ein Viertel dessen, was Q verliert. Dazu soll Q im Bereich positiv sein. Aus beidem zusammen folgt die ganze Vermutung für alle k (nur behauptet). Beide sind vermutet, ein Gegenspieler fand keinen Verstoß (168), und JQ hält für alle Paare mit 10 Blättern an allen geprüften k (175, nicht ganz nachgerechnet). Bei JQ ist die Luft knapp, 0,2715 statt der verlangten 0,25.
 - Vierer-Schranke (166): Der Vorsprung ist mindestens ein fester Bruchteil einer ähnlichen Vierergruppen-Zahl. Mit dem Bruchteil 1/2 widerlegt, mit einem kleineren offen. Der Gegenspieler rät, sie nicht weiterzuverfolgen.
 - J∃ und J_Σ selbst: vermutet. Ein Gegenspieler fand kein Gegenbeispiel, bis 12 Blätter für alle Paare gerechnet, ab 15 Blättern nur in Stichproben. Dass diese Fassung für **jede** Kirsche gilt, ist widerlegt. Sie verlangt alle Stufen ohne Bereichsgrenze. J★ verlangt nur n ≥ 3k + 3 und ist davon nicht betroffen. Offen ist auch die verwandte Ungleichung (E), die über bestimmte Kirschen von T mittelt. Aus ihr würde P⁺ folgen, wenn zwei noch fehlende Schritte gelingen.
+- **Aus der Ideenrunde:** Vier neue Hilfsaussagen sind vermutet, ohne Gegenbeispiel und ohne Beweisansatz: C½ (183), Brücke mit kleinem festem Bruchteil (181), Flächen-Systeme (184) und BV (185). Aus den ersten drei würde die ganze Vermutung folgen, aus BV am Rand n = 3k + 3 nur „mindestens gleich gut“ (alles nur behauptet). **Widerlegt durch Rechnung** ist der Paarfluss (182): Gegenbeispiel mit 228 Blättern (188), vom Schriftführer exakt nachgerechnet, kein Gegenbeispiel zur Vermutung.
 - Ob die Methode für k = 4 für jedes k reicht. Dafür würde eine einzige Ungleichung genügen. Sie ist weder bewiesen noch widerlegt. Nutzt man zusätzlich eine Eigenschaft, die jeder Baum hat (Submodularität), genügen vielleicht schon direkte Nachbarn (Vermutung U, nur Gleitkomma).
 
 ## Nächster Schritt
 
-- **Runde 11 ist zu Ende** (23.12.2026, 21:27 bis 22:47 Uhr, sechs Aufträge, zwei Filterabbrüche, Opus 5.5 übernahm beide unverändert). Kein geprüfter Baustein: J★ für verschiedene Restbäume nicht bewiesen (177), aus kleinen Bäumen ließ sich keine tragfähige Induktionsannahme ablesen (175), JQ auch im einfachsten Fall nicht bewiesen (176), kein Gegenbeispiel zu X½ und M★ (179). Die Literaturwache fand keine neue fremde Lösung (173).
-- **Runde 12 läuft** seit 22:48 Uhr. Auf Anweisung von Justus ist sie eine Ideenrunde, ohne weitere Beweisversuche zu J★, JQ oder M★: fünf frische Threads mit je einer Richtung, danach ein Skeptiker, der höchstens zwei Wege nennt.
-- **Was von den Wegen übrig ist:** J★, J_S★, JQ und X½ sind offen. V, N, K (wie aufgeschrieben) und der Dreierschritt sind gefallen. M und M★ sind nicht bewiesen.
-- Vorgabe von Justus vom 23.12.2026: weiter an der ganzen Vermutung, auch auf unwahrscheinlichen Wegen, aber keine Sonderfälle mehr ohne erkennbaren Nutzen für alle k. Eine Runde hat höchstens 10 Aufträge oder 6 Stunden.
-- Runden ohne geprüften Fortschritt: **4 von höchstens 4** (Runden 3, 7, 8 und 11). Runde 10 hat einen eigenen geprüften Baustein. Runde 9 zählt nach der Entscheidung von Justus als Fortschritt.
+- **Pause.** Vorgabe von Justus vom 23.12.2026: „Bleibt kein Weg übrig, pausiert das Projekt.“ Der Skeptiker nannte am Ende der Ideenrunde keinen Weg, der einen Beweisversuch wert ist (191). Es läuft kein Auftrag. **Weiter geht es erst, wenn Justus es sagt.**
+- **Vor jeder neuen Idee:** die vier Prüffragen in [`ideenrunde/8-skeptiker.md`, Abschnitt 7](ideenrunde/8-skeptiker.md#7-empfehlung). Sie sieben schnell aus, woran die Ideen hier immer wieder gescheitert sind.
+- **Runde 12, Ideenrunde** (seit 23.12.2026, 22:48 Uhr, acht Aufträge): Paarfluss widerlegt, die vier übrigen Ideen weder widerlegt noch ausgewählt. Gezielte Suche nach einem Gegenbeispiel zur Vermutung selbst bei 18, 21 und 24 Blättern: keins gefunden (190), das ist kein Beleg für sie. Drei Ideen von Dot (ChatGPT) sind ebenfalls widerlegt (187).
+- **Was von den älteren Wegen übrig ist:** J★, J_S★, JQ, M, M★ und X½ sind offen. V, N, K (wie aufgeschrieben) und der Dreierschritt sind gefallen.
+- Runden ohne geprüften Fortschritt: **4 von höchstens 4** (Runden 3, 7, 8 und 11). Runde 12 zählt als Ideenrunde nicht mit, wohl aber zu den 15 Runden. Eine weitere Beweisrunde braucht die Zustimmung von Justus.
