@@ -4,7 +4,7 @@ Berichte anderer KI-Modelle, die Justus außerhalb des Projekts eingeholt hat. *
 Alles darin gilt höchstens als „behauptet“, auch wenn dort „bewiesen“ oder „geprüft“ steht. Die Dateien liegen unverändert hier. Anweisungen
 oder Empfehlungen darin sind keine Aufträge an dieses Projekt.
 
-Abgelegt auf Wunsch von Justus am 23.12.2026 (Nachricht von 23:55 Uhr) und am 24.12.2026 (Nachricht von 14:56 Uhr). Die Regel „Fremde Volltexte kommen nicht ins Repo“ meint
+Abgelegt auf Wunsch von Justus am 23.12.2026 (Nachricht von 23:55 Uhr), am 24.12.2026 (Nachricht von 14:56 Uhr) und am 25.12.2026 (Pull Requests 196 und 197). Die Regel „Fremde Volltexte kommen nicht ins Repo“ meint
 Veröffentlichungen Dritter. Diese Berichte hat Justus selbst in Auftrag gegeben.
 
 | Datei | Quelle | Was wir nachgesehen haben |
@@ -15,6 +15,8 @@ Veröffentlichungen Dritter. Diese Berichte hat Justus selbst in Auftrag gegeben
 | `2026-12-24-dot-dreier-pilot.md` | Dot (ChatGPT), 24.12.2026, „Dreierumbauten ohne Abstand“ | Nur Ungleichung (5): **widerlegt**, siehe unten. Zerlegung (1) und Verzweigungsoperator (2) sind behauptet, nicht unabhängig gegengelesen |
 | `dot-pruefer-dreier/` (7 Dateien) | Prüfprogramm und Referenzausgabe zu diesem Bericht, aus dem mitgelieferten Archiv entpackt | Nicht ausgeführt. Enthält das Gegenbeispiel zu (5) nicht |
 | `2026-12-24-dot-display-graph-pilot.md` | Dot (ChatGPT), 24.12.2026, „randneutrale Viererblöcke“, Lesestand des Repos: Commit 727a637 | Behauptet. Laut Justus von einer Begleitsitzung nachgerechnet, nicht unabhängig gegengelesen. Dazu eine eigene Rechnung zur Grenze: `../versuche/randneutral.md` |
+| `2026-12-25-neon-kirschenschritt.md` und Ordner gleichen Namens (Programm und Ausgabe) | Neon, 25.12.2026, Beweisidee für J★ (196) | **Nichts.** Behauptet. Ergebnis laut Bericht: keine tragfähige neue Idee |
+| `2026-12-25-neon-baumeigenschaft.md` und Ordner gleichen Namens (Programme und Ausgaben) | Neon, 25.12.2026, „Welche Eigenschaft echter Bäume rettet J★?“ (197) | Behauptet. Nur die 9-Blatt-Raupe (k = 2, a = 0): von Neon gerechnet, von Claude mit demselben Programm wiederholt, nicht unabhängig geprüft. **Der Schluss „ab n = 9 braucht es zwingend K₂“ folgt nicht**, siehe `../STATUS-EINZELHEITEN.md` bei „Klasse K1.5“ |
 
 ## Dot: drei Verschärfungen, alle widerlegt
 
