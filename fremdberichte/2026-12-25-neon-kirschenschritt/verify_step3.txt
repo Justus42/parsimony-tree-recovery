@@ -1,0 +1,31 @@
+=== 1. Selbsttest Fitch vs. Vollenumeration (n = 4, 6) ===
+  n=4: alle 16 Färbungen exakt übereinstimmend.
+  n=6: alle 64 Färbungen exakt übereinstimmend.
+
+=== 2. Schärfe von J★ bei n = 8, k = 2, a = 0 (n + 2a = 3k + 2) ===
+  Delta(T8, S8)    = [0, 2, -2]
+  Delta(T8°, S8°)  = [0]
+  Delta_diff(z)    = [0, 2, -2]
+  Q_diff(z)        = [0, 2]
+  [z^2] Delta_diff = -2  (< 0 => J★ bei n+2a=3k+2 widerlegt!)
+  u^(5-8) Q_diff in w (Grad 0..5): ['0', '2', '0', '0', '0', '0']
+  Cauchy-Kontrolle [w^2](u^-1 * u^-3 Q_diff) = -2 == -2
+
+=== 3. Exakte Nachrechnung des n = 15-Gegenbeispiels zu Idee 1 (J(i,j)) ===
+  Delta(T15, S15)   = [0, 36, 324, 1094, 1158, -740, -1536, -336]
+  Delta(T15°, S15°) = [0, 22, 198, 410, -6, -456, -168]
+  Q(T15, S15)       = [0, 36, 360, 1454, 2612, 1872, 336]
+  Q(T15°, S15°)     = [0, 22, 220, 630, 624, 168]
+  Q_diff(z)         = [0, 14, 96, 384, 728, 456]
+  u^(5-15) Q_diff(z(w)) [w^0..w^6] = ['0', '14', '-2', '147', '344', '4625/4', '4344']
+  F(T,S) - F(T°,S°)     [w^0..w^5] = ['7', '-1', '147/2', '172', '4625/8', '2172']
+  => BESTÄTIGT: [w^2](u^{-10} Q_diff) = -2 < 0 (entspricht [w^1](F - F°) = -1).
+     Damit ist Idee 1 (w-Nichtnegativität von u^{5-n} Q_diff für jede Kirsche) exakt widerlegt.
+
+=== 4. Exakte Kontrolle der Cauchy-Identität und von J★ am selben n = 15-Paar ===
+  k=1, a=0 (e=15+2a-3k-3=9): [z^k](1+2z)^a Delta_diff = 14 == Cauchy-RHS 14 (>= 0)
+  k=2, a=0 (e=15+2a-3k-3=6): [z^k](1+2z)^a Delta_diff = 82 == Cauchy-RHS 82 (>= 0)
+  k=3, a=0 (e=15+2a-3k-3=3): [z^k](1+2z)^a Delta_diff = 288 == Cauchy-RHS 288 (>= 0)
+  k=4, a=0 (e=15+2a-3k-3=0): [z^k](1+2z)^a Delta_diff = 344 == Cauchy-RHS 344 (>= 0)
+  k=5, a=2 (e=15+2a-3k-3=1): [z^k](1+2z)^a Delta_diff = 2256 == Cauchy-RHS 2256 (>= 0)
+  k=6, a=3 (e=15+2a-3k-3=0): [z^k](1+2z)^a Delta_diff = 4344 == Cauchy-RHS 4344 (>= 0)
