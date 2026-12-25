@@ -1,0 +1,23 @@
+=== 1. Facetten der 14 2D-Flächenmuster (PAT) in R^8 (relativ zu G(*,*)) ===
+  -1*00 +1**0                  (**: +0) <= 0
+  -1*00 +1*0*                  (**: +0) <= 0
+  -1*01 +1*0* +1**1            (**: -1) <= 0
+  -1*10 +1*1* +1**0            (**: -1) <= 0
+  -1*11 +1**1                  (**: +0) <= 0
+  -1*11 +1*1*                  (**: +0) <= 0
+  +1*11 -1*1* -1**1            (**: +1) <= 0
+  +1*10 -1*1* +1**1            (**: -1) <= 1
+  +1*10 +1*0* -1**0            (**: -1) <= 1
+  +1*01 -1*0* +1**0            (**: -1) <= 1
+  +1*01 +1*1* -1**1            (**: -1) <= 1
+  +1*00 -1*0* -1**0            (**: +1) <= 0
+Gesamt: 12 eindeutige Facetten (4 Monotonie + 4 F1 + 2 F2 + 2 F3).
+
+=== 2. Exakte Ganzzahl-Dualidentität für n = 6 (Raupe), k = 3, a = 3 ===
+  Alle 729 Wort-Koeffizienten und Konstante stimmen EXAKT überein!
+  => J★(n=6 Raupe, k=3, a=3) >= 0 folgt in 4 Zeilen aus mean(X), mean(X\01), 1<=G<=cap, Monotonie und (E1).
+
+=== 3. Kirchenlokales 4-Teilmengen-LP (X, X-0, X-1, X-01) auf Raupen n = 6, 7, 8 ===
+  Raupe n=6: k=1(a=0): 0.0000 | k=2(a=2): 0.0000 | k=3(a=3): 0.0000
+  Raupe n=7: k=1(a=0): 0.0000 | k=2(a=1): 0.0000 | k=3(a=3): 0.0000
+  Raupe n=8: k=1(a=0): 0.0000 | k=2(a=1): -5.3333 | k=3(a=2): -16.0000
