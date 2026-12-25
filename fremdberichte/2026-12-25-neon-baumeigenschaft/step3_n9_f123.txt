@@ -1,0 +1,2 @@
+Raupe n=9 ch=(0,1) k=2 a=0 [K1+F1+F2]: vars=50881 rows=210501 min=-1.242056 exakte_Schranke=-1.242064 (103.9s)
+Raupe n=9 ch=(0,1) k=2 a=0 [K1+F1+F2+F3]: vars=50881 rows=238448 min=-0.750052 exakte_Schranke=-0.750054 (133.3s)

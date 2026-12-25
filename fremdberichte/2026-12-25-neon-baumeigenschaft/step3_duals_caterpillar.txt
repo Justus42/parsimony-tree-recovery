@@ -1,0 +1,12 @@
+=== Schritt 3a: Kodimensions- und Regelbedarf auf Raupen n = 6, 7, 8, 9 ===
+
+--- k = 2 ---
+  n=6 k=2 a=2 (n+2a=10): K1=0 | F1+F2(means,cd2)=0 | F1+F2(dist,cd2)=0 | F1+F2(dist,all)=0
+  n=7 k=2 a=1 (n+2a=9): K1=-0.8269 | F1+F2(means,cd2)=-5.684e-14 | F1+F2(dist,cd2)=-1.99e-13 | F1+F2(dist,all)=-1.421e-13
+  n=8 k=2 a=1 (n+2a=10): K1=-0.7967 | F1+F2(means,cd2)=-0.3737 | F1+F2(dist,cd2)=9.569e-07 | F1+F2(dist,all)=8.589e-07
+  n=9 k=2 a=0 (n+2a=9): K1=-3.182 | F1+F2(means,cd2)=-2.123 | F1+F2(dist,cd2)=-1.41 | F1+F2(dist,all)=-1.242
+
+--- k = 3 ---
+  n=6 k=3 a=3 (n+2a=12): K1=-4 | F1+F2(means,cd2)=0 | F1+F2(dist,cd2)=0 | F1+F2(dist,all)=0
+  n=7 k=3 a=3 (n+2a=13): K1=-3.319 | F1+F2(means,cd2)=0 | F1+F2(dist,cd2)=2.274e-13 | F1+F2(dist,all)=0
+  n=8 k=3 a=2 (n+2a=12): K1=-9.97 | F1+F2(means,cd2)=-2.509 | F1+F2(dist,cd2)=-0.4818 | F1+F2(dist,all)=4.813e-06

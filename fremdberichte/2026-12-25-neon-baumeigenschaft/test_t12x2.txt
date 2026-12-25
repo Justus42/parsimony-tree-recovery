@@ -1,0 +1,6 @@
+[K1 (Kontrolle)] gebaut in 18.5s: vars=12690, rows=28926, orbits=923
+[K1 (Kontrolle)] T12x2 (n=24, k=7, a=0): min_val=-31942.9449, exakte_Schranke=-31943.0945 (26.7s)
+[K1+F1+F2] gebaut in 59.0s: vars=12690, rows=45306, orbits=923
+[K1+F1+F2] T12x2 (n=24, k=7, a=0): min_val=0.0312, exakte_Schranke=-0.0001 (69.8s)
+[K1+F1+F2+F3] gebaut in 71.7s: vars=12690, rows=50543, orbits=923
+[K1+F1+F2+F3] T12x2 (n=24, k=7, a=0): min_val=0.0143, exakte_Schranke=-0.0008 (84.5s)

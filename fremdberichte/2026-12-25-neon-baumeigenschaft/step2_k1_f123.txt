@@ -1,0 +1,13 @@
+=== Modus: K1+E1 (alle Formen, alle Kirschen, k = 1..n-1) ===
+  n=6: 10 Fälle in 0.4s | min_val=-1.819e-12 | min_exakte_Schranke=-3.4197e-09 | Verstöße(<-0.5)=0
+  n=7: 18 Fälle in 3.7s | min_val=-4.3656e-11 | min_exakte_Schranke=-8.801e-08 | Verstöße(<-0.5)=0
+  n=8: 42 Fälle in 54.1s | min_val=-161.12 | min_exakte_Schranke=-161.12 | Verstöße(<-0.5)=3
+    VERSTOSS: T=(((((((0, 1), 2), 3), 4), 5), 6), 7) ch=(6, 7) k=3 a=2 val=-0.71928 bnd=-0.71933
+    VERSTOSS: T=(((((((0, 1), 2), 3), 4), 5), 6), 7) ch=(6, 7) k=5 a=5 val=-9.5905 bnd=-9.5905
+    VERSTOSS: T=(((((((0, 1), 2), 3), 4), 5), 6), 7) ch=(6, 7) k=7 a=8 val=-161.12 bnd=-161.12
+=== Modus: K1+F1+F2 (alle Formen, alle Kirschen, k = 1..n-1) ===
+  n=6: 10 Fälle in 0.5s | min_val=-1.819e-12 | min_exakte_Schranke=-4.693e-09 | Verstöße(<-0.5)=0
+  n=7: 18 Fälle in 6.2s | min_val=-1.4552e-11 | min_exakte_Schranke=-7.0082e-08 | Verstöße(<-0.5)=0
+  n=8: 42 Fälle in 91.7s | min_val=-7.276e-11 | min_exakte_Schranke=-0.00072946 | Verstöße(<-0.5)=0
+
+Gegenprobe K1+F1+F2 unterhalb Grenze (n=8, k=2, a=0): val=-2, exakte Schranke=-2

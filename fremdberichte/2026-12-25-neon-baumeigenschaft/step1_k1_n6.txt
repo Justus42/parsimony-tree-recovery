@@ -1,0 +1,12 @@
+LP-Minimum in K1 (mit Submodularität), n=6, k=3, a=3: -4.0000000000
+Maximale Rundungsabweichung auf Nenner 4: 4.441e-15
+Exakter Zielwert (Fraction) des K1-Gegenbeispiels: -4
+Alle 57 Teilmengenverteilungen (|R| >= 2): EXAKT erfüllt.
+Submodularität auf allen Quadraten: EXAKT erfüllt (max Überschuss = 0).
+
+Verletzungen von (E1): G(0,1) + G(1,0) <= 2 G(*,*) + 2 : 4 Wörter
+  v=**1010 (Blätter 0,1): E[*]=3/2, E[01]=11/4, E[10]=11/4 -> E[01]+E[10] - (2E[*]+2) = +1/2
+  v=**0110 (Blätter 0,1): E[*]=3/2, E[01]=11/4, E[10]=11/4 -> E[01]+E[10] - (2E[*]+2) = +1/2
+  v=**1001 (Blätter 0,1): E[*]=3/2, E[01]=11/4, E[10]=11/4 -> E[01]+E[10] - (2E[*]+2) = +1/2
+  v=**0101 (Blätter 0,1): E[*]=3/2, E[01]=11/4, E[10]=11/4 -> E[01]+E[10] - (2E[*]+2) = +1/2
+Gegenprüfung: alle 105 echten Bäume auf n=6 erfüllen (E1) auf allen 2D-Flächen exakt.
